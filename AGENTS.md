@@ -125,6 +125,13 @@ export MUSE_RENDER_DRIVE=...          # queue folder on Google Drive
 muse-renderer submit -n ep1 seg1.mp4 seg2.mp4 -- 'bash "$MUSEAI/.claude/skills/muse-video/scripts/stitch.sh" out.mp4 seg1.mp4 seg2.mp4'
 muse-renderer wait <id> -o work/      # new files come back here
 ```
+**Every finished render (user, 2026-11-30, standing rule):** as soon as a Colab job returns the final file, without being
+asked: (1) download it to `~/Desktop/<channel or film>/<slug>/` together with its thumbnail and its caption/description
+text (chapter list included); (2) delete that job everywhere it left copies: `muse-renderer wait <id> -o <dir> --clean`
+or remove its folders under the Drive root (`queue/`, `out/`, `films/`, `parked/`, `done/`), and the same name under
+`~/Library/CloudStorage/GoogleDrive-*/My Drive/muse-renderer/`. Never leave a delivered film in the work folder only,
+and never leave finished jobs in the queue or on Drive. Touch only your own job ids (running or queued jobs of other films stay).
+
 Measured 2026-11-17: 3 muse segments stitched in about 100 s on Colab (upload + stitch + download). Only
 committed scripts run there: push a skill-script change before queueing a job that needs it.
 ACE music (`healing-video/scripts/music`), the 4K upscale (`muse-video/scripts/deliver.sh`), the long-form compose
