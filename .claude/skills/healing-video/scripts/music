@@ -59,7 +59,7 @@ elif [[ -x $ACE_PY ]]; then
   # one ACE render per machine: same lock file as music.py (macOS has no flock(1), so fcntl in python)
   python3 - "$(dirname "$(dirname "$(dirname "$ACE_PY")")")/render.lock" "$ACE_PY" "$SKILL_DIR/scripts/ace_piano.py" --tags "$tags" \
     ${refargs[@]+"${refargs[@]}"} --duration "$((secs + 6))" --seed "$seed" --out "$raw" <<'PY'
-import fcntl, subprocess, sys
+import fcntl, os, subprocess, sys
 with open(sys.argv[1], "w") as lf:
     try:
         fcntl.flock(lf, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -68,13 +68,15 @@ with open(sys.argv[1], "w") as lf:
         fcntl.flock(lf, fcntl.LOCK_EX)
     # 2026-11-05: an ACE take that runs > 30 min is stuck; kill it and run it again (3 tries, then
     # exit 3 so the caller moves to the next seed). The lock stays held across the retries.
+    # ACE_TIMEOUT_S: a ~200 s countryside song on a busy Mac needs ~25-60 min (2026-11-30: killed at 6/100 steps).
+    limit = int(os.environ.get("ACE_TIMEOUT_S", 1800))
     for attempt in range(3):
         p = subprocess.Popen(sys.argv[2:])
         try:
-            sys.exit(p.wait(timeout=1800))
+            sys.exit(p.wait(timeout=limit))
         except subprocess.TimeoutExpired:
             p.kill(); p.wait()
-            print(f"ACE render ran > 30 min (try {attempt + 1}); killed, running it again", file=sys.stderr)
+            print(f"ACE render ran > {limit // 60} min (try {attempt + 1}); killed, running it again", file=sys.stderr)
     sys.exit(3)
 PY
 else
