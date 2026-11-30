@@ -174,6 +174,7 @@ SLOT_DAYS = {("chinese", 3): {1, 3, 5}}  # Monday = 0
 SLOT_KEY = re.compile(r"^(\d{4}-\d{2}-\d{2})/([1-4])$")
 PARK_PREFIX = ".museai-renaming-"  # a folder waiting for its new name while the others are renumbered
 FOLDER_MARK = ".museai-post"  # marks a folder this module made for one video
+MASS_GONE = 3  # more booked videos than this (and than half the queue) gone in one pass: a failed listing
 SETTLE = 30  # seconds a video must sit unchanged before it moves (deliver.sh may still be copying it)
 # Requests (in threads) and the caption writer all read-modify-write posts.json.
 _state_lock = threading.Lock()
@@ -489,6 +490,14 @@ def _forget_deleted(state: dict, present: set[str]) -> bool:
     ``_record`` keeps, so its slot stays booked until ``_forget_old`` drops it, and the same name
     delivered again is a new video with a slot of its own."""
     gone = [n for n, e in state.items() if not e.get("done") and n not in present]
+    booked = [n for n, e in state.items() if not e.get("done") and e.get("slot")]
+    lost = [n for n in gone if state[n].get("slot")]
+    if len(lost) > max(MASS_GONE, len(booked) // 2):
+        # Most of the queue missing at once is a listing that failed or came back partial (Desktop
+        # unreadable for a moment), not folders deleted by hand: recording them all as posted pushed
+        # every channel's queue months ahead (2026-11-30: 6 times, 94 videos each).
+        log.warning("posting: %d of %d booked videos missing from the listing; not recording them", len(lost), len(booked))
+        return False
     for n in gone:
         if state[n].get("slot"):
             state[n] = _record(state[n], n)
