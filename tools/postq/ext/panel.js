@@ -301,7 +301,7 @@ async function fromDashboard(items) {
 function renderMissing() {
   const mb = document.getElementById('missing');
   const m = missing.filter((x) => (!chanSel.value || x.channel === chanSel.value) && (!platSel.value || x.platform === platSel.value));
-  // Videos waiting for Meta's 28-day window are expected (postq queues each on its day): rows below the cards.
+  // Videos waiting for Meta's 29-day window are expected (postq queues each on its day): rows below the cards.
   const waits = m.filter((x) => x.wait).sort((a, b) => a.wait.localeCompare(b.wait));
   const rows = m.filter((x) => !x.wait);
   renderWaiting(waits.sort((a, b) => String(a.slot).localeCompare(String(b.slot))));
@@ -318,12 +318,12 @@ function renderMissing() {
   det.append(sum, ...rows.map((x) => Object.assign(document.createElement('div'), { className: 'mrow', textContent: `${x.slot || 'no slot'} · ${x.platform} · ${x.name.replace(/\.mp4$/, '')} · ${x.why}` })));
   mb.replaceChildren(det);
 }
-// Videos past Meta's 28-day window: no queue item yet (postq queues each on its day), so no card;
+// Videos past Meta's 29-day window: no queue item yet (postq queues each on its day), so no card;
 // listed below the cards, one row each, so the whole plan is visible.
 function renderWaiting(waits) {
   const box = document.getElementById('waiting');
   box.hidden = !waits.length;
-  box.querySelector('h3').textContent = `Waiting for Meta's 28-day window (${waits.length}): postq queues each on its day`;
+  box.querySelector('h3').textContent = `Waiting for Meta's 29-day window (${waits.length}): postq queues each on its day`;
   box.querySelector('.wlist').replaceChildren(...waits.map((x) => {
     const row = Object.assign(document.createElement('div'), { className: 'wrow' });
     const img = Object.assign(document.createElement('img'), { loading: 'lazy', alt: '' });

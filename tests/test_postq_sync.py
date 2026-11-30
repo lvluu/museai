@@ -42,7 +42,7 @@ def test_threads_has_no_queue(monkeypatch, tmp_path):
     assert call.platforms == ["tiktok", "meta"]
 
 
-def test_meta_waits_until_inside_28_days(monkeypatch, tmp_path):
+def test_meta_waits_until_inside_29_days(monkeypatch, tmp_path):
     far = (datetime(2026, 11, 16) + timedelta(days=40)).isoformat()
     v = _video(tmp_path, "a.mp4", schedule={"facebook": far + "+00:00"})
     (call,) = _run(monkeypatch, tmp_path, [v])
