@@ -429,6 +429,19 @@
     // like one of `captions` (the Facebook and the Instagram caption differ when Customise was on),
     // `blank` when it has no caption (the list then shows "Your reel" in place of the text).
     async findScheduled(captions) {
+      // A thumbnail is any real picture in the row: an <img> (lazy ones report width 0 until laid out,
+      // so natural/box size counts too) or a CSS background, never the platform icon or a static rsrc icon.
+      const rowThumb = (r, imgs) => {
+        const ok = (u) => u && /^(https?:|blob:)/.test(u) && !/\/rsrc\.php\//.test(u);
+        const big = (x) => Math.max(x.naturalWidth || 0, x.width || 0, x.getBoundingClientRect().width) >= 32;
+        const img = imgs.find((x) => !PLATFORM[x.alt] && big(x) && ok(x.currentSrc || x.src));
+        if (img) return img.currentSrc || img.src;
+        for (const e of r.querySelectorAll('div, span')) {
+          const m = getComputedStyle(e).backgroundImage.match(/url\("?([^")]+)"?\)/);
+          if (m && ok(m[1]) && e.getBoundingClientRect().width >= 32) return m[1];
+        }
+        return null;
+      };
       await waitFor(SEL.row, { timeout: 60000, what: 'scheduled posts table' });
       await sleep(800);
       const heads = [].concat(captions).filter(Boolean).map((c) => fold(c).slice(0, 40));
@@ -456,7 +469,7 @@
           if (found.has(key)) continue;
           found.set(key, {
             title, date, platform,
-            thumb: imgs.find((x) => x.width >= 32 && /fbcdn/.test(x.src))?.src || null,
+            thumb: rowThumb(r, imgs),
             match: heads.some((h) => fold(title).startsWith(h)),
             blank: !fold(title) || /^your reel reel\b/.test(fold(title)), // "Your reel Reel · <Page>"
           });
