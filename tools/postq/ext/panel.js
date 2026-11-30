@@ -247,7 +247,7 @@ function renderFilter() {
   renderSummary();
   renderMissing();
 }
-chanSel.onchange = () => { saveFilter(); renderFilter(); };
+chanSel.onchange = () => { saveFilter(); renderFilter(); renderToday(); };
 platSel.onchange = () => { saveFilter(); renderFilter(); };
 hideDone.onchange = () => { saveFilter(); renderFilter(); };
 
@@ -258,8 +258,11 @@ hideDone.onchange = () => { saveFilter(); renderFilter(); };
 const DASH = 'http://127.0.0.1:18610/dashboard/posts';
 let lastVideos = null;
 // Today's plan of the Chinese channel (the dashboard's slot calendar): what to make and post, per slot.
-function renderToday(feed) {
+let lastFeed = null;
+function renderToday(feed = lastFeed) {
   const el = document.getElementById('today');
+  lastFeed = feed;
+  if (!feed || (chanSel.value && chanSel.value !== 'chinese')) { el.hidden = true; return; }
   const now = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);  // GMT+7 date
   const day = ((feed.calendar || {}).chinese || []).find((d) => d.date === now);
   el.hidden = !day;
