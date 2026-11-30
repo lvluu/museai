@@ -716,6 +716,9 @@ def cmd_deliver(a):
     cj = d / "captions.json"
     if not cj.is_file():
         sys.exit(f"deliver: write {cj} first (social-captions skill: one caption per platform)")
+    if subprocess.run([sys.executable, str(SKILL.parent / "social-captions/scripts/captions.py"), "check",
+                       str(cj), "--wide"]).returncode:
+        sys.exit(f"deliver: {cj} fails the 16:9 caption check (social-captions 'CHINESE PODCAST'): rewrite it")
     caps = json.loads(cj.read_text())
     day = date.fromisoformat(ep["date"])
     hhmm = a.time.replace(":", "h")

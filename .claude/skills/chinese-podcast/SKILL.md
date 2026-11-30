@@ -58,7 +58,9 @@ Work folder `~/dev/museai-work/chinese-podcast/<epNNN-slug>/`. Python deps:
 7. QA: `python3 ../muse-video/scripts/qa.py DIR/<slug>.mp4 --travel` + watch the first 20 s and one caption with
    a word card. Then `python3 scripts/podcast.py record DIR --video DIR/<slug>.mp4`.
 8. Deliver at once, never wait to be asked (the user, 2026-11-25 and again 2026-11-27: "I told many times"). Write
-   `DIR/captions.json` (social-captions skill), then `python3 scripts/podcast.py deliver DIR [--time 18h30]`. It makes
+   `DIR/captions.json` (social-captions skill, series "CHINESE PODCAST": a deep reflective caption on the story's
+   theme with its key line in hanzi + pinyin + Vietnamese, no `Tập NN |`, no `#Shorts`, no quiz CTA; deliver
+   refuses it otherwise via `captions.py check --wide`), then `python3 scripts/podcast.py deliver DIR [--time 18h30]`. It makes
    the thumbnails (`thumb.py podcast ... --wide --badge "TRUYỆN TIẾNG TRUNG"`), the Desktop folder of the posting day
    `Chinese NN · Fri 27-11 18h30 · <slug>/` (day = `episode.json` date, NN = next free number, a day already taken
    by another episode stops it) holding the mp4, both thumbnails, `captions.txt` and `.museai-post`, sends the work

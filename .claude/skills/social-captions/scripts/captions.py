@@ -3,6 +3,9 @@
 
 Usage:
   captions.py check captions.json   errors (exit 1) on a broken hard limit, warnings for soft rules
+  captions.py check captions.json --wide
+                                    a 16:9 long-form video (chinese-podcast talk): no `Tập NN |` prefix,
+                                    no #Shorts, no comment-quiz CTA, a reflective YouTube description
   captions.py template              prints an empty captions.json to fill in
 
 captions.json maps each platform id to its caption:
@@ -32,6 +35,10 @@ RULES = {
 }
 HASHTAG = re.compile(r"(?<![\w&])#\w+")
 URL = re.compile(r"https?://\S+")
+# a 16:9 talk is not a numbered quiz short (user, 2026-11-30): no "Tập 08 |" prefix, no quiz CTA
+EPISODE_PREFIX = re.compile(r"^\s*Tập\s*\d*\s*[|:·-]", re.IGNORECASE)
+QUIZ_CTA = re.compile(r"comment câu trả lời|đố bạn", re.IGNORECASE)
+WIDE_MIN_DESCRIPTION = 250  # characters of YouTube description before the hashtags: a few real lines
 EMPTY_TAGS = {"#fyp", "#foryou", "#foryoupage", "#viral", "#xyzbca", "#trending"}
 
 
@@ -51,8 +58,8 @@ def x_length(text: str) -> int:
     return n
 
 
-def check(captions: dict) -> tuple[list[str], list[str], list[str]]:
-    """Returns (errors, warnings, one summary line per platform)."""
+def check(captions: dict, wide: bool = False) -> tuple[list[str], list[str], list[str]]:
+    """Returns (errors, warnings, one summary line per platform). ``wide``: a 16:9 long-form video."""
     errors, warnings, lines = [], [], []
     for key in set(captions) - set(PLATFORMS):
         errors.append(f"{key}: unknown platform (use {', '.join(PLATFORMS)})")
@@ -77,8 +84,19 @@ def check(captions: dict) -> tuple[list[str], list[str], list[str]]:
                 errors.append("youtube: no description (title line, blank line, description)")
             if HASHTAG.search(title):
                 warnings.append("youtube: hashtags belong in the description, not the title")
-            if "#shorts" not in body.lower():
+            if wide:
+                if "#shorts" in body.lower():
+                    errors.append("youtube: #Shorts on a 16:9 video: drop it")
+                prose = HASHTAG.sub("", body).strip()
+                if len(prose) < WIDE_MIN_DESCRIPTION:
+                    errors.append(f"youtube: description {len(prose)} chars: a 16:9 talk needs a few reflective "
+                                  f"lines on its theme (>= {WIDE_MIN_DESCRIPTION})")
+            elif "#shorts" not in body.lower():
                 warnings.append("youtube: end the description with #Shorts")
+        if wide and EPISODE_PREFIX.match(text):
+            errors.append(f"{p}: drop the 'Tập NN |' prefix: a 16:9 talk opens on its theme")
+        if wide and QUIZ_CTA.search(text):
+            errors.append(f"{p}: comment-quiz CTA on a 16:9 talk: ask a reflective question instead")
         length = x_length(body) if p == "x" else len(body)
         info.append(f"{'weighted ' if p == 'x' else ''}{length}/{limit}")
         if length > limit:
@@ -103,6 +121,8 @@ def main(argv: list[str]) -> int:
     if argv[:1] == ["template"]:
         print(json.dumps(dict.fromkeys(PLATFORMS, ""), indent=2))
         return 0
+    wide = "--wide" in argv
+    argv = [a for a in argv if a != "--wide"]
     if len(argv) != 2 or argv[0] != "check":
         print(__doc__, file=sys.stderr)
         return 2
@@ -111,7 +131,7 @@ def main(argv: list[str]) -> int:
     if not isinstance(captions, dict):
         print(f"{argv[1]}: expected a JSON object of platform -> caption", file=sys.stderr)
         return 1
-    errors, warnings, lines = check(captions)
+    errors, warnings, lines = check(captions, wide)
     print("\n".join(lines))
     for w in warnings:
         print(f"WARN  {w}")

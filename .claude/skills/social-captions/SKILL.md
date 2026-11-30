@@ -59,6 +59,17 @@ never paste one caption six times with different hashtags.
   Put the key Chinese phrase (hanzi + pinyin + Vietnamese) in the body. The CTA is the episode's quiz:
   "Comment câu trả lời của bạn bên dưới xem đúng không nhé!" (comments are what every platform rewards).
   Tags from `#hoctiengtrung #tiengtrung #tiengtrunggiaotiep #learnchinese`.
+- **CHINESE PODCAST (16:9 talks, chinese-podcast skill; user rule 2026-11-30)**: a calm, deep story, not a
+  quiz short. Vietnamese. No `Tập NN |` prefix anywhere (title or any platform) and no `#Shorts`. YouTube
+  title: the episode's feeling as a line that stops a thoughtful viewer (`Ba năm không gọi một số máy cũ.
+  Hôm nay mưa, tôi nhắn hai chữ 🌧️`, `Bà ngoại chưa từng nói "thương con", nhưng cả khoảng sân đều nói 🌿`),
+  ≤ 100 chars. Description: 3-5 reflective lines on the real theme of the story (memory, family, growing
+  up, loneliness, forgiveness...) as the narrator would say it, the episode's key line worked in naturally
+  as hanzi + tone-marked pinyin + Vietnamese meaning, one line naming the format (truyện tiếng Trung có
+  pinyin và phụ đề tiếng Việt), then a reflective question to the viewer (never the "Comment câu trả lời"
+  quiz CTA) and the hashtags (`#hoctiengtrung #tiengtrung #truyentiengtrung #learnchinese`). Other
+  platforms: same voice, shorter. `captions.py check captions.json --wide` enforces the prefix, #Shorts,
+  quiz CTA and a ≥ 250-char YouTube description; `podcast.py deliver` runs it.
 - **Grammar lessons (teaching-video)**: Vietnamese; hook names the mistake or the pattern
   (`Bạn vẫn nói sai 了?`), body gives the pattern, CTA is the challenge as a comment quiz (as above);
   tags like `#nguphaptiengtrung #hoctiengtrung`.
