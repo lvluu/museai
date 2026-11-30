@@ -655,7 +655,8 @@ async function checkMetaList(item, pg, list, when, note, rows) {
   // Few, slow reloads: a resumed check whose rows are missing will not find them by reloading
   // (2026-11-05: 10 reloads 6 s apart per captionless reel helped get Business Suite blocked).
   const tries = note === 'resumed' ? 2 : 4;
-  for (let i = 0; i < tries && (!found || found.length < item.targets.length); i++) {
+  const thumbless = () => found && item.targets.some((t) => found.find((r) => r.platform === t && !r.thumb));
+  for (let i = 0; i < tries && (!found || found.length < item.targets.length || thumbless()); i++) {
     if (i) {
       await new Promise((r) => setTimeout(r, 20000));
       await pg.go(list, `${BS}/posts/`);
