@@ -12,7 +12,7 @@
 //   dups:    a second queue item for the same video and platform (an older sync or a renamed folder
 //            queued it twice): one card each, the approved one (else the oldest) shows.
 const BOX_PLATFORM = { youtube: 'youtube', facebook: 'meta', instagram: 'meta', x: 'x', tiktok: 'tiktok' };
-const META_AHEAD = 28 * 86400000 - 10 * 60000; // Business Suite schedules at most 28 days out (postq META_AHEAD)
+const META_AHEAD = 29 * 86400000 - 30 * 60000; // Business Suite schedules at most 29 days out (postq META_AHEAD)
 
 // The feed's videos, each with its `open` list. A gateway started before `open` existed sends none: then
 // it is what the dashboard page itself shows unticked, the channel's platforms minus the posted ones.
@@ -48,10 +48,10 @@ function followDashboard(items, videos, now = Date.now()) {
       if (!queued.has(p + '|' + v.name)) {
         queued.add(p + '|' + v.name); // two dashboard videos with one name: one row
         const at = p === 'meta' && metaAt(v);
-        // `wait`: Meta's 28-day window not open yet; postq queues it on that day by itself (not a problem).
+        // `wait`: Meta's 29-day window not open yet; postq queues it on that day by itself (not a problem).
         const wait = at && Date.parse(at) - now > META_AHEAD
           ? new Date(Date.parse(at) - META_AHEAD).toISOString().slice(0, 10) : undefined;
-        const why = wait ? `queues on ${wait} (Meta: 28 days ahead at most)`
+        const why = wait ? `queues on ${wait} (Meta: 29 days ahead at most)`
           : !v.slot ? 'no slot yet' : !v.folder ? 'not in its posting folder yet' : 'not queued yet';
         missing.push({ channel: v.channel, platform: p, name: v.name, slot: v.slot, why, wait });
       }
