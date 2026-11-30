@@ -51,3 +51,31 @@ def test_hard_limits_fail():
     for needle in ("x: 281", "instagram: 6 hashtags", "threads: 2 hashtags", "title is 101",
                    "tiktok: missing", "myspace: unknown"):
         assert needle in text
+
+
+WIDE_DESC = (
+    "Hồi nhỏ, mùa hè nào tôi cũng ở trong khoảng sân của bà ngoại. Bà không giảng giải điều gì, "
+    "chỉ lặng lẽ tưới cây, phơi chăn, để phần tôi bát chè. Lớn rồi mới hiểu: 温柔是一种力量 "
+    "(wēnróu shì yì zhǒng lìliàng) — dịu dàng là một loại sức mạnh.\n"
+    "Truyện tiếng Trung có pinyin và phụ đề tiếng Việt.\n"
+    "Ai là người đã dạy bạn dịu dàng mà không cần nói?\n\n#hoctiengtrung #truyentiengtrung"
+)
+
+
+def test_wide_rejects_episode_prefix_shorts_and_quiz():
+    bad = {**GOOD, "facebook": "Tập 08 | Về nhà bà ngoại\nComment câu trả lời của bạn bên dưới nhé!"}
+    errors, _, _ = captions.check(bad, wide=True)
+    text = "\n".join(errors)
+    for needle in ("youtube: drop the 'Tập NN |'", "facebook: drop the 'Tập NN |'", "facebook: comment-quiz",
+                   "youtube: #Shorts on a 16:9", "youtube: description"):
+        assert needle in text
+    assert captions.check(GOOD)[0] == []  # 9:16 shorts keep their numbered title
+
+
+def test_wide_deep_caption_passes(tmp_path):
+    good = {**GOOD, "youtube": "Bà ngoại chưa từng nói thương con, nhưng cả khoảng sân đều nói 🌿\n\n" + WIDE_DESC}
+    errors, warnings, _ = captions.check(good, wide=True)
+    assert errors == [] and not any("#Shorts" in w for w in warnings)
+    f = tmp_path / "c.json"
+    f.write_text(json.dumps(good, ensure_ascii=False))
+    assert captions.main(["check", str(f), "--wide"]) == 0
