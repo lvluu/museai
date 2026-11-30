@@ -581,6 +581,20 @@ def test_posting_slots(two_a_day, tmp_path):
     assert state["(posted chinese 2026-10-30/2)"]["done"]  # kept for the next passes too
 
 
+def test_failed_listing_records_nothing():
+    from museai.api.routes import posting
+
+    queue = {f"healing-{i}.mp4": {"slot": f"2026-12-{i + 1:02d}/1", "channel": "healing"} for i in range(10)}
+    # Most of the queue missing at once: a listing that failed, not folders deleted by hand.
+    state = {k: dict(v) for k, v in queue.items()}
+    assert not posting._forget_deleted(state, set())
+    assert not posting._forget_deleted(state, {"healing-0.mp4", "healing-1.mp4"})
+    assert state == queue
+    # One folder deleted by hand is still recorded as posted.
+    assert posting._forget_deleted(state, set(queue) - {"healing-3.mp4"})
+    assert state["healing-3.mp4"]["done"] and not state["healing-4.mp4"].get("done")
+
+
 def test_episodes_post_in_number_order(two_a_day, tmp_path):
     import os
     from datetime import datetime
