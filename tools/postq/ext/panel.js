@@ -302,12 +302,18 @@ function renderMissing() {
   const waits = m.filter((x) => x.wait).sort((a, b) => a.wait.localeCompare(b.wait));
   const rows = m.filter((x) => !x.wait);
   renderWaiting(waits.sort((a, b) => String(a.slot).localeCompare(String(b.slot))));
-  const parts = [
-    rows.length && `On the dashboard, no post card yet (${rows.length}): ${rows.map((x) => `${x.slot || 'no slot'} ${x.platform} ${x.name.replace(/\.mp4$/, '')}: ${x.why}`).join(' · ')}`,
-    hidden && `Hidden: ${hidden}`,
-  ].filter(Boolean);
-  mb.hidden = !parts.length;
-  mb.textContent = parts.join(' · ') + (parts.length ? '.' : '');
+  // One short line; the per-video list opens on click, so 50 unqueued videos never fill the popup.
+  const head = [
+    rows.length && `${rows.length} dashboard video(s) not queued yet`,
+    hidden && `hidden: ${hidden}`,
+  ].filter(Boolean).join(' · ');
+  mb.hidden = !head;
+  const open = mb.querySelector('details')?.open;
+  const det = document.createElement('details');
+  det.open = !!open;
+  const sum = Object.assign(document.createElement('summary'), { textContent: head });
+  det.append(sum, ...rows.map((x) => Object.assign(document.createElement('div'), { className: 'mrow', textContent: `${x.slot || 'no slot'} · ${x.platform} · ${x.name.replace(/\.mp4$/, '')} · ${x.why}` })));
+  mb.replaceChildren(det);
 }
 // Videos past Meta's 28-day window: no queue item yet (postq queues each on its day), so no card;
 // listed below the cards, one row each, so the whole plan is visible.
