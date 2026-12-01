@@ -296,7 +296,7 @@ def test_posting_queue(two_a_day, client, admin, settings, monkeypatch):
     from museai.api.routes import posting
 
     trashed = []
-    monkeypatch.setattr(posting, "_trash", lambda p: (trashed.append(p.name), p.unlink()))
+    monkeypatch.setattr(posting, "_trash", lambda *ps: [(trashed.append(p.name), p.unlink()) for p in ps])
     settings.post_dir.mkdir()
     (settings.post_dir / "ep1.mp4").write_bytes(b"video")
     (settings.post_dir / "notes.txt").write_text("not a video")
@@ -355,7 +355,7 @@ def test_posting_folders(client, admin, settings, monkeypatch):
     from museai.api.routes import posting
 
     trashed = []
-    monkeypatch.setattr(posting, "_trash", lambda p: (trashed.append(p.name), shutil.rmtree(p) if p.is_dir() else p.unlink()))
+    monkeypatch.setattr(posting, "_trash", lambda *ps: [(trashed.append(p.name), shutil.rmtree(p) if p.is_dir() else p.unlink()) for p in ps])
     root = settings.post_dir
     root.mkdir()
 
@@ -916,7 +916,7 @@ def test_chinese_plan_one_slot_per_kind(tmp_path):
     # Thursday 2026-11-26 09:00 GMT+7: stroke-order Short 12:00, podcast 18:30, full lesson 20:30 (Tue/Thu/Sat only).
     # The old "Tập" series has no slot.
     now = datetime(2026, 11, 26, 9, 0, tzinfo=posting.TZ)
-    names = ("stroke-xiexie.mp4", "stroke-ta.mp4", "podcast-ep1.mp4", "podcast-ep2.mp4", "course-greetings.mp4", "Tập 5 x.mp4")
+    names = ("stroke-xiexie.mp4", "stroke-ta.mp4", "podcast-ep1.mp4", "ep012-letter.mp4", "course-greetings.mp4", "Tập 5 x.mp4")
     videos = []
     for i, name in enumerate(names):
         (p := tmp_path / name).write_bytes(b"v")

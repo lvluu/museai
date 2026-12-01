@@ -133,10 +133,10 @@ HEALING_PLAYLISTS = (
     ("Nature Walks & Birdsong 🌿", r"ode|bird|river|forest|meadow|walk|garden|herb|sun"),
 )
 HEALING_HOME = "Slow Living Kitchen & Home 🍞"
-# Chinese file-name prefixes: stroke-<word> (Cách viết từ …), podcast (the chinese-podcast slug), course-<theme> (full lesson).
+# Chinese file-name prefixes: stroke-<word> (Cách viết từ …), podcast (the chinese-podcast slug, epNNN-<word>), course-<theme> (full lesson).
 STROKE_NAME = re.compile(r"^(stroke|cachviet)[-_ ]", re.IGNORECASE)
 COURSE_NAME = re.compile(r"^(course|trongbo)[-_ ]", re.IGNORECASE)
-PODCAST_NAME = re.compile(r"podcast|radio", re.IGNORECASE)
+PODCAST_NAME = re.compile(r"podcast|radio|^ep\d{3}-", re.IGNORECASE)
 TRAVEL_NAME = re.compile(r"^(zoom|reel|scenic|scenery|drop|travel|nostalgia|gown|product)[-_ ]"
                          r"|\b(zoominview|scenic-drop-reel)\b", re.IGNORECASE)
 # Two videos a day per channel (user rule 2026-10-29). Each kind of content is watched at its own
@@ -569,12 +569,13 @@ def _calendar(state: dict, names: dict[str, str], now: datetime, days: int = 7) 
     return out
 
 
-def _trash(path: Path) -> None:
+def _trash(*paths: Path) -> None:
     if shutil.which("trash"):
-        subprocess.run(["trash", str(path)], check=True)
-    else:
-        bin_ = Path.home() / ".Trash"
-        bin_.mkdir(exist_ok=True)
+        subprocess.run(["trash", *map(str, paths)], check=True)
+        return
+    bin_ = Path.home() / ".Trash"
+    bin_.mkdir(exist_ok=True)
+    for path in paths:
         name = f"{path.name}-{int(time.time())}" if path.is_dir() else f"{path.stem}-{int(time.time())}{path.suffix}"
         shutil.move(str(path), bin_ / name)
 
@@ -848,9 +849,7 @@ def _update(svc: Services, path: Path, body: dict) -> dict:
         if (path.parent / FOLDER_MARK).is_file():
             _trash(path.parent)
         else:
-            for thumb in _thumbs(path).values():
-                _trash(thumb)
-            _trash(path)
+            _trash(path, *_thumbs(path).values())  # one `trash` call: each one takes about a second
         if entry.get("slot"):
             state[name] = _record(entry, name)  # keeps the slot booked: the next video takes the one after
         else:

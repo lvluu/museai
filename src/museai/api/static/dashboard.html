@@ -1004,18 +1004,33 @@ $("notify").addEventListener("click", async (e) => {
 });
 renderNotify();
 
+// Cards posted everywhere leave at once; the server trashes the files meanwhile.
+const leaving = new Set();
 async function loadPosts() {
-  try { posts = await api("/dashboard/posts"); renderPosts(); } catch (e) { /* the videos list shows the error */ }
+  try {
+    posts = await api("/dashboard/posts");
+    posts.videos = posts.videos.filter((v) => !leaving.has(v.name));
+    renderPosts();
+  } catch (e) { /* the videos list shows the error */ }
 }
 
 async function updatePost(name, body) {
+  const card = [...document.querySelectorAll("#posts .post")].find((c) => c.dataset.name === name);
+  const boxes = card ? [...card.querySelectorAll("[data-posted]")] : [];
+  const last = body.done || (body.posted && boxes.length && boxes.every((b) => b.checked));
+  if (last) {
+    leaving.add(name);
+    posts.videos = posts.videos.filter((v) => v.name !== name);
+    postsSig = ""; renderPosts();
+  }
   try {
-    const r = await api(postUrl(name), JSON.stringify(body));
-    if (r.trashed) alert(`${name} is posted everywhere and was moved to the Trash.`);
+    await api(postUrl(name), JSON.stringify(body));
   } catch (err) {
+    leaving.delete(name);
     alert(`${name}: ${err.message}`);
   }
-  postsSig = ""; loadPosts();
+  postsSig = ""; await loadPosts();
+  leaving.delete(name);
 }
 
 $("posts").addEventListener("click", async (e) => {
