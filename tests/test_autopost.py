@@ -57,7 +57,7 @@ def svc(client):
 
 @pytest.fixture
 def no_trash(monkeypatch):
-    monkeypatch.setattr(posting, "_trash", lambda p: p.unlink())
+    monkeypatch.setattr(posting, "_trash", lambda *ps: [p.unlink() for p in ps])
 
 
 def test_rules_validate_and_save(client, admin):
@@ -442,7 +442,7 @@ def test_hands_alerts_failure_with_buttons(client, admin, settings, monkeypatch)
     asyncio.run(bot.handle(cb(data[0])))
     assert "youtube posting within" in sent[0][1]["text"] and sent[1][0] == "editMessageText"
     trashed = []
-    monkeypatch.setattr(posting, "_trash", trashed.append)
+    monkeypatch.setattr(posting, "_trash", lambda *ps: trashed.extend(ps))
     asyncio.run(bot.handle(cb(data[1])))
     assert trashed and trashed[-1].name == CHINESE  # loose in the posting folder: just the video
 
@@ -573,7 +573,7 @@ def test_hands_status_dashboard_and_approve(client, admin, settings, monkeypatch
     tap(delq)
     assert "Yes, delete" in str([j for m, j in sent if m == "editMessageText"][-1]["reply_markup"])
     trashed = []
-    monkeypatch.setattr(posting, "_trash", trashed.append)
+    monkeypatch.setattr(posting, "_trash", lambda *ps: trashed.extend(ps))
     tap(delq.replace("delq:", "delc:", 1))
     assert trashed and trashed[-1].name == CHINESE
     assert sent[-2][0] == "editMessageText" and sent[-2][1]["text"].startswith("Chinese ·")  # back on the list
