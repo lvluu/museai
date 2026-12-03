@@ -289,7 +289,8 @@ def two_a_day(monkeypatch):
     monkeypatch.setitem(posting.CHANNELS, "chinese", (name, {k: v for k, v in slots.items() if k < 3}))
     monkeypatch.setattr(posting, "SLOT_KINDS", {})
     monkeypatch.setattr(posting, "SLOT_DAYS", {})
-    monkeypatch.setitem(posting.TIMES, "chinese", {p: ["12:00 18:30"] * 7 for p in posting.TIMES["chinese"]})
+    monkeypatch.setitem(posting.TIMES, "chinese", {p: [" ".join(w[0].split()[:2])] * 7
+                                                   for p, w in posting.TIMES["chinese"].items()})
 
 
 def test_posting_queue(two_a_day, client, admin, settings, monkeypatch):
