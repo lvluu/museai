@@ -19,6 +19,7 @@ Two sibling formats, same look:
 3. **Facts true or left out.** Surprise lists ("no airport, no own currency, no own language") are checked: Liechtenstein has no airport, uses the Swiss franc, German is the official language: true. Hedge with "about" where sources differ; never invent a record.
 4. **Hook in the first 2 s**: the surprise, spoken in the first line and shown as the first on-screen words. Hook text never covers the landmark (same `pos` rule as place-story).
 5. **Calm, not busy**: one subject per shot, slow gimbal or drone move at constant speed, real bright colour, 5-7 s per shot render (the cut uses 3-5 s), the music bed below the voice.
+   - **Camera speed (user feedback on Monaco, 2026-12-03: "camera moving a bit fast, making the image blurry").** Drone moves were too fast: fine detail (rooftops, boats, facades) smeared and qa `motion` flagged every shot (up to 20% of width/s). Every shot prompt must say: a very slow, almost static glide / slow push-in covering a short distance over the 8 s, the camera barely travelling, no flying over or past the subject, no orbit, no descent, ground and buildings stay sharp and crisp, every frame tack-sharp with no motion blur. Prefer a near-static wide or a slow gimbal push on a fixed subject over a long forward drone run. Target: qa `motion` drift under 3% of width/s on every shot; a shot above 6% is re-rendered once with an even slower prompt before composing.
 6. **A feeling, not a lecture**: facts 1-6 inform, fact 7-8 turn into the emotional line; the last card is the lesson plus the follow cta.
 7. **No fake text from muse** (qa `--travel` check), no logos, no people's faces held in focus.
 8. **Safe zone**: top 230, bottom 430, right 150 px (compose.py keeps cards inside; keep on-screen words lower-middle, around y 1100-1300).
@@ -41,7 +42,7 @@ The reference narrator cannot be heard or identified from the page (no download 
    ```bash
    uv run --no-project ../muse-video/scripts/music.py --style "<calm cinematic travel, soft piano, warm strings, gentle pad>" --bpm 76 --body-beats <from --dry> --out ~/Movies/museai/travel-narrated-<slug>/track.m4a
    ```
-5. **Check each shot**: `qa.py sN.mp4 --travel 0 sheetN.jpg`; re-render a shot that shows a wrong country's look, fake text or the wrong subject.
+5. **Check each shot**: `qa.py sN.mp4 --travel 0 sheetN.jpg`; re-render a shot that shows a wrong country's look, fake text, the wrong subject, or a `motion` TIME-LAPSE / blur (rule 5, camera speed); read the `motion` and `noise` lines, do not accept them by eye.
 6. **Compose**:
    ```bash
    uv run --no-project --python 3.12 --with pillow --with fonttools python ../place-story/scripts/compose.py \
