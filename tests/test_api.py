@@ -519,11 +519,13 @@ def test_posting_slots(two_a_day, tmp_path):
 
     # Thursday 2026-10-29 15:00 GMT+7: today's lunch slot (12:00) has passed, the evening one (18:30) is ahead.
     now = datetime(2026, 10, 29, 15, 0, tzinfo=posting.TZ)
-    # Chinese: 12:00 and 18:30 GMT+7 on every platform, every day.
-    for n, clock in ((1, "12:00"), (2, "18:30")):
-        for d in range(1, 8):
-            times = posting._slot_times(f"2026-11-0{d}/{n}")
-            assert {t.isoformat() for t in times.values()} == {f"2026-11-0{d}T{clock}:00+07:00"}, (d, n)
+    # Chinese: 12:00 on every platform; the podcast at 18:30, 19:30 on Facebook and Instagram, every day.
+    for d in range(1, 8):
+        times = posting._slot_times(f"2026-11-0{d}/1")
+        assert {t.isoformat() for t in times.values()} == {f"2026-11-0{d}T12:00:00+07:00"}, d
+        times = {p: t.isoformat() for p, t in posting._slot_times(f"2026-11-0{d}/2").items()}
+        assert times == {p: f"2026-11-0{d}T{c}:00+07:00" for p, c in (
+            ("youtube", "18:30"), ("tiktok", "18:30"), ("facebook", "19:30"), ("instagram", "19:30"))}, d
     # Travel, Dream life and Healing: 07:00 and 19:00 GMT+7 (00 and 12 UTC) on every platform.
     for channel in ("travel", "dream", "healing"):
         for n, clock in ((1, "07:00"), (2, "19:00")):
