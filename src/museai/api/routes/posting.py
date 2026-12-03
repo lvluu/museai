@@ -79,7 +79,7 @@ CHANNELS = {
     # podcast; a full lesson (15-30 min, the only thing that adds watch hours) on Tue, Thu, Sat. No "Tập" slot.
     "chinese": ("Chinese", {1: "12:00 Stroke-order Short (Cách viết từ …): one searched word, hanzi + meaning in "
                                 "the first 2 s, pinned comment links the full lesson",
-                            2: "18:30 Podcast episode (daily 16:9 story)",
+                            2: "18:30 Podcast episode (daily 16:9 story; Facebook / Instagram 19:30)",
                             3: "20:30 Full lesson, 15-30 min, YouTube (Tue, Thu, Sat): 10-20 words of one theme, "
                                "chapters, title \"Trọn bộ …\""}),
     # Travel, Dream life and Healing share one plan (user rule 2026-11-05): 07:00 and 19:00 GMT+7 (00 and 12 UTC)
@@ -150,7 +150,9 @@ TRAVEL_NAME = re.compile(r"^(zoom|reel|scenic|scenery|drop|travel|nostalgia|gown
 # with the peak). Chinese posts two a day at its own times, 12:00 and 18:30 GMT+7 on every platform
 # (user rule 2026-11-05); no X or Threads (user rule 2026-11-17).
 TIMES = {
-    "chinese": {p: ["12:00 18:30 20:30"] * 7 for p in ("youtube", "tiktok", "facebook", "instagram")},
+    # The 16:9 podcast (slot 2) goes to Meta (Facebook, Instagram) at 19:30 every day (user rule 2026-12-01).
+    "chinese": {p: [f"12:00 {'19:30' if p in ('facebook', 'instagram') else '18:30'} 20:30"] * 7
+                for p in ("youtube", "tiktok", "facebook", "instagram")},
     # GMT+7 (user rule 2026-11-05), one plan for Travel, Dream life and Healing. Slot 1, 07:00 (00 UTC):
     # New York 19 h, Los Angeles 16 h, São Paulo 21 h, Tokyo 09 h, Vietnam 07 h. Slot 2, 19:00 (12 UTC):
     # London 12 h, Berlin 13 h, India 17:30, Vietnam 19 h, Tokyo 21 h. Every platform at the same time.
