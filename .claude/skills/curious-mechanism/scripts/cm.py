@@ -45,7 +45,7 @@ FORMATS = {
     # size, words min/max (playbook: ~145 wpm), duration min/max seconds
     "long": {"size": (1920, 1080), "words": (1150, 1750), "secs": (480, 720), "aspect": "16:9"},
     "short": {"size": (1080, 1920), "words": (75, 130), "secs": (20, 60), "aspect": "9:16"},
-    # build-up ladder Short: 4-7 rungs of problem -> fix -> name, the last line runs into the first (loop)
+    # build-up ladder Short: 4-7 rungs of problem -> fix -> name, the last picture returns to S01, then the outro
     "ladder": {"size": (1080, 1920), "words": (140, 360), "secs": (55, 155), "aspect": "9:16"},
 }
 LADDER_RUNGS = (4, 7)
@@ -98,8 +98,8 @@ VARIANTS = {
     "cutaway": "A clean cutaway that opens the object to show its inner parts, same look. ",
     "closeup": "Close-up, tight framing on the part named above, shallow depth of field. ",
     "map": "An aerial view of the place, as seen from high above, no place names. ",
-    "diagram": "A clean explanatory diagram in the same look and palette: simple shapes, glowing flow lines "
-    "and arrows, plain dark background. ",
+    "diagram": "A clean explanatory diagram in the same look and palette: one or two thin flow lines or "
+    "arrows showing the single key mechanism, nothing else in frame. ",
 }
 COMPOSITION = {
     "16:9": "16:9 landscape, one clear subject filling most of the frame",
@@ -156,8 +156,8 @@ def fmt(ep: dict) -> dict:
 
 
 def story(ep: dict) -> list[dict]:
-    """Scenes as voiced and built: a ladder loops back to its first line, so it has no subscribe outro."""
-    return ep["scenes"] if ep.get("format") == "ladder" else ep["scenes"] + [CTA]
+    """Scenes as voiced and built: the story, then the channel's subscribe outro (ladders too)."""
+    return ep["scenes"] + [CTA]
 
 
 def words(s: str) -> int:
@@ -335,7 +335,7 @@ def cmd_check(eid: str, draft: bool) -> int:
 
 
 def check_ladder(ep: dict, scenes: list[dict], add) -> None:
-    """Rungs in order, each one ends on a name ("That's the door sensor."), the last line runs into the first."""
+    """Rungs in order, each one ends on a name ("That's the door sensor.")."""
     rungs = [s.get("rung") for s in scenes]
     if not all(isinstance(r, int) and r >= 1 for r in rungs):
         add("FAIL", "ladder: every scene needs 'rung' (1, 2, ...)")
@@ -350,13 +350,6 @@ def check_ladder(ep: dict, scenes: list[dict], add) -> None:
         said = " ".join(s.get("say", "") for s in scenes if s.get("rung") == r)
         if not name.search(said):
             add("WARN", f'ladder rung {r}: no name beat ("That\'s the ..." / "That\'s why ...")')
-    last = scenes[-1].get("say", "").rstrip()
-    if last.endswith((".", "!", "?", "…")):
-        add(
-            "FAIL",
-            f"ladder: last line ends a sentence; it must run straight into the first line "
-            f"('...{last[-30:]}' + '{scenes[0].get('say', '')[:30]}...')",
-        )
 
 
 # ---------- images ----------
@@ -417,7 +410,11 @@ def cmd_images(eid: str, only: str | None) -> None:
         if p.exists() and not only:
             print(f"skip {p.name} (exists)")
             continue
-        p.write_bytes(muse_image(eid, prompt_for(ep, img), size))
+        # "ref": "S01" draws this scene with S01's picture attached (a ladder's last frame returns to the first view)
+        ref = out / f"{img['ref']}.png" if img.get("ref") else None
+        if ref and not ref.exists():
+            sys.exit(f"{s['id']}: reference {ref.name} not drawn yet")
+        p.write_bytes(muse_image(eid, prompt_for(ep, img), size, ref))
         print(p)
 
 
@@ -469,6 +466,8 @@ def cmd_anim(eid: str, only: str | None) -> None:
             f"SCENE: {s['image']['subject']}.\n"
             f"MOTION: {s['motion']}.\n"
             f"CAMERA: {MOVE_WORDS[s.get('move', 'push_in')]}.\n"
+            "STYLE: keep the exact flat, unshaded look of the attached image throughout; do not add "
+            "gradients, glow, cel shading, 3D shine or thicker outlines that are not already in that image.\n"
         )
         secs = min(MUSE_MAX_CLIP, max(5, math.ceil(tl[s["id"]]["dur"] + 0.5)))
         env = (
@@ -511,7 +510,6 @@ def cmd_voice(eid: str) -> None:
     timeline, t = [], 0.0
     scenes = story(ep)
     sections = [s.get("section", "") for s in scenes]
-    loop = ep.get("format") == "ladder"
     for i, s in enumerate(scenes):
         mp3, wav = vdir / f"{s['id']}.mp3", vdir / f"{s['id']}.wav"
         stamp = vdir / f"{s['id']}.txt"
@@ -535,10 +533,9 @@ def cmd_voice(eid: str) -> None:
             )
             stamp.write_text(said)
         d = duration(wav)
-        # Longer pause where the story moves to a new section, a breath inside one; a hold on the last image,
-        # except a ladder, whose last line runs into the first when the Short replays.
+        # Longer pause where the story moves to a new section, a breath inside one; a hold on the last image.
         nxt = sections[i + 1] if i + 1 < len(sections) else None
-        gap = (0.3 if loop else 1.2) if nxt is None else (0.7 if nxt != sections[i] else 0.3)
+        gap = 1.2 if nxt is None else (0.7 if nxt != sections[i] else 0.3)
         timeline.append(
             {"id": s["id"], "start": round(t, 3), "speech": round(d, 3), "dur": round(d + gap, 3)}
         )
@@ -684,7 +681,10 @@ def cmd_build(eid: str, tl: list[dict] | None = None, out: Path | None = None) -
         if s is not CTA and anim.exists():
             # muse clip, muted (narration only). A clip up to 25 % shorter than the scene is slowed to fit
             # (s003: a 0.8 s hold on the last frame failed qa's freeze check); a shorter one holds its last frame.
-            clip_dur = duration(anim)
+            # muse often opens a clip on its input still for 1-2 frames (other colours, stray figures: s007 S13,
+            # S15, S20), a flash at the cut; drop them.
+            skip = 2
+            clip_dur = duration(anim) - skip / FPS
             slow = t["dur"] / clip_dur if clip_dur < t["dur"] <= clip_dur * 1.25 else 1.0
             # s003 S01: muse drew a fast avalanche "on twos" (each picture twice in a 24 fps file), which
             # judders and fails qa's jumps; keep one of each pair and interpolate the missing frames.
@@ -694,7 +694,7 @@ def cmd_build(eid: str, tl: list[dict] | None = None, out: Path | None = None) -
                 else ""
             )
             vf = (
-                f"{twos}setpts={slow:.4f}*PTS,"
+                f"trim=start_frame={skip},setpts=PTS-STARTPTS,{twos}setpts={slow:.4f}*PTS,"
                 f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},fps={FPS},"
                 f"tpad=stop_mode=clone:stop_duration={t['dur']:.3f},format=yuv420p"
             )
@@ -994,7 +994,7 @@ MANUAL = [
     "Every important claim has 2 reliable sources (listed in the description)",
     "Uncertain claims are said as uncertain; no invented quotes or scenes",
     "First 20 s (Shorts: 2 s) create curiosity; one central question, answered at the end",
-    "Ladder: the replay loops cleanly (last picture returns to the first view, last line runs into the first)",
+    "Ladder: the last picture returns to the first view, then the outro plays",
     "Illustrations match the channel look (prompt/look.txt); no photoreal frame, no garbled AI text",
     "Mechanical parts are drawn correctly (checked against a real reference photo)",
     "Narration is natural; technical terms and names are pronounced right",

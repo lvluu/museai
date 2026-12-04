@@ -1,0 +1,140 @@
+{
+ "id": "s008-microwave-mesh-vi",
+ "title": "Vì sao cửa lò vi sóng có những lỗ nhỏ?",
+ "format": "short",
+ "question": "How can a microwave door let you see inside without letting the microwaves out?",
+ "answer": "The door's metal mesh has holes far smaller than a microwave's 12-centimetre wavelength, so the waves reflect off it, while visible light's much shorter wavelength passes straight through the same holes.",
+ "pillar": "Everyday Engineering",
+ "thumbnail": {"text": "QUÁ TO ĐỂ LỌT", "scene": "S06", "focus": 0.5},
+ "music": {"file": "", "licence": ""},
+ "claims": {
+  "c1": {
+   "text": "Household microwave ovens operate at about 2.45 GHz, a wavelength of roughly 12.2 centimetres.",
+   "sources": [
+    "Grandma's Microwave Oven, Ask the Van, University of Illinois Physics, https://van.physics.illinois.edu/ask/listing/12217",
+    "Microwave oven, Wikipedia, https://en.wikipedia.org/wiki/Microwave_oven"
+   ],
+   "verified": true
+  },
+  "c2": {
+   "text": "The door's metal mesh has holes far smaller than the oven's wavelength, so the microwaves reflect off it instead of passing through, while visible light's much shorter wavelength passes through the same holes.",
+   "sources": [
+    "Grandma's Microwave Oven, Ask the Van, University of Illinois Physics, https://van.physics.illinois.edu/ask/listing/12217",
+    "Microwave oven, Wikipedia, https://en.wikipedia.org/wiki/Microwave_oven"
+   ],
+   "verified": true
+  },
+  "c3": {
+   "text": "US federal rule 21 CFR 1030.10 caps how much microwave radiation an oven may leak at 5 milliwatts per square centimetre measured 5 centimetres from the oven's surface, throughout its service life.",
+   "sources": [
+    "21 CFR 1030.10, Cornell Law School Legal Information Institute, https://www.law.cornell.edu/cfr/text/21/1030.10",
+    "Microwave Oven Safety Guidelines, UC Berkeley Environment, Health & Safety, https://ehs.berkeley.edu/node/1128"
+   ],
+   "verified": true
+  }
+ },
+ "lang": "vi",
+ "from_video": "s008-microwave-mesh",
+ "scenes": [
+  {
+   "id": "S01",
+   "section": "hook",
+   "say": "Nhìn vào cửa lò vi sóng của bạn xem.",
+   "image": {"subject": "a whole microwave oven sitting on a kitchen counter at night, seen from a few steps back", "show": "the full appliance clearly recognisable as a microwave, a warm amber glow coming from behind the mesh pattern on its door, everything else in the kitchen left dark and empty, the illustration fills the whole frame from top edge to bottom edge, no empty border", "variant": "main"},
+   "motion": "the warm glow behind the mesh breathes very slowly, barely brightening and dimming the whole time, nothing else moves",
+   "move": "still",
+   "labels": [],
+   "claims": []
+  },
+  {
+   "id": "S02",
+   "section": "hook",
+   "say": "Tấm lưới kim loại đó không chỉ để trang trí đâu.",
+   "image": {"subject": "a closer view of the same microwave door, filling most of the frame", "show": "the fine square-grid mesh pattern on the door glass clearly visible, the same warm amber glow behind it, the illustration fills the whole frame from top edge to bottom edge, no empty border", "variant": "closeup"},
+   "motion": "nothing moves except a slow push in toward the mesh pattern",
+   "move": "push_in",
+   "labels": ["LƯỚI KIM LOẠI"],
+   "claims": []
+  },
+  {
+   "id": "S03",
+   "section": "mystery",
+   "say": "Bên trong, lò phát ra sóng vi ba dài khoảng mười hai phân.",
+   "image": {"subject": "the inside of a microwave oven cavity, its door and square-grid mesh visible at one side", "show": "a few amber wave arcs spreading outward from the back wall toward the mesh door, one clean measurement line beside them marking their length, the illustration fills the whole frame from top edge to bottom edge, no empty border", "variant": "cutaway"},
+   "motion": "the amber wave arcs ripple outward toward the door, slow and rhythmic, nothing else in the frame changes or comes into view",
+   "move": "still",
+   "labels": ["2.45 GHZ"],
+   "claims": ["c1"]
+  },
+  {
+   "id": "S04",
+   "section": "mystery",
+   "say": "Vậy tại sao những sóng này không lọt ra ngoài qua các lỗ trên lưới?",
+   "image": {"subject": "the same square-grid mesh from the microwave door, seen face on, with one real square gap cut cleanly through it, a true opening you can see straight through to plain dark background, not a circle or outline drawn on solid mesh", "show": "exactly one single amber wave arc, a single clean line, not several parallel strands or a bundle of lines, curving down and landing directly on top of the square gap, stopping flat against the gap and not passing through it or appearing on the other side, plain dark background, the illustration fills the whole frame from top edge to bottom edge", "variant": "diagram"},
+   "motion": "the amber wave arc rolls toward the hole and flattens against it, unable to pass",
+   "move": "still",
+   "labels": [],
+   "claims": []
+  },
+  {
+   "id": "S05",
+   "section": "background",
+   "say": "Mỗi lỗ trên tấm lưới đó chỉ rộng vài mi-li-mét.",
+   "image": {"subject": "the same square-grid mesh, matching the oven door's mesh, close on one real square gap cut cleanly through it, a true opening you can see straight through to plain dark background, not a circle or outline drawn on solid mesh", "show": "a thin white scale line measuring the one gap's width, small and precise against plain dark background, the illustration fills the whole frame from top edge to bottom edge", "variant": "closeup"},
+   "motion": "the thin white scale line extends once across the hole's width and stops",
+   "move": "push_in",
+   "labels": ["VÀI MI-LI-MÉT"],
+   "claims": ["c2"]
+  },
+  {
+   "id": "S06",
+   "section": "mechanism",
+   "say": "Một sóng dài mười hai phân thì không thể nào lọt qua một lỗ nhỏ như vậy.",
+   "image": {"subject": "the same mesh panel from the side, with one real square gap cut cleanly through it, a true opening, one single simple zigzag wave line behind it", "show": "one long, simple amber zigzag wave line, like a basic sound-wave icon, meeting the flat mesh plane and bouncing back the way it came, a thin red highlight on the point where it reflects, no other shapes anywhere, plain dark background, the illustration fills the whole frame from top edge to bottom edge", "variant": "diagram"},
+   "motion": "the long zigzag wave line rolls forward, hits the mesh plane and bounces straight back",
+   "move": "pan_right",
+   "labels": ["SÓNG VI BA"],
+   "claims": ["c2"]
+  },
+  {
+   "id": "S07",
+   "section": "mechanism",
+   "say": "Ánh sáng nhìn thấy cũng là một loại sóng, nhưng ngắn hơn hàng nghìn lần, nên lọt qua dễ dàng.",
+   "image": {"subject": "the same mesh panel from the side, with the same real square gap cut cleanly through it, one single small zigzag wave line only, no other wave shapes anywhere in the picture", "show": "one small, tightly zigzagging cream-coloured wave line, simple and clean, sitting just to the right of the gap as if it has already passed through, nothing at all on the left side of the mesh, plain dark background, the illustration fills the whole frame from top edge to bottom edge", "variant": "diagram"},
+   "motion": "the small zigzag wave line drifts slowly to the right, away from the hole, nothing else in the frame changes",
+   "move": "pan_right",
+   "labels": ["ÁNH SÁNG NHÌN THẤY"],
+   "claims": ["c2"]
+  },
+  {
+   "id": "S08",
+   "section": "mechanism",
+   "say": "Và đó là lý do bạn vẫn nhìn thấy thức ăn của mình được nấu chín.",
+   "image": {"subject": "a simple round plate of food on a turntable inside the microwave, seen through the mesh door from the viewer's own point of view", "show": "a clearly recognisable plate with a few simple rounded shapes of food on it, warm amber light filling the cavity around it, the square-grid mesh pattern faintly overlaid across the whole view as if seen through the door glass, the plate and food are the clear main subject, not the mesh, the illustration fills the whole frame from top edge to bottom edge, no empty border", "variant": "main"},
+   "motion": "the plate of food turns slowly on the turntable, the warm light stays steady",
+   "move": "still",
+   "labels": [],
+   "claims": []
+  },
+  {
+   "id": "S09",
+   "section": "discovery",
+   "say": "Thậm chí còn có giới hạn pháp luật về lượng sóng vi ba được phép rò rỉ qua gioăng cửa.",
+   "image": {"subject": "a close view of a microwave door's rubber seal edge", "show": "a thin red outline tracing the seal where the door meets the frame, plain dark background, the illustration fills the whole frame from top edge to bottom edge, no empty border", "variant": "closeup"},
+   "motion": "a thin red outline traces slowly around the seal, then settles still",
+   "move": "push_in",
+   "labels": ["GIỚI HẠN PHÁP LUẬT: 5mW/cm²"],
+   "claims": ["c3"]
+  },
+  {
+   "id": "S10",
+   "section": "payoff",
+   "say": "Chỉ vài mi-li-mét kim loại, vừa giữ bạn an toàn, vừa cho bạn tiếp tục nhìn thấy.",
+   "image": {"subject": "the same whole microwave oven on the kitchen counter at night as the opening shot", "show": "the same full appliance, the same warm amber glow behind the mesh pattern on its door, calm and steady, everything else in the kitchen left dark and empty, the illustration fills the whole frame from top edge to bottom edge, no empty border", "variant": "main"},
+   "motion": "the flat amber glow behind the mesh breathes very slowly, barely brightening and dimming, nothing else changes",
+   "move": "still",
+   "labels": [],
+   "claims": []
+  }
+ ]
+}

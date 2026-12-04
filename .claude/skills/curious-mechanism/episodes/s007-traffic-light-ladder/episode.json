@@ -1,0 +1,485 @@
+{
+ "id": "s007-traffic-light-ladder",
+ "title": "How do traffic lights know you're waiting?",
+ "format": "ladder",
+ "question": "A traffic light turns green when you roll up to it at night. How does it know you are there?",
+ "answer": "A loop of wire in thin saw cuts just behind the stop line feels a car's metal and calls for a green; around it sit yellow and all-red intervals, green waves, bicycle marks and emergency preemption.",
+ "pillar": "Invisible Systems",
+ "thumbnail": {
+  "text": "Not cracks",
+  "scene": "S20",
+  "focus": 0.5
+ },
+ "music": {
+  "file": "",
+  "licence": ""
+ },
+ "claims": {
+  "c1": {
+   "text": "Between conflicting greens, signals run a yellow change interval to warn drivers and, optionally, a red clearance interval (all red) before the other road gets green.",
+   "sources": [
+    "FHWA, Traffic Signal Timing Manual (FHWA-HOP-08-024), Chapter 5, https://ops.fhwa.dot.gov/publications/fhwahop08024/chapter5.htm",
+    "Wikipedia, 'Traffic light (yellow trap, all-red phase)', https://en.wikipedia.org/wiki/Traffic_light"
+   ],
+   "verified": true
+  },
+  "c2": {
+   "text": "Coordinated signals along a road are offset so a platoon driving at the planned speed meets a cascade of green lights (a green wave).",
+   "sources": [
+    "Wikipedia, 'Green wave', https://en.wikipedia.org/wiki/Green_wave",
+    "FHWA, Traffic Signal Timing Manual (FHWA-HOP-08-024), Chapter 6 (coordination, platoon progression), https://ops.fhwa.dot.gov/publications/fhwahop08024/chapter6.htm"
+   ],
+   "verified": true
+  },
+  "c3": {
+   "text": "A plain timer (pre-timed control) cannot react to changing traffic and is inefficient where arrivals are random; semi-actuated control keeps the main road green and serves the side street only after a detector calls for it.",
+   "sources": [
+    "FHWA, Traffic Signal Timing Manual (FHWA-HOP-08-024), Chapter 5, https://ops.fhwa.dot.gov/publications/fhwahop08024/chapter5.htm",
+    "Transport for NSW, 'Bicycle detection at traffic lights', https://www.nsw.gov.au/driving-boating-and-transport/roads-safety-and-rules/bicycle-safety-and-rules/bicycle-detection (a demand is placed for your movement in the cycle)"
+   ],
+   "verified": true
+  },
+  "c4": {
+   "text": "An inductive loop is a few turns of wire in a slot sawed in the road just behind the stop line; a vehicle's metal body changes the loop's inductance (its magnetic field), and the detector tells the signal controller a vehicle is there.",
+   "sources": [
+    "Wikipedia, 'Induction loop (vehicle detection)', https://en.wikipedia.org/wiki/Induction_loop",
+    "Texas Transportation Institute / FHWA, Texas Traffic Signal Detector Manual, Report 1163-1, section 2.1, https://library.ctr.utexas.edu/digitized/TexasArchive/phase4/1163-1.pdf",
+    "Transport for NSW, 'Bicycle detection at traffic lights', https://www.nsw.gov.au/driving-boating-and-transport/roads-safety-and-rules/bicycle-safety-and-rules/bicycle-detection"
+   ],
+   "verified": true
+  },
+  "c5": {
+   "text": "Bicycles carry little metal and may not trigger a loop, especially off the loop's sensing spot; a pavement symbol may mark the best position for a bicyclist to actuate the signal.",
+   "sources": [
+    "Transport for NSW, 'Bicycle detection at traffic lights', https://www.nsw.gov.au/driving-boating-and-transport/roads-safety-and-rules/bicycle-safety-and-rules/bicycle-detection",
+    "FHWA, MUTCD 2009, Section 9C.05 Bicycle Detector Symbol, https://mutcd.fhwa.dot.gov/htm/2009/part9/part9c.htm",
+    "City of San Diego, 'Bicycle detection at signals' (information sheet), https://www.sandiego.gov/sites/default/files/bicycle-detection-at-signals-informational.pdf"
+   ],
+   "verified": true
+  },
+  "c6": {
+   "text": "Emergency vehicle preemption: a vehicle's emitter (visible strobe or infrared) is seen by a receiver at the signal, which gives the vehicle's approach a green.",
+   "sources": [
+    "Wikipedia, 'Traffic signal preemption', https://en.wikipedia.org/wiki/Traffic_signal_preemption",
+    "FHWA, Traffic Signal Timing Manual (FHWA-HOP-08-024), Chapter 9 (traffic signal preemption), https://ops.fhwa.dot.gov/publications/fhwahop08024/chapter9.htm"
+   ],
+   "verified": true
+  },
+  "c7": {
+   "text": "The loop wires lie under cuts in the road surface just short of the stop line; riders should look for the cuts and stop on them, since detection is behind the line and rolling off the loop cancels the call.",
+   "sources": [
+    "Transport for NSW, 'Bicycle detection at traffic lights', https://www.nsw.gov.au/driving-boating-and-transport/roads-safety-and-rules/bicycle-safety-and-rules/bicycle-detection",
+    "City of San Diego, 'Bicycle detection at signals' (information sheet), https://www.sandiego.gov/sites/default/files/bicycle-detection-at-signals-informational.pdf",
+    "FHWA, Traffic Signal Timing Manual (FHWA-HOP-08-024), Chapter 4 (detector size and location), https://ops.fhwa.dot.gov/publications/fhwahop08024/chapter4.htm"
+   ],
+   "verified": true
+  }
+ },
+ "scenes": [
+  {
+   "id": "S01",
+   "rung": 1,
+   "section": "hook",
+   "say": "Put two lights at a crossing.",
+   "image": {
+    "subject": "a clean 2D cartoon city crossroads seen from a high corner at a steep angle, cream asphalt with deep teal shadows, warm amber street light, plain white stop lines with no writing, one traffic light on a pole at the corner",
+    "show": "two roads meet, one traffic light shows red to one road and green to the other, a few small cars wait, the scene calm at dusk, the illustration fills the whole frame from top edge to bottom edge, no empty border",
+    "variant": "main"
+   },
+   "motion": "the camera is locked and the framing never changes: the cars on the green road roll slowly across, the people walk a few steps, nothing else moves",
+   "move": "still",
+   "labels": [],
+   "claims": []
+  },
+  {
+   "id": "S02",
+   "rung": 1,
+   "section": "background",
+   "say": "Red for one road, green for the other, and a timer swaps them.",
+   "image": {
+    "subject": "a big brass clockwork timer box open on a street corner, its gears linked by a cable to a traffic light above",
+    "show": "the timer's gears turn and the light above flips from green to red, the illustration fills the whole frame from top edge to bottom edge, no empty border",
+    "variant": "closeup"
+   },
+   "motion": "the gears tick round in steady steps and the lamp above swaps colour",
+   "move": "pan_up",
+   "labels": [],
+   "claims": []
+  },
+  {
+   "id": "S03",
+   "rung": 1,
+   "section": "mystery",
+   "say": "But a green can't just flip to red. Cars still crossing would meet cars starting off.",
+   "image": {
+    "subject": "a clean 2D cartoon city crossroads seen from a high corner at a steep angle, cream asphalt with deep teal shadows, warm amber street light, plain white stop lines with no writing, one traffic light on a pole at the corner",
+    "show": "one small car still in the middle of the crossing while cars on the other road start to move toward it, red warning glow on the gap between them, the illustration fills the whole frame from top edge to bottom edge, no empty border",
+    "variant": "main"
+   },
+   "motion": "the crossing car hurries on while the other cars creep forward; the gap shrinks",
+   "move": "pan_left",
+   "labels": [],
+   "claims": [
+    "c1"
+   ]
+  },
+  {
+   "id": "S04",
+   "rung": 1,
+   "section": "mechanism",
+   "say": "So in between comes a short warning, and sometimes a moment when every light is red.",
+   "image": {
+    "subject": "a clean 2D cartoon city crossroads seen from a high corner at a steep angle, cream asphalt with deep teal shadows, plain white stop lines with no writing, exactly two traffic lights: one on the near corner facing the main road and one on the far corner facing the side road, no other traffic lights, a few cars stopped behind the stop lines on both roads",
+    "show": "both traffic lights glowing red at the same time, the middle of the crossing completely empty, one last small car just leaving the crossing on the far side, buildings and pavements reach every edge, the illustration fills the whole frame from top edge to bottom edge, no empty border, no blank areas",
+    "variant": "main"
+   },
+   "motion": "both lights stay red while the last small car drives out of the crossing; the waiting cars stay still; the camera is locked",
+   "move": "still",
+   "labels": [],
+   "claims": [
+    "c1"
+   ]
+  },
+  {
+   "id": "S05",
+   "rung": 1,
+   "section": "discovery",
+   "say": "That's the yellow interval and the all-red clearance.",
+   "image": {
+    "subject": "a close view of a traffic light head with its amber lamp glowing bright",
+    "show": "the amber lamp glows warm, then the red lamp lights, the illustration fills the whole frame from top edge to bottom edge, no empty border",
+    "variant": "closeup"
+   },
+   "motion": "the amber lamp fades out and the red lamp glows on",
+   "move": "push_in",
+   "labels": [
+    "YELLOW",
+    "ALL-RED"
+   ],
+   "claims": [
+    "c1"
+   ]
+  },
+  {
+   "id": "S06",
+   "rung": 2,
+   "section": "mystery",
+   "say": "But on a long avenue, every timer works alone. You stop at every single light.",
+   "image": {
+    "subject": "a long straight two-lane city avenue in late afternoon seen from just behind a small teal car stopped at a red light, crossed by side streets a full block apart, exactly one traffic light over the avenue at each crossing, three crossings visible ahead, no other traffic lights",
+    "show": "all three lights ahead red, the small teal car waiting alone at the first one, the illustration fills the whole frame from top edge to bottom edge, no empty border",
+    "variant": "main"
+   },
+   "motion": "the small teal car waits at the red light; the three lights ahead stay red; a leaf drifts across the road; the camera is locked",
+   "move": "still",
+   "labels": [],
+   "claims": [
+    "c2"
+   ]
+  },
+  {
+   "id": "S07",
+   "rung": 2,
+   "section": "mechanism",
+   "say": "So engineers start each light's green a little later than the one before.",
+   "image": {
+    "subject": "a long straight two-lane city avenue seen from high above, looking down its length, crossed by four side streets spaced a full city block apart, exactly one traffic light hanging over the avenue at each of the four crossings and no other traffic lights anywhere, plain buildings between the crossings",
+    "show": "the nearest light green, the second just turning green, the third and fourth still red, a soft green glow on the road at the nearest crossing, the illustration fills the whole frame from top edge to bottom edge, no empty border",
+    "variant": "main"
+   },
+   "motion": "the four lights turn green one after another, from the nearest crossing to the farthest, a moment apart",
+   "move": "pan_up",
+   "labels": [],
+   "claims": [
+    "c2"
+   ]
+  },
+  {
+   "id": "S08",
+   "rung": 2,
+   "section": "discovery",
+   "say": "Drive at the planned speed, and the greens roll ahead of you. That's the green wave.",
+   "image": {
+    "subject": "a long straight two-lane city avenue at dusk seen from behind a small group of three cars driving away down it, crossed by side streets a full block apart, exactly one traffic light over the avenue at each crossing, three crossings visible, no other traffic lights",
+    "show": "all three lights ahead green, a soft green glow on the road ahead of the cars, the illustration fills the whole frame from top edge to bottom edge, no empty border",
+    "variant": "main"
+   },
+   "motion": "the three cars drive steadily away down the avenue and pass under the green lights without stopping",
+   "move": "pan_up",
+   "labels": [
+    "GREEN WAVE"
+   ],
+   "claims": [
+    "c2"
+   ]
+  },
+  {
+   "id": "S09",
+   "rung": 3,
+   "section": "mystery",
+   "say": "But a timer can't see. At midnight it stops the big road for a side street where nobody's waiting.",
+   "image": {
+    "subject": "a wide main road at night meeting a tiny empty side street, the main road's light red, a line of cars waiting, the side street completely empty with a green light",
+    "show": "night, deep blue sky, the empty side street lit green, the illustration fills the whole frame from top edge to bottom edge, no empty border",
+    "variant": "main"
+   },
+   "motion": "the waiting cars' headlights shimmer while the empty side street's green light glows for nobody",
+   "move": "pull_out",
+   "labels": [],
+   "claims": [
+    "c3"
+   ]
+  },
+  {
+   "id": "S10",
+   "rung": 3,
+   "section": "mechanism",
+   "say": "So a loop of wire is buried in the road, just behind the stop line.",
+   "image": {
+    "subject": "a road lane seen from above at a steep angle just behind a plain white stop line, the asphalt drawn as if transparent: buried just under the surface lies an empty rectangular frame made of thin copper wire, like a picture frame outline the size of a car with plain asphalt inside it, a thin cable from one corner running to the curb, no people",
+    "show": "the flat wire rectangle glows softly under the road, seen at a steep angle from above, the illustration fills the whole frame from top edge to bottom edge, no empty border",
+    "variant": "cutaway"
+   },
+   "motion": "a soft glow travels round the copper loop under the road",
+   "move": "push_in",
+   "labels": [],
+   "claims": [
+    "c4"
+   ]
+  },
+  {
+   "id": "S11",
+   "rung": 3,
+   "section": "mechanism",
+   "say": "A car's metal body changes the loop's magnetic field, and a box at the corner feels it.",
+   "image": {
+    "subject": "a small teal car stopping over a glowing rectangle of wire under the road, faint magnetic field rings around the wire bending around the car, a cable leading to a grey control cabinet at the corner",
+    "show": "the field rings bending as the car rolls on top, the illustration fills the whole frame from top edge to bottom edge, no empty border",
+    "variant": "cutaway"
+   },
+   "motion": "the car rolls onto the loop and the field rings squeeze and bend around its body",
+   "move": "push_in",
+   "labels": [],
+   "claims": [
+    "c4"
+   ]
+  },
+  {
+   "id": "S12",
+   "rung": 3,
+   "section": "discovery",
+   "say": "Now the big road stays green until someone arrives. That's the inductive loop.",
+   "image": {
+    "subject": "street level view from behind one small cream car stopped at the stop line of a quiet side street at night, a softly glowing orange rectangle loop in the road under the car, one traffic light on a pole just ahead of the car showing green, the wide main road beyond crossing left to right and empty",
+    "show": "the green light above the waiting car and the glowing loop under it, the illustration fills the whole frame from top edge to bottom edge, no empty border",
+    "variant": "main"
+   },
+   "motion": "the small car slowly rolls forward off the glowing loop and out onto the main road; the camera does not move, the street and buildings stay exactly as drawn",
+   "move": "still",
+   "labels": [
+    "INDUCTIVE LOOP"
+   ],
+   "claims": [
+    "c3",
+    "c4"
+   ]
+  },
+  {
+   "id": "S13",
+   "rung": 4,
+   "section": "mystery",
+   "say": "But a bicycle has very little metal. Stop beside the loop, and the light may never know you're there.",
+   "image": {
+    "subject": "a cyclist in a yellow jacket seen from behind, stopped at a red light next to a faint glowing loop under the road, not on top of it",
+    "show": "the loop under the road stays dark beside the bike, the red light unchanged, the illustration fills the whole frame from top edge to bottom edge, no empty border",
+    "variant": "main"
+   },
+   "motion": "the cyclist waits, shifts a foot, and the red light stays red",
+   "move": "push_in",
+   "labels": [],
+   "claims": [
+    "c5"
+   ]
+  },
+  {
+   "id": "S14",
+   "rung": 4,
+   "section": "mechanism",
+   "say": "So some roads paint a small bike symbol right on the most sensitive spot.",
+   "image": {
+    "subject": "a close view of a road lane from above, a white painted bicycle pictogram with a short line above and below it painted on the asphalt, the glowing loop wire visible just beneath it",
+    "show": "the painted bike symbol bright white on dark asphalt, the illustration fills the whole frame from top edge to bottom edge, no empty border",
+    "variant": "closeup"
+   },
+   "motion": "a soft glow pulses in the loop under the painted bike symbol",
+   "move": "still",
+   "labels": [],
+   "claims": [
+    "c5"
+   ]
+  },
+  {
+   "id": "S15",
+   "rung": 4,
+   "section": "discovery",
+   "say": "That's the bicycle detector mark. Stop right on it.",
+   "image": {
+    "subject": "the cyclist in the yellow jacket rolling forward and stopping with the wheels right on the painted bike symbol, the traffic light above turning green",
+    "show": "the light turning green above the cyclist, the illustration fills the whole frame from top edge to bottom edge, no empty border",
+    "variant": "main"
+   },
+   "motion": "the cyclist rolls onto the symbol, the loop glows, and the light turns green",
+   "move": "pan_up",
+   "labels": [
+    "BIKE MARK"
+   ],
+   "claims": [
+    "c5"
+   ]
+  },
+  {
+   "id": "S16",
+   "rung": 5,
+   "section": "mystery",
+   "say": "But a fire engine can't sit at a red light.",
+   "image": {
+    "subject": "a bright red fire engine racing down a city street with its lights flashing, a red traffic light and stopped cars ahead of it",
+    "show": "the fire engine's warning lights flashing, the red light ahead, the illustration fills the whole frame from top edge to bottom edge, no empty border",
+    "variant": "main"
+   },
+   "motion": "the fire engine speeds toward the junction, its lights flashing",
+   "move": "push_in",
+   "labels": [],
+   "claims": [
+    "c6"
+   ]
+  },
+  {
+   "id": "S17",
+   "rung": 5,
+   "section": "mechanism",
+   "say": "So it carries a flashing strobe or an infrared emitter, aimed at the lights ahead.",
+   "image": {
+    "subject": "the front of a red fire engine with a small bright strobe emitter on its roof sending a narrow beam of pulses forward toward a traffic light",
+    "show": "the beam of light pulses flying from the emitter to the light, the illustration fills the whole frame from top edge to bottom edge, no empty border",
+    "variant": "closeup"
+   },
+   "motion": "quick pulses of light flash from the roof emitter toward the traffic light ahead",
+   "move": "push_in",
+   "labels": [],
+   "claims": [
+    "c6"
+   ]
+  },
+  {
+   "id": "S18",
+   "rung": 5,
+   "section": "discovery",
+   "say": "A receiver on the signal sees it and turns that road green. That's the preemption system.",
+   "image": {
+    "subject": "a small receiver box on a traffic light pole catching the beam of pulses, the light turning green for the fire engine while cross traffic waits at red",
+    "show": "the light turning green as the fire engine passes, the illustration fills the whole frame from top edge to bottom edge, no empty border",
+    "variant": "main"
+   },
+   "motion": "the receiver catches the pulses, the light switches to green and the fire engine sweeps through",
+   "move": "pan_left",
+   "labels": [
+    "PREEMPTION"
+   ],
+   "claims": [
+    "c6"
+   ]
+  },
+  {
+   "id": "S19",
+   "rung": 6,
+   "section": "mystery",
+   "say": "Next time you stop at a red, look down at the road just before the line.",
+   "image": {
+    "subject": "the view from a driver's seat looking down over the bonnet of a small car at the road just behind a plain white stop line, red light glowing above",
+    "show": "the asphalt just before the line, red glow on the bonnet, the illustration fills the whole frame from top edge to bottom edge, no empty border",
+    "variant": "main"
+   },
+   "motion": "the camera tilts down from the red light to the road surface",
+   "move": "pan_down",
+   "labels": [],
+   "claims": [
+    "c7"
+   ]
+  },
+  {
+   "id": "S20",
+   "rung": 6,
+   "section": "discovery",
+   "say": "Those thin dark lines in a rectangle aren't cracks.",
+   "image": {
+    "subject": "a close view straight down at grey asphalt just behind a plain white stop line, thin straight dark lines of tar sealant forming a neat rectangle the size of a car, one more thin dark line running from a corner to the curb, no people, no hands",
+    "show": "the neat rectangle of thin dark lines clearly visible on the road in low warm sunlight, the illustration fills the whole frame from top edge to bottom edge, no empty border",
+    "variant": "closeup"
+   },
+   "motion": "the low sun slides across the asphalt and the thin dark rectangle stands out",
+   "move": "push_in",
+   "labels": [],
+   "claims": [
+    "c7"
+   ]
+  },
+  {
+   "id": "S21",
+   "rung": 6,
+   "section": "discovery",
+   "say": "They're the cuts where the wire was laid. That's the loop itself.",
+   "image": {
+    "subject": "a cutaway through the asphalt across one thin dark line: a narrow straight sawed slot a few centimetres deep, three thin straight copper wires lying flat at its bottom, black sealant filling the slot above them up to the road surface, no people",
+    "show": "the wires in the slot glow faintly, seen from the side as a neat cross-section, the illustration fills the whole frame from top edge to bottom edge, no empty border",
+    "variant": "cutaway"
+   },
+   "motion": "a soft glow runs along the copper wire inside the slot",
+   "move": "pan_right",
+   "labels": [
+    "LOOP WIRE"
+   ],
+   "claims": [
+    "c4",
+    "c7"
+   ]
+  },
+  {
+   "id": "S22",
+   "rung": 6,
+   "section": "payoff",
+   "say": "So roll right on top of them, not short, and the light knows you're waiting.",
+   "image": {
+    "subject": "a clean 2D cartoon road lane seen straight from above, a plain white stop line across the top, just behind it thin straight dark lines of sealant forming a neat rectangle the size of a car cut into the grey asphalt, one small teal car with its whole body sitting right over the rectangle, a traffic light at the top glowing green",
+    "show": "the thin dark rectangle visible around the edges of the car, warm late sun, the illustration fills the whole frame from top edge to bottom edge, no empty border",
+    "variant": "main"
+   },
+   "motion": "the small car creeps forward the last few centimetres and settles on the rectangle; the traffic light ahead switches from red to green; the camera is locked",
+   "move": "still",
+   "labels": [],
+   "claims": [
+    "c7"
+   ]
+  },
+  {
+   "id": "S23",
+   "rung": 6,
+   "section": "payoff",
+   "say": "Waves, loops, bike marks and fire engines, and every one of them still starts with two lights at a crossing.",
+   "image": {
+    "subject": "a clean 2D cartoon city crossroads seen from a high corner at a steep angle, cream asphalt with deep teal shadows, warm amber street light, plain white stop lines with no writing, one traffic light on a pole at the corner",
+    "show": "exactly the same view, framing and buildings as the attached reference picture: two roads meet, one traffic light shows red to one road and green to the other, a few small cars wait, the scene calm at dusk, the illustration fills the whole frame from top edge to bottom edge, no empty border",
+    "variant": "main",
+    "ref": "S01"
+   },
+   "motion": "almost nothing moves: the small cars wait, the traffic light glows, a faint breeze in the trees; the framing stays exactly the same from first to last frame",
+   "move": "still",
+   "labels": [],
+   "claims": []
+  }
+ ],
+ "problem": "A light on a timer cannot see: it stops a busy road for an empty side street and makes you wait at an empty crossing.",
+ "solution": "Build it rung by rung: yellow and all-red intervals, the green wave, the inductive loop, the bicycle mark, emergency preemption.",
+ "surprise": "The thin dark lines cut in the road before the stop line are the loop itself: you can see where the light is listening.",
+ "people_rule": "People are anonymous drivers, a cyclist and a fire engine seen from outside. No faces in close-up, no invented dialogue, no crash shown."
+}

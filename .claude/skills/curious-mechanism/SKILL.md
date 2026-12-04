@@ -1,6 +1,6 @@
 ---
 name: curious-mechanism
-description: Make a video for The Curious Mechanism (@curiousmechai) - a faceless, AI-illustrated educational channel that explains the hidden engineering, design decisions and strange history of everyday things, in a clean 2D cartoon look (bold outlines, flat colours, cel shading, expressive characters, teal / amber / cream with red for danger). Every story opens on what went wrong (an accident, a failure, a near miss) and then explains why. Long-form 8-12 min 16:9 mini-documentaries (one a week), 30-55 s 9:16 Shorts (complete mini-stories) and 60-150 s looping "ladder" Shorts (build one system part by part: problem, fix, "That's the ..."), built from one episode.json - verified claims with 2 sources each, a script for the ear, illustrations through museai animated scene by scene with muse video, one fixed narrator voice, editorial labels drawn in the edit, a 1280x720 thumbnail drawn by muse and a QA gate. Use for "Curious Mechanism", "curiousmechai", "why are airplane windows round", "how X actually works", "hidden engineering of X", "everyday engineering video", "explainer like the airplane window one", "build it up part by part like the red lights / security camera Short", or the next episode or Short of this channel.
+description: Make a video for The Curious Mechanism (@curiousmechai) - a faceless, AI-illustrated educational channel that explains the hidden engineering, design decisions and strange history of everyday things, in a minimal flat vector infographic look (dark navy background, unshaded flat shapes, teal / amber / cream with a thin red for danger, silhouette people with no facial detail). Every story opens on what went wrong (an accident, a failure, a near miss) and then explains why. Long-form 8-12 min 16:9 mini-documentaries (one a week), 30-55 s 9:16 Shorts (complete mini-stories) and 60-150 s "ladder" Shorts (build one system part by part: problem, fix, "That's the ..."), built from one episode.json - verified claims with 2 sources each, a script for the ear, illustrations through museai animated scene by scene with muse video, one fixed narrator voice, editorial labels drawn in the edit, a 1280x720 thumbnail drawn by muse and a QA gate. Use for "Curious Mechanism", "curiousmechai", "why are airplane windows round", "how X actually works", "hidden engineering of X", "everyday engineering video", "explainer like the airplane window one", "build it up part by part like the red lights / security camera Short", or the next episode or Short of this channel.
 ---
 
 # curious-mechanism
@@ -17,13 +17,16 @@ and its output says so. Never put a fact into narration that is not a verified c
 ## The channel in five lines
 - One video answers one question an ordinary viewer never thought to ask ("Why are airplane windows round?").
 - Pillars: Everyday Engineering + Invisible Systems ~80 %, Strange Origins ~15 %, Forgotten Mechanisms ~5 %.
-- Look: clean 2D cartoon, like a good animated educational series (`prompt/look.txt`, `prompt/avoid.txt`):
-  bold outlines, flat colours with soft cel shading, expressive characters, deep teal, warm amber, cream,
-  red only for danger or the key part, subject filling the frame. Never photoreal. No text inside
-  generated images: labels are drawn in the edit. (2026-11-13: replaces the playbook's engraving look, which
-  was faded on a phone; picked over a cinematic painted look after a side-by-side test of s002.)
-  Change the look in those two files only. `CM_LOOK=painted` renders the old painted look
-  (`prompt/look-painted.txt`) into its own work folder `<id>--painted` for comparison.
+- Look: minimal flat vector motion-graphics, like a clean modern explainer infographic (`prompt/look.txt`,
+  `prompt/avoid.txt`): solid dark navy background, flat unshaded shapes with no cel shading, gradients or
+  cross-hatching, generous empty dark space, deep teal and warm amber as the two main accents, cream/white
+  highlights, a thin red reserved only for danger or the key part, people as plain silhouettes with no
+  facial detail. Never photoreal. No text inside generated images: labels are drawn in the edit.
+  (2026-11-28: replaces the cel-shaded cartoon look with expressive characters, which read busy next to a
+  reference explainer video's minimal infographic style; picked after a side-by-side render of s005 S01
+  and S02 against that reference.) Change the look in those two files only. `CM_LOOK=cartoon` renders the
+  previous cartoon look (`prompt/look-cartoon.txt`) into its own work folder `<id>--cartoon` for comparison,
+  and `CM_LOOK=painted` still renders the original painted look the same way.
 - Story = problem, then the engineers' solution (user rule 2026-11-21, model episode: s003 v2 "How do we
   protect internet cables from underwater avalanches?"). Tell a good story that leads the viewer into a real
   problem; let the problem lead to the solution engineers actually use; end on a twist and the viewer's own
@@ -32,10 +35,11 @@ and its output says so. Never put a fact into narration that is not a verified c
   did not know, never just a detailed retelling of an event: an incident gets 1-2 scenes as evidence, the
   solution gets most of the time. Before writing scenes, state in one line: the problem, the solution, and
   the surprise.
-- People: anonymous, ordinary passengers, crew, engineers, with real emotion. Never a real victim's face,
-  never invented dialogue or quotes, no gore. Show the accident itself (viewers expect to see it), but only
-  from far away, as a witness would (a jet breaking apart high in the sky), or through what it leaves (an
-  empty gate, a suitcase). Never people dying, never inside the cabin at the moment of the accident.
+- People: anonymous, ordinary passengers, crew, engineers, drawn as plain flat silhouettes with no facial
+  detail; emotion reads from pose and distance, never a drawn expression. Never a real victim's face, never
+  invented dialogue or quotes, no gore. Show the accident itself (viewers expect to see it), but only from
+  far away, as a witness would (a jet breaking apart high in the sky), or through what it leaves (an empty
+  gate, a suitcase). Never people dying, never inside the cabin at the moment of the accident.
 - Voice: one narrator for the whole channel (`CM_VOICE`, default `en-US-AndrewNeural`, rate `+0%`): a curious
   storyteller, warm, restrained, a pause before reveals. Change it only for the whole channel, never per video.
 - Language: episode `"lang"` (default `en`; `vi` = `vi-VN-NamMinhNeural` at `+15%`) sets the narrator, rate, outro, title
@@ -86,10 +90,12 @@ Order matters: research, then script, then pictures. Never generate images befor
      problem, fix, name. Simple and everyday first, then deeper. The title's mystery ("the red lights") is
      answered late, around 75 %. The last rung is a twist the viewer can check at home (why the camera clicks
      to black and white at dusk), then one practical tip.
-     The Short loops: the last line runs straight into the first ("...a surveillance system for your" +
-     "house. If you put a camera..."), and the last picture shows the same view as S01, so the replay feels
-     like one continuous film. A ladder has no subscribe outro and no end hold, because both would break the
-     loop. The `rung` checks do not cover the loop picture: look at the join yourself.
+     The ending comes back to the start: the last line closes the story by naming the first rung's object
+     ("...every one of them still starts with two lights at a crossing."), and the last picture shows the same
+     view as S01. Give the last scene's image `"ref": "S01"`: `images` attaches S01's picture as the
+     reference, so muse redraws the same view instead of a new one. Then the channel's subscribe outro plays,
+     like every other episode (user rule 2026-11-26: "thiếu outro"; it replaces the earlier loop with no outro).
+     Look at the last picture against S01 yourself: the `rung` checks do not cover it.
      The same research rule applies: every rung's fact is a verified claim with 2 sources.
    - Every scene has its own illustration and its own muse clip: never reuse a picture (`"image": "S03"`)
      (user rule 2026-11-23: the same clip seen twice in one video is unacceptable; `check` fails on it).
@@ -110,15 +116,16 @@ Order matters: research, then script, then pictures. Never generate images befor
    reference photo). AI illustrations are not automatically accurate technical diagrams.
 6. **Voice.** `cm.py voice <id>` -> one wav per scene + `timeline.json` (0.3 s breath inside a section,
    0.7 s between sections, 1.2 s hold at the end; every episode ends with the `CTA` subscribe outro from cm.py,
-   except a ladder, which loops instead). Listen to it before building; fix a word by rewriting the
+   ladders included). Listen to it before building; fix a word by rewriting the
    line (spell a name the way it sounds), then re-run (unchanged lines are cached).
 7. **Animate.** Every scene is a muse video clip, not a still (user rule 2026-11-13: "I want animation").
-   Each scene needs `motion`: what moves and how, in concrete terms (the crack grows in short jumps, the
-   water rises, clouds drift); `move` becomes the camera line. `cm.py anim <id>` writes one
+   Each scene needs `motion`: one simple thing that moves and how, in concrete terms (the crack grows in
+   short jumps, the water rises, a single line of dots drifts along the flow path), never several things
+   moving at once; `move` becomes the camera line. `cm.py anim <id>` writes one
    `muse-video` job per scene into `anim/jobs.txt` (`STYLE=animation`, the scene's illustration as the
    first frame, `DURATION` = scene length + 0.5 s, min 5 s); run it in ONE background call with
    `../muse-video/scripts/render-queue anim/jobs.txt` (one clip at a time, ~10-15 min each).
-   `--only S05` re-renders one clip (RETAKE). Look at every clip: same cartoon style and faces as the
+   `--only S05` re-renders one clip (RETAKE). Look at every clip: same minimal flat look and palette as the
    still, the motion happens, no warp, no text, no cut.
 8. **Build.** `cm.py build <id>` -> `<id>.mp4` (1920x1080 or 1080x1920, 24 fps like the muse clips): each scene's muse clip,
    muted and cut to the scene length (a clip up to 25 % short is slowed to fit, a shorter one holds its last frame; a clip drawn on twos, each picture shown twice, is interpolated to 24 fps); a scene without a clip falls
@@ -144,6 +151,29 @@ Order matters: research, then script, then pictures. Never generate images befor
     `playbook/publishing/analytics/metrics-log.md`. Schedule: 1 long-form + 2-3 Shorts a week.
 
 ## Episodes
+- `s008-microwave-mesh` - Short "Why Does Your Microwave Door Have Tiny Holes?": the door's mesh holes are far
+  smaller than a microwave's 12 cm wavelength so the waves reflect off it, while light's much shorter wavelength
+  passes through the same holes; the federal leakage limit on the door seal. First episode in the new minimal
+  flat infographic look (2026-11-28); the diagram scenes needed 2-3 retakes each to keep the animate step from
+  drifting back into the old cel-shaded look (fixed by adding a `STYLE: keep the exact flat look` line to the
+  anim prompt in `cm.py`, and by using `push_in`/`still` moves instead of `pull_out` for the shots that kept
+  inventing cartoon-style surroundings). v1 (8 scenes, 36 s) shipped with no context before the diagrams and
+  moved too fast to follow; user feedback (2026-11-29: "tôi không hiểu gì về content của video"). v2 (10
+  scenes, 47 s) opens on a wide establishing shot of the whole microwave before any abstraction, gives each
+  diagram a real cut-out gap in the mesh instead of a circle or outline drawn on solid mesh (the first version
+  looked like a sticker, not an opening), draws the waves as a plain zigzag line labelled in the edit instead
+  of an ambiguous thick arc, and gives the wave and the light their own short beat each rather than merging two
+  ideas into one line. `pan_right`/`pull_out` on scenes revealing a cavity or a wider room re-invented duplicate
+  or cartoon-style surroundings on a couple of retakes; `still` with the motion stated as a continuous small
+  change (a slow breathing glow, not "nothing moves at all") avoided both that drift and the QA repeated-frames
+  fail that too many literally-frozen clips triggered. One more round after v2: the "watch your food cook" line
+  was still illustrated as abstract glowing dots on the mesh grid with nothing recognisable as food (user:
+  "chúng ta đã quá tay với việc chỉ dùng những hình ảnh quá đơn giản"); redrawn as a plain recognisable plate of
+  food on a turntable, seen through a faint mesh overlay, same palette. The lesson: diagram pure mechanism
+  beats, draw concrete beats (an object or action the viewer already pictures) recognisably, don't abstract
+  both alike.
+- `s008-microwave-mesh-vi` - the Vietnamese version of s008 (same pictures and clips, `from_video`), translated
+  with a review table before recording (2026-12-04). Labels translated except the bare unit "2.45 GHZ".
 - `s005-lighthouse-lens` - Short "How does a lighthouse throw light so far?": lamps losing most of their light,
   Fresnel's stepped lens of prism rings gathering it into one beam, the same rings in car tail lights.
 - `s004-rail-gaps` - Short "Why don't train tracks have gaps anymore?": sun kinks, old jointed rail,
