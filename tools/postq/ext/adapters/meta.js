@@ -442,7 +442,13 @@
         }
         return null;
       };
-      await waitFor(SEL.row, { timeout: 60000, what: 'scheduled posts table' });
+      // An empty list renders no rows, only "No scheduled posts" / "No published posts": that is an answer, not a timeout.
+      const emptyText = /\bNo (?:scheduled|published) (?:posts|reels)\b|haven't (?:scheduled|published) any/i;
+      for (const end = Date.now() + 60000; ; await sleep(250)) {
+        if ($(SEL.row)) break;
+        if (emptyText.test(document.body.innerText)) { await sleep(1500); if (!$(SEL.row)) return []; break; }
+        if (Date.now() > end) throw new Error('not found after 60s: scheduled posts table');
+      }
       await sleep(800);
       const heads = [].concat(captions).filter(Boolean).map((c) => fold(c).slice(0, 40));
       const header = document.querySelector(SEL.row);
