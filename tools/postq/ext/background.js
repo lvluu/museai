@@ -248,10 +248,25 @@ function page(tabId, platform, adapter) {
   }
   async function step(name, ...args) {
     await actionWait();
-    const [{ result }] = await chrome.scripting.executeScript({
+    const run = async () => (await chrome.scripting.executeScript({
       target: { tabId: id() }, func: (p, s, a) => globalThis.postqRun(p, s, a), args: [platform, name, args],
-    });
-    if (!result) throw new Error(`step ${name}: no answer from the page (navigated away?)`);
+    }))[0];
+    const gone = /frame with id|was removed|cannot access contents|context invalidated|no tab with id/i;
+    let result;
+    for (let attempt = 1; ; attempt++) {
+      let lost = null;
+      try {
+        ({ result } = await run());
+        if (!result) lost = new Error(`step ${name}: no answer from the page (navigated away?)`);
+      } catch (e) {
+        if (!gone.test(e.message)) throw e;
+        lost = e;
+      }
+      if (!lost) break;
+      if (name === 'submit' || attempt >= 3) throw lost;
+      await new Promise((r) => setTimeout(r, 2000));
+      await inject();
+    }
     if (result.error) throw new Error(`step ${name}: ${result.error}`);
     return result.value;
   }
