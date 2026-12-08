@@ -16,6 +16,7 @@ from __future__ import annotations
 import asyncio
 import base64
 import contextlib
+import hashlib
 import logging
 import re
 import time
@@ -61,6 +62,10 @@ STABLE_POLLS_DONE = 4
 STABLE_POLLS_FORCE = 12
 # Past this many assistant bubbles the page gets slow and a new thread is cheaper.
 HOT_BUBBLE_LIMIT = 16
+# How many returned media files the driver remembers by content hash.
+MEDIA_DIGEST_LIMIT = 2000
+# A job that keeps getting old media back gives up after this many repeats.
+MAX_STALE_MEDIA = 3
 # muse's agent often posts its "here is your video" text before the upload of the
 # file finishes, or stops to show a script and wait. Give a text-only reply this long
 # to grow an attachment, then ask in the same thread for the file, up to MEDIA_NUDGES times.
@@ -115,6 +120,9 @@ class BrowserDriver(MuseDriver):
         # Per account, so opening one account's tab never blocks another account's job.
         self._tab_locks: dict[str, asyncio.Lock] = defaultdict(asyncio.Lock)
         self._browser_lock = asyncio.Lock()
+        # sha256 of every media file returned, oldest first. muse serves an old clip under a new
+        # URL each time it mounts, so only the bytes prove a download is not an earlier result.
+        self._media_digests: dict[str, None] = {}
 
     # ------------------------------------------------------------ lifecycle
     async def startup(self) -> None:
@@ -351,6 +359,9 @@ class BrowserDriver(MuseDriver):
 
     async def _new_thread(self, tab: _Tab) -> None:
         self._forget(tab)
+        # Until the navigation commits, the old thread still looks ready; the marker dies with it.
+        with contextlib.suppress(CDPError):
+            await tab.session.evaluate(dom.MARK_LEAVING)
         await tab.session.send("Page.navigate", {"url": muse.NEW_THREAD_URL})
         deadline = time.monotonic() + self.settings.page_ready_timeout
         state: dict = {}
@@ -433,6 +444,9 @@ class BrowserDriver(MuseDriver):
         try:
             await self._new_thread(tab)
             base = await self._state(tab, check=False)
+            with contextlib.suppress(CDPError):
+                if old := await tab.session.evaluate(dom.MARK_OLD_MEDIA):
+                    log.warning("%s new thread still shows %d old attachments", tab.account_id, len(old))
             await self._attach(tab, images)
             await self._send(tab, prompt)
         except CDPError as exc:
@@ -676,7 +690,9 @@ class BrowserDriver(MuseDriver):
                 continue
             atts = st.get("attachments", [])
             fresh = [
-                a for a in atts if a.get("src") and a.get("kind") == kind and a["src"] not in seen
+                a
+                for a in atts
+                if a.get("src") and a.get("kind") == kind and not a.get("old") and a["src"] not in seen
             ]
             if fresh:
                 tab.media_srcs.add(fresh[-1]["src"])
@@ -767,13 +783,32 @@ class BrowserDriver(MuseDriver):
     ) -> MediaResult:
         tab, base = await self._prepare(account, prompt, images)
         try:
-            att = await self._wait_media(tab, base, kind, timeout, on_progress, cancel)
-            return await self._download(tab, att, kind)
+            deadline = time.monotonic() + timeout
+            for _ in range(MAX_STALE_MEDIA):
+                left = max(1.0, deadline - time.monotonic())
+                att = await self._wait_media(tab, base, kind, left, on_progress, cancel)
+                res = await self._download(tab, att, kind)
+                digest = hashlib.sha256(res.data).hexdigest()
+                if digest not in self._media_digests:
+                    self._remember_media(digest)
+                    return res
+                log.warning(
+                    "%s %s matches one returned before (sha256 %s), waiting for the new one",
+                    tab.account_id,
+                    kind,
+                    digest[:12],
+                )
+            raise UpstreamError(f"muse.ai kept returning an earlier {kind}; retrying on another account")
         except CDPError as exc:
             await self._close_tab(tab)
             raise UpstreamError(f"browser error: {exc}") from exc
         finally:
             await self._release(tab)
+
+    def _remember_media(self, digest: str) -> None:
+        self._media_digests[digest] = None
+        while len(self._media_digests) > MEDIA_DIGEST_LIMIT:
+            del self._media_digests[next(iter(self._media_digests))]
 
     async def generate_image(self, account: Account, req: ImageRequest) -> list[MediaResult]:
         prompt = self._media_prompt(req.prompt, "image", req.size)
