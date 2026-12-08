@@ -30,6 +30,7 @@ PAGE_STATE = f"""(() => {{
   const hydration = document.querySelector('[data-hatch-shell-hydration-state]');
   return {{
     ready: document.readyState === 'complete' && !!document.querySelector({q(INPUT)})
+           && !document.documentElement.hasAttribute('data-museai-leaving')
            && (!hydration || hydration.getAttribute('data-hatch-shell-hydration-state') === 'hydrated')
            && !body.includes('Connecting...'),
     hasInput: !!document.querySelector({q(INPUT)}),
@@ -93,6 +94,7 @@ CHAT_STATE = f"""(() => {{
     const isVideo = !!v || tid.endsWith('-video');
     return {{
       tid,
+      old: a.hasAttribute('data-museai-old'),
       kind: isVideo ? 'video' : (i ? 'image' : 'unknown'),
       src: isVideo ? (v ? (v.currentSrc || v.src || '') : '') : (i ? (i.currentSrc || i.src || '') : ''),
       w: m ? (m.videoWidth || m.naturalWidth || 0) : 0,
@@ -109,6 +111,16 @@ CHAT_STATE = f"""(() => {{
             generating: !!document.querySelector({q(STOP_BUTTON)}),
             attachments: atts, tail }};
 }})()"""
+
+
+# Set on the page before navigating away: the old document keeps it, the new one does not,
+# so PAGE_STATE cannot call the previous thread "ready" before the navigation commits.
+MARK_LEAVING = "document.documentElement.setAttribute('data-museai-leaving', '1')"
+
+# Mark every attachment already on the page when the job starts. An old video shows only a
+# poster (empty src) until it mounts, so a src snapshot alone cannot tell it from new output.
+MARK_OLD_MEDIA = f"""(() => [...document.querySelectorAll({q(ATTACHMENT)})]
+  .map(a => {{ a.setAttribute('data-museai-old', '1'); return a.getAttribute('data-testid') || ''; }}))()"""
 
 
 # A video attachment shows only a poster until its <video> mounts in view, so a reply that
