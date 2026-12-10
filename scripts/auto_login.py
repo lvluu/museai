@@ -6,6 +6,7 @@ Each account logs in from a fresh Chromium profile: muse.ai asks for the email, 
 script reads the code from the account's inbox API, enters it and waits for the hatch_sess cookie. The
 muse.ai cookies go to data/cookies/<label>.json (git-ignored), then scripts/import_account.py adds them to the
 running museai server (--replace: an account with the same label is swapped only after the new session checks ok).
+The admin key comes from MUSE2API_ADMIN_KEY, else from the .env / data/api_key of the server listening on --base.
 
 Accounts file, one account per line (blank lines and # comments skipped):
     user@monteam.net|https://m1.monteam.net/?email=user@monteam.net
