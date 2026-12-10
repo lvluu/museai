@@ -13,15 +13,24 @@ Two sibling formats, same look:
 - **B. Silent poem** (about 176 s on the source; use 45-90 s). No voice. One small-caps serif line per shot, centred, light tracking ("THROUGH THE VALLEYS", "IT OVERWHELMS YOU", "LOVE TO EXPERIENCE"), a small channel name at the bottom, an end card with the channel name. Calm music only. Shots alternate train, path, village, mountain, aurora, fjord; light changes from day to blue night and back.
 - **Caption formula** (both): `<emoji> title with the surprise` → one dreamy hook question ("Have you ever heard of X 🇱🇮? Not many people have.") → one emoji line per fact (🚫 No airport…) → one "and still…" payoff 🤯 → two imagined-scene sentences → the lesson line → `✨ Put it on your bucket list` → `Tag a friend who loves discovering unique places` → `Join us on our journey` → hashtags.
 
+## Realism first (user direction 2026-12-10, full text in `realism.md`)
+Overrides any rule below that conflicts. If a viewer would say "AI video", the reel failed; realism beats beauty.
+- **Hybrid footage, not 100 % muse.** About 60-70 % real footage (landmarks, streets, people, food, local activity), 20-30 % muse shots (atmosphere, transitions, what can't be sourced), about 10 % map or graphic beats. Real clips only from reuse-licensed sources (Pexels, Pixabay, Wikimedia Commons under its stated licence); write source URL, author and licence per clip in `footage.json` and put required attributions in `captions.txt`. A landmark muse can't draw accurately is always real footage. Never present a muse shot as real documentary footage of an event.
+- **People where the real place has them**: residents, vendors, tourists, families doing ordinary local things, candid, mid-distance, never staring into the lens, never frozen or cloned, no invented customs.
+- **Documentary camera**: per location wide → medium (people, buildings) → close detail → travelling/walking shot; mix about 20 % wide, 25 % medium, 25 % close-up, 30 % travelling/observational. Muse prompts say "handheld documentary footage, natural exposure, ungraded real colour, real imperfections (weathered walls, uneven street, everyday clutter)", never "cinematic", "dreamy", "epic" or "perfect". No identical push-in on every shot, no orbit, no impossible drone path.
+- **Variety**: no two shots of the same landmark from near-identical angles, no runs of empty wides.
+- **Sound**: real ambience under the voice (street, birds, wind, waves, market), music kept low.
+- **Scene-by-scene realism gate** (step 5): every shot, real or muse, is checked against the questions in `realism.md` "Quality gate". A muse shot with plastic skin, warped hands or architecture, drifting buildings, fake crowds or a graded "AI look" is rejected; if a second take still fails, replace it with real footage. Never lower the bar to finish faster.
+
 ## Rules (what makes it work, and what to avoid)
-1. **Original everything.** The sources repost other people's footage and music ("DM for credit or removal"). Never copy their clips, audio, script or wording: every shot is rendered by muse, the music by `music.py`, the facts re-researched from UNESCO, Britannica or the country's own tourism and statistics pages with a `src` each.
+1. **Original everything.** The sources repost other people's footage and music ("DM for credit or removal"). Never copy their clips, audio, script or wording: shots are muse renders or reuse-licensed real footage (see "Realism first"), never reposts; the music by `music.py`, the facts re-researched from UNESCO, Britannica or the country's own tourism and statistics pages with a `src` each.
 2. **Shots must be the place.** A viewer comment on the source: "The videos used are mostly from Switzerland. Next time use the actual footage of Liechtenstein!" Every shot prompt names the real landmark or landscape of THIS place (Vaduz Castle on its cliff, vineyards of the Rhine valley), never "alpine village". A neighbouring country's famous look (Swiss chalets, the Matterhorn) is not allowed unless the fact is about the neighbour; then say so on screen ("not Switzerland").
 3. **Facts true or left out.** Surprise lists ("no airport, no own currency, no own language") are checked: Liechtenstein has no airport, uses the Swiss franc, German is the official language: true. Hedge with "about" where sources differ; never invent a record.
 4. **Hook in the first 2 s**: the surprise, spoken in the first line and shown as the first on-screen words. Hook text never covers the landmark (same `pos` rule as place-story).
-5. **Calm, not busy**: one subject per shot, slow gimbal or drone move at constant speed, real bright colour, 5-7 s per shot render (the cut uses 3-5 s), the music bed below the voice.
+5. **Calm, not busy**: one subject per shot, slow handheld, gimbal or drone move at constant speed, real natural colour (no heavy grade), 5-7 s per shot render (the cut uses 3-5 s), the music bed below the voice.
    - **Camera speed (user feedback on Monaco, 2026-12-03: "camera moving a bit fast, making the image blurry").** Drone moves were too fast: fine detail (rooftops, boats, facades) smeared and qa `motion` flagged every shot (up to 20% of width/s). Every shot prompt must say: a very slow, almost static glide / slow push-in covering a short distance over the 8 s, the camera barely travelling, no flying over or past the subject, no orbit, no descent, ground and buildings stay sharp and crisp, every frame tack-sharp with no motion blur. Prefer a near-static wide or a slow gimbal push on a fixed subject over a long forward drone run. Target: qa `motion` drift under 3% of width/s on every shot; a shot above 6% is re-rendered once with an even slower prompt before composing.
 6. **A feeling, not a lecture**: facts 1-6 inform, fact 7-8 turn into the emotional line; the last card is the lesson plus the follow cta.
-7. **No fake text from muse** (qa `--travel` check), no logos, no people's faces held in focus.
+7. **No fake text from muse** (qa `--travel` check), no logos. People appear naturally ("Realism first"); in muse shots keep them candid and mid-distance, no face held large in focus (muse faces read as AI).
 8. **Safe zone**: top 230, bottom 430, right 150 px (compose.py keeps cards inside; keep on-screen words lower-middle, around y 1100-1300).
 
 ## Voice
@@ -33,7 +42,7 @@ The reference narrator cannot be heard or identified from the page (no download 
    - beat 1: `{"kind": "plain", "clip": "s1.mp4", "vo": "<hook, ≤ 14 words>"}` plus a `note` line when a big-idea phrase helps: `{"kind": "note", "kicker": "", "title": "no airport", "body": "", ...}` (see `../place-story/scripts/compose.py` docstring).
    - facts: `vo` = one or two short sentences (≤ 22 words), `say` for pronunciation, `src`; `note` only on the 3-5 strongest ("no currency of its own").
    - last beat: `kind: end` with the lesson in `title` and a `cta` ("Follow for more places 🌍").
-2. **Shots**: one per beat, each a different real subject of this place, wide aerial ↔ close gimbal detail, one light family (golden morning or soft overcast), 8 s clips (`DURATION=8`). One `../muse-video/scripts/render-queue jobs.txt` call, absolute output paths.
+2. **Shots**: one per beat, each a different real subject of this place, following the "Realism first" shot mix and footage split. First write `footage.json`: per beat `real` (source URL, author, licence, in/out seconds) or `muse` (prompt). Real clips: download from the licensed source, cut to the beat, scale/crop to 1080x1920 and save as `sN.mp4`. Muse beats: one light family (natural daylight or soft overcast), 8 s clips (`DURATION=8`), one `../muse-video/scripts/render-queue jobs.txt` call, absolute output paths.
 3. **Voice**:
    ```bash
    uv run --no-project --python 3.11 --with "kokoro>=0.9" --with soundfile --with "misaki[en]" python ../place-story/scripts/vo.py story.json --voice am_michael --speed 0.95
@@ -42,7 +51,7 @@ The reference narrator cannot be heard or identified from the page (no download 
    ```bash
    uv run --no-project ../muse-video/scripts/music.py --style "<calm cinematic travel, soft piano, warm strings, gentle pad>" --bpm 76 --body-beats <from --dry> --out ~/Movies/museai/travel-narrated-<slug>/track.m4a
    ```
-5. **Check each shot**: `qa.py sN.mp4 --travel 0 sheetN.jpg`; re-render a shot that shows a wrong country's look, fake text, the wrong subject, or a `motion` TIME-LAPSE / blur (rule 5, camera speed); read the `motion` and `noise` lines, do not accept them by eye.
+5. **Check each shot**: `qa.py sN.mp4 --travel 0 sheetN.jpg`; re-render a shot that shows a wrong country's look, fake text, the wrong subject, or a `motion` TIME-LAPSE / blur (rule 5, camera speed); read the `motion` and `noise` lines, do not accept them by eye. Then the realism gate (`realism.md` "Quality gate") on the contact sheet of every shot: a muse shot that fails it is re-rendered once, then replaced with real footage.
 6. **Compose**:
    ```bash
    uv run --no-project --python 3.12 --with pillow --with fonttools python ../place-story/scripts/compose.py \
