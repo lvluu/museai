@@ -11,8 +11,11 @@ The admin key comes from MUSE2API_ADMIN_KEY, else from the .env / data/api_key o
 Accounts file, one account per line (blank lines and # comments skipped):
     user@monteam.net|https://m1.monteam.net/?email=user@monteam.net
 
+Before it starts, the script fetches origin/main. A detached checkout with no local changes (like ~/dev/museai-main)
+moves to origin/main and the script restarts on the new code; a branch only gets a warning when it is behind.
+
 Usage:
-    python scripts/auto_login.py accounts.txt [--only user@monteam.net] [--headless] [--no-import]
+    python scripts/auto_login.py accounts.txt [--only user@monteam.net] [--headless] [--no-import] [--no-update]
                                               [--base http://127.0.0.1:18610]
 
 Cookie values and codes are never printed.
@@ -202,6 +205,38 @@ def save_cookies(label: str, cookies: list[dict]) -> Path:
     return out
 
 
+def git(*args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", "-C", str(ROOT), *args], capture_output=True, text=True, timeout=60)
+
+
+def update_checkout() -> None:
+    """Bring this checkout to origin/main and restart on the new code, when that cannot lose work."""
+    if os.environ.get("AUTO_LOGIN_UPDATED"):
+        return
+    try:
+        fetched = git("fetch", "-q", "origin", "main")
+    except (OSError, subprocess.SubprocessError) as exc:
+        print(f"[!] git fetch failed ({exc}); running the current code")
+        return
+    if fetched.returncode:
+        print(f"[!] git fetch failed ({fetched.stderr.strip()[:200]}); running the current code")
+        return
+    head, target = git("rev-parse", "HEAD").stdout.strip(), git("rev-parse", "origin/main").stdout.strip()
+    if head == target or git("merge-base", "--is-ancestor", "origin/main", "HEAD").returncode == 0:
+        return
+    detached = git("symbolic-ref", "-q", "HEAD").returncode != 0
+    dirty = bool(git("status", "--porcelain", "--untracked-files=no").stdout.strip())
+    if not detached or dirty:
+        print("[!] this checkout is behind origin/main (on a branch or with local changes, so not updated)")
+        return
+    if (res := git("checkout", "-q", "origin/main")).returncode:
+        print(f"[!] git checkout origin/main failed ({res.stderr.strip()[:200]}); running the current code")
+        return
+    print(f"[.] updated {ROOT.name} to origin/main {target[:7]}; restarting", flush=True)
+    os.environ["AUTO_LOGIN_UPDATED"] = "1"
+    os.execv(sys.executable, [sys.executable, *sys.argv])
+
+
 async def main() -> int:
     parser = argparse.ArgumentParser(description="Log muse.ai accounts in by email code and import their cookies.")
     parser.add_argument("accounts", help="file with 'email|inbox url' lines")
@@ -209,7 +244,10 @@ async def main() -> int:
     parser.add_argument("--headless", action="store_true", help="hide the browser window")
     parser.add_argument("--no-import", action="store_true", help="only save data/cookies/<label>.json")
     parser.add_argument("--base", default="http://127.0.0.1:18610", help="museai server URL")
+    parser.add_argument("--no-update", action="store_true", help="skip fetching origin/main")
     args = parser.parse_args()
+    if not args.no_update:
+        update_checkout()
 
     failed = []
     for email, inbox_url in read_accounts(args.accounts):
