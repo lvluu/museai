@@ -17,8 +17,10 @@ again, so a bad export leaves the pool as it was.
 import argparse
 import json
 import os
+import subprocess
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -28,18 +30,53 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REQUIRED = ("hatch_sess", "hatch_native_auth_device")
 
 
-def admin_key() -> str:
+def read_env(path: str) -> dict[str, str]:
     env = {}
-    env_file = os.path.join(ROOT, ".env")
-    if os.path.exists(env_file):
-        for line in open(env_file):
+    if os.path.exists(path):
+        for line in open(path):
             if "=" in line and not line.lstrip().startswith("#"):
                 name, value = line.strip().split("=", 1)
-                env[name] = value
-    key = os.environ.get("MUSE2API_ADMIN_KEY") or env.get("MUSE2API_ADMIN_KEY")
-    if not key:
-        key_file = os.path.join(ROOT, "data", "api_key")
-        key = open(key_file).read().strip() if os.path.exists(key_file) else ""
+                env[name.strip()] = value.strip().strip("'\"")
+    return env
+
+
+def key_in(folder: str) -> str:
+    """The admin key a server started in this folder uses: .env admin key, else its api key, else data/api_key."""
+    env = read_env(os.path.join(folder, ".env"))
+    key = env.get("MUSE2API_ADMIN_KEY") or env.get("MUSE2API_API_KEY")
+    if key:
+        return key
+    data_dir = os.path.join(folder, env.get("MUSE2API_DATA_DIR", "data"))
+    key_file = os.path.join(os.path.expanduser(data_dir), "api_key")
+    return open(key_file).read().strip() if os.path.exists(key_file) else ""
+
+
+def server_folder(base: str) -> str | None:
+    """Working folder of the local process listening on the base URL's port (.env and data/ are relative to it)."""
+    url = urllib.parse.urlparse(base)
+    if url.hostname not in ("127.0.0.1", "localhost", "::1"):
+        return None
+    port = url.port or (443 if url.scheme == "https" else 80)
+    try:
+        pids = subprocess.run(["lsof", "-nP", "-t", f"-iTCP:{port}", "-sTCP:LISTEN"],
+                              capture_output=True, text=True, timeout=10).stdout.split()
+        if not pids:
+            return None
+        if os.path.exists(f"/proc/{pids[0]}/cwd"):
+            return os.readlink(f"/proc/{pids[0]}/cwd")
+        out = subprocess.run(["lsof", "-a", "-p", pids[0], "-d", "cwd", "-Fn"],
+                             capture_output=True, text=True, timeout=10).stdout
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return next((line[1:] for line in out.splitlines() if line.startswith("n")), None)
+
+
+def admin_key(base: str) -> str:
+    """MUSE2API_ADMIN_KEY if set, else the key of the server running on base, else the key of this checkout."""
+    key = os.environ.get("MUSE2API_ADMIN_KEY")
+    if not key and (folder := server_folder(base)):
+        key = key_in(folder)
+    key = key or key_in(ROOT)
     if not key:
         sys.exit("[!] Error: no admin key (set MUSE2API_ADMIN_KEY or start the server once to create data/api_key)")
     return key
@@ -76,8 +113,8 @@ def main():
     if missing:
         sys.exit(f"[!] Error: missing {', '.join(missing)}; export the cookies from a logged-in https://muse.ai tab")
 
-    key = admin_key()
     base = args.base.rstrip("/")
+    key = admin_key(base)
     account = call(base, key, "POST", "/admin/accounts", {"label": args.label, "cookies": cookies})["account"]
     print(f"[+] Imported {account['label']} ({account['id']}) with cookies: {', '.join(sorted(cookies))}")
 
