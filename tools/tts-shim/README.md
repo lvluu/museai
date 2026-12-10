@@ -31,8 +31,12 @@ curl -s http://127.0.0.1:18620/v1/audio/speech -H 'Content-Type: application/jso
   -d '{"input":"Hello there.","voice":"nova"}' -o hello.wav
 ```
 
-Voices: `alloy`, `echo`, `fable`, `onyx`, `nova`, `shimmer` (British narrators; unknown names fall back to
-`alloy`). Point an OpenAI-compatible client at `http://127.0.0.1:18620/v1` with any API key.
+Voices: `alloy`, `echo`, `fable`, `onyx`, `nova`, `shimmer` (British narrators, each a fixed named persona so
+every clip of one voice sounds like the same person; unknown names fall back to `alloy`).
+
+Retake: a client whose QC rejected a clip (wrong pace, another voice) sends the same request with `"seed": 1`
+(then 2, ...). A seed > 0 gets its own cache entry and forces a new render (`X-Muse-Retake`), instead of the
+cached or gateway-reused clip. Silence is trimmed only at the start and end of a clip; pauses inside it stay. Point an OpenAI-compatible client at `http://127.0.0.1:18620/v1` with any API key.
 
 ## As a login service
 
