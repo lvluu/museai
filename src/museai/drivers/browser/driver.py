@@ -28,6 +28,7 @@ from urllib.parse import urlsplit
 
 from ...accounts.model import Account
 from ...config import Settings
+from ...core.media import mp4_complete
 from ...core.prompt import followup_text
 from ...errors import (
     BrowserTimeout,
@@ -765,8 +766,12 @@ class BrowserDriver(MuseDriver):
         if not (res or {}).get("ok"):
             raise UpstreamError(f"failed to download generated {kind}: {(res or {}).get('err')}")
         mime = res.get("mime") or ("video/mp4" if kind == "video" else "image/png")
+        data = base64.b64decode(res["b64"])
+        if kind == "video" and mime in ("video/mp4", "video/quicktime") and not mp4_complete(data):
+            # A cut-off download would be saved, marked done and handed back to every retry.
+            raise UpstreamMediaLost(f"downloaded {kind} is incomplete ({len(data)} bytes, no moov)")
         return MediaResult(
-            data=base64.b64decode(res["b64"]),
+            data=data,
             mime=mime,
             kind=kind,
             width=att.get("w") or None,

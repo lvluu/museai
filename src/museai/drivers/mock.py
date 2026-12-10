@@ -87,7 +87,7 @@ class MockDriver(MuseDriver):
             if req.on_progress:
                 req.on_progress(p)
         # Not a playable video; placeholder bytes with the right mime for plumbing tests.
-        return MediaResult(data=b"\x00\x00\x00\x18ftypmp42mock", mime="video/mp4", kind="video")
+        return MediaResult(data=b"\x00\x00\x00\x10ftypmp42mock" b"\x00\x00\x00\x08moov" b"\x00\x00\x00\x0cmdatmock", mime="video/mp4", kind="video")
 
     async def renew_session(self, account: Account) -> SessionInfo:
         return SessionInfo(ok=True, meta={"driver": "mock"})
