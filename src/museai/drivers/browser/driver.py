@@ -261,7 +261,9 @@ class BrowserDriver(MuseDriver):
         import urllib.parse
 
         floor = time.time() + 3600
-        for name, value in account.cookies.items():
+        # Snapshot: keepalive may renew the account's cookies while this awaits each send.
+        expires = dict(account.cookie_expires)
+        for name, value in list(account.cookies.items()):
             if not value:
                 continue
             val = urllib.parse.unquote(value)
@@ -269,7 +271,7 @@ class BrowserDriver(MuseDriver):
             # keep the encoded form the site set, e.g. the JSON `theme` cookie.
             if any(c in val for c in ';,"\\ ') or not val.isprintable():
                 val = value
-            exp = account.cookie_expires.get(name) or 0
+            exp = expires.get(name) or 0
             expires_val = exp if exp > floor else time.time() + 7 * 86400
             # __Host- cookies must be host-only: no Domain attribute allowed.
             scopes = (
