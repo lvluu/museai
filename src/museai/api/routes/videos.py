@@ -6,7 +6,7 @@ import time
 
 from fastapi import APIRouter, Depends, Request
 
-from ...core.media import load_image_ref
+from ...core.media import load_image_ref, mp4_complete
 from ...core.models import resolve_model
 from ...drivers.base import InputImage, VideoRequest
 from ...errors import NotFound
@@ -79,10 +79,11 @@ async def create_video(body: VideoCreateRequest, request: Request,
         if request.headers.get("x-muse-retake") or time.time() - done.updated_at > REUSE_WINDOW:
             return False
         try:  # the file may have been deleted since
-            svc.media.path_of(str((done.result or {}).get("url", "")).rsplit("/", 1)[-1])
+            path = svc.media.path_of(str((done.result or {}).get("url", "")).rsplit("/", 1)[-1])
         except NotFound:
             return False
-        return True
+        # A take saved before downloads were checked may be cut off: render it again.
+        return path.suffix not in (".mp4", ".mov") or mp4_complete(path.read_bytes())
 
     task = submit_video(svc, public_base(request), request_meta, first_frame,
                         request.headers.get("x-muse-session") or None, reuse)

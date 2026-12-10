@@ -5,6 +5,7 @@ from __future__ import annotations
 import base64
 import mimetypes
 import re
+import struct
 import uuid
 from pathlib import Path
 
@@ -23,6 +24,29 @@ _EXT_BY_MIME = {
     "application/zip": ".zip",
 }
 _SAFE_NAME = re.compile(r"^[A-Za-z0-9_\-]+\.[A-Za-z0-9]+$")
+
+
+def mp4_complete(data: bytes) -> bool:
+    """True when ``data`` is a whole MP4/MOV: its top-level boxes end exactly at the end of the
+    data and include ``moov`` and ``mdat``. A download cut short ends mid-box or lacks ``moov``
+    ("moov atom not found"), which no player or ffmpeg can open."""
+    pos, n, kinds = 0, len(data), set()
+    while pos < n:
+        if pos + 8 > n:
+            return False
+        size, kind = struct.unpack(">I4s", data[pos:pos + 8])
+        head = 8
+        if size == 1:
+            if pos + 16 > n:
+                return False
+            size, head = struct.unpack(">Q", data[pos + 8:pos + 16])[0], 16
+        elif size == 0:
+            size = n - pos
+        if size < head or pos + size > n:
+            return False
+        kinds.add(kind)
+        pos += size
+    return {b"moov", b"mdat"} <= kinds
 
 
 class MediaStore:
