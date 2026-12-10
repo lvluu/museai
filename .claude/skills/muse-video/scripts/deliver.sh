@@ -96,8 +96,10 @@ for kt in ${thumbs[@]+"${thumbs[@]}"}; do
 done
 # DEST = an episode folder on the Desktop ("Chinese 40 · Fri 11-12 12h00 · <title>"): the dashboard
 # lists only folders holding .museai-post, so without it the video never reached "Ready to post" (2026-11-17).
-[ "$(dirname "$dest")" = "$HOME/Desktop" ] && touch "$dest/.museai-post"
-if [ -n "$caption$captions" ]; then
+# NO_POST=1: deliver to the Desktop folder but keep it off the posting queue (no marker, no caption push), so
+# postq never uploads it; the user posts by hand (travel reels, user rule 2026-12-10).
+[ -z "${NO_POST:-}" ] && [ "$(dirname "$dest")" = "$HOME/Desktop" ] && touch "$dest/.museai-post"
+if [ -z "${NO_POST:-}" ] && [ -n "$caption$captions" ]; then
   name=$(python3 -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1]))' "$(basename "$out")")
   CAPTION="$caption" CAPTIONS="$captions" python3 -c '
 import json, os
