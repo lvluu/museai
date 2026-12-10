@@ -27,20 +27,23 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 
+# One fixed persona per voice: the video model invents a new narrator for every clip, so a vague
+# "a British man" sounds like a different person each time. Name, age, accent and timbre pin it down.
 VOICES = {
-    "alloy": "a calm British woman",
-    "echo": "a calm British man",
-    "fable": "a warm British woman",
-    "onyx": "a deep British man",
-    "nova": "a bright young British woman",
-    "shimmer": "a friendly British woman",
+    "alloy": "Clare, a calm British woman in her forties with a soft, mid-pitched Southern English voice",
+    "echo": "Daniel, a calm British man in his thirties with a clear, mid-pitched Southern English voice",
+    "fable": "Helen, a warm British woman in her fifties with a gentle, slightly low Southern English voice",
+    "onyx": "James, a British man in his fifties with a deep, steady, resonant Southern English voice",
+    "nova": "Amy, a bright British woman in her twenties with a light, lively Southern English voice",
+    "shimmer": "Sophie, a friendly British woman in her thirties with a smooth, mid-pitched English voice",
 }
 DONE = ("succeeded", "completed")
 FINAL = (*DONE, "failed", "error", "cancelled")
-SILENCE = (
-    "silenceremove=start_periods=1:start_threshold=-45dB"
-    ":stop_periods=1:stop_threshold=-45dB:stop_duration=0.6"
-)
+# Trim leading and trailing silence only. silenceremove's stop_periods cuts at the first pause
+# inside the clip too (a 0.8 s pause between sentences dropped everything after it), so the
+# trailing edge is trimmed as a leading edge of the reversed audio.
+_TRIM = "silenceremove=start_periods=1:start_threshold=-45dB"
+SILENCE = f"{_TRIM},areverse,{_TRIM},areverse"
 
 
 def video_seconds(text: str) -> int:
@@ -51,13 +54,16 @@ def video_seconds(text: str) -> int:
 def build_prompt(text: str, voice: str) -> str:
     speaker = VOICES.get(voice, VOICES["alloy"])
     return (
-        f"A plain still scene. {speaker} speaks this script exactly, word for word, at a natural "
-        f'pace, with no music, no extra words, no added sentences: "{text}"'
+        f"A plain still scene. {speaker} speaks this script exactly, word for word, at a steady, "
+        f"natural conversational pace, with natural pauses between sentences, no music, no extra "
+        f'words, no added sentences: "{text}"'
     )
 
 
-def cache_path(cache_dir: Path, text: str, voice: str) -> Path:
-    digest = hashlib.sha256(f"{voice}|{text}".encode()).hexdigest()[:24]
+def cache_path(cache_dir: Path, text: str, voice: str, seed: int = 0) -> Path:
+    """Seed 0 keeps the original key, so existing caches stay valid; a seed > 0 is a retake."""
+    key = f"{voice}|{text}" if not seed else f"{voice}|{text}|{seed}"
+    digest = hashlib.sha256(key.encode()).hexdigest()[:24]
     return cache_dir / f"{digest}.wav"
 
 
@@ -81,20 +87,23 @@ class Synth:
         self.attempts = attempts
         cache_dir.mkdir(parents=True, exist_ok=True)
 
-    def _call(self, path: str, body: dict | None = None) -> dict:
+    def _call(self, path: str, body: dict | None = None, headers: dict | None = None) -> dict:
         data = json.dumps(body).encode() if body is not None else None
-        req = urllib.request.Request(self.gateway + path, data=data, headers=self.headers)
+        req = urllib.request.Request(
+            self.gateway + path, data=data, headers={**self.headers, **(headers or {})}
+        )
         with urllib.request.urlopen(req, timeout=120) as r:
             return json.load(r)
 
-    def speech(self, text: str, voice: str = "alloy") -> bytes:
-        path = cache_path(self.cache_dir, text, voice)
+    def speech(self, text: str, voice: str = "alloy", seed: int = 0) -> bytes:
+        """``seed`` > 0 asks for a new take (the client rejected an earlier one in its QC)."""
+        path = cache_path(self.cache_dir, text, voice, seed)
         if path.exists():
             return path.read_bytes()
         last: Exception | None = None
         for _ in range(self.attempts):
             try:
-                wav = self.render(text, voice)
+                wav = self.render(text, voice, retake=seed > 0)
             except Exception as e:  # noqa: BLE001 - retried, then re-raised
                 last = e
                 print(f"tts-shim: render failed, retrying: {e!r}", file=sys.stderr, flush=True)
@@ -105,12 +114,15 @@ class Synth:
         assert last is not None
         raise last
 
-    def render(self, text: str, voice: str) -> bytes:
+    def render(self, text: str, voice: str, retake: bool = False) -> bytes:
         body = {"prompt": build_prompt(text, voice), "duration": video_seconds(text)}
+        # The gateway hands back the finished clip of an identical request for an hour; a retake
+        # must be a new render.
+        headers = {"X-Muse-Retake": "1"} if retake else None
         with self.sem:
             video = None
             for _ in range(3):
-                task = self._call("/v1/videos", body)
+                task = self._call("/v1/videos", body, headers)
                 for _ in range(180):
                     time.sleep(self.poll_seconds)
                     video = self._call(f"/v1/videos/{task['id']}")
@@ -167,11 +179,12 @@ def make_handler(synth: Synth) -> type[BaseHTTPRequestHandler]:
             try:
                 body = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))))
                 text = body["input"]
+                seed = int(body.get("seed") or 0)
             except (ValueError, KeyError, TypeError):
                 self._json(400, {"error": {"message": "body needs JSON with 'input'"}})
                 return
             try:
-                wav = synth.speech(text, body.get("voice", "alloy"))
+                wav = synth.speech(text, body.get("voice", "alloy"), seed)
             except Exception as e:  # noqa: BLE001 - reported to the client
                 self._json(502, {"error": {"message": str(e)[:200]}})
                 return

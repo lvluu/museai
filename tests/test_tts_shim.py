@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import shutil
+import subprocess
 import threading
 import urllib.error
 import urllib.request
@@ -33,6 +35,7 @@ def gateway():
     class Handler(BaseHTTPRequestHandler):
         def do_POST(self):
             state["auth"].append(self.headers.get("Authorization"))
+            state.setdefault("retake", []).append(self.headers.get("X-Muse-Retake"))
             body = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
             state["prompts"].append(body)
             self._json({"id": f"t{len(state['prompts'])}", "status": "queued"})
@@ -83,7 +86,7 @@ def test_video_seconds_clamps():
 
 def test_unknown_voice_falls_back_to_alloy():
     assert "a calm British woman" in tts_shim.build_prompt("hi", "nope")
-    assert "a deep British man" in tts_shim.build_prompt("hi", "onyx")
+    assert "James" in tts_shim.build_prompt("hi", "onyx")
 
 
 def test_speech_renders_once_then_serves_cache(gateway, tmp_path, no_ffmpeg):
@@ -95,6 +98,61 @@ def test_speech_renders_once_then_serves_cache(gateway, tmp_path, no_ffmpeg):
     assert state["prompts"][0]["duration"] == 5
     assert '"Hello there."' in state["prompts"][0]["prompt"]
     assert state["auth"] == ["Bearer k-test"]
+
+
+def test_seed_is_a_new_take_with_its_own_cache_entry(gateway, tmp_path, no_ffmpeg):
+    base, state = gateway
+    synth = make_synth(base, tmp_path)
+    synth.speech("Hello there.", "nova")
+    synth.speech("Hello there.", "nova", seed=1)
+    synth.speech("Hello there.", "nova", seed=1)
+    assert len(state["prompts"]) == 2
+    assert state["retake"] == [None, "1"]
+    # seed 0 keeps the pre-seed cache key, so caches written before seeds existed stay valid
+    assert tts_shim.cache_path(tmp_path, "a", "nova") == tts_shim.cache_path(
+        tmp_path, "a", "nova", 0
+    )
+
+
+@pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="needs ffmpeg")
+def test_silence_trim_keeps_pauses_inside_the_clip(tmp_path):
+    """Speech, 0.8 s pause, speech, trailing silence: only the edges go (was cut at the pause)."""
+    src, out = tmp_path / "in.wav", tmp_path / "out.wav"
+    graph = "[0][1][2][3]concat=n=4:v=0:a=1"
+    inputs = []
+    for spec in (
+        "sine=f=300:d=1:r=24000",
+        "anullsrc=r=24000:cl=mono:d=0.8",
+        "sine=f=300:d=1:r=24000",
+        "anullsrc=r=24000:cl=mono:d=1.5",
+    ):
+        inputs += ["-f", "lavfi", "-i", spec]
+    subprocess.run(
+        ["ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", graph, "-ac", "1", str(src)],
+        check=True,
+    )
+    subprocess.run(
+        ["ffmpeg", "-v", "error", "-y", "-i", str(src), "-af", tts_shim.SILENCE, str(out)],
+        check=True,
+    )
+    seconds = float(
+        subprocess.run(
+            [
+                "ffprobe",
+                "-v",
+                "error",
+                "-show_entries",
+                "format=duration",
+                "-of",
+                "csv=p=0",
+                str(out),
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout
+    )
+    assert 2.7 < seconds < 2.9
 
 
 def test_failed_render_is_resubmitted(gateway, tmp_path, no_ffmpeg):
