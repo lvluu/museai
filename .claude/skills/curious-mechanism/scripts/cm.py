@@ -59,9 +59,14 @@ EN_WPS = WPS
 LANGS = {
     "en": {
         "voice": "en-US-AndrewNeural",
-        "rate": "+0%",
+        "rate": "+0%",  # user, 2026-12-09: back to normal speed (tried +10%/+15% on s009, reverted)
         "wps": 145 / 60,
-        "cta": ("If you want to see more stories like this, subscribe.", "Subscribe for more"),
+        # user, 2026-12-10 (s010): the old line "If you want to see more stories like this, subscribe"
+        # read as a generic, boilerplate sign-off - rewritten to name the channel's own hook.
+        "cta": (
+            "Everyday objects hide stories like this one — subscribe so you don't miss the next.",
+            "More hidden stories",
+        ),
         "title": r"^(why|how|the hidden|what)\b",
         "name": r"\b(that's|that is|those are|this is) (the|why|how)\b",
     },

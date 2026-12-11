@@ -1,6 +1,6 @@
 ---
 name: curious-mechanism
-description: Make a video for The Curious Mechanism (@curiousmechai) - a faceless, AI-illustrated educational channel that explains the hidden engineering, design decisions and strange history of everyday things, in a minimal flat vector infographic look (dark navy background, unshaded flat shapes, teal / amber / cream with a thin red for danger, silhouette people with no facial detail). Every story opens on what went wrong (an accident, a failure, a near miss) and then explains why. Long-form 8-12 min 16:9 mini-documentaries (one a week), 30-55 s 9:16 Shorts (complete mini-stories) and 60-150 s "ladder" Shorts (build one system part by part: problem, fix, "That's the ..."), built from one episode.json - verified claims with 2 sources each, a script for the ear, illustrations through museai animated scene by scene with muse video, one fixed narrator voice, editorial labels drawn in the edit, a 1280x720 thumbnail drawn by muse and a QA gate. Use for "Curious Mechanism", "curiousmechai", "why are airplane windows round", "how X actually works", "hidden engineering of X", "everyday engineering video", "explainer like the airplane window one", "build it up part by part like the red lights / security camera Short", or the next episode or Short of this channel.
+description: Make a video for The Curious Mechanism (@curiousmechai) - a faceless, AI-illustrated educational channel that explains the hidden engineering, design decisions and strange history of everyday things, in a classic 2D motion-graphics explainer look (dark navy background, flat shapes with simple flat shading, full characters with clear faces, hair and clothing, teal / amber / cream with a thin red for danger). Every story opens on what went wrong (an accident, a failure, a near miss) and then explains why. Long-form 8-12 min 16:9 mini-documentaries (one a week), 30-55 s 9:16 Shorts (complete mini-stories) and 60-150 s "ladder" Shorts (build one system part by part: problem, fix, "That's the ..."), built from one episode.json - verified claims with 2 sources each, a script for the ear, illustrations through museai animated scene by scene with muse video, one fixed narrator voice, editorial labels drawn in the edit, a 1280x720 thumbnail drawn by muse and a QA gate. Use for "Curious Mechanism", "curiousmechai", "why are airplane windows round", "how X actually works", "hidden engineering of X", "everyday engineering video", "explainer like the airplane window one", "build it up part by part like the red lights / security camera Short", or the next episode or Short of this channel.
 ---
 
 # curious-mechanism
@@ -17,16 +17,20 @@ and its output says so. Never put a fact into narration that is not a verified c
 ## The channel in five lines
 - One video answers one question an ordinary viewer never thought to ask ("Why are airplane windows round?").
 - Pillars: Everyday Engineering + Invisible Systems ~80 %, Strange Origins ~15 %, Forgotten Mechanisms ~5 %.
-- Look: minimal flat vector motion-graphics, like a clean modern explainer infographic (`prompt/look.txt`,
-  `prompt/avoid.txt`): solid dark navy background, flat unshaded shapes with no cel shading, gradients or
-  cross-hatching, generous empty dark space, deep teal and warm amber as the two main accents, cream/white
-  highlights, a thin red reserved only for danger or the key part, people as plain silhouettes with no
-  facial detail. Never photoreal. No text inside generated images: labels are drawn in the edit.
-  (2026-11-28: replaces the cel-shaded cartoon look with expressive characters, which read busy next to a
-  reference explainer video's minimal infographic style; picked after a side-by-side render of s005 S01
-  and S02 against that reference.) Change the look in those two files only. `CM_LOOK=cartoon` renders the
-  previous cartoon look (`prompt/look-cartoon.txt`) into its own work folder `<id>--cartoon` for comparison,
-  and `CM_LOOK=painted` still renders the original painted look the same way.
+- Look: classic 2D motion-graphics explainer, like a modern flat-design animated explainer video
+  (`prompt/look.txt`, `prompt/avoid.txt`): solid dark navy background, flat shapes with simple flat shading
+  (no cel shading, gradients or cross-hatching), rounded shapes suited to bouncy motion, generous empty dark
+  space, deep teal and warm amber as the two main accents, cream/white highlights, a thin red reserved only
+  for danger or the key part. People are full flat-design characters with a clearly readable face, hair and
+  era-appropriate clothing, never a blank silhouette. Never photoreal. No text inside generated images:
+  labels are drawn in the edit.
+  (2026-12-06: replaces the faceless silhouette-people minimal infographic look - muse's blank, clothesless
+  humanoid shapes read as deliberately hiding people, which the user flagged as wrong, not minimal; the new
+  look keeps the channel's navy/teal/amber identity but gives people a real face, hair and clothing.) Change
+  the look in those two files only. `CM_LOOK=minimal` renders the previous faceless-silhouette look
+  (`prompt/look-minimal.txt`) into its own work folder `<id>--minimal` for comparison, `CM_LOOK=cartoon`
+  renders the cel-shaded cartoon look (`prompt/look-cartoon.txt`) the same way, and `CM_LOOK=painted` still
+  renders the original painted look the same way.
 - Story = problem, then the engineers' solution (user rule 2026-11-21, model episode: s003 v2 "How do we
   protect internet cables from underwater avalanches?"). Tell a good story that leads the viewer into a real
   problem; let the problem lead to the solution engineers actually use; end on a twist and the viewer's own
@@ -35,9 +39,10 @@ and its output says so. Never put a fact into narration that is not a verified c
   did not know, never just a detailed retelling of an event: an incident gets 1-2 scenes as evidence, the
   solution gets most of the time. Before writing scenes, state in one line: the problem, the solution, and
   the surprise.
-- People: anonymous, ordinary passengers, crew, engineers, drawn as plain flat silhouettes with no facial
-  detail; emotion reads from pose and distance, never a drawn expression. Never a real victim's face, never
-  invented dialogue or quotes, no gore. Show the accident itself (viewers expect to see it), but only from
+- People: anonymous, ordinary passengers, crew, engineers, drawn as full flat-design characters with a
+  clearly readable face, hair and era-appropriate clothing; emotion reads from face and pose together.
+  Never a real victim's face, never invented dialogue or quotes, no gore. Show the accident itself
+  (viewers expect to see it), but only from
   far away, as a witness would (a jet breaking apart high in the sky), or through what it leaves (an empty
   gate, a suitcase). Never people dying, never inside the cabin at the moment of the accident.
 - Voice: one narrator for the whole channel (`CM_VOICE`, default `en-US-AndrewNeural`, rate `+0%`): a curious
@@ -151,6 +156,38 @@ Order matters: research, then script, then pictures. Never generate images befor
     `playbook/publishing/analytics/metrics-log.md`. Schedule: 1 long-form + 2-3 Shorts a week.
 
 ## Episodes
+- `s010-manhole-round` - Short "Why Are Manhole Covers Round?": a round cover can't fall through its own
+  opening at any angle (always wider than the hole) while a square one can slip in diagonally, no need to
+  align it to fit, easier to roll than lift, and the myth-check that IBM asked this in interviews since the
+  1960s, long before the "Microsoft interview question" reputation. First narration recorded back at the
+  normal `+0%` rate (2026-12-09), after two episodes trying `+15%` then `+10%` on s009 - the user settled on
+  normal speed being correct after all. `qa`'s smooth check failed on the payoff scene (S10, a pedestrian
+  walking away) with the same dense cluster of jumps across 6 straight re-renders, including after rewriting
+  its `motion` text three times (a full walk cycle, a plain forward step, then just a hair/jacket breeze) and
+  changing `move` from `pull_out` to `still` - the jump positions and rough severity barely changed between
+  attempts, which was the tell that the motion wording was not the cause. `on_twos()` on the clip returned
+  `False` (muse was not drawing it on twos), ruling out the usual judder fix. The one change that actually
+  worked was re-rendering the still **picture** itself (`images --only S10`, same prompt text) before
+  re-animating: the first picture's own fine detail (hair strands, backpack fold lines, cover grooves) was
+  evidently what drove the clip instability, not the motion instruction layered on top of it. Lesson: when a
+  clip keeps failing `qa`'s smooth check in the same place across several re-renders with different motion
+  wording, suspect the source picture before the motion text - redraw the picture first, cheaper than several
+  failed animate+build+qa loops.
+- `s009-elevator-mirror` - Short "Why Does Your Elevator Have a Mirror?": the NY law requiring a viewing
+  mirror in self-service elevators, the wheelchair blind-spot reason, the illusion-of-space reason. First
+  episode in the classic 2D motion-graphics look (2026-12-06), after the user flagged the previous
+  faceless-silhouette look as looking wrong ("Muse tạo ra hình ảnh có hình dáng con người nhưng không có mặt
+  mũi và trang phục, trông hơi kỳ"); v1 was produced and delivered in the old silhouette look, then every
+  scene's `image` text was rewritten from "a silhouette figure" to "a person ... face, hair and clothing
+  clearly visible" and the whole episode was re-rendered (pictures, clips, build, thumbnail) on the user's
+  "tạo lại video elevator" - the narration and claims did not need to change, only the visual description.
+  Two retakes were needed: a `still`-camera scene (S06) kept snapping from a wide to a tight framing in its
+  first ~0.3 s regardless of the motion wording (fixed by chance on a third render; the exact wording change
+  did not reliably control it - look at the clip's first few frames, not just its last); a close two-person
+  mirror shot (S02) had a fine-detail (hair/face) alternating two-frame flicker that `qa`'s smooth check
+  caught as a cluster of jumps right after the cut into it, fixed by a plain re-render with the same prompt.
+  Both were diagnosed by reading several frames across the clip (not just one), not by changing the episode
+  text.
 - `s008-microwave-mesh` - Short "Why Does Your Microwave Door Have Tiny Holes?": the door's mesh holes are far
   smaller than a microwave's 12 cm wavelength so the waves reflect off it, while light's much shorter wavelength
   passes through the same holes; the federal leakage limit on the door seal. First episode in the new minimal
