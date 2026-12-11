@@ -12,6 +12,27 @@ jobs:
       - uses: actions/checkout@v4
       - run: python3 scripts/check_secrets.py --all
 
+  # Chrome reloads the unpacked post-approve extension only when the manifest version changes
+  # (tools/postq/ext/background.js reloadIfUpdated), so a code change without a bump never runs.
+  postq-ext-version:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: extension change bumps the manifest version
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if git diff --quiet "$BASE"...HEAD -- tools/postq/ext; then exit 0; fi
+          old=$(git show "$BASE":tools/postq/ext/manifest.json | jq -r .version)
+          new=$(jq -r .version tools/postq/ext/manifest.json)
+          if [ "$old" = "$new" ]; then
+            echo "::error file=tools/postq/ext/manifest.json::tools/postq/ext changed but version is still $old: bump it, or Chrome keeps running the old code"
+            exit 1
+          fi
+
   test:
     runs-on: ubuntu-latest
     strategy:
