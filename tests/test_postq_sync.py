@@ -236,3 +236,27 @@ def test_a_dateless_section_does_not_swallow_the_next_one():
     s = postq.parse_captions(text)
     assert list(s) == ["YouTube Shorts", "Facebook Reels", "Instagram Reels"]
     assert s["Facebook Reels"] == ("Tue 15-12", "19:00", "fb")
+
+
+def test_retime_moves_pending_items_to_the_dashboard_time(monkeypatch, tmp_path):
+    # A slot that passed unposted moved on the dashboard: the queued item follows it. Items already
+    # uploading and dashboard times in the past stay.
+    import json
+    monkeypatch.setattr(postq, "ROOT", tmp_path)
+    now = datetime(2026, 12, 14, 3, 0, tzinfo=timezone.utc)
+    def item(iid, name, platform, at, **kw):
+        (tmp_path / f"{iid}.json").write_text(json.dumps({"id": iid, "platform": platform, "video": {"name": name},
+                                                         "schedule_at": at, **kw}))
+    item("a", "ep9.mp4", "youtube", "2026-12-03T18:30:00+07:00")
+    item("b", "ep9.mp4", "meta", "2026-12-03T18:30:00+07:00")
+    item("c", "ep9.mp4", "tiktok", "2026-12-03T18:30:00+07:00", video_id="123")
+    item("d", "old.mp4", "youtube", "2026-12-03T18:30:00+07:00")
+    feed = {"videos": [{"name": "ep9.mp4", "schedule": {"youtube": "2026-12-14T18:30:00+07:00",
+                                                        "facebook": "2026-12-14T18:45:00+07:00",
+                                                        "tiktok": "2026-12-14T18:30:00+07:00"}},
+                       {"name": "old.mp4", "schedule": {"youtube": "2026-12-13T18:30:00+07:00"}}]}
+    assert sorted(postq.retime(feed, now)) == ["a", "b"]
+    at = {i: json.loads((tmp_path / f"{i}.json").read_text())["schedule_at"] for i in "abcd"}
+    assert at == {"a": "2026-12-14T18:30:00+07:00", "b": "2026-12-14T18:45:00+07:00",
+                  "c": "2026-12-03T18:30:00+07:00", "d": "2026-12-03T18:30:00+07:00"}
+    assert postq.retime(feed, now) == []
