@@ -413,7 +413,13 @@ def _assign_slots(state: dict, videos: list[Path], now: datetime) -> bool:
         planned = bool(auto) and not auto.get("off") and not auto.get("paused")  # auto-post keeps its slot
         if e.get("long"):  # 16:9 long clip: posts the same day as the shorts, takes none of their slots
             continue
-        if e.get("slot") and (e.get("slot_pinned") or any((e.get("posted") or {}).values()) or planned):
+        posted = any((e.get("posted") or {}).values())
+        if e.get("slot") and not posted and _overdue(e["slot"], _channel(n, e), now):
+            # Its time passed with nothing posted: a pin or an auto-post plan no longer holds it, it
+            # takes the next free slot from now like any queued video (user rule 2026-12-14).
+            changed |= e.pop("slot_pinned", None) is not None
+            planned = False
+        if e.get("slot") and (e.get("slot_pinned") or posted or planned):
             history[_channel(n, e)][e["slot"]] = _kind(n)
         else:
             queue[_channel(n, e)].append((n, e))
@@ -447,6 +453,19 @@ def _assign_slots(state: dict, videos: list[Path], now: datetime) -> bool:
             changed |= e.get("slot") != slot
             e["slot"] = slot
     return _episode_order(entries) or changed
+
+
+# How long after a slot's last platform time a pinned or auto-planned video with nothing posted still
+# keeps it: the auto-poster and the extension post at (or shortly after) that time and tick it.
+OVERDUE_GRACE = timedelta(hours=2)
+
+
+def _overdue(slot: str, channel: str, now: datetime) -> bool:
+    """Every platform time of the slot passed more than ``OVERDUE_GRACE`` ago."""
+    try:
+        return max(_slot_times(slot, channel).values()) + OVERDUE_GRACE <= now
+    except (ValueError, AttributeError, KeyError):  # a slot the channel no longer has
+        return False
 
 
 def _pick(line: list[tuple[str, dict]], avoid: list[set]) -> tuple[str, dict]:

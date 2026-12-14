@@ -198,7 +198,9 @@ def test_unconnected_account_and_missed_time(client, admin, settings, svc):
     assert run(svc, at) == [(CHINESE, "tiktok", "needs_account")]
     assert "connect a TikTok account" in plan_of(client, admin, CHINESE)["jobs"][0]["error"]
     run(svc, at + timedelta(hours=3))  # never connected: no burst of late posts later
-    assert plan_of(client, admin, CHINESE)["jobs"][0]["state"] == "missed"
+    # the slot passed unposted: the video moves to the next free slot from now (user rule 2026-12-14)
+    job = plan_of(client, admin, CHINESE)["jobs"][0]
+    assert job["state"] != "posted" and datetime.fromisoformat(job["time"]) > at + timedelta(hours=3)
 
 
 def test_fixed_times_book_the_next_free_one(client, admin, settings):

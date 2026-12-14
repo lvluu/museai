@@ -481,6 +481,33 @@ def test_posting_queue_fills_free_slots(two_a_day, tmp_path):
     assert not posting._assign_slots(state, videos, now)
 
 
+def test_overdue_slot_moves_from_now(two_a_day, tmp_path):
+    import os
+    from datetime import datetime
+
+    from museai.api.routes import posting
+
+    # Tuesday 2026-11-10 12:00. EP47 was pinned and EP48 planned for auto-posting on Sunday and Monday,
+    # nothing posted: both take the next free slots from now on. EP46, posted on one platform on Sunday,
+    # keeps its past slot.
+    now = datetime(2026, 11, 10, 12, 0, tzinfo=posting.TZ)
+    videos = []
+    for i, name in enumerate(("ep46.mp4", "ep47.mp4", "ep48.mp4")):
+        (p := tmp_path / name).write_bytes(b"v")
+        os.utime(p, (1000 + i, 1000 + i))
+        videos.append(p)
+    state = {"ep46.mp4": {"slot": "2026-11-08/2", "posted": {"youtube": True}},
+             "ep47.mp4": {"slot": "2026-11-08/2", "slot_pinned": True},
+             "ep48.mp4": {"slot": "2026-11-09/1", "auto": {"youtube": True}}}
+    upcoming = posting._slots_from(now, "chinese")
+    first, second = next(upcoming), next(upcoming)
+    assert posting._assign_slots(state, videos, now)
+    assert state["ep46.mp4"]["slot"] == "2026-11-08/2"
+    assert [state[f"ep{n}.mp4"]["slot"] for n in (47, 48)] == [first, second]
+    assert "slot_pinned" not in state["ep47.mp4"]
+    assert not posting._assign_slots(state, videos, now)
+
+
 def test_posting_queue_mixes_kinds_per_day(tmp_path):
     import os
     from datetime import datetime

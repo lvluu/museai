@@ -1162,6 +1162,38 @@ def retire_gone(feed):
     return gone
 
 
+def retime(feed, now=None):
+    """Move pending items to their video's current dashboard time when it moved (a slot that passed
+    unposted gets the next free one, the scheduler renumbers): the queue never schedules a stale or
+    past time. Items already uploading (claimed or with a video_id) and past dashboard times stay.
+    Returns the ids retimed."""
+    if not isinstance(feed.get("videos"), list):
+        return []
+    now = now or datetime.now(timezone.utc)
+    sched = {v.get("name"): v.get("schedule") or {} for v in feed["videos"]}
+    moved = []
+    with queue_lock():
+        for p in ROOT.glob("*.json"):
+            try:
+                i = json.loads(p.read_text())
+            except (OSError, ValueError):
+                continue
+            s = sched.get((i.get("video") or {}).get("name"))
+            if s is None or i.get("video_id") or p.with_suffix(".claim").is_file() or i.get("rush"):
+                continue
+            at = (s.get("facebook") or s.get("instagram")) if i.get("platform") == "meta" else s.get(i.get("platform"))
+            if not at or datetime.fromisoformat(at) <= now:
+                continue
+            old = i.get("schedule_at")
+            if old and datetime.fromisoformat(old.replace("Z", "+00:00")) == datetime.fromisoformat(at):
+                continue
+            tmp = p.with_suffix(".tmp")
+            tmp.write_text(json.dumps(i | {"schedule_at": at}, indent=2, ensure_ascii=False))
+            tmp.replace(p)
+            moved.append(i["id"])
+    return moved
+
+
 def sync_dashboard(now=None, fetch=None):
     """Queue every video the dashboard still lists as open that has no queue item yet.
 
@@ -1176,6 +1208,8 @@ def sync_dashboard(now=None, fetch=None):
         return []
     for iid in retire_gone(d):
         print(f"gone from the dashboard, archived {iid}", flush=True)
+    for iid in retime(d, now):
+        print(f"moved to its dashboard time {iid}", flush=True)
     done = []
     for v in d.get("videos", []):
         f = Path(v["folder"]) if v.get("folder") else None  # the dashboard names the folder: launchd's python may not read ~/Desktop
