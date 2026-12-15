@@ -8,6 +8,8 @@ from fastapi import APIRouter, Depends
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
+from ...accounts.model import AccountStatus
+from ...accounts.pool import AccountPool
 from ...errors import InvalidRequest
 from ...services import profiles as bh
 from ...services.container import Services
@@ -35,7 +37,23 @@ class LaunchRequest(BaseModel):
     url: str = muse.SITE
 
 
-async def _listing(store: bh.ProfileStore) -> list[dict]:
+def _sync_login_status(
+    store: bh.ProfileStore, profiles: list[bh.Profile], pool: AccountPool
+) -> None:
+    """A profile's hand-set 'logged in' only turns false here: once the matching account's
+    muse.ai session is rejected (cookies expired), the Login status column corrects itself
+    instead of staying stuck on 'Yes' until someone edits the row by hand."""
+    accounts_by_label = {a.label: a for a in pool.all() if a.label}
+    for p in profiles:
+        acc = accounts_by_label.get(p.name)
+        if acc is not None and acc.status == AccountStatus.INVALID and p.logged_in:
+            p.logged_in = False
+            store.save(p)
+
+
+async def _listing(store: bh.ProfileStore, pool: AccountPool) -> list[dict]:
+    profiles = store.all()
+    _sync_login_status(store, profiles, pool)
     ports = await bh.running_ports()
     return [
         {
@@ -43,7 +61,7 @@ async def _listing(store: bh.ProfileStore) -> list[dict]:
             "running": p.name in ports,
             "cdp_url": f"http://127.0.0.1:{ports[p.name]}" if p.name in ports else None,
         }
-        for p in store.all()
+        for p in profiles
     ]
 
 
@@ -76,8 +94,10 @@ async def profiles_page() -> FileResponse:
 
 
 @router.get("/profiles/data", include_in_schema=False, dependencies=_LOCAL)
-async def page_list(store: bh.ProfileStore = Depends(_store)) -> dict:
-    return {"profiles": await _listing(store)}
+async def page_list(
+    store: bh.ProfileStore = Depends(_store), svc: Services = Depends(get_services)
+) -> dict:
+    return {"profiles": await _listing(store, svc.pool)}
 
 
 @router.post("/profiles/data", include_in_schema=False, dependencies=_LOCAL)
@@ -121,9 +141,11 @@ async def page_stop(name: str, store: bh.ProfileStore = Depends(_store)) -> dict
 
 
 @router.get("/v1/profiles", dependencies=[Depends(require_api_key)])
-async def agent_list(store: bh.ProfileStore = Depends(_store)) -> dict:
+async def agent_list(
+    store: bh.ProfileStore = Depends(_store), svc: Services = Depends(get_services)
+) -> dict:
     """List profiles with their status and, when running, their CDP URL."""
-    return {"profiles": await _listing(store)}
+    return {"profiles": await _listing(store, svc.pool)}
 
 
 @router.post("/v1/profiles/{name}/launch", dependencies=[Depends(require_api_key)])

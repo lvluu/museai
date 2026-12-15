@@ -1,0 +1,145 @@
+{
+ "id": "s009-elevator-mirror",
+ "title": "Why Does Your Elevator Have a Mirror?",
+ "format": "short",
+ "question": "How can a plain mirror in a self-service elevator actually be required by law, not just decoration?",
+ "answer": "In New York, self-service elevators must carry a mirror sized and placed so a person can see the whole car before stepping in; inside the car it also lets wheelchair users see behind them without turning around, and makes the small cab feel less cramped.",
+ "pillar": "Everyday Engineering",
+ "thumbnail": {
+  "text": "NOT FOR YOUR HAIR",
+  "scene": "S02",
+  "focus": 0.5
+ },
+ "music": {
+  "file": "",
+  "licence": ""
+ },
+ "claims": {
+  "c1": {
+   "text": "New York State law requires self-service passenger elevators in multiple dwellings to have a mirror affixed and maintained so a person can view the inside of the car before entering it, to see whether anyone is already inside.",
+   "sources": [
+    "New York Multiple Dwelling Law Section 51-b, New York Public Law (mirroring the official NY Senate text), https://newyork.public.law/laws/n.y._multiple_dwelling_law_section_51-b",
+    "1 RCNY 43-03, Installation of Viewing Mirrors in Self-Service Elevators, NYC Rules, https://www.nyc.gov/assets/buildings/rules/1_RCNY_43-03.pdf"
+   ],
+   "verified": true
+  },
+  "c2": {
+   "text": "A wheelchair user often cannot turn around inside a standard elevator cab, so the mirror lets them see the door and the space behind them without turning.",
+   "sources": [
+    "11 Secrets of Elevators, Mental Floss, https://www.mentalfloss.com/article/31585/11-secrets-elevators",
+    "15 Secrets Elevators Don't Want You To Know, AOL, https://www.aol.com/15-secrets-elevators-dont-want-220000382.html"
+   ],
+   "verified": true
+  },
+  "c3": {
+   "text": "Mirrors in elevator cabs also serve to make the small, enclosed car feel bigger and less cramped.",
+   "sources": [
+    "11 Secrets of Elevators, Mental Floss, https://www.mentalfloss.com/article/31585/11-secrets-elevators",
+    "15 Secrets Elevators Don't Want You To Know, AOL, https://www.aol.com/15-secrets-elevators-dont-want-220000382.html"
+   ],
+   "verified": true
+  }
+ },
+ "scenes": [
+  {
+   "id": "S01",
+   "section": "hook",
+   "say": "Look at the mirror in your elevator.",
+   "image": {"subject": "a single elevator car interior seen from just inside the open doors, a plain unframed mirror panel covering the back wall", "show": "the mirror clearly reflecting the empty car and the doors behind the viewer, warm dim elevator light, the illustration fills the whole frame from top edge to bottom edge, no empty border", "variant": "main"},
+   "motion": "the warm light holds steady, nothing moves except a slow push in toward the mirror",
+   "move": "push_in",
+   "labels": [],
+   "claims": []
+  },
+  {
+   "id": "S02",
+   "section": "hook",
+   "say": "It's not there so you can check your hair.",
+   "image": {"subject": "a closer view of the same mirror panel, a person standing close to it, glancing at their own reflection and straightening their collar", "show": "the person's face, hair and clothing clearly visible both directly and in the mirror's reflection, plain dark elevator wall around it, the illustration fills the whole frame from top edge to bottom edge, no empty border", "variant": "closeup"},
+   "motion": "the person tilts their head slightly toward the mirror, nothing else moves",
+   "move": "still",
+   "labels": [],
+   "claims": []
+  },
+  {
+   "id": "S03",
+   "section": "mystery",
+   "say": "Step inside, doors close, and for a few seconds you can't see behind you, or outside.",
+   "image": {"subject": "the elevator doors fully closed, a person standing inside the small boxed car, facing the closed doors", "show": "the person's face, hair and clothing clearly visible from a three-quarter angle, the small enclosed space clearly bounded on all sides, dim warm light, the illustration fills the whole frame from top edge to bottom edge, no empty border", "variant": "main"},
+   "motion": "the person stands still, only a faint number above the door glows and changes once",
+   "move": "still",
+   "labels": [],
+   "claims": []
+  },
+  {
+   "id": "S04",
+   "section": "mystery",
+   "say": "So why does the building put a mirror there, specifically?",
+   "image": {"subject": "a hallway view of the closed elevator doors from outside, the mirror panel just visible through the narrow gap between the doors", "show": "a plain hallway, the closed doors as the clear main subject, a thin sliver of mirror reflection visible in the gap, the illustration fills the whole frame from top edge to bottom edge, no empty border", "variant": "closeup"},
+   "motion": "nothing moves except a slow push in toward the door gap",
+   "move": "push_in",
+   "labels": [],
+   "claims": []
+  },
+  {
+   "id": "S05",
+   "section": "background",
+   "say": "In New York, it's the law for self-service elevators.",
+   "image": {"subject": "an apartment building's hallway lobby at night, a person standing in front of closed elevator doors", "show": "the person's face, hair and clothing clearly visible, a plain hallway corridor, a city window in the background suggesting New York, the elevator doors as the clear main subject, the illustration fills the whole frame from top edge to bottom edge, no empty border", "variant": "main"},
+   "motion": "the person stands still, a faint reflection in a distant window flickers once",
+   "move": "still",
+   "labels": ["NEW YORK LAW"],
+   "claims": ["c1"]
+  },
+  {
+   "id": "S06",
+   "section": "mechanism",
+   "say": "The mirror has to be sized and placed so you can see the whole car before stepping in.",
+   "image": {"subject": "a person standing just outside open elevator doors, looking at the mirror on the back wall to see the full car reflected before stepping in", "show": "the person's face, hair and clothing clearly visible in three-quarter profile, the open doors clearly framing the whole car interior and its mirror, the illustration fills the whole frame from top edge to bottom edge, no empty border", "variant": "closeup"},
+   "motion": "the person stands still in place, only their head tilts slightly toward the mirror, nothing else moves or shifts position",
+   "move": "still",
+   "labels": ["SEE THE WHOLE CAR"],
+   "claims": ["c1"]
+  },
+  {
+   "id": "S07",
+   "section": "mechanism",
+   "say": "Inside, it has a second job: letting a wheelchair user see the door behind them without turning around.",
+   "image": {"subject": "a person in a wheelchair inside the elevator car, seen from a three-quarter angle so their face is visible, facing the control panel", "show": "the person's face, hair and clothing clearly visible, the wheelchair clearly drawn, the mirror on the back wall clearly reflecting the closed doors and the corridor behind the wheelchair, the illustration fills the whole frame from top edge to bottom edge, no empty border", "variant": "main"},
+   "motion": "the framing stays exactly fixed for the whole clip, no zoom, no drift; the reflected doors in the mirror hold steady, nothing else moves",
+   "move": "still",
+   "labels": ["NO NEED TO TURN AROUND"],
+   "claims": ["c2"]
+  },
+  {
+   "id": "S08",
+   "section": "mechanism",
+   "say": "And for everyone else, it just makes the small box feel bigger than it is.",
+   "image": {"subject": "the same small elevator car interior, a person standing inside, the mirrored wall doubling the apparent depth of the car behind them", "show": "the person's face, hair and clothing clearly visible, the real small car on one side and its mirrored reflection stretching the space visually on the other, a clear cutaway sense of the car's true small size next to the mirror's illusion, the illustration fills the whole frame from top edge to bottom edge, no empty border", "variant": "cutaway"},
+   "motion": "nothing moves except a slow pull back revealing the car's true small size against the mirror's reflected depth",
+   "move": "pull_out",
+   "labels": [],
+   "claims": ["c3"]
+  },
+  {
+   "id": "S09",
+   "section": "discovery",
+   "say": "Three reasons: a safety law, a blind spot, a trick on your eyes.",
+   "image": {"subject": "a person standing calmly inside the elevator car, the mirror beside them reflecting the closed doors", "show": "the person's face, hair and clothing clearly visible, the mirror reflecting the closed doors, plain dim elevator light, the illustration fills the whole frame from top edge to bottom edge, no empty border", "variant": "main"},
+   "motion": "the person stands still, the light holds steady with no other change",
+   "move": "still",
+   "labels": [],
+   "claims": ["c1", "c2", "c3"]
+  },
+  {
+   "id": "S10",
+   "section": "payoff",
+   "say": "And somehow, the first thing we still do is check our hair.",
+   "image": {"subject": "the same close mirror view as the hook, a person glancing at their own reflection, straightening their collar", "show": "the person's face, hair and clothing clearly visible both directly and in the mirror's reflection, the same framing and pose as the earlier hair-check moment, plain dark elevator wall around the mirror, the illustration fills the whole frame from top edge to bottom edge, no empty border", "variant": "closeup"},
+   "motion": "the person tilts their head toward the mirror once, nothing else moves",
+   "move": "still",
+   "labels": [],
+   "claims": []
+  }
+ ]
+}

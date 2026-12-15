@@ -4,6 +4,7 @@ import json
 
 import pytest
 
+from museai.accounts.model import AccountStatus
 from museai.services import profiles
 
 
@@ -123,3 +124,37 @@ def test_missing_cli_is_reported(client, admin, monkeypatch):
     r = client.get("/profiles/data", headers=admin)
     assert r.status_code == 500
     assert "bh-profile is not installed" in r.json()["error"]["message"]
+
+
+def test_login_status_corrects_itself_when_cookies_expire(client, admin, settings, calls):
+    def logged_in(name: str) -> bool:
+        rows = client.get("/profiles/data", headers=admin).json()["profiles"]
+        return next(p for p in rows if p["name"] == name)["logged_in"]
+
+    acc = client.post(
+        "/admin/accounts",
+        headers=admin,
+        json={
+            "label": "work@example.com",
+            "cookies": {"hatch_sess": "s", "hatch_native_auth_device": "d"},
+        },
+    ).json()["account"]
+    client.post("/profiles/data", headers=admin, json={"name": "work@example.com"})
+    client.put(
+        "/profiles/data/work@example.com", headers=admin, json={"logged_in": True, "verified": True}
+    )
+    path = settings.data_dir / "profiles" / "work@example.com.json"
+
+    # The account is still active: the hand-set "Yes" stands.
+    assert logged_in("work@example.com") is True
+
+    # muse.ai rejects the session (same path a failed request leaves an account in): the column
+    # corrects itself on the next read, without anyone editing the row by hand.
+    client.app.state.services.pool.get(acc["id"]).status = AccountStatus.INVALID
+    assert logged_in("work@example.com") is False
+    assert json.loads(path.read_text())["logged_in"] is False  # persisted, not just in the response
+
+    # A profile with no matching account (label never matched) is left alone.
+    client.post("/profiles/data", headers=admin, json={"name": "no-account@example.com"})
+    client.put("/profiles/data/no-account@example.com", headers=admin, json={"logged_in": True})
+    assert logged_in("no-account@example.com") is True

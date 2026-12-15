@@ -1,0 +1,211 @@
+{
+ "id": "s010-manhole-round",
+ "title": "Why Are Manhole Covers Round?",
+ "format": "short",
+ "question": "Why are manhole covers round instead of square?",
+ "answer": "A round cover can never fall through its own hole at any angle, never needs to be lined up to fit, and is heavy enough that rolling it beats lifting it.",
+ "pillar": "Everyday Engineering",
+ "thumbnail": {
+  "text": "WON'T FALL IN",
+  "scene": "S06",
+  "focus": 0.5
+ },
+ "music": {
+  "file": "",
+  "licence": ""
+ },
+ "claims": {
+  "c1": {
+   "text": "A round manhole cover can never fall through its own circular opening no matter how it is tilted or rotated, because its diameter is always wider than the hole; a square or rectangular cover can fall in diagonally.",
+   "sources": [
+    "Manhole cover, Wikipedia, https://en.wikipedia.org/wiki/Manhole_cover",
+    "Why Are Manhole Covers Round?, Mental Floss, https://www.mentalfloss.com/article/60929/why-are-manhole-covers-round"
+   ],
+   "verified": true
+  },
+  "c2": {
+   "text": "A round cover does not need to be rotated or aligned to fit back into its opening; it fits at any angle.",
+   "sources": [
+    "Manhole cover, Wikipedia, https://en.wikipedia.org/wiki/Manhole_cover",
+    "Why Are Manhole Covers Round?, Mental Floss, https://www.mentalfloss.com/article/60929/why-are-manhole-covers-round"
+   ],
+   "verified": true
+  },
+  "c3": {
+   "text": "Round covers are easier to move into place than heavy square ones because they can be rolled instead of lifted.",
+   "sources": [
+    "Manhole cover, Wikipedia, https://en.wikipedia.org/wiki/Manhole_cover",
+    "Why Are Manhole Covers Round?, Mental Floss, https://www.mentalfloss.com/article/60929/why-are-manhole-covers-round"
+   ],
+   "verified": true
+  },
+  "c4": {
+   "text": "The idea is widely credited to a Microsoft job-interview question, but IBM was already asking candidates this question in the 1960s, decades before Microsoft existed; even a Microsoft employee's own blog post concedes it probably was not an official Microsoft interview question.",
+   "sources": [
+    "Manhole cover, Wikipedia, https://en.wikipedia.org/wiki/Manhole_cover",
+    "Why is a manhole cover round? (a Microsoft interview question), Microsoft archived blog, https://learn.microsoft.com/en-us/archive/blogs/bgroth/why-is-a-manhole-cover-round-a-microsoft-interview-question"
+   ],
+   "verified": true
+  }
+ },
+ "scenes": [
+  {
+   "id": "S01",
+   "section": "hook",
+   "say": "This question has ended job interviews.",
+   "image": {
+    "subject": "a nervous young job candidate sitting across a desk from an interviewer in a plain office",
+    "show": "both people's faces, hair and clothing clearly visible, the interviewer leaning forward mid-question, the candidate's hands gripping the armrests, the illustration fills the whole frame from top edge to bottom edge, no empty border",
+    "variant": "main"
+   },
+   "motion": "the interviewer's mouth moves slightly as they speak, the candidate's eyes shift nervously, nothing else moves",
+   "move": "push_in",
+   "labels": [],
+   "claims": []
+  },
+  {
+   "id": "S02",
+   "section": "hook",
+   "say": "Why are manhole covers round?",
+   "image": {
+    "subject": "a round metal manhole cover set into a city sidewalk",
+    "show": "the cover's circular shape and raised ring pattern clearly visible, pavement and a painted road line around it, the illustration fills the whole frame from top edge to bottom edge, no empty border",
+    "variant": "closeup"
+   },
+   "motion": "the camera holds steady on the cover, a faint reflection of passing light drifts slowly across its surface, nothing else moves",
+   "move": "still",
+   "labels": [],
+   "claims": []
+  },
+  {
+   "id": "S03",
+   "section": "mystery",
+   "say": "It sounds like a trick question. It isn't.",
+   "image": {
+    "subject": "the same interview room, seen from a slightly different angle",
+    "show": "the interviewer's face mid-sentence, speaking confidently, the candidate listening closely with a thoughtful half-smile, a round wall clock visible behind them, the illustration fills the whole frame from top edge to bottom edge, no empty border",
+    "variant": "main"
+   },
+   "motion": "the interviewer leans slightly further forward, nothing else moves",
+   "move": "push_in",
+   "labels": [],
+   "claims": []
+  },
+  {
+   "id": "S04",
+   "section": "mystery",
+   "say": "The real answer is sitting right under your feet.",
+   "image": {
+    "subject": "a pedestrian walking along a city sidewalk",
+    "show": "the person's face, hair and clothing clearly visible, walking directly over a round manhole cover without looking down at it, storefronts in the background, the illustration fills the whole frame from top edge to bottom edge, no empty border",
+    "variant": "main"
+   },
+   "motion": "the pedestrian walks forward at a steady pace across the frame",
+   "move": "pan_right",
+   "labels": [],
+   "claims": []
+  },
+  {
+   "id": "S05",
+   "section": "background",
+   "say": "A square cover can slip through its own hole if you tilt it just right.",
+   "image": {
+    "subject": "a utility worker crouched at an open manhole holding a square metal cover",
+    "show": "the worker's face, hair and clothing clearly visible, tilting the square cover diagonally so one corner dips down into the square opening below it, the illustration fills the whole frame from top edge to bottom edge, no empty border",
+    "variant": "main"
+   },
+   "motion": "the worker tilts the square cover slowly downward at one corner until it dips into the opening",
+   "move": "push_in",
+   "labels": [],
+   "claims": [
+    "c1"
+   ]
+  },
+  {
+   "id": "S06",
+   "section": "mechanism",
+   "say": "A circle can't. However you turn it, it's always wider than the opening.",
+   "image": {
+    "subject": "the same utility worker now holding a round cover beside a round opening",
+    "show": "the worker's face clearly visible, rotating the round cover through several angles above the hole, the cover's edge always overlapping the rim no matter the angle, the illustration fills the whole frame from top edge to bottom edge, no empty border",
+    "variant": "main"
+   },
+   "motion": "the worker rotates the round cover slowly through a full turn above the hole, the cover's edge never dropping below the rim",
+   "move": "still",
+   "labels": [
+    "WON'T FALL IN"
+   ],
+   "claims": [
+    "c1"
+   ]
+  },
+  {
+   "id": "S07",
+   "section": "mechanism",
+   "say": "It also means workers never need to line the cover up — any angle fits.",
+   "image": {
+    "subject": "the utility worker setting the round cover down onto the opening at a careless angle",
+    "show": "the worker's face showing a satisfied expression as the cover drops straight into place without any adjustment, the illustration fills the whole frame from top edge to bottom edge, no empty border",
+    "variant": "main"
+   },
+   "motion": "the worker lowers the round cover straight down onto the opening, it settles into place in one smooth motion",
+   "move": "still",
+   "labels": [
+    "NO ALIGNMENT NEEDED"
+   ],
+   "claims": [
+    "c2"
+   ]
+  },
+  {
+   "id": "S08",
+   "section": "mechanism",
+   "say": "And since it's round, they just roll it into place instead of lifting it.",
+   "image": {
+    "subject": "the utility worker rolling a heavy round cover along the ground like a wheel",
+    "show": "the worker's face and clothing clearly visible, one hand guiding the cover as it rolls upright toward the open manhole, the illustration fills the whole frame from top edge to bottom edge, no empty border",
+    "variant": "main"
+   },
+   "motion": "the round cover rolls steadily along the ground, turning like a wheel, the worker walking alongside it",
+   "move": "pan_left",
+   "labels": [
+    "EASY TO ROLL"
+   ],
+   "claims": [
+    "c3"
+   ]
+  },
+  {
+   "id": "S09",
+   "section": "discovery",
+   "say": "People say Microsoft invented this as an interview question. They didn't — IBM was asking it back in the 1960s.",
+   "image": {
+    "subject": "a split view of two office interview scenes from different decades side by side",
+    "show": "on one side an older-style 1960s office with a rotary phone and a wood desk, on the other a modern office, an interviewer's face clearly visible in each half, both asking a candidate the same question, the illustration fills the whole frame from top edge to bottom edge, no empty border",
+    "variant": "main"
+   },
+   "motion": "the camera holds steady across the split view while both interviewers' mouths move slightly as they speak",
+   "move": "still",
+   "labels": [
+    "SINCE THE 1960s"
+   ],
+   "claims": [
+    "c4"
+   ]
+  },
+  {
+   "id": "S10",
+   "section": "payoff",
+   "say": "Next time you step over one, you're walking over genuine engineering.",
+   "image": {
+    "subject": "the same pedestrian from earlier, now viewed from behind as they step over a manhole cover",
+    "show": "the person's face turning slightly back toward the viewer with a knowing half-smile, the round cover clearly visible underfoot, the illustration fills the whole frame from top edge to bottom edge, no empty border",
+    "variant": "closeup"
+   },
+   "motion": "the pedestrian's hair and jacket stir gently in a light breeze, nothing else moves",
+   "move": "still",
+   "labels": [],
+   "claims": []
+  }
+ ]
+}
