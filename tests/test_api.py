@@ -356,6 +356,7 @@ def test_posting_queue(two_a_day, client, admin, settings, monkeypatch):
     assert r["trashed"]  # Chinese posts to no X or Threads and trashed == ["ep1 - thumbnail 9x16.jpg", "ep1.mp4"]
     d = client.get("/dashboard/posts", headers=admin).json()
     assert d["videos"] == []
+    assert d["done"] == ["ep1.mp4"]  # postq retires its queue items even when the file stays on disk
     # The posted video's slot stays booked: the next one takes the slot after it, not its slot again.
     gone = [s for day in d["calendar"]["chinese"] for s in day["slots"] if s["gone"]]
     assert [g["gone"] for g in gone] == [{"name": "ep1.mp4", "title": "Title"}]

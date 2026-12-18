@@ -115,6 +115,26 @@ def test_items_of_trashed_folders_off_the_dashboard_are_archived(monkeypatch, tm
     assert sorted(p.stem for p in root.glob("*.json")) == ["live", "renamed", "uploading"]
 
 
+def test_items_of_videos_done_on_the_dashboard_are_archived_while_the_file_stays(monkeypatch, tmp_path):
+    # Done trashes the Desktop folder; a symlink into ~/dev/museai-renders leaves the file: its items
+    # stayed hidden in the queue for good ("hidden: 5 queue item(s) not on the dashboard").
+    root = tmp_path / "queue"
+    root.mkdir()
+    monkeypatch.setattr(postq, "ROOT", root)
+    monkeypatch.setattr(postq, "DONE", root / "done")
+    src = tmp_path / "Travel 01 · Tue 15-12 07h00 · bled" / "bled.mp4"
+    src.parent.mkdir()
+    src.write_bytes(b"x")
+    for iid, kw in [("x", {}), ("uploaded", {"video_id": "v1"}), ("claimed", {}), ("again", {})]:
+        name = "again.mp4" if iid == "again" else "bled.mp4"
+        _queued(root, iid, src, video={"file": f"{iid}-video.mp4", "name": name}, **kw)
+    (root / "claimed.claim").write_text("")
+    feed = {"videos": [{"name": "again.mp4"}], "done": ["bled.mp4", "again.mp4"]}
+    assert sorted(postq.retire_gone(feed)) == ["uploaded", "x"]
+    # claimed: being uploaded now; again: the same name delivered again, a new video on the dashboard
+    assert sorted(p.stem for p in root.glob("*.json")) == ["again", "claimed"]
+
+
 def test_second_sync_skips_while_one_runs(monkeypatch, tmp_path, capsys):
     monkeypatch.setattr(postq, "ROOT", tmp_path)
     calls = []

@@ -790,6 +790,9 @@ def _posts_view(svc: Services) -> tuple[list[Path], dict, dict]:
         "videos": sorted((_view(p, state.get(_key(p.name), {}), svc) for p in videos),
                          key=lambda v: v["slot"] or "~"),
         "calendar": _calendar(state, {_key(p.name): p.name for p in videos}, now),
+        # Videos marked done (posted or deleted here): postq retires their queue items, also when the
+        # file stays on disk (a Desktop folder that is a symlink into ~/dev/museai-renders).
+        "done": sorted(n for n, e in state.items() if e.get("done") and not n.startswith("(")),
         "playlists": {"dream": [title for title, _ in DREAM_PLAYLISTS] + [DREAM_CRAFTS],
                       "healing": [title for title, _ in HEALING_PLAYLISTS] + [HEALING_HOME]},
     }

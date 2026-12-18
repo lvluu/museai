@@ -1133,14 +1133,16 @@ def open_boxes(v, feed):
 
 
 def retire_gone(feed):
-    """Archive pending items whose video left the dashboard and whose folder is gone (posted, then trashed).
+    """Archive pending items whose video left the dashboard and whose folder is gone (posted, then trashed),
+    or that the dashboard lists as done (its file can stay: a Desktop symlink into ~/dev/museai-renders).
 
     Their cards never show (the popup follows the dashboard), but they stayed in the queue for good.
-    Items already uploading (claimed or with a video_id) stay. Returns the ids moved to done/ with
-    status "gone"."""
+    Items being uploaded (claimed) stay; one with a video_id stays too unless its video is done.
+    Returns the ids moved to done/ with status "gone"."""
     if not isinstance(feed.get("videos"), list):
         return []
     listed = {v.get("name") for v in feed["videos"]}
+    done = set(feed.get("done") or []) - listed  # the same name delivered again is a new video
     gone = []
     with queue_lock():
         for p in ROOT.glob("*.json"):
@@ -1149,8 +1151,10 @@ def retire_gone(feed):
             except (OSError, ValueError):
                 continue
             src = i.get("source") or ""
-            if ((i.get("video") or {}).get("name") in listed or not src or Path(src).exists()
-                    or i.get("video_id") or p.with_suffix(".claim").is_file()):
+            name = (i.get("video") or {}).get("name")
+            if p.with_suffix(".claim").is_file() or i.get("kind") == "branding":
+                continue
+            if name not in done and (name in listed or not src or Path(src).exists() or i.get("video_id")):
                 continue
             DONE.mkdir(exist_ok=True)
             (DONE / p.name).write_text(json.dumps(i | {"status": "gone"}, indent=2, ensure_ascii=False))
