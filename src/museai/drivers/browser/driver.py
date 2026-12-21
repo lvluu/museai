@@ -73,6 +73,12 @@ MAX_STALE_MEDIA = 3
 TEXT_ONLY_GRACE = 90.0
 MEDIA_NUDGES = 2
 REVEAL_WAIT = 3.0
+HOVER_EVERY = 3.0  # seconds between hovers of a poster-only tile
+
+
+def _poster_only(atts: list[dict], kind: str) -> bool:
+    """A new tile of the wanted kind is on the page but its media has not mounted (no src yet)."""
+    return any(a.get("kind") == kind and not a.get("old") and not a.get("src") for a in atts)
 STATE_POLL_TIMEOUT = 60.0  # one tab poll may not hang longer than this
 STALL_LIMIT = 900.0  # a tab silent this long (15 min) fails the job so it moves to another account
 # Short final replies meaning muse's generator lost the clip ("Video not found"), not a refusal.
@@ -678,6 +684,7 @@ class BrowserDriver(MuseDriver):
         started = last_ok = time.monotonic()
         text_only_since: float | None = None
         last_text, nudges, revealed = "", 0, False
+        last_hover = 0.0
         while time.monotonic() - started < timeout:
             if cancel and cancel.is_set():
                 raise asyncio.CancelledError
@@ -700,6 +707,12 @@ class BrowserDriver(MuseDriver):
             if fresh:
                 tab.media_srcs.add(fresh[-1]["src"])
                 return fresh[-1]
+            if _poster_only(atts, kind) and time.monotonic() - last_hover > HOVER_EVERY:
+                # A finished tile can sit as a poster until hovered: reveal it now, not after the
+                # text-only grace (saves ~90 s per clip).
+                last_hover = time.monotonic()
+                with contextlib.suppress(CDPError):
+                    await tab.session.evaluate(dom.REVEAL_MEDIA)
             elapsed = time.monotonic() - started
             if on_progress:
                 on_progress(min(95, int(elapsed / timeout * 100)))

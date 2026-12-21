@@ -13,3 +13,12 @@ def test_reveal_still_scrolls_and_reports():
     js = dom.REVEAL_MEDIA
     assert "scrollIntoView" in js
     assert "querySelector('video')" in js
+
+
+def test_poster_only_detects_unmounted_new_tile():
+    from museai.drivers.browser.driver import _poster_only
+
+    assert _poster_only([{"kind": "video", "old": False, "src": ""}], "video")
+    assert not _poster_only([{"kind": "video", "old": True, "src": ""}], "video")
+    assert not _poster_only([{"kind": "video", "old": False, "src": "blob:x"}], "video")
+    assert not _poster_only([{"kind": "image", "old": False, "src": ""}], "video")
