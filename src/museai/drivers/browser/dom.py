@@ -126,8 +126,13 @@ MARK_OLD_MEDIA = f"""(() => [...document.querySelectorAll({q(ATTACHMENT)})]
 # A video attachment shows only a poster until its <video> mounts in view, so a reply that
 # says "attached below" can read as text-only. Scroll each attachment into view to mount
 # it, and report what is there for the log.
+# A video tile can show only its poster <img> (data-hatch-video-ready="false") and mount its
+# <video> only on hover, so scrolling alone leaves the driver with no src: hover the wrapper too.
 REVEAL_MEDIA = f"""(() => [...document.querySelectorAll({q(ATTACHMENT)})].map(a => {{
   a.scrollIntoView({{ block: 'center' }});
+  const w = a.querySelector('[data-hatch-video-wrapper]');
+  if (w) for (const t of ['pointerover', 'pointerenter', 'mouseover', 'mouseenter'])
+    w.dispatchEvent(new PointerEvent(t, {{ bubbles: true }}));
   const v = a.querySelector('video');
   return {{ tid: a.getAttribute('data-testid') || '', video: !!v,
             src: v ? (v.currentSrc || v.src || '').slice(0, 24) : '' }};
