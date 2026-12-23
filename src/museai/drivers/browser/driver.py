@@ -93,6 +93,8 @@ STILL_CLIP = re.compile(
     r"\bvideo generation\b[^.\n]{0,40}?(?:\bis(?:n['\u2019]t| not) available|\b(?:is|was) unavailable"
     r"|\bat the [\w-]+ limit)"
     r"|\b(?:this is|it['\u2019]s|it is|as) an? (?:labell?ed )?still[- ](?:frame|image|picture|photo)\b"
+    r"|(?<!not a )(?<!never a )(?<!no )\bstill[- ](?:frame|scene|image|picture|photo)(?:[- ]based)? "
+    r"(?:version|mp4|video|clip|draft|substitute|file)\b"
     r"|\b(?:assembled|made|built|created) from an? (?:single )?still\b",
     re.I,
 )
