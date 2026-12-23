@@ -112,3 +112,11 @@ class UpstreamRefused(UpstreamError):
     account usually renders the clip."""
 
     code = "upstream_refused"
+
+
+class StillClip(UpstreamRefused):
+    """muse attached an MP4 made from one still picture because the account cannot generate video
+    (its country or region, or a used-up limit) and said so in its reply. A finished-looking file
+    with no motion, so the job fails with muse's own reason instead of being saved as a clip."""
+
+    code = "upstream_still_clip"

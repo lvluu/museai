@@ -61,12 +61,16 @@ def _media_driver(monkeypatch, payloads):
     async def fake_download(_tab, _att, kind):
         return MediaResult(data=next(downloads), mime="video/mp4", kind=kind)
 
+    async def fake_state(_tab, *_a, **_k):
+        return {"agentCount": 1, "lastText": "Here is your clip."}
+
     async def fake_release(_tab):
         pass
 
     monkeypatch.setattr(drv, "_prepare", fake_prepare)
     monkeypatch.setattr(drv, "_wait_media", fake_wait)
     monkeypatch.setattr(drv, "_download", fake_download)
+    monkeypatch.setattr(drv, "_state", fake_state)
     monkeypatch.setattr(drv, "_release", fake_release)
     return drv
 
