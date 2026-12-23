@@ -22,11 +22,15 @@ STILL_REPLIES = [
     "Here's your 10-second clip. Native video generation is at the 7-day limit, so this is a "
     "still-frame MP4 with no lip movement.",
     "As noted, it's assembled from a still frame because true video generation is unavailable.",
+    "Here's the finished 8-second video file attached below \u2014 a labelled still-frame MP4, verified "
+    "at exactly 8.000 seconds.",
+    "Here is the 23-second still-scene version, with no lip movement.",
 ]
 REAL_REPLIES = [
     "",
     "Here is your 8-second clip, with gentle waves and real motion in every second.",
     "Generated as real footage, not a still picture. The boat rocks and the water moves.",
+    "Real generated footage, not a still-frame video.",
     "The camera holds still while the water moves.",
 ]
 
