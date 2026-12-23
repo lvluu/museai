@@ -299,3 +299,21 @@ def test_episode_takes_the_cover_in_the_films_shape(monkeypatch, tmp_path, wide,
     postq.cmd_episode(argparse.Namespace(dir=str(d), platforms=["youtube"], at="2026-12-25T18:30:00+07:00", related=None,
                                          dry_run=False, auto=False, no_render=True))
     assert got == [f"ep - thumbnail {shape}.jpg"]
+
+
+def test_serve_leaves_background_priority_and_survives_a_missing_taskpolicy(monkeypatch):
+    calls = []
+    monkeypatch.setattr(postq.sys, "platform", "darwin")
+    monkeypatch.setattr(postq.subprocess, "run", lambda cmd, **kw: calls.append(cmd))
+    postq.leave_background()
+    assert calls == [["/usr/sbin/taskpolicy", "-B", "-p", str(postq.os.getpid())]]
+
+    def missing(cmd, **kw):
+        raise FileNotFoundError(cmd[0])
+
+    monkeypatch.setattr(postq.subprocess, "run", missing)
+    postq.leave_background()
+    monkeypatch.setattr(postq.sys, "platform", "linux")
+    monkeypatch.setattr(postq.subprocess, "run", lambda cmd, **kw: calls.append(cmd))
+    postq.leave_background()
+    assert len(calls) == 1
