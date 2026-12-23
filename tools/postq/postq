@@ -1268,7 +1268,18 @@ def cmd_sync(_):
             print(f"queued {name}")
 
 
+def leave_background():
+    """Started from the Claude app's shell, serve inherits macOS background priority: on a busy Mac the
+    queue list then takes 2-3 s (0.02 s without it) and the popup sits on "Loading the queue…"."""
+    if sys.platform == "darwin":
+        try:
+            subprocess.run(["/usr/sbin/taskpolicy", "-B", "-p", str(os.getpid())], capture_output=True, timeout=10)
+        except (OSError, subprocess.SubprocessError):
+            pass  # slower, still serves
+
+
 def cmd_serve(_):
+    leave_background()
     ROOT.mkdir(parents=True, exist_ok=True)
     print(f"postq serving {ROOT} on http://127.0.0.1:{PORT}", flush=True)
     ThreadingHTTPServer(("127.0.0.1", PORT), Handler).serve_forever()
