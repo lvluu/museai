@@ -33,6 +33,7 @@ Overrides any rule below that conflicts. If a viewer would say "AI video", the r
 6. **A feeling, not a lecture**: facts 1-6 inform, fact 7-8 turn into the emotional line; the last card is the lesson plus the follow cta.
 7. **No fake text from muse** (qa `--travel` check), no logos. People and vehicles appear only in real footage ("Realism first"); muse shots are empty of them.
 8. **Safe zone**: top 230, bottom 430, right 150 px (compose.py keeps cards inside; keep on-screen words lower-middle, around y 1100-1300).
+9. **Subtitles never sit on lettering in the picture (user feedback on Andorra, 2026-12-23).** The first subtitle line covered the "ANDORRA LA VELLA" letters on the bridge in two shots: readable, but cluttered. Before the final render, look at a frame of every beat with its text on; where a sign, bridge name or other lettering is behind it, move that beat's text down (or up) to clear water, road, snow or sky, inside the safe zone (last line ends above y 1490).
 
 ## Voice
 The reference narrator cannot be heard or identified from the page (no download is made), so the voice is a Kokoro one chosen per channel: `af_heart` (warm female, default), `am_michael` (deep male, closest to a "mindset documentary" feel), `bf_emma` (British). Chosen 2026-12-07 by the user: **`am_michael`** for every travel-narrated reel (use `--voice am_michael`). Pick one per channel and keep it for every video of that channel. Speed `0.95`. edge-tts stays banned. Put spelling in `say` (names, years as words).
@@ -43,10 +44,10 @@ The reference narrator cannot be heard or identified from the page (no download 
    - beat 1: `{"kind": "plain", "clip": "s1.mp4", "vo": "<hook, ≤ 14 words>"}` plus a `note` line when a big-idea phrase helps: `{"kind": "note", "kicker": "", "title": "no airport", "body": "", ...}` (see `../place-story/scripts/compose.py` docstring).
    - facts: `vo` = one or two short sentences (≤ 22 words), `say` for pronunciation, `src`; `note` only on the 3-5 strongest ("no currency of its own").
    - last beat: `kind: end` with the lesson in `title` and a `cta` ("Follow for more places 🌍").
-2. **Shots**: one per beat, each a different real subject of this place, following the "Realism first" shot mix and footage split. First write `footage.json`: per beat `real` (source URL, author, licence, in/out seconds) or `muse` (prompt). Real clips: download from the licensed source, cut to the beat, scale/crop to 1080x1920 and save as `sN.mp4`. Muse beats: one light family (natural daylight or soft overcast), 8 s clips (`DURATION=8`), one `../muse-video/scripts/render-queue jobs.txt` call, absolute output paths.
-3. **Voice**:
+2. **Shots**: one per beat, each a different real subject of this place, following the "Realism first" shot mix and footage split. First write `footage.json`: per beat `real` (source URL, author, licence, in/out seconds) or `muse` (prompt). Real clips: download from the licensed source, cut to the beat, scale/crop to 1080x1920 and save as `sN.mp4`. Render one muse beat with flowing water first and run `qa.py --travel 0` on it: `STILL PHOTO` means muse is returning frozen pictures (2026-12-23, all 4 accounts, tasks marked succeeded), so build the reel from real footage only and shorten the script to fit it. Muse beats: one light family (natural daylight or soft overcast), 8 s clips (`DURATION=8`), one `../muse-video/scripts/render-queue jobs.txt` call, absolute output paths.
+3. **Voice** (`torch` pinned: 2.16 removed `torch.jit.script`, which Kokoro's dependencies call, 2026-12-23):
    ```bash
-   uv run --no-project --python 3.11 --with "kokoro>=0.9" --with soundfile --with "misaki[en]" python ../place-story/scripts/vo.py story.json --voice am_michael --speed 0.95
+   uv run --no-project --python 3.11 --with "torch==2.15.0" --with "kokoro>=0.9" --with soundfile --with "misaki[en]" python ../place-story/scripts/vo.py story.json --voice am_michael --speed 0.95
    ```
 4. **Music** (after shots, same machine rule): calm cinematic instrumental, soft piano and strings, the place's own instrument when it has one, 70-84 bpm, as long as `compose.py --dry` prints.
    ```bash
