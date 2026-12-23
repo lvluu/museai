@@ -192,6 +192,7 @@ FONT_HZ = "/System/Library/Fonts/Hiragino Sans GB.ttc"
 FONT_SERIF_HZ = "/System/Library/Fonts/Supplemental/Songti.ttc"
 FONT_LAT = "/System/Library/Fonts/Supplemental/Arial Unicode.ttf"
 FONT_IT = "/System/Library/Fonts/Supplemental/Georgia Italic.ttf"
+FONT_VI = "/System/Library/Fonts/Supplemental/Times New Roman.ttf"  # serif with every Vietnamese letter
 CREAM = (246, 238, 222)
 INK = (34, 30, 26)
 # neutral tones pypinyin's dictionary gives a full tone (learners hear them neutral from the narrator)
@@ -396,9 +397,13 @@ def outro_png(ep, out):
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     img.alpha_composite(Image.new("RGBA", (W, H), (0, 0, 0, 120)))
     dr = ImageDraw.Draw(img)
-    hf = font(FONT_SERIF_HZ, 50)
-    head = "今天的词 · Từ hôm nay"
-    draw_shadow_text(img, ((W - tw(hf, head)) / 2, 150), head, hf, (*CREAM, 255))
+    # Songti has no "ừ" (drew "T hôm nay"): the Vietnamese half needs its own font
+    head = [("今天的词 · ", font(FONT_SERIF_HZ, 50)), ("Từ hôm nay", font(FONT_VI, 50))]
+    x = (W - sum(f.getlength(t) for t, f in head)) / 2
+    base = 150 + head[0][1].getmetrics()[0]
+    for t, f in head:
+        draw_shadow_text(img, (x, base - f.getmetrics()[0]), t, f, (*CREAM, 255))
+        x += f.getlength(t)
     fh, fp, fv = font(FONT_HZ, 54), font(FONT_LAT, 32), font(FONT_IT, 34)
     y = 270
     for wd in words:
