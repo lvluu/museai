@@ -779,6 +779,18 @@ def render_cover(d, video, series, yt_title, captions):
     return dst
 
 
+def is_wide(video):
+    """True when the video is wider than tall. Unreadable file or no ffprobe: False (Shorts are the norm)."""
+    exe = shutil.which("ffprobe") or "/opt/homebrew/bin/ffprobe"  # launchd's PATH has no Homebrew
+    try:
+        out = subprocess.run([exe, "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height",
+                              "-of", "csv=p=0", str(video)], capture_output=True, text=True, timeout=20).stdout
+        w, h = (int(x) for x in out.strip().split(",")[:2])
+        return w > h
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return False
+
+
 def cmd_episode(a):
     d = Path(a.dir).expanduser()
     series = SERIES.get(d.name.split()[0])
@@ -791,6 +803,9 @@ def cmd_episode(a):
     if len(videos) != 1:
         sys.exit(f"{d}: expected one video, found {len(videos)}")
     covers = [p for p in d.iterdir() if p.suffix.lower() in IMAGE_SUFFIXES and "thumbnail" in p.name.lower()]
+    if len(covers) > 1:  # a horizontal film has both sizes: take its own shape, not the first one listed
+        shape = "16x9" if is_wide(videos[0]) else "9x16"
+        covers.sort(key=lambda p: (shape not in p.name, p.name))
     cap_text = cap_file.read_text()
     sections = parse_captions(cap_text)
     wanted = set(a.platforms)

@@ -280,3 +280,22 @@ def test_retime_moves_pending_items_to_the_dashboard_time(monkeypatch, tmp_path)
     assert at == {"a": "2026-12-14T18:30:00+07:00", "b": "2026-12-14T18:45:00+07:00",
                   "c": "2026-12-03T18:30:00+07:00", "d": "2026-12-03T18:30:00+07:00"}
     assert postq.retime(feed, now) == []
+
+
+@pytest.mark.parametrize("wide, shape", [(True, "16x9"), (False, "9x16")])
+def test_episode_takes_the_cover_in_the_films_shape(monkeypatch, tmp_path, wide, shape):
+    """Horizontal Chinese episodes were queued with the 9:16 cover when the folder listed it first."""
+    d = tmp_path / "Chinese 03 · Fri 25-12 18h30 · ep"
+    d.mkdir()
+    for n in ("ep.mp4", "ep - thumbnail 9x16.jpg", "ep - thumbnail 16x9.jpg"):
+        (d / n).write_bytes(b"x")
+    (d / "captions.txt").write_text("=== YouTube Shorts  Fri 25-12 18:30 ===\nTitle\nCaption\n")
+    got = []
+    monkeypatch.setattr(postq, "COVERS_DIR", tmp_path / "covers")
+    monkeypatch.setattr(postq, "is_wide", lambda v: wide)
+    monkeypatch.setattr(postq, "dashboard_posted", lambda n: set())
+    monkeypatch.setattr(postq, "channel_playlist", lambda *a: None)
+    monkeypatch.setattr(postq, "enqueue", lambda ns: got.append(Path(ns.cover).name) or "id")
+    postq.cmd_episode(argparse.Namespace(dir=str(d), platforms=["youtube"], at="2026-12-25T18:30:00+07:00", related=None,
+                                         dry_run=False, auto=False, no_render=True))
+    assert got == [f"ep - thumbnail {shape}.jpg"]
