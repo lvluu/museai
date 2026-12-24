@@ -604,7 +604,10 @@ async function metaFlow(stored, pg) {
   if (who.id !== a.asset_id || !accountMatches(item.account, who)) {
     throw new Error(`composer is on "${who.name}" (${who.id}), item wants "${item.account}" (${a.asset_id})`);
   }
-  const targets = await pg.step('setTargets', item.targets);
+  // With Instagram alone the composer showed no Thumbnail section for a 1:57 film (2026-12-24). With the
+  // Page ticked too it does, and the cover stays once the Page is unticked: done below, before the caption.
+  const igOnly = item.cover && !item.targets.includes('facebook');
+  const targets = await pg.step('setTargets', igOnly ? ['facebook', 'instagram'] : item.targets);
   await say(`${who.name}${who.ig ? ` + ${who.ig}` : ''} ✓ · ${targets.join('+')} · moving video into the tab…`);
   await pg.send('video', item.video, (p) => say(`Moving video into the tab ${p}%`));
   await pg.step('setVideo', item.video.name, mimeOf(item.video.file));
@@ -644,6 +647,10 @@ async function metaFlow(stored, pg) {
         await say(`Thumbnail try ${n} failed: ${e.message}`.slice(0, 300));
         await new Promise((r) => setTimeout(r, 5000));
       }
+    }
+    if (igOnly) {
+      await pg.step('setTargets', item.targets); // throws unless exactly these are ticked
+      if (!(await pg.step('hasCover'))) throw new Error('cover lost after unticking Facebook, nothing posted');
     }
   }
   const captions = await pg.step('fill', item);

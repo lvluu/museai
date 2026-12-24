@@ -296,6 +296,11 @@
       return { pct, uploading: pct < 100 && !failed, check, failed, hasBar, snap };
     },
 
+    // The composer holds an uploaded cover.
+    async hasCover() {
+      return !!(await waitButton('Change Image', { timeout: 10000 }).catch(() => null));
+    },
+
     async setCover(name, type) {
       if (button('Change Image')) return name; // an earlier try's upload that finished late
       // Meta labels the thumbnail entry point differently by state (new reel / cover already set / other layout)

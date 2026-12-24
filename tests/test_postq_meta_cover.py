@@ -23,11 +23,12 @@ vm.runInContext(fs.readFileSync(path.join(ext, 'background.js'), 'utf8') + ';glo
 const steps = [];
 const pg = {
   go: async () => {}, main: async () => {}, send: async (slot) => { steps.push('send ' + slot); },
-  step: async (name) => {
-    steps.push(name);
+  step: async (name, arg) => {
+    steps.push(name === 'setTargets' ? 'targets ' + arg.join('+') : name);
     if (name === 'findScheduled') return [];
     if (name === 'whoami') return { id: 'a', name: 'A' };
-    if (name === 'setTargets') return ['instagram'];
+    if (name === 'setTargets') return arg;
+    if (name === 'hasCover') return process.argv[3] !== 'lost';
     if (name === 'progress') return { pct: 100, uploading: false };
     if (name === 'setCover' && fails-- > 0) throw new Error('no "Change Image" button');
     if (name === 'fill') throw new Error('FILL');
@@ -41,8 +42,9 @@ ctx.metaFlow(item, pg).catch((e) => console.log(JSON.stringify({ error: e.messag
 """
 
 
-def run(fails):
-    out = subprocess.run(["node", "-e", HARNESS, str(EXT), str(fails)], capture_output=True, text=True, check=True).stdout
+def run(fails, cover="kept"):
+    out = subprocess.run(["node", "-e", HARNESS, str(EXT), str(fails), cover],
+                         capture_output=True, text=True, check=True).stdout
     return json.loads(out.strip().splitlines()[-1])
 
 
@@ -56,3 +58,12 @@ def test_cover_is_sent_again_after_a_failed_try():
 def test_nothing_is_posted_without_the_cover():
     res = run(9)
     assert res["error"].startswith("cover not set after 3 tries, nothing posted") and "fill" not in res["steps"], res
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node not installed")
+def test_instagram_only_ticks_facebook_just_for_the_cover():
+    steps = run(0)["steps"]
+    assert [s for s in steps if s.startswith("targets")] == ["targets facebook+instagram", "targets instagram"]
+    assert steps.index("setCover") < steps.index("targets instagram") < steps.index("fill")
+    lost = run(0, "lost")
+    assert lost["error"].startswith("cover lost") and "fill" not in lost["steps"], lost
