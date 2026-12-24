@@ -7,14 +7,15 @@ globalThis.postqAdapters.tiktok ??= (() => {
   const { sleep, $, waitFor, takeFile, attach } = globalThis.postqLib;
 
   const SEL = {
-    videoInput: ['input[type=file][accept*=video]'],
+    // accept was "video/*"; since 2026-12-24 TikTok lists file extensions (".mp4,.mov,.mkv,...").
+    videoInput: ['input[type=file][accept*=video]', 'input[type=file][accept*=".mp4"]'],
     editor: ['.public-DraftEditor-content'],
     blocks: '[data-block=true]',
     avatar: ['[data-tt="Header_NewHeader_Clickable"][aria-haspopup]'],
     profileItem: ['a.TUXMenuItem[href*="/@"]'],
     coverEdit: ['.cover-container .edit-container', '.cover-container'],
     coverImg: '.cover-container img',
-    coverInput: ['input[type=file][accept*=image]'],
+    coverInput: ['input[type=file][accept*=image]', 'input[type=file][accept*=".jpg"]', 'input[type=file][accept*=".png"]'],
     coverHeaderBtn: 'button.header-button', // "Cancel" / "Save" of the cover editor
     radioSchedule: 'input[type=radio][value=schedule]',
     pickers: '.scheduled-picker .Picker__trigger', // [0] date, [1] time
