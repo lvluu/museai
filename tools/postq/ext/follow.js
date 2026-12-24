@@ -52,7 +52,7 @@ function followDashboard(items, videos, now = Date.now()) {
         const wait = at && Date.parse(at) - now > META_AHEAD
           ? new Date(Date.parse(at) - META_AHEAD).toISOString().slice(0, 10) : undefined;
         const why = wait ? `queues on ${wait} (Meta: 29 days ahead at most)`
-          : !v.slot ? 'no slot yet' : !v.folder ? 'not in its posting folder yet' : 'not queued yet';
+          : !v.slot ? "no slot for this kind in the channel's plan" : !v.folder ? 'not in its posting folder yet' : 'not queued yet';
         missing.push({ channel: v.channel, platform: p, name: v.name, slot: v.slot, why, wait });
       }
   const art = items.filter((i) => i.kind === 'branding');
@@ -67,4 +67,31 @@ function followDashboard(items, videos, now = Date.now()) {
   };
 }
 
-if (typeof module !== 'undefined') module.exports = { followDashboard, dashboardVideos };
+// Today's rows of one channel's slot calendar. The dashboard ticks a platform when the post is submitted,
+// so a tick on a slot still ahead means scheduled, not posted. Free slots whose time has passed are not
+// listed (as on the dashboard). The dashboard books a new video only after the channel's last posted slot,
+// so a free slot before that one is not "to make".
+function todayRows(feed, channel = 'chinese', now = Date.now()) {
+  const date = new Date(now + 7 * 3600e3).toISOString().slice(0, 10); // GMT+7 date
+  const days = (feed.calendar || {})[channel] || [];
+  const byName = new Map(dashboardVideos(feed).map((v) => [v.name, v]));
+  const last = days.flatMap((d) => d.slots).filter((s) => s.gone).map((s) => s.key).sort().at(-1) || '';
+  const rows = [];
+  for (const s of days.find((d) => d.date === date)?.slots || []) {
+    const ahead = Date.parse(s.time) > now;
+    const sent = ahead ? 'scheduled' : 'posted';
+    const v = s.video && byName.get(s.video);
+    const row = (state, text) => rows.push({ time: s.time.slice(11, 16), state, text });
+    if (v) {
+      const ticked = Object.values(v.posted || {}).some(Boolean);
+      if (!v.open.length) row(`${sent} ✓`, v.name);
+      else if (ticked) row(`partly ${sent}`, `${v.name} · still open: ${v.open.join(', ')}`);
+      else row(ahead ? 'ready' : 'late, not posted', v.name);
+    } else if (s.gone) row(`${sent} ✓`, s.gone.title || s.gone.name);
+    else if (ahead && s.key < last) row('free', 'nothing to make: a later slot is already taken');
+    else if (ahead) row('to make', s.focus.replace(/^\d\d:\d\d /, ''));
+  }
+  return { date, rows };
+}
+
+if (typeof module !== 'undefined') module.exports = { followDashboard, dashboardVideos, todayRows };
