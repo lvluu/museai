@@ -263,22 +263,12 @@ function renderToday(feed = lastFeed) {
   const el = document.getElementById('today');
   lastFeed = feed;
   if (!feed || (chanSel.value && chanSel.value !== 'chinese')) { el.hidden = true; return; }
-  const now = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);  // GMT+7 date
-  const day = ((feed.calendar || {}).chinese || []).find((d) => d.date === now);
-  el.hidden = !day;
-  if (!day) return;
-  const byName = new Map((feed.videos || []).map((v) => [v.name, v]));
-  el.textContent = '';
-  const h = document.createElement('b');
-  h.textContent = `Today (${now}) · Chinese`;
-  el.append(h);
-  for (const s of day.slots) {
-    const v = s.video && byName.get(s.video);
-    const state = v ? (Object.keys(v.posted || {}).length ? 'posted ✓' : 'ready') : s.gone ? 'posted ✓' : 'to make';
-    const row = document.createElement('div');
-    row.textContent = `${s.time} ${state} · ${v ? v.name : s.gone ? (s.gone.title || s.gone.name) : s.focus}`;
-    el.append(row);
-  }
+  const { date, rows } = todayRows(feed);
+  el.hidden = !rows.length;
+  el.replaceChildren(
+    Object.assign(document.createElement('b'), { textContent: `Today (${date}) · Chinese` }),
+    ...rows.map((r) => Object.assign(document.createElement('div'), { textContent: `${r.time} ${r.state} · ${r.text}` })),
+  );
 }
 let missing = [];
 let hidden = '';
@@ -304,10 +294,13 @@ function renderMissing() {
   // Videos waiting for Meta's 29-day window are expected (postq queues each on its day): rows below the cards.
   const waits = m.filter((x) => x.wait).sort((a, b) => a.wait.localeCompare(b.wait));
   const rows = m.filter((x) => !x.wait);
+  const videos = (list) => new Set(list.map((x) => x.name)).size; // a row is one video on one platform
   renderWaiting(waits.sort((a, b) => String(a.slot).localeCompare(String(b.slot))));
   // One short line; the per-video list opens on click, so 50 unqueued videos never fill the popup.
   const head = [
-    rows.length && `${rows.length} dashboard video(s) not queued yet`,
+    videos(rows.filter((x) => x.slot)) && `${videos(rows.filter((x) => x.slot))} dashboard video(s) not queued yet`,
+    // The channel's plan has no slot for their kind, so nothing will queue them.
+    videos(rows.filter((x) => !x.slot)) && `${videos(rows.filter((x) => !x.slot))} video(s) without a slot in the plan`,
     hidden && `hidden: ${hidden}`,
   ].filter(Boolean).join(' · ');
   mb.hidden = !head;

@@ -76,3 +76,54 @@ def test_feed_without_open_lists_what_the_dashboard_shows_unticked():
     assert [v["open"] for v in out] == [["facebook", "instagram"], ["x"]]
     items = [_item("a-meta", "meta", "a.mp4", targets=["facebook", "instagram"]), _item("a-yt", "youtube", "a.mp4")]
     assert [i["id"] for i in _follow(items, out, 0)["items"]] == ["a-meta"]
+
+
+def _today(feed, now):
+    js = f"const {{todayRows}} = require({json.dumps(str(FOLLOW))});" \
+         f"console.log(JSON.stringify(todayRows({json.dumps(feed)}, 'chinese', Date.parse({json.dumps(now)}))));"
+    return json.loads(subprocess.run(["node", "-e", js], capture_output=True, text=True, check=True).stdout)
+
+
+def _slot(day, n, hhmm, video=None, gone=None):
+    return {"key": f"{day}/{n}", "time": f"{day}T{hhmm}:00+07:00", "focus": f"{hhmm} kind {n}", "video": video,
+            "gone": gone and {"name": gone, "title": ""}}
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node not installed")
+def test_today_box_says_what_really_happened():
+    # 2026-12-24 17:00: the 20:30 post (only scheduled) read "posted", and 18:30 read "to make" although the
+    # dashboard books nothing before the channel's last posted slot.
+    day = "2026-12-24"
+    feed = {"calendar": {"chinese": [
+        {"date": day, "slots": [_slot(day, 1, "12:00", gone="tea.mp4"), _slot(day, 2, "18:30"), _slot(day, 3, "20:30", gone="juli.mp4")]},
+    ]}, "videos": []}
+    out = _today(feed, f"{day}T17:00:00+07:00")
+    assert out["date"] == day
+    assert [(r["time"], r["state"]) for r in out["rows"]] == [
+        ("12:00", "posted ✓"), ("18:30", "free"), ("20:30", "scheduled ✓")]
+    assert [r["state"] for r in _today(feed, f"{day}T21:00:00+07:00")["rows"]] == ["posted ✓", "posted ✓"]
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node not installed")
+def test_today_box_tells_part_posted_ready_late_and_to_make_apart():
+    day = "2026-12-25"
+    feed = {"calendar": {"chinese": [
+        {"date": day, "slots": [_slot(day, 1, "12:00", "late.mp4"), _slot(day, 2, "18:30", "cat.mp4"),
+                                _slot(day, 3, "20:30", "full.mp4"), _slot(day, 4, "21:30", "done.mp4"), _slot(day, 5, "22:30")]},
+    ]}, "videos": [
+        {"name": "late.mp4", "posted": {}, "open": ["youtube"]},
+        {"name": "cat.mp4", "posted": {"tiktok": 1}, "open": ["youtube", "facebook"]},
+        {"name": "full.mp4", "posted": {}, "open": ["youtube"]},
+        {"name": "done.mp4", "posted": {"youtube": 1}, "open": []},
+    ]}
+    rows = _today(feed, f"{day}T17:00:00+07:00")["rows"]
+    assert [r["state"] for r in rows] == ["late, not posted", "partly scheduled", "ready", "scheduled ✓", "to make"]
+    assert rows[1]["text"] == "cat.mp4 · still open: youtube, facebook"
+    assert rows[4]["text"] == "kind 5"  # the time is not printed twice
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node not installed")
+def test_a_video_without_a_slot_is_not_called_not_queued_yet():
+    v = {"name": "green-vault.mp4", "channel": "chinese", "slot": None, "folder": None, "open": ["facebook"]}
+    (row,) = _follow([], [v], 0)["missing"]
+    assert not row["slot"] and row["why"] == "no slot for this kind in the channel's plan"
