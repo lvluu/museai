@@ -757,9 +757,11 @@ async function tiktokFlow(stored, pg) {
     }
     const taken = when && rows.find((r) => r.at === when);
     if (taken) throw new Error(`${taken.line} already has "${taken.caption.slice(0, 40)}" (video ${taken.id}): not posting a second video at this slot`);
-    await pg.go(ADAPTERS.tiktok.url);
-    await pg.step('ready');
   }
+  // The cover editor never shows its upload box in a covered window (2026-12-24).
+  if (item.cover) await pg.visible();
+  await pg.go(ADAPTERS.tiktok.url);
+  await pg.step('ready');
   await say(`@${who.id} ✓ · moving video into the tab…`);
   await pg.send('video', item.video, (p) => say(`Moving video into the tab ${p}%`));
   await pg.step('setVideo', item.video.name, mimeOf(item.video.file));
@@ -775,6 +777,7 @@ async function tiktokFlow(stored, pg) {
   const chars = await pg.step('fill', item);
   if (item.cover) {
     await pg.send('cover', item.cover, (p) => say(`Moving cover into the tab ${p}%`));
+    await pg.visible();
     await pg.step('setCover', item.cover.name, mimeOf(item.cover.file));
   }
   const sch = when ? await pg.step('schedule', when) : null;

@@ -1,4 +1,4 @@
-"""A Meta reel never goes out without its cover: setCover is retried, then the item stops unposted."""
+"""A Meta reel or TikTok video never goes out without its cover: a failed setCover stops the item unposted."""
 import json
 import shutil
 import subprocess
@@ -19,10 +19,10 @@ const ctx = { chrome, console, URL, Intl, Date, fetch: async () => ({ ok: true, 
   setTimeout: (f) => { f(); return 0; }, setInterval: () => 0, importScripts: () => {} };
 ctx.globalThis = ctx; ctx.self = ctx;
 vm.createContext(ctx);
-vm.runInContext(fs.readFileSync(path.join(ext, 'background.js'), 'utf8') + ';globalThis.metaFlow = metaFlow;', ctx);
+vm.runInContext(fs.readFileSync(path.join(ext, 'background.js'), 'utf8') + ';globalThis.flows = { metaFlow, tiktokFlow };', ctx);
 const steps = [];
 const pg = {
-  go: async (url) => { if (url.includes('composer')) steps.push('composer'); }, main: async () => {}, send: async (slot) => { steps.push('send ' + slot); },
+  inject: async () => {}, go: async (url) => { if (/composer|tiktokstudio.upload/.test(url)) steps.push('composer'); }, main: async () => {}, send: async (slot) => { steps.push('send ' + slot); },
   visible: async () => { steps.push('visible'); if (process.argv[3] === 'covered') throw new Error('COVERED');
     return !(process.argv[3] === 'moved' && steps.filter((s) => s === 'visible').length === 2); },
   step: async (name) => {
@@ -39,12 +39,12 @@ const pg = {
 const item = { id: 'i', platform: 'meta', targets: ['instagram'], account: 'A', title: 'T', caption: 'T', caption_ig: null,
   video: { name: 'v.mp4', file: 'v.mp4' }, cover: { name: 'c.jpg', file: 'c.jpg' },
   asset: { business_id: 'b', asset_id: 'a' }, schedule_at: new Date(Date.now() + 5 * 86400000).toISOString(), tz: 'UTC' };
-ctx.metaFlow(item, pg).catch((e) => console.log(JSON.stringify({ error: e.message, steps })));
+ctx.flows[process.argv[4]](item, pg).catch((e) => console.log(JSON.stringify({ error: e.message, steps })));
 """
 
 
-def run(fails, window="visible"):
-    out = subprocess.run(["node", "-e", HARNESS, str(EXT), str(fails), window],
+def run(fails, window="visible", flow="metaFlow"):
+    out = subprocess.run(["node", "-e", HARNESS, str(EXT), str(fails), window, flow],
                          capture_output=True, text=True, check=True).stdout
     return json.loads(out.strip().splitlines()[-1])
 
@@ -69,6 +69,13 @@ def test_the_window_is_visible_before_the_composer_loads():
     assert res["error"] == "COVERED" and "send video" not in res["steps"], res
     steps = run(0, "moved")["steps"]
     assert steps.count("composer") == 2 and steps.count("send video") == 1, steps
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node not installed")
+def test_tiktok_window_is_visible_before_the_upload_page_loads():
+    res = run(0, flow="tiktokFlow")
+    assert res["error"] == "FILL" and res["steps"].index("visible") < res["steps"].index("composer"), res
+    assert "send video" not in run(0, "covered", "tiktokFlow")["steps"]
 
 
 # page().visible() against a fake Chrome: the window claims to be visible for its first second on the
