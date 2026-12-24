@@ -31,9 +31,10 @@ curl -s http://127.0.0.1:18620/v1/audio/speech -H 'Content-Type: application/jso
   -d '{"input":"Hello there.","voice":"nova"}' -o hello.wav
 ```
 
-Voices: `alloy`, `echo`, `fable`, `onyx`, `nova`, `shimmer` (British narrators) and `coral` (American), each a
-fixed named persona so every clip of one voice sounds like the same person. Unknown names fall back to `alloy`;
-the `X-Muse-Voice` response header names the voice that really spoke, so a client can refuse the fallback.
+Voices: `alloy`, `echo`, `fable`, `onyx`, `nova`, `shimmer` (British narrators), `coral` (calm American
+narrator) and `maya`, `zoe`, `jake` (young, lively Americans for the Panda English films), each a fixed named
+persona so every clip of one voice sounds like the same person. Unknown names fall back to `alloy`; the
+`X-Muse-Voice` response header names the voice that really spoke, so a client can refuse the fallback.
 
 Word lists: `"style": "words"` with `"input": "water. fire."` asks for each word once, a second of silence after
 every word and no room noise, so a client can cut the clip at the pauses (PandaEnglish `backfill-word-audio.ts`).

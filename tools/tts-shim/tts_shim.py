@@ -37,6 +37,9 @@ VOICES = {
     "nova": "Amy, a bright British woman in her twenties with a light, lively Southern English voice",
     "shimmer": "Sophie, a friendly British woman in her thirties with a smooth, mid-pitched English voice",
     "coral": "Emma, a calm American woman in her forties with a soft, mid-pitched General American voice",
+    "maya": "Maya, an upbeat American woman in her early twenties with a bright, youthful, energetic voice and a clear General American accent, smiling and lively but never shouting",
+    "zoe": "Zoe, a cheerful American college student, a woman aged twenty, with a light, playful, lively voice and a Californian accent, smiling and lively but never shouting",
+    "jake": "Jake, an enthusiastic American man in his early twenties with a light, friendly, youthful voice and a clear General American accent, smiling and lively but never shouting",
 }
 WORDS = "words"
 DONE = ("succeeded", "completed")

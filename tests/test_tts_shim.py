@@ -89,10 +89,16 @@ def test_unknown_voice_falls_back_to_alloy():
     assert "James" in tts_shim.build_prompt("hi", "onyx")
 
 
-def test_coral_is_american_and_the_other_voices_british():
-    assert "American woman" in tts_shim.build_prompt("water.", "coral")
-    for voice in tts_shim.VOICES.keys() - {"coral"}:
-        assert "American" not in tts_shim.build_prompt("water.", voice)
+AMERICAN = {"coral", "maya", "zoe", "jake"}
+
+
+def test_american_voices_are_american_and_the_other_voices_british():
+    for voice in AMERICAN:
+        assert "American" in tts_shim.build_prompt("water.", voice)
+    for voice in tts_shim.VOICES.keys() - AMERICAN:
+        prompt = tts_shim.build_prompt("water.", voice)
+        assert "American" not in prompt
+        assert "British" in prompt
 
 
 def test_word_list_style_asks_for_silence_and_has_its_own_cache_entry(tmp_path):
