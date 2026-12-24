@@ -444,6 +444,7 @@ def _enqueue_one(a, caption, tags, when, source, skip_same=False):
         "tags": tags,
         "playlist": getattr(a, "playlist", None),
         "related": getattr(a, "related", None),
+        "comment": getattr(a, "comment", None),  # meta: first comment (the affiliate link) the extension posts under the live reel
         "channel": getattr(a, "channel", None),
         "source": str(Path(a.file).expanduser().resolve()),
         "visibility": a.visibility,
@@ -853,6 +854,12 @@ def cmd_episode(a):
             p["caption"] = p.pop("caption_ig")
         elif p.get("caption_ig") == p["caption"] or "instagram" not in p["targets"]:
             p.pop("caption_ig", None)
+    aff_file = d / "affiliate.txt"
+    affiliate = next((ln.strip() for ln in aff_file.read_text().splitlines() if ln.strip()), None) if aff_file.exists() else series.get("affiliate")
+    if affiliate and not affiliate.startswith(("http://", "https://")):
+        sys.exit(f"affiliate link must be an http(s) URL, got {affiliate[:12]!r}...")
+    if affiliate and "youtube" in plan:  # description only; Meta gets it as a first comment
+        plan["youtube"]["caption"] = f'{plan["youtube"]["caption"].rstrip()}\n\n🛒 {affiliate}'
     failed = False
     for platform, p in plan.items():
         meta = series.get("meta", {}) if platform == "meta" else {}
@@ -864,7 +871,7 @@ def cmd_episode(a):
             caption=p["caption"], tags=None, at=p["at"], tz=series["tz"], visibility="public",
             made_for_kids=False, dry_run=a.dry_run, auto=a.auto, now=getattr(a, "now", False),
             playlist=channel_playlist(series, caption_playlist(cap_text), videos[0].name) if platform == "youtube" else None,
-            channel=series.get("channel"),
+            channel=series.get("channel"), comment=affiliate if platform == "meta" else None,
             related=(a.related or series.get("related")) if platform == "youtube" else None)
         try:
             print(f"{enqueue(ns)}  {platform}  {p['at']}  {(p.get('title') or p['caption'])[:60]!r}")
@@ -967,7 +974,7 @@ def cmd_wait(a):
 
 
 # The extension may change these on approve (edited in the popup); everything else stays as queued.
-EDITABLE = ("title", "caption", "caption_ig", "tags", "schedule_at", "visibility", "dry_run", "related")
+EDITABLE = ("title", "caption", "caption_ig", "tags", "schedule_at", "visibility", "dry_run", "related", "comment")
 OUTCOME = ("status", "url", "error", "log")
 
 
