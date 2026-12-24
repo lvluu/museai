@@ -45,7 +45,7 @@ section's first line, the description the rest, the time the header's (year pick
 matches). The folder's first word picks the series in `SERIES` (top of `postq`): account, playlist and
 time zone. `Chinese` → channel "Chinese Everyday For Everyone", playlist "Hội Thoại Tiếng Trung". Shorts also get a **Related video**: `--related "Tập 36"` (or the popup field), else the series rule
 (`latest:Tập` = newest public "Tập …" video; only public videos can be linked). The
-thumbnail image goes along as the cover. A video already queued for a platform is not queued twice.
+thumbnail image goes along as the cover: 9:16 for TikTok and Meta, 16:9 only for a horizontal film on YouTube. A video already queued for a platform is not queued twice.
 
 Whole series at once (every `Chinese …` folder on the Desktop, posted one after another, no click):
 
