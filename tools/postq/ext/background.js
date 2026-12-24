@@ -288,6 +288,30 @@ function page(tabId, platform, adapter) {
       onPct?.(Math.round(((end + 1) / size) * 100));
     }
   }
+  // A window that others cover completely is hidden to its page: Chrome draws nothing in it, and Business
+  // Suite then never adds its Thumbnail section, also not when the window shows up later (2026-12-24: a reel
+  // went out without its cover). A new window opens right behind the one in use, so it moves to another
+  // screen until the page is visible. Second round with focus: over Chrome's own windows there; the keyboard
+  // stays where it was unless Chrome is the app in use.
+  async function visible() {
+    const seen = async () => {
+      for (const end = Date.now() + 4000; ; await new Promise((r) => setTimeout(r, 300))) {
+        const [{ result }] = await chrome.scripting.executeScript({
+          target: { tabId: id() }, injectImmediately: true, func: () => document.visibilityState,
+        });
+        if (result === 'visible') return true;
+        if (Date.now() >= end) return false;
+      }
+    };
+    if (await seen()) return;
+    const { windowId } = await chrome.tabs.get(id());
+    const spots = (await chrome.system.display.getInfo()).map(({ workArea: a }) => ({ left: a.left + 40, top: a.top + 40 }));
+    for (const spot of [...spots, ...spots.map((s) => ({ ...s, focused: true }))]) {
+      await chrome.windows.update(windowId, spot);
+      if (await seen()) return;
+    }
+    throw new Error('the posting window is covered on every screen (or the screen is locked), so the cover cannot be set: nothing posted. Bring Chrome to the front and approve again');
+  }
   // Load another page in the same tab and re-inject (status reads 'complete' until the new load starts).
   // `until`: the URL prefix to wait for, where the site rewrites the query string on load.
   async function go(url, until = url) {
@@ -314,7 +338,7 @@ function page(tabId, platform, adapter) {
   async function main(func, ...args) {
     await chrome.scripting.executeScript({ target: { tabId: id() }, world: 'MAIN', func, args });
   }
-  return { inject, step, send, go, reopen, main };
+  return { inject, step, send, go, reopen, main, visible };
 }
 
 const mimeOf = (file) => ({ mp4: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm', jpg: 'image/jpeg',
@@ -597,6 +621,7 @@ async function metaFlow(stored, pg) {
     }
   }
   await say('Opening the Reel composer…');
+  if (item.cover) await pg.visible(); // before the page loads and until the cover is in
   await pg.go(`${BS}/reels_composer/?${q}`, `${BS}/reels_composer/`);
   await pg.main(hookFileInputs);
   await pg.step('ready');
@@ -604,10 +629,7 @@ async function metaFlow(stored, pg) {
   if (who.id !== a.asset_id || !accountMatches(item.account, who)) {
     throw new Error(`composer is on "${who.name}" (${who.id}), item wants "${item.account}" (${a.asset_id})`);
   }
-  // With Instagram alone the composer showed no Thumbnail section for a 1:57 film (2026-12-24). With the
-  // Page ticked too it does, and the cover stays once the Page is unticked: done below, before the caption.
-  const igOnly = item.cover && !item.targets.includes('facebook');
-  const targets = await pg.step('setTargets', igOnly ? ['facebook', 'instagram'] : item.targets);
+  const targets = await pg.step('setTargets', item.targets);
   await say(`${who.name}${who.ig ? ` + ${who.ig}` : ''} ✓ · ${targets.join('+')} · moving video into the tab…`);
   await pg.send('video', item.video, (p) => say(`Moving video into the tab ${p}%`));
   await pg.step('setVideo', item.video.name, mimeOf(item.video.file));
@@ -647,10 +669,6 @@ async function metaFlow(stored, pg) {
         await say(`Thumbnail try ${n} failed: ${e.message}`.slice(0, 300));
         await new Promise((r) => setTimeout(r, 5000));
       }
-    }
-    if (igOnly) {
-      await pg.step('setTargets', item.targets); // throws unless exactly these are ticked
-      if (!(await pg.step('hasCover'))) throw new Error('cover lost after unticking Facebook, nothing posted');
     }
   }
   const captions = await pg.step('fill', item);

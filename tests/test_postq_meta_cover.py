@@ -22,13 +22,13 @@ vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(ext, 'background.js'), 'utf8') + ';globalThis.metaFlow = metaFlow;', ctx);
 const steps = [];
 const pg = {
-  go: async () => {}, main: async () => {}, send: async (slot) => { steps.push('send ' + slot); },
-  step: async (name, arg) => {
-    steps.push(name === 'setTargets' ? 'targets ' + arg.join('+') : name);
+  go: async (url) => { if (url.includes('composer')) steps.push('composer'); }, main: async () => {}, send: async (slot) => { steps.push('send ' + slot); },
+  visible: async () => { steps.push('visible'); if (process.argv[3] === 'covered') throw new Error('COVERED'); },
+  step: async (name) => {
+    steps.push(name);
     if (name === 'findScheduled') return [];
     if (name === 'whoami') return { id: 'a', name: 'A' };
-    if (name === 'setTargets') return arg;
-    if (name === 'hasCover') return process.argv[3] !== 'lost';
+    if (name === 'setTargets') return ['instagram'];
     if (name === 'progress') return { pct: 100, uploading: false };
     if (name === 'setCover' && fails-- > 0) throw new Error('no "Change Image" button');
     if (name === 'fill') throw new Error('FILL');
@@ -42,8 +42,8 @@ ctx.metaFlow(item, pg).catch((e) => console.log(JSON.stringify({ error: e.messag
 """
 
 
-def run(fails, cover="kept"):
-    out = subprocess.run(["node", "-e", HARNESS, str(EXT), str(fails), cover],
+def run(fails, window="visible"):
+    out = subprocess.run(["node", "-e", HARNESS, str(EXT), str(fails), window],
                          capture_output=True, text=True, check=True).stdout
     return json.loads(out.strip().splitlines()[-1])
 
@@ -61,9 +61,8 @@ def test_nothing_is_posted_without_the_cover():
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="node not installed")
-def test_instagram_only_ticks_facebook_just_for_the_cover():
+def test_the_window_is_visible_before_the_composer_loads():
     steps = run(0)["steps"]
-    assert [s for s in steps if s.startswith("targets")] == ["targets facebook+instagram", "targets instagram"]
-    assert steps.index("setCover") < steps.index("targets instagram") < steps.index("fill")
-    lost = run(0, "lost")
-    assert lost["error"].startswith("cover lost") and "fill" not in lost["steps"], lost
+    assert steps.index("visible") < steps.index("composer")
+    res = run(0, "covered")
+    assert res["error"] == "COVERED" and "send video" not in res["steps"], res
