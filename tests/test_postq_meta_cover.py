@@ -23,7 +23,8 @@ vm.runInContext(fs.readFileSync(path.join(ext, 'background.js'), 'utf8') + ';glo
 const steps = [];
 const pg = {
   go: async (url) => { if (url.includes('composer')) steps.push('composer'); }, main: async () => {}, send: async (slot) => { steps.push('send ' + slot); },
-  visible: async () => { steps.push('visible'); if (process.argv[3] === 'covered') throw new Error('COVERED'); },
+  visible: async () => { steps.push('visible'); if (process.argv[3] === 'covered') throw new Error('COVERED');
+    return !(process.argv[3] === 'moved' && steps.filter((s) => s === 'visible').length === 2); },
   step: async (name) => {
     steps.push(name);
     if (name === 'findScheduled') return [];
@@ -66,3 +67,43 @@ def test_the_window_is_visible_before_the_composer_loads():
     assert steps.index("visible") < steps.index("composer")
     res = run(0, "covered")
     assert res["error"] == "COVERED" and "send video" not in res["steps"], res
+    steps = run(0, "moved")["steps"]
+    assert steps.count("composer") == 2 and steps.count("send video") == 1, steps
+
+
+# page().visible() against a fake Chrome: the window claims to be visible for its first second on the
+# covered screen (0), is really visible on screen 1. The clock only moves with setTimeout.
+VISIBLE = r"""
+const fs = require('fs'), vm = require('vm'), path = require('path');
+const any = () => new Proxy(function () {}, { get: (t, k) => (k === 'then' ? undefined : any()), apply: () => any() });
+const store = () => ({ get: async () => ({}), set: async () => {} });
+let now = 1e12, opened = now, screen = 0; const moves = [], open = +process.argv[2];
+class Clock extends Date { static now() { return now; } }
+const chrome = new Proxy({ storage: { session: store(), local: store() },
+  tabs: new Proxy({ get: async () => ({ windowId: 7 }) }, { get: (t, k) => (k in t ? t[k] : any()) }),
+  scripting: { executeScript: async () => [{ result: screen === open || now - opened < 1000 ? 'visible' : 'hidden' }] },
+  system: { display: { getInfo: async () => [0, 1].map((n) => ({ workArea: { left: n * 1000, top: 0 } })) } },
+  windows: new Proxy({ update: async (w, s) => { screen = Math.floor(s.left / 1000); opened = now; moves.push(s); } },
+    { get: (t, k) => (k in t ? t[k] : any()) }),
+}, { get: (t, k) => (k in t ? t[k] : any()) });
+const ctx = { chrome, console, URL, Intl, Date: Clock, fetch: async () => ({ ok: true, json: async () => ({}) }),
+  setTimeout: (f, ms) => { now += ms || 0; f(); return 0; }, setInterval: () => 0, importScripts: () => {} };
+ctx.globalThis = ctx; ctx.self = ctx;
+vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(path.join(process.argv[1], 'background.js'), 'utf8') + ';globalThis.page = page;', ctx);
+ctx.page(1, 'meta', {}).visible().then((stayed) => ({ stayed }), (e) => ({ error: e.message }))
+  .then((r) => console.log(JSON.stringify({ ...r, moves })));
+"""
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node not installed")
+@pytest.mark.parametrize("screen", [0, 1, 9])
+def test_the_window_moves_until_it_stays_visible(screen):
+    out = subprocess.run(["node", "-e", VISIBLE, str(EXT), str(screen)], capture_output=True, text=True, check=True).stdout
+    res = json.loads(out.strip().splitlines()[-1])
+    if screen == 0:
+        assert res == {"stayed": True, "moves": []}
+    elif screen == 1:
+        assert res["stayed"] is False and [m["left"] for m in res["moves"]] == [40, 1040], res
+    else:
+        assert "covered on every screen" in res["error"] and len(res["moves"]) == 4, res
