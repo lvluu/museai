@@ -296,17 +296,13 @@
       return { pct, uploading: pct < 100 && !failed, check, failed, hasBar, snap };
     },
 
-    // The composer holds an uploaded cover.
-    async hasCover() {
-      return !!(await waitButton('Change Image', { timeout: 10000 }).catch(() => null));
-    },
-
     async setCover(name, type) {
       if (button('Change Image')) return name; // an earlier try's upload that finished late
       // Meta labels the thumbnail entry point differently by state (new reel / cover already set / other layout)
-      const entry = await Promise.any(['Upload image', 'Change image', 'Add cover', 'Edit cover'].map((l) => waitButton(l, { timeout: 30000 }))).catch(() => {
+      const entry = await Promise.any(['Upload image', 'Change image', 'Add cover', 'Edit cover'].map((l) => waitButton(l, { timeout: 30000 }))).catch(async () => {
         const labels = [...document.querySelectorAll('[role=button],button')].map((b) => (b.innerText || b.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ')).filter((t) => t && t.length < 40);
-        throw new Error(`no thumbnail button; visible: ${[...new Set(labels)].slice(0, 40).join(' | ')}`);
+        const frames = await Promise.race([new Promise((r) => requestAnimationFrame(() => r('drawing'))), sleep(2000).then(() => 'not drawing')]);
+        throw new Error(`no thumbnail button (window ${document.visibilityState}, ${innerWidth}x${innerHeight}, ${frames}); visible: ${[...new Set(labels)].slice(0, 40).join(' | ')}`);
       });
       entry.click();
       await sleep(800);
