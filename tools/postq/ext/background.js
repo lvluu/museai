@@ -631,12 +631,19 @@ async function metaFlow(stored, pg) {
   if (up.failed) throw new Error(up.failed);
   // Thumbnail first: switching the thumbnail tab re-renders "Reel details" and drops typed captions.
   if (item.cover) {
-    await say('Moving thumbnail into the tab…');
-    await pg.send('cover', item.cover, (p) => say(`Moving thumbnail into the tab ${p}%`));
-    try {
-      await pg.step('setCover', item.cover.name, mimeOf(item.cover.file));
-    } catch (e) {
-      await say(`Thumbnail skipped (Meta default used): ${e.message}`.slice(0, 300));
+    // Never without it: a skipped cover went out as the film's first frame, a black square, and the log
+    // still said "thumbnail ✓" (2026-12-24). Retried, then the item stops here with nothing posted.
+    for (let n = 1; ; n++) {
+      await say('Moving thumbnail into the tab…');
+      await pg.send('cover', item.cover, (p) => say(`Moving thumbnail into the tab ${p}%`));
+      try {
+        await pg.step('setCover', item.cover.name, mimeOf(item.cover.file));
+        break;
+      } catch (e) {
+        if (n === 3) throw new Error(`cover not set after 3 tries, nothing posted: ${e.message}`);
+        await say(`Thumbnail try ${n} failed: ${e.message}`.slice(0, 300));
+        await new Promise((r) => setTimeout(r, 5000));
+      }
     }
   }
   const captions = await pg.step('fill', item);
@@ -647,7 +654,7 @@ async function metaFlow(stored, pg) {
   const { story } = await pg.step('extras');
   const note = [
     sch.mode === 'scheduled' ? sch.rows.map((r) => `${r.platform} ${r.date} ${r.time}`).join(', ') + ` (${sch.zone})` : 'share now',
-    captions, up.check, story ? 'Facebook story share on' : null,
+    captions, item.cover ? 'cover uploaded' : 'no cover', up.check, story ? 'Facebook story share on' : null,
   ].filter(Boolean).join(' · ');
   await say(note);
   if (item.dry_run) return { status: 'dry-run', url: `${BS}/reels_composer/?${q}`, log: `${note} · form filled, not submitted (tab left open)` };

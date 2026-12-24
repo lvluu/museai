@@ -297,6 +297,7 @@
     },
 
     async setCover(name, type) {
+      if (button('Change Image')) return name; // an earlier try's upload that finished late
       // Meta labels the thumbnail entry point differently by state (new reel / cover already set / other layout)
       const entry = await Promise.any(['Upload image', 'Change image', 'Add cover', 'Edit cover'].map((l) => waitButton(l, { timeout: 30000 }))).catch(() => {
         const labels = [...document.querySelectorAll('[role=button],button')].map((b) => (b.innerText || b.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ')).filter((t) => t && t.length < 40);
