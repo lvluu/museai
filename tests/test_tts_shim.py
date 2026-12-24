@@ -89,6 +89,21 @@ def test_unknown_voice_falls_back_to_alloy():
     assert "James" in tts_shim.build_prompt("hi", "onyx")
 
 
+def test_coral_is_american_and_the_other_voices_british():
+    assert "American woman" in tts_shim.build_prompt("water.", "coral")
+    for voice in tts_shim.VOICES.keys() - {"coral"}:
+        assert "American" not in tts_shim.build_prompt("water.", voice)
+
+
+def test_word_list_style_asks_for_silence_and_has_its_own_cache_entry(tmp_path):
+    prompt = tts_shim.build_prompt("water. fire.", "coral", "words")
+    assert "each word exactly once" in prompt
+    assert "no background noise" in prompt
+    assert tts_shim.words_seconds("a. b. c. d. e. f. g. h.") == 16
+    plain = tts_shim.cache_path(tmp_path, "water.", "coral")
+    assert plain != tts_shim.cache_path(tmp_path, "water.", "coral", style="words")
+
+
 def test_speech_renders_once_then_serves_cache(gateway, tmp_path, no_ffmpeg):
     base, state = gateway
     synth = make_synth(base, tmp_path)
@@ -173,7 +188,16 @@ def test_http_speech_and_errors(gateway, tmp_path, no_ffmpeg):
         )
         with urllib.request.urlopen(req) as r:
             assert r.headers["Content-Type"] == "audio/wav"
+            assert r.headers["X-Muse-Voice"] == "echo"
             assert r.read() == b"WAV:MP4"
+
+        unknown = urllib.request.Request(
+            f"{url}/v1/audio/speech",
+            data=json.dumps({"input": "Hi.", "voice": "nobody"}).encode(),
+            headers={"Content-Type": "application/json"},
+        )
+        with urllib.request.urlopen(unknown) as r:
+            assert r.headers["X-Muse-Voice"] == "alloy"
 
         with urllib.request.urlopen(f"{url}/v1/models") as r:
             assert json.load(r)["data"][0]["id"] == "muse-tts"
