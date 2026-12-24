@@ -293,22 +293,26 @@ function page(tabId, platform, adapter) {
   // went out without its cover). A new window opens right behind the one in use, so it moves to another
   // screen until the page is visible. Second round with focus: over Chrome's own windows there; the keyboard
   // stays where it was unless Chrome is the app in use.
+  // True when the window was fine where it stood, false when it had to move.
   async function visible() {
+    // It has to stay visible: a window just opened or moved says so until Chrome has seen that it is covered.
     const seen = async () => {
-      for (const end = Date.now() + 4000; ; await new Promise((r) => setTimeout(r, 300))) {
+      let since = null;
+      for (const end = Date.now() + 7000; Date.now() < end; await new Promise((r) => setTimeout(r, 300))) {
         const [{ result }] = await chrome.scripting.executeScript({
           target: { tabId: id() }, injectImmediately: true, func: () => document.visibilityState,
         });
-        if (result === 'visible') return true;
-        if (Date.now() >= end) return false;
+        since = result === 'visible' ? since ?? Date.now() : null;
+        if (since !== null && Date.now() - since >= 3000) return true;
       }
+      return false;
     };
-    if (await seen()) return;
+    if (await seen()) return true;
     const { windowId } = await chrome.tabs.get(id());
     const spots = (await chrome.system.display.getInfo()).map(({ workArea: a }) => ({ left: a.left + 40, top: a.top + 40 }));
     for (const spot of [...spots, ...spots.map((s) => ({ ...s, focused: true }))]) {
       await chrome.windows.update(windowId, spot);
-      if (await seen()) return;
+      if (await seen()) return false;
     }
     throw new Error('the posting window is covered on every screen (or the screen is locked), so the cover cannot be set: nothing posted. Bring Chrome to the front and approve again');
   }
@@ -621,10 +625,14 @@ async function metaFlow(stored, pg) {
     }
   }
   await say('Opening the Reel composer…');
-  if (item.cover) await pg.visible(); // before the page loads and until the cover is in
-  await pg.go(`${BS}/reels_composer/?${q}`, `${BS}/reels_composer/`);
-  await pg.main(hookFileInputs);
-  await pg.step('ready');
+  for (let n = 1; ; n++) {
+    if (item.cover) await pg.visible();
+    await pg.go(`${BS}/reels_composer/?${q}`, `${BS}/reels_composer/`);
+    await pg.main(hookFileInputs);
+    await pg.step('ready');
+    // Covered while it loaded: load it again now that the window has moved.
+    if (!item.cover || n === 3 || await pg.visible()) break;
+  }
   const who = await pg.step('whoami');
   if (who.id !== a.asset_id || !accountMatches(item.account, who)) {
     throw new Error(`composer is on "${who.name}" (${who.id}), item wants "${item.account}" (${a.asset_id})`);
@@ -659,6 +667,7 @@ async function metaFlow(stored, pg) {
     // Never without it: a skipped cover went out as the film's first frame, a black square, and the log
     // still said "thumbnail ✓" (2026-12-24). Retried, then the item stops here with nothing posted.
     for (let n = 1; ; n++) {
+      await pg.visible();
       await say('Moving thumbnail into the tab…');
       await pg.send('cover', item.cover, (p) => say(`Moving thumbnail into the tab ${p}%`));
       try {
