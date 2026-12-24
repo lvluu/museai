@@ -282,23 +282,45 @@ def test_retime_moves_pending_items_to_the_dashboard_time(monkeypatch, tmp_path)
     assert postq.retime(feed, now) == []
 
 
-@pytest.mark.parametrize("wide, shape", [(True, "16x9"), (False, "9x16")])
-def test_episode_takes_the_cover_in_the_films_shape(monkeypatch, tmp_path, wide, shape):
-    """Horizontal Chinese episodes were queued with the 9:16 cover when the folder listed it first."""
+@pytest.mark.parametrize("wide, youtube", [(True, "16x9"), (False, "9x16")])
+def test_only_youtube_gets_a_horizontal_films_wide_cover(monkeypatch, tmp_path, wide, youtube):
+    """TikTok and Meta got the 16:9 cover of horizontal Chinese episodes; they show covers upright."""
     d = tmp_path / "Chinese 03 · Fri 25-12 18h30 · ep"
     d.mkdir()
     for n in ("ep.mp4", "ep - thumbnail 9x16.jpg", "ep - thumbnail 16x9.jpg"):
         (d / n).write_bytes(b"x")
-    (d / "captions.txt").write_text("=== YouTube Shorts  Fri 25-12 18:30 ===\nTitle\nCaption\n")
-    got = []
+    (d / "captions.txt").write_text("".join(
+        f"=== {n}  Fri 25-12 18:30 ===\nTitle\nCaption\n"
+        for n in ("YouTube Shorts", "TikTok", "Facebook Reels", "Instagram Reels")))
+    got = {}
     monkeypatch.setattr(postq, "COVERS_DIR", tmp_path / "covers")
     monkeypatch.setattr(postq, "is_wide", lambda v: wide)
     monkeypatch.setattr(postq, "dashboard_posted", lambda n: set())
     monkeypatch.setattr(postq, "channel_playlist", lambda *a: None)
-    monkeypatch.setattr(postq, "enqueue", lambda ns: got.append(Path(ns.cover).name) or "id")
-    postq.cmd_episode(argparse.Namespace(dir=str(d), platforms=["youtube"], at="2026-12-25T18:30:00+07:00", related=None,
+    monkeypatch.setattr(postq, "enqueue", lambda ns: got.setdefault(ns.platform, Path(ns.cover).name))
+    postq.cmd_episode(argparse.Namespace(dir=str(d), platforms=["youtube", "tiktok", "meta"],
+                                         at="2026-12-25T18:30:00+07:00", related=None,
                                          dry_run=False, auto=False, no_render=True))
-    assert got == [f"ep - thumbnail {shape}.jpg"]
+    assert got == {"youtube": f"ep - thumbnail {youtube}.jpg", "tiktok": "ep - thumbnail 9x16.jpg",
+                   "meta": "ep - thumbnail 9x16.jpg"}
+
+
+def test_enqueue_swaps_a_queued_items_cover_in_the_wrong_shape(monkeypatch, tmp_path):
+    root = tmp_path / "queue"
+    root.mkdir()
+    monkeypatch.setattr(postq, "ROOT", root)
+    monkeypatch.setattr(postq, "DONE", root / "done")
+    src, cover = tmp_path / "ep.mp4", tmp_path / "ep - thumbnail 9x16.jpg"
+    cover.write_bytes(b"tall")
+    (root / "1-cover.jpg").write_bytes(b"wide")
+    _queued(root, "1", src, platform="meta", cover={"file": "1-cover.jpg", "name": "ep - thumbnail 16x9.jpg", "size": 4})
+    ns = argparse.Namespace(platform="meta", account="A", cover=str(cover))
+    with pytest.raises(SystemExit, match="cover added"):
+        postq._enqueue(ns, "", [], None, str(src))
+    assert postq.json.loads((root / "1.json").read_text())["cover"]["name"] == cover.name
+    assert (root / "1-cover.jpg").read_bytes() == b"tall"
+    with pytest.raises(SystemExit, match="already queued for meta: "):  # right cover: left alone
+        postq._enqueue(ns, "", [], None, str(src))
 
 
 def test_serve_leaves_background_priority_and_survives_a_missing_taskpolicy(monkeypatch):

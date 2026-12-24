@@ -413,10 +413,11 @@ def _enqueue(a, caption, tags, when, source):
 def _enqueue_one(a, caption, tags, when, source, skip_same=False):
     queued = None if skip_same else next((i for i in pending() if same_video(i, a.platform, a.account, source)), None)
     if queued:
-        if getattr(a, "cover", None) and not queued.get("cover") and not queued.get("claimed"):
-            # Queued before this platform got covers (TikTok before #388): without one the adapter skips
-            # Edit cover, so give it the cover now instead of posting with TikTok's default frame.
-            fixed = {**queued, "cover": stage(a.cover, queued["id"], "cover", IMAGE_SUFFIXES)}
+        cover = getattr(a, "cover", None)
+        if cover and (queued.get("cover") or {}).get("name") != Path(cover).name and not queued.get("claimed"):
+            # Queued before this platform got covers (TikTok before #388), or with the cover in the other
+            # shape (TikTok and Meta got a horizontal film's 16:9 one): give it the right one now.
+            fixed = {**queued, "cover": stage(cover, queued["id"], "cover", IMAGE_SUFFIXES)}
             (ROOT / f"{queued['id']}.json").write_text(json.dumps(fixed, indent=2, ensure_ascii=False))
             sys.exit(f"already queued for {a.platform}, cover added: {source}")
         sys.exit(f"already queued for {a.platform}: {source}")
@@ -791,6 +792,13 @@ def is_wide(video):
         return False
 
 
+def cover_for(covers, platform, wide):
+    """The cover to queue for a platform: 16:9 only for a horizontal film on YouTube, 9:16 everywhere else
+    (TikTok and Reels show the cover upright, whatever the film's shape). One cover in the folder: that one."""
+    shape = "16x9" if wide and platform == "youtube" else "9x16"
+    return min(covers, key=lambda p: (shape not in p.name, p.name), default=None)
+
+
 def cmd_episode(a):
     d = Path(a.dir).expanduser()
     series = SERIES.get(d.name.split()[0])
@@ -803,9 +811,7 @@ def cmd_episode(a):
     if len(videos) != 1:
         sys.exit(f"{d}: expected one video, found {len(videos)}")
     covers = [p for p in d.iterdir() if p.suffix.lower() in IMAGE_SUFFIXES and "thumbnail" in p.name.lower()]
-    if len(covers) > 1:  # a horizontal film has both sizes: take its own shape, not the first one listed
-        shape = "16x9" if is_wide(videos[0]) else "9x16"
-        covers.sort(key=lambda p: (shape not in p.name, p.name))
+    wide = len(covers) > 1 and is_wide(videos[0])  # a horizontal film has both sizes
     cap_text = cap_file.read_text()
     sections = parse_captions(cap_text)
     wanted = set(a.platforms)
@@ -828,8 +834,9 @@ def cmd_episode(a):
             print(f"note: thumbnail render failed, queuing without one: {e}", file=sys.stderr)
     if covers and not a.dry_run:
         COVERS_DIR.mkdir(parents=True, exist_ok=True)
-        if not (COVERS_DIR / covers[0].name).exists():
-            shutil.copy2(covers[0], COVERS_DIR / covers[0].name)
+        for c in {cover_for(covers, p, wide) for p in ("youtube", "tiktok")}:
+            if not (COVERS_DIR / c.name).exists():
+                shutil.copy2(c, COVERS_DIR / c.name)
     plan = {}  # platform -> args
     for name, (day, hhmm, body) in sections.items():
         platform, target = SECTIONS.get(name, (None, None))
@@ -875,7 +882,7 @@ def cmd_episode(a):
             platform=platform, targets=p["targets"], file=str(videos[0]), caption_ig=p.get("caption_ig"),
             account=series.get(f"{platform}_account") or meta.get("account", series["account"]),
             asset={k: meta[k] for k in ("business_id", "asset_id") if k in meta} or None,
-            cover=str(covers[0]) if covers and platform in ("meta", "youtube", "tiktok") else None, title=p.get("title"),  # Meta, YouTube and TikTok (Edit cover -> Upload cover) get the cover; X keeps its own thumbnail
+            cover=str(cover_for(covers, platform, wide)) if covers and platform in ("meta", "youtube", "tiktok") else None, title=p.get("title"),  # Meta, YouTube and TikTok (Edit cover -> Upload cover) get the cover; X keeps its own thumbnail
             caption=p["caption"], tags=None, at=p["at"], tz=series["tz"], visibility="public",
             made_for_kids=False, dry_run=a.dry_run, auto=a.auto, now=getattr(a, "now", False),
             playlist=channel_playlist(series, caption_playlist(cap_text), videos[0].name) if platform == "youtube" else None,
