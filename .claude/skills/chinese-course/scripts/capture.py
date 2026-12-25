@@ -38,8 +38,8 @@ def opened(b, page):
     return pg
 
 
-def shots(page, frames, tmp, who):
-    """One browser photographs its share of the frames."""
+def shots(page, frames):
+    """(frame number, JPEG) of each frame, from a browser of its own."""
     from playwright.sync_api import sync_playwright
 
     t0 = time.time()
@@ -48,10 +48,15 @@ def shots(page, frames, tmp, who):
         pg = opened(b, page)
         for i, f in enumerate(frames):
             pg.evaluate(f"render({f / FPS})")
-            pg.screenshot(path=str(tmp / f"{f:06d}.jpg"), type="jpeg", quality=94)
-            if who == 0 and i % 200 == 0:
+            yield f, pg.screenshot(type="jpeg", quality=94)
+            if i % 200 == 0:
                 print(f"{i}/{len(frames)} at {f / FPS:.0f} s, {time.time() - t0:.0f} s", flush=True)
         b.close()
+
+
+def save(page, frames, tmp):
+    for f, jpg in shots(page, frames):
+        (tmp / f"{f:06d}.jpg").write_bytes(jpg)
 
 
 def main():
@@ -76,27 +81,31 @@ def main():
         frames = pg.evaluate(f"plan({a},{z})")
         print(f"{len(frames)} pictures for {z - a:.1f} s (planned in {time.time() - t0:.0f} s)", flush=True)
         b.close()
-    tmp = Path("frames")
-    shutil.rmtree(tmp, ignore_errors=True)
-    tmp.mkdir()
-    n = 1 if sys.platform == "darwin" else os.cpu_count() or 1
-    size = -(-len(frames) // n)
-    parts = [frames[k : k + size] for k in range(0, len(frames), size)]
-    with ProcessPoolExecutor(n, mp_context=get_context("spawn")) as pool:
-        for x in [pool.submit(shots, args[0], part, tmp, k) for k, part in enumerate(parts)]:
-            x.result()
-    end, rows = round(z * FPS), ["ffconcat version 1.0"]
-    for f, nxt in zip(frames, [*frames[1:], end], strict=True):
-        rows += [f"file frames/{f:06d}.jpg", f"duration {(nxt - f) / FPS:.3f}"]
-    rows.append(f"file frames/{frames[-1]:06d}.jpg")
-    Path("list.txt").write_text("\n".join(rows) + "\n")
-    here = sys.platform == "darwin"
-    cmd = [*(["nice", "-n", "15"] if here else []), "ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "list.txt",
-           "-ss", str(a), "-i", sound, "-t", f"{z - a:.3f}", "-vf", f"fps={FPS},format=yuv420p", "-c:v", "libx264",
-           "-preset", "veryfast", "-crf", "18", *(["-threads", "2"] if here else []), "-g", "125", "-c:a", "aac", "-b:a", "160k",
-           "-movflags", "+faststart", str(out)]
-    subprocess.run(cmd, check=True)
-    if not os.environ.get("KEEP_FRAMES"):
+    out_args = ["-ss", str(a), "-i", sound, "-t", f"{z - a:.3f}", "-map", "0:v", "-map", "1:a", "-vf", f"fps={FPS},format=yuv420p", "-c:v", "libx264",
+                "-preset", "veryfast", "-crf", "18", "-g", "125", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart"]
+    ends = [*frames[1:], round(z * FPS)]
+    if sys.platform == "darwin":  # no picture files here: Sophos takes hundreds of new files at once for an attack
+        cmd = ["nice", "-n", "15", "ffmpeg", "-v", "error", "-y", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", str(FPS), "-i", "-",
+               *out_args, "-threads", "2", str(out)]
+        ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
+        for (_, jpg), f, nxt in zip(shots(args[0], frames), frames, ends, strict=True):
+            for _ in range(nxt - f):
+                ff.stdin.write(jpg)
+        ff.stdin.close()
+        if ff.wait():
+            sys.exit("ffmpeg failed")
+    else:
+        tmp = Path("frames")
+        shutil.rmtree(tmp, ignore_errors=True)
+        tmp.mkdir()
+        n = os.cpu_count() or 1
+        size = -(-len(frames) // n)
+        with ProcessPoolExecutor(n, mp_context=get_context("spawn")) as pool:
+            for x in [pool.submit(save, args[0], frames[k : k + size], tmp) for k in range(0, len(frames), size)]:
+                x.result()
+        rows = [f"file frames/{f:06d}.jpg\nduration {(nxt - f) / FPS:.3f}" for f, nxt in zip(frames, ends, strict=True)]
+        Path("list.txt").write_text("\n".join(["ffconcat version 1.0", *rows, f"file frames/{frames[-1]:06d}.jpg"]) + "\n")
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "list.txt", *out_args, str(out)], check=True)
         shutil.rmtree(tmp)
     print(f"{out} {time.time() - t0:.0f} s")
 

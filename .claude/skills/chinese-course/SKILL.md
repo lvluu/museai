@@ -16,12 +16,16 @@ Shorts in the Shorts feed does not count. A lesson must therefore hold the viewe
 2. `scripts/course script lessons/<slug>.json` prints the Vietnamese lines. Read them aloud once: short, spoken, no long clauses.
 3. `scripts/course build lessons/<slug>.json` makes voices, sound, page, subtitles and chapters in
    `~/dev/museai-work/chinese-course/<slug>/`. `PINYIN=1` also prints the pinyin of the dialogues: check the light tones and
-   the changes of 不 and 一. "voices failed": the free voice service dropped requests; build again, it asks only for those.
+   the changes of 不 and 一. The free voice
+   service hangs on many Vietnamese lines, so the first build takes 10-20 minutes. "voices failed": build again, it asks only
+   for the missing ones.
 4. `scripts/course still lessons/<slug>.json 12 95 ...`: look at one second of every kind of scene. `TOO WIDE` names a text
    that leaves its box.
 5. `scripts/course sample lessons/<slug>.json 0 80`: a short local mp4 (90 s at most) to judge movement and sound.
 6. `scripts/course cover` and `scripts/course captions`.
 7. `scripts/course render lessons/<slug>.json`: the full mp4 on the Colab render queue, never on the Mac.
+   Nothing here writes many files on the Mac: Python that writes hundreds of pictures or clips at once set off a Sophos
+   CryptoGuard alert (22 December 2026). `sample` sends its pictures straight to ffmpeg; keep it that way.
 8. Show the owner the mp4, the cover and the description. **Only after the owner's OK** make the delivery folder
    `Chinese NN · Tue 29-12 20h30 · course-<slug>/` on the Desktop: `postq episodes --series Chinese --auto` posts every folder
    with a `Chinese ` name without asking again.

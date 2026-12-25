@@ -62,7 +62,7 @@ def split(line):
         if k % 2:
             out.append(("a", s))
         elif re.search(r"\w", s):
-            out.append(("vi", s))
+            out.append(("vi", s.lstrip(".,:;!? ")))
     return out
 
 
@@ -77,32 +77,41 @@ class Voice:
         self.want[(who, text, rate)] = rid
         return who, text, rate
 
+    def own(self, rid):
+        """A recording of a real person for this line, if there is one."""
+        return next((f for x in ("wav", "m4a", "mp3") if rid and (f := self.rec / f"{rid}.{x}").exists()), None)
+
     async def _load(self):
-        import stroke
+        import hashlib
 
-        stroke.CACHE = WORK / "cache"
-        tmp = WORK / "cache" / "wav"
-        tmp.mkdir(parents=True, exist_ok=True)
-        gate, lost = asyncio.Semaphore(2), []
+        import edge_tts
 
-        async def one(k, key, rid):
+        mp3s = WORK / "cache" / "voice"
+        mp3s.mkdir(parents=True, exist_ok=True)
+        ask, trim, lost = asyncio.Semaphore(3), asyncio.Semaphore(4), []
+
+        async def one(key, rid):
             who, text, rate = key
-            own = next((f for x in ("wav", "m4a", "mp3") if rid and (f := self.rec / f"{rid}.{x}").exists()), None)
-            if own:
-                self.got[key] = level(decode(own))
-                return
-            for go in range(6):  # the free voice service drops a request now and then: go slowly, ask again later
-                try:
-                    async with gate:
-                        self.got[key] = level(await asyncio.wait_for(stroke.say(text, VOICES[who], rate, tmp / f"{k}.wav"), 40))
-                    return
+            f = self.own(rid) or mp3s / f"{hashlib.sha1(f'{text}|{VOICES[who]}|{rate}'.encode()).hexdigest()[:12]}.mp3"
+            for go in range(20):
+                if f.exists():
+                    break
+                part = f.with_suffix(".part")
+                try:  # the free voice service answers in a second or hangs; what it hung on is often ready a moment later
+                    async with ask:
+                        await asyncio.wait_for(edge_tts.Communicate(text.replace("!", "."), VOICES[who], rate=f"{rate:+d}%").save(str(part)), 7)
+                    part.replace(f)
                 except Exception as e:
                     why = str(e) or type(e).__name__
-                    await asyncio.sleep(3 + 4 * go)
-            lost.append(f"{text}: {why[:160]}")
+                    await asyncio.sleep(4 + go)
+            else:
+                lost.append(f"{text}: {why[:160]}")
+                return
+            async with trim:
+                self.got[key] = level(await asyncio.to_thread(decode, f))
 
-        await asyncio.gather(*(one(k, key, rid) for k, (key, rid) in enumerate(self.want.items())))
-        if lost:  # the others are cached: the next build asks only for these
+        await asyncio.gather(*(one(key, rid) for key, rid in self.want.items()))
+        if lost:  # the others are kept: the next build asks only for these
             raise SystemExit(f"{len(lost)} of {len(self.want)} voices failed, build again:\n" + "\n".join(lost))
 
     def load(self):
@@ -115,7 +124,9 @@ class Voice:
 def decode(f):
     import numpy as np
 
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
+    # without the silence at both ends; in memory, no file (Sophos takes many new files at once for an attack)
+    trim = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-af", trim, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
                          check=True, capture_output=True).stdout
     return np.frombuffer(raw, dtype=np.float32)
 
