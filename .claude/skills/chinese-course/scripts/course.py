@@ -94,17 +94,17 @@ class Voice:
         async def one(key, rid):
             who, text, rate = key
             f = self.own(rid) or mp3s / f"{hashlib.sha1(f'{text}|{VOICES[who]}|{rate}'.encode()).hexdigest()[:12]}.mp3"
-            for go in range(20):
+            for _ in range(20):
                 if f.exists():
                     break
                 part = f.with_suffix(".part")
-                try:  # the free voice service answers in a second or hangs; what it hung on is often ready a moment later
+                try:  # the free voice service answers within 13 seconds or closes; ask again
                     async with ask:
-                        await asyncio.wait_for(edge_tts.Communicate(text.replace("!", "."), VOICES[who], rate=f"{rate:+d}%").save(str(part)), 7)
+                        await asyncio.wait_for(edge_tts.Communicate(text.replace("!", "."), VOICES[who], rate=f"{rate:+d}%").save(str(part)), 15)
                     part.replace(f)
                 except Exception as e:
                     why = str(e) or type(e).__name__
-                    await asyncio.sleep(4 + go)
+                    await asyncio.sleep(2)
             else:
                 lost.append(f"{text}: {why[:160]}")
                 return

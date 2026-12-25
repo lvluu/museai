@@ -17,7 +17,7 @@ Shorts in the Shorts feed does not count. A lesson must therefore hold the viewe
 3. `scripts/course build lessons/<slug>.json` makes voices, sound, page, subtitles and chapters in
    `~/dev/museai-work/chinese-course/<slug>/`. `PINYIN=1` also prints the pinyin of the dialogues: check the light tones and
    the changes of 不 and 一. The free voice
-   service hangs on many Vietnamese lines, so the first build takes 10-20 minutes. "voices failed": build again, it asks only
+   service can hang on new Vietnamese lines; the first build took an hour on a bad day, 2 minutes on a good one. "voices failed": build again, it asks only
    for the missing ones.
 4. `scripts/course still lessons/<slug>.json 12 95 ...`: look at one second of every kind of scene. `TOO WIDE` names a text
    that leaves its box.
