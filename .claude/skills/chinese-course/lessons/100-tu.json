@@ -1,6 +1,6 @@
 {
  "slug": "100-tu",
- "title": "100 từ tiếng Trung|đầu tiên",
+ "title": "100 từ đầu tiên|tiếng Trung",
  "sub": "Nghe, đoán, nói theo, ghép câu",
  "unit": "Từ",
  "next": "Bài học sau: 30 câu chúc Tết",
@@ -69,7 +69,7 @@
     "turn": "Nghe lại, lần này không có chữ. Bạn hiểu được mấy câu?",
     "again": "nosub",
     "lines": [
-     {"who": "a", "zh": "他是谁？", "vi": "Anh ấy là ai?"},
+     {"who": "a", "zh": "他是谁？", "py": ["tā", "shì", "shéi"], "vi": "Anh ấy là ai?"},
      {"who": "b", "zh": "他是我哥哥。", "vi": "Anh ấy là anh trai mình."},
      {"who": "a", "zh": "他叫什么？", "vi": "Anh ấy tên là gì?"},
      {"who": "b", "zh": "他叫小明。他是老师。", "vi": "Anh ấy tên là Tiểu Minh. Anh ấy là giáo viên."}
@@ -245,6 +245,6 @@
   {"say": "Ngày mai, mở lại nhóm bạn quên nhiều nhất và nghe thêm một lần."},
   {"say": "Bài học sau có ba mươi câu chúc Tết. Hẹn gặp lại."}
  ],
- "score": [["85–100", "Giỏi lắm. Bạn đọc được menu và lịch rồi."], ["60–84", "Tốt. Nghe lại nhóm bạn còn quên."], ["0–59", "Mỗi ngày nghe lại hai nhóm nhé."]],
+ "score": [["85–100", "Giỏi lắm. Học tiếp bài sau nhé."], ["60–84", "Tốt. Nghe lại nhóm bạn còn quên."], ["0–59", "Mỗi ngày nghe lại hai nhóm nhé."]],
  "youtube": "Trọn bộ 100 từ tiếng Trung đầu tiên cho người mới (có hình, pinyin, Hán Việt)\n\n100 từ tiếng Trung đầu tiên cho người mới bắt đầu, chia thành 10 nhóm dễ nhớ. Mỗi từ có hình, chữ Hán, pinyin có màu theo thanh điệu, nghĩa tiếng Việt và âm Hán Việt khi âm đó giúp bạn nhớ. Bạn nghe chậm, nghe tốc độ thường rồi nói theo.\n\nSau mỗi 5 từ có một trò chơi ngắn: nghe tìm hình, nhìn chữ đoán nghĩa, nhìn hình nói tiếng Trung. Cuối mỗi nhóm, bạn ghép một câu và viết một chữ Hán từng nét. Có 4 đoạn hội thoại chỉ dùng từ trong bài; ở hai đoạn, bạn đóng vai và trả lời.\n\nCả bài có 100 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nDanh sách 100 từ\n%%WORDS%%\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #tuvungtiengtrung #tiengtrungchonguoimoi"
 }

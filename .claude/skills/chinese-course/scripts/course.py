@@ -309,12 +309,12 @@ class Build:
             t = grid(self.t)
             self.sound(t, "pop", 440 + 60 * i)
             z1 = self.put("a", w["zh"], t + 0.2, -25)
-            v = grid(z1 + 0.3)
+            v = grid(z1 + 0.4)
             z2 = self.put("vi", w["vi"], v, rid=f"w{n + i + 1:03d}")
-            s2 = grid(z2 + 0.3)
+            s2 = grid(z2 + 0.4)
             z3 = self.put("a", w["zh"], s2)
             r0 = grid(z3 + 0.15)
-            r1 = grid(r0 + max(1.0, (z3 - s2) * 1.1 + 0.4))
+            r1 = grid(r0 + max(1.5, (z3 - s2) * 1.3 + 0.8))
             items.append({**w, "t": t, "v": v, "r0": r0, "r1": r1, "talk": [[t + 0.2, z1], [s2, z3]]})
             self.t = r1 + 0.1
         self.t += 0.2
@@ -539,6 +539,7 @@ def mix(b, dst):
     lufs = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", log)[-1])
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-af",
                     f"volume={-15 - lufs:.2f}dB,alimiter=limit=0.84:level=disabled", "-c:a", "aac", "-b:a", "160k", str(dst)], check=True)
+    raw.unlink()
     print(f"sound: {b.t:.1f} s, {lufs:.1f} -> -15 LUFS")
 
 
