@@ -65,6 +65,7 @@ PLATFORMS = {
     "x": {"title": 0, "caption": 280, "tags": 0, "schedule": (timedelta(minutes=5), timedelta(days=545))},
 }
 READY = {"youtube", "x", "meta", "tiktok"}  # platforms with an adapter in ext/adapters/
+PAUSED = {"x"}  # never queued, from anywhere (user, 2026-12-25: no posts on X for now); empty it to resume
 DEFAULT_PLATFORMS = ["youtube", "meta", "x", "tiktok"]  # `episode` default; x/tiktok only where SERIES has the account
 
 # Episode folders made by the video skills: "<Series> NN · Mon 16-11 18h30 · <title>/" holding the
@@ -372,6 +373,8 @@ def retire_renamed(source, platform, account):
 
 
 def enqueue(a):
+    if a.platform in PAUSED:
+        sys.exit(f"{a.platform} is paused (PAUSED in {__file__}): not queued")
     caption = sys.stdin.read().rstrip("\n") if a.caption == "-" else (a.caption or "")
     tags = [t.strip() for t in (a.tags or "").split(",") if t.strip()]
     when = parse_schedule(a.at, a.tz)
@@ -814,7 +817,7 @@ def cmd_episode(a):
     wide = len(covers) > 1 and is_wide(videos[0])  # a horizontal film has both sizes
     cap_text = cap_file.read_text()
     sections = parse_captions(cap_text)
-    wanted = set(a.platforms)
+    wanted = set(a.platforms) - PAUSED
     for plat in ("x", "tiktok", "meta"):
         if plat in wanted and not series.get("meta" if plat == "meta" else f"{plat}_account"):
             wanted.discard(plat)  # the series has no account there (Chinese): not an error
@@ -1244,7 +1247,7 @@ def sync_dashboard(now=None, fetch=None):
         want = []
         for box in open_boxes(v, d):  # the dashboard's own list of platforms still to post
             plat = BOX_PLATFORM.get(box)
-            if not plat or plat in want:
+            if not plat or plat in want or plat in PAUSED:
                 continue
             if plat == "meta":
                 at = (v.get("schedule") or {}).get("facebook") or (v.get("schedule") or {}).get("instagram")
