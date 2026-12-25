@@ -23,7 +23,9 @@ Shorts in the Shorts feed does not count. A lesson must therefore hold the viewe
    that leaves its box.
 5. `scripts/course sample lessons/<slug>.json 0 80`: a short local mp4 (90 s at most) to judge movement and sound.
 6. `scripts/course cover` and `scripts/course captions`.
-7. `scripts/course render lessons/<slug>.json`: the full mp4 on the Colab render queue, never on the Mac.
+7. `scripts/course render lessons/<slug>.json`: the full mp4 on the Colab render queue, never on the Mac. A 17-minute lesson
+   takes about 40 minutes on a free CPU runtime (`--gpu none`). When the queue's login service is off, leave it off and ask the
+   owner for a single run of `worker.py --once` (muse-renderer README).
    Nothing here writes many files on the Mac: Python that writes hundreds of pictures or clips at once probably set off a Sophos
    CryptoGuard alert (22 December 2026). `sample` sends its pictures straight to ffmpeg; keep it that way.
 8. Show the owner the mp4, the cover and the description. **Only after the owner's OK** make the delivery folder
