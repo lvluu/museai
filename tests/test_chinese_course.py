@@ -1,0 +1,56 @@
+"""The timeline of the long Chinese lesson, with made-up voice lengths (no network, no browser)."""
+
+import importlib.util
+import json
+from pathlib import Path
+
+import pytest
+
+SKILL = Path(__file__).resolve().parents[1] / ".claude/skills/chinese-course"
+spec = importlib.util.spec_from_file_location("course", SKILL / "scripts/course.py")
+course = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(course)
+# pypinyin is not a dependency of museai; the times do not depend on the spelling
+course.pinyin = lambda zh, given=None: given or ["mā"] * len(course.HANZI.findall(zh))
+LESSONS = sorted((SKILL / "lessons").glob("*.json"))
+
+
+class FakeVoice:
+    def dur(self, key):
+        return 0.4 + 0.09 * len(key[1])
+
+
+def built(path):
+    lesson = json.loads(path.read_text())
+    strokes = {p["write"]["ch"]: 6 for c in lesson["chapters"] for p in c["phrases"]}
+    return lesson, course.Build(lesson, FakeVoice(), False).run(strokes)
+
+
+@pytest.mark.parametrize("path", LESSONS, ids=lambda p: p.stem)
+def test_lesson(path):
+    lesson, b = built(path)
+    assert course.problems(b) == []  # no two voices at once, no voice before the time to answer is up
+    marks = [t for t, x in b.marks if isinstance(x, str) and x]
+    assert marks[0] == 0 and len(marks) >= 3  # YouTube shows chapters only then
+    assert all(y - x >= 10 for x, y in zip(marks, marks[1:], strict=False))
+    games = sum(1 for s in b.scenes if s["k"] in ("pick", "order", "reply"))
+    assert games == len(b.phrases)
+    # the points that the last scene speaks of are the points one can get
+    top = max(int(n) for row in lesson["score"] for n in course.re.findall(r"\d+", row[0]))
+    assert games + sum(len(s["items"]) for s in b.scenes if s["k"] == "quick") == top
+    title, _, text = lesson["youtube"].partition("\n")
+    assert "Trọn bộ" in title and len(title) <= 100 and "%%CHAPTERS%%" in text
+
+
+def test_two_voices_at_once_are_found():
+    _, b = built(LESSONS[0])
+    a, z, key = b.clips[0]
+    b.clips.append((a + 0.1, z, key))
+    assert any("two voices" in x for x in course.problems(b))
+
+
+def test_a_voice_during_the_countdown_is_found():
+    _, b = built(LESSONS[0])
+    s = next(s for s in b.scenes if "c0" in s)
+    b.clips.append((s["c0"] + 0.5, s["c0"] + 1, ("vi", "đáp án", 0)))
+    assert any("countdown" in x for x in course.problems(b))

@@ -160,7 +160,9 @@ async def say(text, voice, rate, dst):
     mp3 = CACHE / "voice" / f"{key}.mp3"
     mp3.parent.mkdir(parents=True, exist_ok=True)
     if not mp3.exists():
-        await edge_tts.Communicate(text.replace("!", "."), voice, rate=f"{rate:+d}%").save(str(mp3))
+        part = mp3.with_suffix(".part")  # a dropped request leaves an empty file; it must not count as cached
+        await edge_tts.Communicate(text.replace("!", "."), voice, rate=f"{rate:+d}%").save(str(part))
+        part.replace(mp3)
     trim = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
     await asyncio.to_thread(
         subprocess.run,
