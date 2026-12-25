@@ -1,0 +1,613 @@
+"""Long interactive Chinese lesson for Vietnamese learners (16:9, 15-30 min) from one JSON script.
+
+course.py script  LESSON              the Vietnamese lines with their ids (to record with a real voice)
+course.py build   LESSON              voices, timeline, sound, page  -> WORK/<slug>/ (page.html, mix.m4a, timeline.json, .srt)
+course.py still   LESSON T [T ...]    photographs of seconds T with the local Chrome -> WORK/<slug>/still-T.jpg
+course.py sample  LESSON A Z          a short local mp4 of seconds A..Z (90 s at most) to judge look and sound
+course.py render  LESSON              the full mp4 on the Colab render queue (never on this Mac; RENDER_LOCAL=1 only when asked)
+course.py cover   LESSON              16:9 cover
+course.py captions LESSON             captions.txt with the chapter times
+
+Run: uv run --no-project --python 3.12 --with pillow --with numpy --with soundfile --with edge-tts --with pypinyin \
+     --with playwright python scripts/course.py build lessons/chao-hoi.json
+In a line, {...} is Chinese and is read by the Mandarin voice. A file rec/<slug>/<id>.wav|m4a|mp3 replaces a Vietnamese line.
+"""
+
+import asyncio
+import base64
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+SKILL = HERE.parent
+sys.path[:0] = [str(HERE), str(SKILL.parent / "stroke-order" / "scripts"), str(SKILL.parent / "muse-video" / "scripts")]
+WORK = Path(os.environ.get("COURSE_WORK", Path.home() / "dev/museai-work/chinese-course"))
+ASSETS = Path(os.environ.get("PANDA_ASSETS", Path.home() / "dev/social-marketing/films/shared/assets"))
+VOICES = {"vi": "vi-VN-HoaiMyNeural", "a": "zh-CN-XiaoxiaoNeural", "b": "zh-CN-YunxiNeural"}
+SR, FPS = 48000, 25
+HANZI = re.compile(r"[\u3400-\u9fff]")
+THINK = 3.0  # seconds to answer a question
+
+
+def grid(t):
+    """Every time sits on a frame."""
+    return round(t * FPS) / FPS
+
+
+def pinyin(zh, given=None):
+    if given:
+        return given
+    from pypinyin import Style, load_phrases_dict
+    from pypinyin import pinyin as pp
+
+    # words whose second syllable is light in speech; 不 before a 4th tone
+    load_phrases_dict({"早上": [["zǎo"], ["shang"]], "晚上": [["wǎn"], ["shang"]], "客气": [["kè"], ["qi"]],
+                       "不客气": [["bú"], ["kè"], ["qi"]], "关系": [["guān"], ["xi"]], "认识": [["rèn"], ["shi"]],
+                       "没关系": [["méi"], ["guān"], ["xi"]], "对不起": [["duì"], ["bu"], ["qǐ"]],
+                       "谢谢": [["xiè"], ["xie"]], "名字": [["míng"], ["zi"]], "什么": [["shén"], ["me"]],
+                       "不见": [["bú"], ["jiàn"]], "好久不见": [["hǎo"], ["jiǔ"], ["bú"], ["jiàn"]],
+                       "吃了": [["chī"], ["le"]], "来晚了": [["lái"], ["wǎn"], ["le"]]})
+    return [x[0] for x in pp("".join(re.findall(r"[\u3400-\u9fff，。！？、]", zh)), style=Style.TONE) if x[0][0] not in "，。！？、"]
+
+
+def split(line):
+    """'Xin {你好} nhé' -> [('vi', 'Xin'), ('a', '你好'), ('vi', 'nhé')]"""
+    out = []
+    for k, s in enumerate(re.split(r"\{([^}]*)\}", line)):
+        s = s.strip()
+        if k % 2:
+            out.append(("a", s))
+        elif re.search(r"\w", s):
+            out.append(("vi", s))
+    return out
+
+
+# ---------- voices ----------
+class Voice:
+    """Every line is asked for once (add), read together (load), then used by (voice, text, rate)."""
+
+    def __init__(self, slug):
+        self.want, self.got, self.rec = {}, {}, SKILL / "rec" / slug
+
+    def add(self, who, text, rate=0, rid=None):
+        self.want[(who, text, rate)] = rid
+        return who, text, rate
+
+    async def _load(self):
+        import stroke
+
+        stroke.CACHE = WORK / "cache"
+        tmp = WORK / "cache" / "wav"
+        tmp.mkdir(parents=True, exist_ok=True)
+        gate, lost = asyncio.Semaphore(2), []
+
+        async def one(k, key, rid):
+            who, text, rate = key
+            own = next((f for x in ("wav", "m4a", "mp3") if rid and (f := self.rec / f"{rid}.{x}").exists()), None)
+            if own:
+                self.got[key] = level(decode(own))
+                return
+            for go in range(6):  # the free voice service drops a request now and then: go slowly, ask again later
+                try:
+                    async with gate:
+                        self.got[key] = level(await asyncio.wait_for(stroke.say(text, VOICES[who], rate, tmp / f"{k}.wav"), 40))
+                    return
+                except Exception as e:
+                    why = str(e) or type(e).__name__
+                    await asyncio.sleep(3 + 4 * go)
+            lost.append(f"{text}: {why[:160]}")
+
+        await asyncio.gather(*(one(k, key, rid) for k, (key, rid) in enumerate(self.want.items())))
+        if lost:  # the others are cached: the next build asks only for these
+            raise SystemExit(f"{len(lost)} of {len(self.want)} voices failed, build again:\n" + "\n".join(lost))
+
+    def load(self):
+        asyncio.run(self._load())
+
+    def dur(self, key):
+        return len(self.got[key]) / SR
+
+
+def decode(f):
+    import numpy as np
+
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
+                         check=True, capture_output=True).stdout
+    return np.frombuffer(raw, dtype=np.float32)
+
+
+def level(x, rms=0.1):
+    """The three voices equally loud: same RMS over the parts that speak."""
+    import numpy as np
+
+    n = SR // 50
+    e = np.sqrt((x[: len(x) // n * n].reshape(-1, n) ** 2).mean(1)) if len(x) > n else np.array([1.0])
+    loud = e[e > e.max() * 0.15]
+    return (x * (rms / max(1e-4, float(np.sqrt((loud**2).mean()))))).astype(np.float32)
+
+
+# ---------- timeline ----------
+class Build:
+    """Walks through the lesson. Voices, effects, scenes, subtitles and chapters all take their times from here."""
+
+    def __init__(self, spec, voice, dry):
+        self.spec, self.v, self.dry = spec, voice, dry
+        self.t, self.clips, self.fx, self.scenes, self.subs, self.marks = 0.0, [], [], [], [], []
+        self.phrases = [p for c in spec["chapters"] for p in c["phrases"]]
+        self.ch, self.pill = 0, ""
+
+    def put(self, who, text, at, rate=0, rid=None, sub=None):
+        """One clip at second `at`; returns its end."""
+        key = (who, text, rate)
+        if self.dry:
+            self.v.add(*key, rid)
+            return at + 1
+        at = grid(at)
+        z = at + self.v.dur(key)
+        self.clips.append((at, z, key))
+        self.subs.append((at, z, sub or text))
+        return z
+
+    def line(self, say, rid, at=None, gap=0.12, after=0.35):
+        """A narration line with Chinese inside. Returns (start, end, [[a, z] of the Chinese parts])."""
+        t = a = self.t if at is None else at
+        zh = []
+        for k, (who, text) in enumerate(split(say)):
+            z = self.put(who, text, t, rid=f"{rid}-{k}" if who == "vi" else None)
+            if who == "a":
+                zh.append([grid(t), z])
+            t = z + (0.28 if who == "a" else gap)
+        self.t = grid(t + after)
+        return grid(a), t, zh
+
+    def sound(self, t, name, *a):
+        self.fx.append((grid(t), name, *a))
+
+    def scene(self, k, a, **kw):
+        s = {"k": k, "a": grid(a), "z": grid(self.t), "ch": self.ch, "pill": self.pill, **kw}
+        self.scenes.append(s)
+        return s
+
+    def head(self, p):
+        return {"zh": p["zh"], "py": p["py"], "vi": p["vi"], "en": p["en"], "hv": p.get("hv", "")}
+
+    # --- scenes ---
+    def open(self):
+        self.t = 0.4
+        s, flash = self.spec, []
+        for i, x in enumerate(s["open"]):
+            a, _, zh = self.line(x["say"], f"open{i}")
+            if x.get("flash"):
+                texts = [q for w, q in split(x["say"]) if w == "a"]
+                flash = [{"zh": re.sub("[！。]", "", q), "py": pinyin(q), "t": b[0]} for q, b in zip(texts, zh, strict=True)]
+                for i2, f in enumerate(flash):
+                    self.sound(f["t"], "pop", 440 + 90 * i2)
+        self.t += 0.3
+        self.scene("open", 0, title=s["title"], sub=s["sub"], flash=flash)
+
+    def chapter(self, i, c):
+        self.ch, self.pill = i, f"Phần {i + 1} · {c['title']}"
+        a = self.t
+        self.marks.append((a, f"Phần {i + 1}: {c['title']}"))
+        self.sound(a, "whoosh")
+        self.t += 0.5
+        self.line(c["intro"], f"c{i + 1}", after=0.5)
+        self.scene("chap", a, no=i + 1, title=c["title"])
+
+    def teach(self, n, p):
+        a = self.t
+        self.sound(a, "whoosh")
+        self.t += 0.35
+        notes, talk, tv = [], [], None
+        for k, x in enumerate(p["teach"]):
+            b, _, zh = self.line(x["say"], f"p{n:02d}-t{k + 1}", after=0.3)
+            talk += zh
+            if k == 0:
+                tv = zh[0][1] + 0.1
+            if x.get("note"):
+                at = grid(b + 0.4)
+                notes.append({"t": at, "text": x["note"]})
+                self.sound(at, "pop", 420 + 60 * len(notes))
+        self.t += 0.4
+        self.scene("teach", a, p=self.head(p), notes=notes, talk=talk, tv=grid(tv), no_p=n)
+
+    def count(self, secs):
+        """Time to think: a wood tick on each half second and nothing else."""
+        c0 = grid(self.t)
+        for i in range(int(secs * 2)):
+            self.sound(c0 + i * 0.5, "wood", i % 2)
+        self.t = grid(c0 + secs)
+        return c0, self.t
+
+    def right(self, t):
+        self.sound(t, "click")
+        self.sound(t + 0.08, "bells")
+
+    def game(self, n, p):
+        g, a = p["game"], self.t
+        self.sound(a, "whoosh")
+        self.t += 0.35
+        rid = f"p{n:02d}-g"
+        if g["kind"] == "reply":
+            _, _, zh0 = self.line(g["ask"], rid, after=0.3)
+            t1 = grid(self.t)
+            self.sound(t1, "pop", 480)
+            z = self.put("a", g["a"]["zh"], t1 + 0.15)
+            talk_a = [*zh0, [t1 + 0.15, z]]
+            self.t = z + 0.45
+            self.sound(self.t - 0.35, "pop", 640)
+            c0, c1 = self.count(4.0)
+            self.right(c1)
+            z = self.put("b", g["b"]["zh"], c1 + 0.35)
+            self.t = grid(z + 1.0)
+            la, lb = ({**x, "py": pinyin(x["zh"])} for x in (g["a"], g["b"]))
+            self.scene("reply", a, la=la, lb=lb, hint=g["hint"], help=g["help"], top=170, t1=t1, c0=c0, c1=c1, ta=c1,
+                       talkA=talk_a, talkB=[[c1 + 0.35, z]], no_p=n)
+            return
+        n_opt = len(g["opts"] if g["kind"] == "pick" else g["tiles"])
+        b, e, zh = self.line(g["ask"], rid, after=0.1)
+        to = [grid(max(b + 0.8, e - 1.2) + 0.35 * i) for i in range(n_opt)]
+        for i, x in enumerate(to):
+            self.sound(x, "pop", 460 + 90 * i)
+        self.t = max(self.t, to[-1] + 0.5)
+        c0, c1 = self.count(THINK + (1 if g["kind"] == "order" else 0))
+        if g["kind"] == "pick":
+            self.right(c1)
+            _, _, zh2 = self.line(g["why"], rid + "w", at=c1 + 0.75, after=0.7)
+            self.scene("pick", a, q=g["q"], qs=g.get("qs", ""), hear=bool(g.get("hear")), opts=g["opts"], ans=g["ans"],
+                       note=g["note"], to=to, c0=c0, c1=c1, ta=c1, talk=zh + zh2, no_p=n)
+        else:
+            for k in range(n_opt):
+                self.sound(c1 + 0.22 * k, "whoosh")
+            self.right(c1 + 0.22 * n_opt + 0.2)
+            self.line(g["why"], rid + "w", at=c1 + 0.22 * n_opt + 0.9, after=0.7)
+            self.scene("order", a, goal=g["goal"], tiles=g["tiles"], ans=g["ans"], note=g["note"], to=to, c0=c0, c1=c1,
+                       ta=c1, n=sum(len(x) for x in g["tiles"]), no_p=n)
+
+    def write(self, n, p, strokes):
+        w, a = p["write"], self.t
+        self.sound(a, "whoosh")
+        self.t += 0.35
+        _, e, _ = self.line(w["say"], f"p{n:02d}-w", after=0)
+        dt = 0.62
+        t = grid(a + 1.3)
+        times = []
+        for _ in range(strokes[w["ch"]]):
+            times.append(grid(t))
+            self.sound(t, "pen")
+            t += dt + 0.16
+        self.sound(t + 0.05, "bells")
+        self.t = grid(max(e, t) + 1.1)
+        i = [c for c in p["zh"] if HANZI.match(c)].index(w["ch"])
+        self.scene("write", a, ch=w["ch"], hv=w["hv"], py=p["py"][i], tip=w["tip"], t=times, dt=dt, no_p=n)
+
+    def say(self, n, p):
+        a, turns, talk = self.t, [], []
+        self.sound(a, "whoosh")
+        self.t += 0.4
+        zh = p.get("read", p["zh"])
+        for rate, label in ((-30, "Nghe chậm"), (0, "Nghe tốc độ thường")):
+            t = grid(self.t)
+            z = self.put("a", zh, t, rate)
+            talk.append([t, z])
+            r0 = grid(z + 0.3)
+            r1 = grid(r0 + max(1.5, (z - t) * 1.15 + 0.6))
+            self.sound(r0, "pop", 640)
+            turns.append({"a": t, "label": label, "r0": r0, "r1": r1})
+            self.t = r1 + 0.25
+        self.scene("say", a, p=self.head(p), turns=turns, talk=talk, no_p=n)
+
+    def talk(self, i, c):
+        k, a = c["talk"], self.t
+        self.sound(a, "whoosh")
+        self.t += 0.35
+        self.line(k["say"], f"c{i + 1}-talk", after=0.4)
+        passes, talk = [], {"a": [], "b": []}
+        for r, mode in enumerate(("text", k["again"])):
+            if r:
+                self.sound(self.t, "whoosh")
+                self.t += 0.3
+                self.line(k.get("turn", "Nghe lại, lần này không có chữ. Bạn hiểu được mấy câu?"), f"c{i + 1}-again", after=0.4)
+            lines, p0 = [], passes and self.t or a
+            for x in k["lines"]:
+                t = grid(self.t)
+                you = mode == "role" and x["who"] == k["role"]
+                self.sound(t, "pop", 640 if x["who"] == "b" else 480)
+                if you:  # the viewer speaks: time for it and no voice
+                    secs = self.v.dur((x["who"], x["zh"], 0)) if not self.dry else 1
+                    e = grid(t + 1.2 + secs * 1.5)
+                    self.t = e + 0.2
+                else:
+                    e = self.put(x["who"], x["zh"], t + 0.15, sub=None if mode != "text" else f"{x['zh']}\n{x['vi']}")
+                    talk[x["who"]].append([t + 0.15, e])
+                    self.t = e + (0.9 if mode == "text" else 0.6)
+                lines.append({"who": x["who"], "zh": x["zh"], "py": pinyin(x["zh"]), "vi": x["vi"], "you": x.get("you", ""),
+                              "t": t, "e": grid(e), "mode": "you" if you else "nosub" if mode == "nosub" else "text"})
+            title = k["place"] + (" · Nghe lại, không có chữ" if mode == "nosub" else " · Đến lượt bạn" if mode == "role" else "")
+            passes.append({"a": grid(p0), "z": grid(self.t), "title": title, "lines": lines})
+        self.t = grid(self.t + 0.5)
+        self.scene("talk", a, passes=passes, talkA=talk["a"], talkB=talk["b"])
+
+    def quick(self):
+        q, a = self.spec["quick"], self.t
+        self.ch, self.pill = 1, q["title"]
+        self.marks.append((a, q["title"] + ": chỉ nghe, không nhìn chữ"))
+        self.sound(a, "whoosh")
+        self.t += 0.4
+        self.line(q["say"], "quick", after=0.5)
+        items = []
+        for n in q["ids"]:
+            p = self.phrases[n - 1]
+            t = grid(self.t)
+            self.sound(t, "pop", 520)
+            z = self.put("a", p.get("read", p["zh"]), t + 0.25)
+            self.t = z + 0.2
+            c0, c1 = self.count(THINK)
+            self.right(c1)
+            z2 = self.put("a", p.get("read", p["zh"]), c1 + 0.6)
+            self.t = grid(z2 + 0.9)
+            items.append({"p": self.head(p), "t": t, "s0": t + 0.25, "s1": z, "c0": c0, "c1": c1, "ta": c1, "z": self.t})
+        self.scene("quick", a, title=q["title"], items=items)
+
+    def end(self):
+        a, tn = self.t, 0
+        self.pill = "Tổng kết"
+        self.marks.append((a, "Tính điểm"))
+        self.sound(a, "whoosh")
+        self.t += 0.4
+        for i in range(3):
+            self.sound(a + 0.5 + i * 0.35, "pop", 440 + 80 * i)
+        for i, x in enumerate(self.spec["end"]):
+            tn, _, _ = self.line(x["say"], f"end{i}", after=0.45)
+        self.t += 11  # room for YouTube's end screen
+        self.scene("end", a, score=self.spec["score"], next=self.spec["next"], tn=tn)
+
+    def run(self, strokes):
+        self.marks.append((0, "Bắt đầu"))
+        self.open()
+        n = 0
+        for i, c in enumerate(self.spec["chapters"]):
+            self.chapter(i, c)
+            for p in c["phrases"]:
+                n += 1
+                a = self.t
+                self.marks.append((a, None if p.get("first") else p))
+                steps = [self.game, self.teach] if p.get("first") else [self.teach, self.game]
+                for f in steps:
+                    f(n, p)
+                self.write(n, p, strokes)
+                self.say(n, p)
+            self.talk(i, c)
+        self.quick()
+        self.end()
+        self.t = grid(self.t)
+        return self
+
+
+# ---------- sound ----------
+def effects():
+    """The Panda films' interactive sounds (social-marketing films/*/sound.js), a few of them, in numpy."""
+    import numpy as np
+
+    rng = np.random.default_rng(7)
+
+    def mk(d, f):
+        t = np.arange(int(SR * d)) / SR
+        x = f(t)
+        x = x / max(1e-6, np.abs(x).max())
+        k = int(SR * 0.012)
+        x[-k:] *= np.linspace(1, 0, k)
+        return x.astype(np.float32)
+
+    def band(d, lo, hi):
+        n = int(SR * d)
+        spec, f = np.fft.rfft(rng.standard_normal(n)), np.fft.rfftfreq(n, 1 / SR)
+        return np.fft.irfft(spec * np.exp(-(((np.log(f + 1) - np.log((lo * hi) ** 0.5)) / (np.log(hi / lo) / 2)) ** 2)), n)
+
+    hz = lambda m: 440 * 2 ** ((m - 69) / 12)  # noqa: E731
+    bell = lambda m: mk(1.3, lambda t: (np.sin(2 * np.pi * hz(m) * t) * np.exp(-t * 3.2) + 0.3 * np.sin(4 * np.pi * hz(m) * t) * np.exp(-t * 5)) * np.minimum(1, t / 0.003))  # noqa: E731
+    noise = band(0.34, 1200, 4600)
+    pen = band(0.3, 1800, 5200)
+
+    def bells():
+        out = np.zeros(int(SR * 1.6), np.float32)
+        for i, m in enumerate((79, 83, 86, 91)):
+            b, at = bell(m), int(SR * 0.05 * i)
+            out[at : at + len(b)] += b * 0.06
+        return out
+
+    wood = [mk(0.3, lambda t, m=m: (np.sin(2 * np.pi * hz(m) * t) + 0.5 * np.sin(2 * np.pi * hz(m) * 2.76 * t) * np.exp(-t * 20)) * np.exp(-t * 14)) for m in (84, 79)]
+    return {
+        "pop": lambda f=480: 0.13 * mk(0.13, lambda t: np.sin(2 * np.pi * (f * t + f * 3.5 * t * t)) * np.exp(-t * 32) * np.minimum(1, t / 0.002)),
+        "click": lambda: 0.2 * mk(0.05, lambda t: np.sin(2 * np.pi * 2600 * t) * np.exp(-t * 300) + 0.5 * np.sin(2 * np.pi * 240 * t) * np.exp(-t * 130)),
+        "wood": lambda i=0: 0.11 * wood[i],
+        "whoosh": lambda: 0.05 * mk(0.34, lambda t: noise[: len(t)] * np.sin(np.pi * t / 0.34) ** 1.5),
+        "pen": lambda: 0.045 * mk(0.3, lambda t: pen[: len(t)] * np.minimum(1, t / 0.02) * np.exp(-t * 7)),
+        "bells": bells,
+    }
+
+
+def mix(b, dst):
+    import numpy as np
+    import soundfile as sf
+
+    out, fx = np.zeros(int((b.t + 1) * SR), np.float32), effects()
+
+    def add(x, t):
+        i = int(round(t * SR))
+        out[i : i + len(x)] += x
+
+    for a, _, key in b.clips:
+        add(b.v.got[key], a)
+    for t, name, *args in b.fx:
+        add(fx[name](*args), t)
+    out = out[: int(b.t * SR)]
+    raw = dst.with_suffix(".wav")
+    sf.write(raw, np.clip(out, -1, 1), SR, subtype="PCM_16")
+    log = subprocess.run(["ffmpeg", "-nostats", "-hide_banner", "-i", str(raw), "-af", "ebur128", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    lufs = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", log)[-1])
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(raw), "-af",
+                    f"volume={-15 - lufs:.2f}dB,alimiter=limit=0.84:level=disabled", "-c:a", "aac", "-b:a", "160k", str(dst)], check=True)
+    print(f"sound: {b.t:.1f} s, {lufs:.1f} -> -15 LUFS")
+
+
+# ---------- page ----------
+def looks(text):
+    """Fonts and pictures as CSS, and the address part that asks for exactly the Chinese characters used in `text`."""
+    import urllib.parse
+
+    def uri(name, kind):
+        return f"data:{kind};base64,{base64.b64encode((ASSETS / name).read_bytes()).decode()}"
+
+    faces = {"BG": "bricolage-grotesque-latin", "BGV": "bricolage-grotesque-vietnamese", "IN": "inter-latin", "INV": "inter-vietnamese"}
+    css = "".join(f"@font-face{{font-family:{k};font-weight:100 900;src:url({uri(v + '-wght-normal.woff2', 'font/woff2')})}}\n" for k, v in faces.items())
+    css += f":root{{--hero:url({uri('hero.webp', 'image/webp')});--pa:url({uri('panda-speaking.webp', 'image/webp')});--pb:url({uri('panda-business.webp', 'image/webp')})}}\n"
+    return css, urllib.parse.quote("".join(sorted(set(re.findall(r"[\u3000-\u303f\u3400-\u9fff\uff00-\uffef…]", text)))))
+
+
+def page(b, spec, glyphs, dst):
+    tl = json.dumps({"scenes": b.scenes, "count": len(b.phrases), "dur": b.t}, ensure_ascii=False)
+    css, hanzi = looks(tl)
+    html = (HERE / "page.html").read_text()
+    for k, x in (("%%HANZI%%", hanzi), ("%%FONTS%%", css), ("%%TL%%", tl), ("%%STROKES%%", json.dumps(glyphs))):
+        html = html.replace(k, x)
+    dst.write_text(html)
+
+
+def cover(path):
+    """1920x1080: the promise in 2-5 words, one Panda, one Chinese word. Bottom right stays free (YouTube's time badge)."""
+    spec, d = load(path)
+    c = spec["cover"]
+    css, hanzi = looks(c["zh"])
+    html = (HERE / "cover.html").read_text()
+    for k, x in (("%%HANZI%%", hanzi), ("%%FONTS%%", css), ("%%BIG%%", "<br>".join(c["big"])), ("%%SUB%%", c["sub"]), ("%%ZH%%", c["zh"]), ("%%PY%%", c["py"])):
+        html = html.replace(k, x)
+    (d / "cover.html").write_text(html)
+    capture(d, "cover.html", "--still", "cover")
+    print((d / "still-cover.jpg").rename(d / f"course-{spec['slug']} - thumbnail 16x9.jpg"))
+
+
+def stamp(t, srt=True):
+    ms = int(round(t * 1000))
+    if srt:
+        return f"{ms // 3600000:02d}:{ms // 60000 % 60:02d}:{ms // 1000 % 60:02d},{ms % 1000:03d}"
+    return f"{ms // 60000:02d}:{ms // 1000 % 60:02d}"
+
+
+def problems(b):
+    """What must never happen: two voices at once, or an answer before its time is up."""
+    bad = []
+    c = sorted(b.clips)
+    bad += [f"two voices at {y[0]:.2f}: {x[2][1]} / {y[2][1]}" for x, y in zip(c, c[1:], strict=False) if y[0] < x[1] - 0.02]
+    think = [(s["c0"], s["c1"]) for s in b.scenes if "c0" in s] + [(x["c0"], x["c1"]) for s in b.scenes if s["k"] == "quick" for x in s["items"]]
+    bad += [f"a voice speaks during the countdown at {a:.2f}: {k[1]}" for a, z, k in c for x, y in think if a < y - 0.02 and z > x + 0.02]
+    bad += [f"scene {s['k']} at {s['a']} does not start where the last one ends" for r, s in zip(b.scenes, b.scenes[1:], strict=False) if abs(r["z"] - s["a"]) > 0.05]
+    return bad
+
+
+def load(path):
+    spec = json.loads(Path(path).read_text())
+    d = WORK / spec["slug"]
+    d.mkdir(parents=True, exist_ok=True)
+    return spec, d
+
+
+def build(path):
+    import stroke
+
+    spec, d = load(path)
+    stroke.CACHE = WORK / "cache"
+    glyphs = {p["write"]["ch"]: stroke.load_char(p["write"]["ch"]) for c in spec["chapters"] for p in c["phrases"]}
+    glyphs = {k: {"strokes": g["strokes"], "medians": g["medians"]} for k, g in glyphs.items()}
+    strokes = {k: len(g["strokes"]) for k, g in glyphs.items()}
+    v = Voice(spec["slug"])
+    Build(spec, v, True).run(strokes)
+    print(f"voices: {len(v.want)}", flush=True)
+    v.load()
+    b = Build(spec, v, False).run(strokes)
+    if bad := problems(b):
+        sys.exit("\n".join(bad))
+    mix(b, d / "mix.m4a")
+    page(b, spec, glyphs, d / "page.html")
+    (d / "timeline.json").write_text(json.dumps({"dur": b.t, "scenes": [{k: s[k] for k in ("k", "a", "z")} | {"n": s.get("no_p")} for s in b.scenes],
+                                                 "marks": [[t, x if isinstance(x, str) else None] for t, x in b.marks]}, ensure_ascii=False))
+    srt = "\n".join(f"{i}\n{stamp(a)} --> {stamp(z)}\n{x}\n" for i, (a, z, x) in enumerate(sorted(b.subs), 1))
+    (d / f"course-{spec['slug']}.srt").write_text(srt)
+    print(f"{d}: {stamp(b.t, False)}, {len(b.scenes)} scenes")
+    if os.environ.get("PINYIN"):
+        for s in b.scenes:
+            for x in [s[k] for k in ("la", "lb") if k in s] + [x for p in s.get("passes", [])[:1] for x in p["lines"]] + s.get("flash", []):
+                print(x["zh"], " ".join(x["py"]))
+
+
+def chapters(d):
+    return [(t, x) for t, x in json.loads((d / "timeline.json").read_text())["marks"] if x]
+
+
+def script(path):
+    spec, _ = load(path)
+    v = Voice(spec["slug"])
+    Build(spec, v, True).run({p["write"]["ch"]: 5 for c in spec["chapters"] for p in c["phrases"]})
+    for (who, text, _), rid in v.want.items():
+        if who == "vi":
+            print(f"{rid}\t{text}")
+
+
+def captions(path):
+    spec, d = load(path)
+    lines = "\n".join(f"{stamp(t, False)} {x}" for t, x in chapters(d))
+    text = spec["youtube"].replace("%%CHAPTERS%%", lines)
+    (d / "captions.txt").write_text(f"=== YouTube ===\n{text}\n")
+    sys.path.insert(0, str(SKILL.parent / "social-captions" / "scripts"))
+    from captions import check
+
+    errors, warnings, _ = check({"youtube": text}, wide=True)
+    errors = [e for e in errors if e.startswith("youtube")]  # a long lesson goes to YouTube only
+    print(*errors, *[w for w in warnings if w.startswith("youtube")], d / "captions.txt", sep="\n")
+    if errors:
+        sys.exit(1)
+
+
+def capture(d, *args):
+    subprocess.run([sys.executable, str(HERE / "capture.py"), *map(str, args)], cwd=d, check=True)
+
+
+def render(path):
+    spec, d = load(path)
+    out = d / f"course-{spec['slug']}.mp4"
+    if os.environ.get("RENDER_LOCAL") == "1":
+        capture(d, "page.html", "mix.m4a", out)
+    else:
+        import remote
+
+        cmd = ("pip -q install playwright && playwright install --with-deps chromium >/dev/null && "
+               "cd w && python3 _assets/capture.py page.html mix.m4a ../out.mp4 && cd ..")
+        remote.compose_here_or_exit("course", d, [d / "page.html", d / "mix.m4a"], {"capture.py": str(HERE / "capture.py")},
+                                    cmd, str(out), name=f"course-{spec['slug']}")
+    print(f"wrote {out}")
+
+
+def main():
+    if len(sys.argv) < 3:
+        sys.exit(__doc__)
+    cmd, path, *rest = sys.argv[1:]
+    if cmd == "still":
+        capture(load(path)[1], "page.html", "--still", *rest)
+    elif cmd == "sample":
+        a, z = map(float, rest)
+        if z - a > 90:
+            sys.exit("a local sample is 90 s at most; use render for more")
+        capture(load(path)[1], "page.html", "mix.m4a", f"sample-{int(a)}.mp4", "--from", a, "--to", z)
+    elif cmd in ("build", "script", "render", "cover", "captions"):
+        {"build": build, "script": script, "render": render, "cover": cover, "captions": captions}[cmd](path)
+    else:
+        sys.exit(__doc__)
+
+
+if __name__ == "__main__":
+    main()

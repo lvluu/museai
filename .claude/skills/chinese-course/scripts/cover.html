@@ -1,0 +1,22 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>cover</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@700;900&display=block&text=%%HANZI%%" rel="stylesheet">
+<style>
+%%FONTS%%
+*{box-sizing:border-box;margin:0}
+body{width:1920px;height:1080px;overflow:hidden;position:relative;background:#fcfaf4 var(--hero) -1900px -900px/4200px auto no-repeat}
+div{position:absolute}
+.veil{inset:0;background:linear-gradient(90deg,#fcfaf4 0,#fcfaf4ee 42%,#fcfaf400 74%)}
+.big{left:96px;top:120px;font:800 262px/1 BG,BGV,sans-serif;letter-spacing:-.04em;color:#2d6a4f}
+.sub{left:104px;top:780px;padding:22px 46px 28px;border-radius:36px;background:#d97706;color:#fffefb;font:800 82px/1.1 BG,BGV,sans-serif;letter-spacing:-.01em;white-space:nowrap}
+.pa{right:90px;bottom:-60px;width:700px;height:640px;background:var(--pa) center bottom/contain no-repeat;clip-path:polygon(0 0,71% 0,71% 49%,100% 49%,100% 100%,0 100%)}
+.bub{right:110px;top:70px;padding:8px 60px 30px;border-radius:64px;background:#fffefb;border:9px solid #3a3540;text-align:center;white-space:nowrap}
+.bub b{display:block;font:900 250px/1.12 'Noto Sans SC';color:#1e293b}
+.bub i{display:block;font:700 76px/1.2 IN,INV,sans-serif;color:#2d6a4f}
+.bub:after{content:'';position:absolute;left:46%;bottom:-62px;border:34px solid transparent;border-top:62px solid #3a3540;border-bottom:0}
+</style>
+<div class="veil"></div><div class="big">%%BIG%%</div><div class="sub">%%SUB%%</div>
+<div class="pa"></div><div class="bub"><i>%%PY%%</i><b>%%ZH%%</b></div>
+<script>
+window.ready=Promise.all(["800 90px BG","800 90px BGV","700 90px IN","900 90px 'Noto Sans SC'","700 90px 'Noto Sans SC'"].map(f=>document.fonts.load(f,'Aầ你好'))).then(()=>document.fonts.ready);
+const wide=()=>[...document.querySelectorAll('.big,.sub,.bub')].filter(e=>{const r=e.getBoundingClientRect();return r.left<60||r.right>1870||r.top<40||r.bottom>1040}).map(e=>e.className);
+</script></html>

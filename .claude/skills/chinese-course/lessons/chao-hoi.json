@@ -1,0 +1,524 @@
+{
+ "slug": "chao-hoi",
+ "title": "20 câu chào hỏi tiếng Trung",
+ "sub": "Nghe, đoán, nói theo, viết theo",
+ "next": "Bài sau: 100 từ đầu tiên",
+ "cover": {"big": ["20 câu", "chào hỏi"], "sub": "Kèm cách viết", "zh": "你好", "py": "nǐ hǎo"},
+ "open": [
+  {"say": "Bạn sắp gặp một người Trung Quốc. Bạn sẽ nói gì đầu tiên?"},
+  {"say": "{你好！} {好久不见！} {很高兴认识你！}", "flash": true},
+  {"say": "Trong bài này có hai mươi câu để chào, hỏi thăm, làm quen và tạm biệt."},
+  {"say": "Mỗi câu có một thử thách nhỏ. Làm đúng thì bạn tự cộng một điểm. Cuối bài, xem mình được bao nhiêu nhé."}
+ ],
+ "chapters": [
+  {
+   "title": "Gặp mặt",
+   "intro": "Phần một. Gặp ai thì chào câu nào?",
+   "phrases": [
+    {
+     "zh": "你好",
+     "py": ["nǐ", "hǎo"],
+     "vi": "Xin chào",
+     "en": "Hello",
+     "hv": "nhĩ hảo",
+     "teach": [{"say": "{你好}. Xin chào."}, {"say": "Chữ đầu là nhĩ, nghĩa là bạn. Chữ sau là hảo, nghĩa là tốt.", "note": "你 nhĩ: bạn · 好 hảo: tốt"}],
+     "game": {
+      "kind": "pick",
+      "hear": true,
+      "ask": "Nghe kỹ nhé. {你好}. Chữ đầu nghe giống bên nào?",
+      "q": "Bạn nghe thấy gì?",
+      "opts": [{"t": "nǐ hǎo", "s": "thanh 3 + thanh 3"}, {"t": "ní hǎo", "s": "thanh 2 + thanh 3"}],
+      "ans": 1,
+      "why": "Hai thanh ba đứng cạnh nhau thì chữ đầu đổi sang thanh hai, giọng đi lên. {你好}.",
+      "note": "Viết nǐ hǎo, đọc ní hǎo"
+     },
+     "write": {"ch": "好", "hv": "hảo", "say": "Viết theo nhé. Chữ hảo: bên trái là chữ nữ, bên phải là chữ tử.", "tip": "女 nữ + 子 tử"}
+    },
+    {
+     "zh": "您好",
+     "py": ["nín", "hǎo"],
+     "vi": "Xin chào (lịch sự)",
+     "en": "Hello (polite)",
+     "teach": [
+      {"say": "{您好}. Vẫn là xin chào, nhưng lịch sự hơn."},
+      {"say": "Dùng với người lớn tuổi, thầy cô và khách hàng.", "note": "Với người lớn tuổi, thầy cô, khách hàng"},
+      {"say": "Nhìn kỹ chữ đầu: phía dưới có chữ tâm, nghĩa là trái tim.", "note": "您 = 你 + 心 (tâm)"}
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn đến nhà bạn thân chơi và gặp bà của bạn ấy. Chào câu nào?",
+      "q": "Chào bà của bạn thân",
+      "opts": [{"t": "你好"}, {"t": "您好"}],
+      "ans": 1,
+      "why": "Với bà thì dùng {您好}. Với bạn cùng tuổi, {你好} là đủ.",
+      "note": "Người lớn tuổi: 您好"
+     },
+     "write": {"ch": "您", "hv": "", "say": "Viết trên trước, dưới sau. Chữ tâm viết cuối cùng.", "tip": "Trên: 你 · Dưới: 心"}
+    },
+    {
+     "zh": "大家好",
+     "py": ["dà", "jiā", "hǎo"],
+     "vi": "Chào mọi người",
+     "en": "Hello, everyone",
+     "hv": "đại gia hảo",
+     "first": true,
+     "game": {
+      "kind": "pick",
+      "ask": "Hai chữ này âm Hán Việt là đại gia. Vậy {大家} có phải là người giàu không?",
+      "q": "大家 = người giàu?",
+      "opts": [{"t": "Đúng"}, {"t": "Sai"}],
+      "ans": 1,
+      "why": "Không phải đâu. {大家} nghĩa là mọi người.",
+      "note": "大家: mọi người"
+     },
+     "teach": [
+      {"say": "{大家好}. Chào mọi người."},
+      {"say": "Dùng khi chào cả nhóm: vào lớp, vào phòng họp, hoặc mở đầu một video.", "note": "Chào cả nhóm cùng lúc"}
+     ],
+     "write": {
+      "ch": "家",
+      "hv": "gia",
+      "say": "Chữ gia: trên là mái nhà, dưới là con lợn. Có mái nhà, có lợn nuôi là thành một gia đình.",
+      "tip": "宀 mái nhà + 豕 con lợn"
+     }
+    },
+    {
+     "zh": "早上好",
+     "py": ["zǎo", "shang", "hǎo"],
+     "vi": "Chào buổi sáng",
+     "en": "Good morning",
+     "hv": "tảo thượng hảo",
+     "first": true,
+     "game": {
+      "kind": "pick",
+      "hear": true,
+      "ask": "Nghe câu này: {早上好}. Chữ đầu là tảo, giống trong từ tảo hôn. Cả câu nghĩa là gì?",
+      "q": "tảo, như trong \"tảo hôn\"",
+      "opts": [{"t": "Chào buổi sáng"}, {"t": "Chúc ngủ ngon"}],
+      "ans": 0,
+      "why": "Tảo nghĩa là sớm. Vậy đây là chào buổi sáng.",
+      "note": "早 tảo: sớm"
+     },
+     "teach": [{"say": "{早上好}. Chào buổi sáng."}, {"say": "Với bạn bè, người Trung thường chỉ nói một chữ: {早！}", "note": "Nói gọn với bạn bè: 早！"}],
+     "write": {"ch": "早", "hv": "tảo", "say": "Chữ tảo có mặt trời ở trên. Mặt trời lên là buổi sáng.", "tip": "日 mặt trời ở trên"}
+    },
+    {
+     "zh": "晚上好",
+     "py": ["wǎn", "shang", "hǎo"],
+     "vi": "Chào buổi tối",
+     "en": "Good evening",
+     "hv": "vãn thượng hảo",
+     "teach": [
+      {"say": "{晚上好}. Chào buổi tối."},
+      {"say": "Chữ đầu là vãn, nghĩa là muộn, là buổi tối.", "note": "晚 vãn: muộn, tối"},
+      {"say": "Còn chúc ngủ ngon thì nói {晚安}.", "note": "Chúc ngủ ngon: 晚安"}
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bảy giờ tối, bạn bước vào một nhà hàng. Nhân viên chào bạn câu nào?",
+      "q": "19:00, ở nhà hàng",
+      "opts": [{"t": "早上好"}, {"t": "晚上好"}],
+      "ans": 1,
+      "why": "Buổi tối nên là {晚上好}.",
+      "note": "Từ lúc trời tối: 晚上好"
+     },
+     "write": {"ch": "晚", "hv": "vãn", "say": "Chữ vãn cũng có mặt trời, nhưng đứng bên trái.", "tip": "日 bên trái + 免 bên phải"}
+    }
+   ],
+   "talk": {
+    "place": "Buổi sáng ở lớp học",
+    "say": "Giờ nghe các câu này trong một cuộc trò chuyện. Học sinh mới gặp thầy giáo.",
+    "again": "nosub",
+    "lines": [
+     {"who": "a", "zh": "老师，您好！", "vi": "Em chào thầy ạ!"},
+     {"who": "b", "zh": "你好！早上好！", "vi": "Chào em! Chào buổi sáng!"},
+     {"who": "a", "zh": "大家好！", "vi": "Chào mọi người!"},
+     {"who": "b", "zh": "请坐。", "vi": "Mời em ngồi."}
+    ]
+   }
+  },
+  {
+   "title": "Hỏi thăm",
+   "intro": "Phần hai. Chào xong rồi, hỏi thăm một câu nhé.",
+   "phrases": [
+    {
+     "zh": "你好吗？",
+     "py": ["nǐ", "hǎo", "ma"],
+     "vi": "Bạn khỏe không?",
+     "en": "How are you?",
+     "teach": [
+      {"say": "{你好吗？} Bạn khỏe không?"},
+      {"say": "Chữ cuối biến câu kể thành câu hỏi, giống chữ không trong tiếng Việt.", "note": "吗 ở cuối câu: … không?"},
+      {"say": "Người gặp nhau mỗi ngày ít khi hỏi câu này. Nó hợp với người lâu rồi bạn chưa gặp.", "note": "Hợp với người lâu chưa gặp"}
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Muốn hỏi: anh ấy khỏe không? Điền chữ nào vào chỗ trống?",
+      "q": "他好 ＿ ？",
+      "qs": "Anh ấy khỏe không?",
+      "opts": [{"t": "很"}, {"t": "吗"}],
+      "ans": 1,
+      "why": "{他好吗？} Chữ để hỏi luôn đứng cuối câu.",
+      "note": "他好吗？"
+     },
+     "write": {
+      "ch": "吗",
+      "hv": "",
+      "say": "Bên trái là cái miệng, vì chữ này chỉ dùng khi nói. Bên phải là chữ mã, cho biết cách đọc.",
+      "tip": "口 miệng + 马 (mǎ) gợi âm đọc"
+     }
+    },
+    {
+     "zh": "我很好",
+     "py": ["wǒ", "hěn", "hǎo"],
+     "vi": "Tôi khỏe",
+     "en": "I'm fine",
+     "teach": [
+      {"say": "{我很好}. Tôi khỏe."},
+      {"say": "Chữ đầu là ngã, nghĩa là tôi. Chữ giữa nghĩa là rất, nhưng ở đây chỉ đọc lướt, không nhấn.", "note": "我 ngã: tôi · 很: rất (đọc lướt)"}
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Xếp ba chữ này thành câu: tôi khỏe.",
+      "goal": "Tôi khỏe",
+      "tiles": ["好", "我", "很"],
+      "ans": [1, 2, 0],
+      "why": "{我很好}. Tôi, rất, tốt.",
+      "note": "我 tôi · 很 rất · 好 tốt"
+     },
+     "write": {"ch": "我", "hv": "ngã", "say": "Chữ ngã có bảy nét. Viết nửa bên trái trước, rồi mới tới nét móc dài.", "tip": "Trái trước, phải sau, 7 nét"}
+    },
+    {
+     "zh": "你呢？",
+     "py": ["nǐ", "ne"],
+     "vi": "Còn bạn?",
+     "en": "And you?",
+     "teach": [{"say": "{你呢？} Còn bạn?"}, {"say": "Trả lời xong thì hỏi lại ngay câu này, nghe sẽ thân thiện hơn.", "note": "Trả lời xong, hỏi lại ngay"}],
+     "game": {
+      "kind": "reply",
+      "ask": "Đến lượt bạn. Panda hỏi, bạn trả lời: mình cũng khỏe. Chữ cũng là {也}.",
+      "a": {"zh": "我很好，你呢？", "vi": "Mình khỏe, còn bạn?"},
+      "hint": "Mình cũng khỏe.",
+      "help": "cũng = 也 (yě)",
+      "b": {"zh": "我也很好！", "vi": "Mình cũng khỏe!"}
+     },
+     "write": {"ch": "呢", "hv": "", "say": "Lại có cái miệng bên trái, giống chữ để hỏi lúc nãy.", "tip": "口 miệng bên trái"}
+    },
+    {
+     "zh": "好久不见",
+     "py": ["hǎo", "jiǔ", "bú", "jiàn"],
+     "vi": "Lâu rồi không gặp",
+     "en": "Long time no see",
+     "hv": "hảo cửu bất kiến",
+     "first": true,
+     "game": {
+      "kind": "pick",
+      "hear": true,
+      "ask": "Nghe nhé: {好久不见}. Âm Hán Việt là hảo cửu bất kiến. Bạn đoán nghĩa là gì?",
+      "q": "hảo cửu bất kiến",
+      "opts": [{"t": "Lâu rồi không gặp"}, {"t": "Không muốn gặp nữa"}],
+      "ans": 0,
+      "why": "Cửu là lâu, như trong vĩnh cửu. Bất kiến là không gặp.",
+      "note": "久 cửu: lâu · 见 kiến: gặp"
+     },
+     "teach": [
+      {"say": "{好久不见}. Lâu rồi không gặp."},
+      {"say": "Gặp lại bạn cũ, nói câu này trước rồi mới hỏi thăm.", "note": "Nói đầu tiên khi gặp lại người quen"}
+     ],
+     "write": {"ch": "见", "hv": "kiến", "say": "Chữ kiến chỉ có bốn nét. Lát nữa bạn sẽ gặp lại chữ này trong câu tạm biệt.", "tip": "4 nét"}
+    },
+    {
+     "zh": "你吃饭了吗？",
+     "py": ["nǐ", "chī", "fàn", "le", "ma"],
+     "vi": "Bạn ăn cơm chưa?",
+     "en": "Have you eaten?",
+     "teach": [{"say": "{你吃饭了吗？} Bạn ăn cơm chưa?"}, {"say": "{吃} là ăn, {饭} là cơm.", "note": "吃 ăn · 饭 cơm"}],
+     "game": {
+      "kind": "pick",
+      "ask": "Gặp nhau ngoài đường, người quen hỏi bạn câu này. Ý họ thường là gì?",
+      "q": "你吃饭了吗？",
+      "opts": [{"t": "Mời bạn đi ăn"}, {"t": "Chỉ là lời chào"}],
+      "ans": 1,
+      "why": "Giống ở Việt Nam mình, hỏi ăn cơm chưa thường chỉ là chào nhau. Bạn đáp {吃了}, ăn rồi.",
+      "note": "Đáp lại: 吃了 (ăn rồi)"
+     },
+     "write": {"ch": "饭", "hv": "phạn", "say": "Chữ phạn có bộ thực bên trái. Thấy bộ này là biết có liên quan đến ăn uống.", "tip": "饣 bộ thực: ăn uống"}
+    }
+   ],
+   "talk": {
+    "place": "Gặp lại bạn cũ",
+    "say": "Hai người bạn lâu ngày gặp lại. Bạn nghe được mấy câu?",
+    "again": "nosub",
+    "lines": [
+     {"who": "a", "zh": "好久不见！", "vi": "Lâu rồi không gặp!"},
+     {"who": "b", "zh": "好久不见！你好吗？", "vi": "Lâu rồi không gặp! Bạn khỏe không?"},
+     {"who": "a", "zh": "我很好，你呢？", "vi": "Mình khỏe, còn bạn?"},
+     {"who": "b", "zh": "我也很好。你吃饭了吗？", "vi": "Mình cũng khỏe. Bạn ăn cơm chưa?"},
+     {"who": "a", "zh": "吃了。", "vi": "Mình ăn rồi."}
+    ]
+   }
+  },
+  {
+   "title": "Làm quen",
+   "intro": "Phần ba. Gặp người mới thì giới thiệu thế nào?",
+   "phrases": [
+    {
+     "zh": "你叫什么名字？",
+     "py": ["nǐ", "jiào", "shén", "me", "míng", "zi"],
+     "vi": "Bạn tên là gì?",
+     "en": "What's your name?",
+     "first": true,
+     "game": {
+      "kind": "pick",
+      "ask": "Nhìn hai chữ này: {名字}. Âm Hán Việt là danh tự. Nghĩa là gì?",
+      "q": "名字",
+      "qs": "danh tự",
+      "opts": [{"t": "Tên"}, {"t": "Chữ viết"}],
+      "ans": 0,
+      "why": "Danh là tên, như trong danh tính. {名字} là tên.",
+      "note": "名字: tên"
+     },
+     "teach": [
+      {"say": "{你叫什么名字？} Bạn tên là gì?"},
+      {"say": "{什么} nghĩa là gì, cái gì.", "note": "什么: gì, cái gì"},
+      {"say": "Với khách hàng hoặc người lớn tuổi, hỏi họ thì lịch sự hơn: {您贵姓？}", "note": "Lịch sự hơn: 您贵姓？"}
+     ],
+     "write": {
+      "ch": "名",
+      "hv": "danh",
+      "say": "Chữ danh: trên là buổi tối, dưới là cái miệng. Trời tối không thấy mặt, nên phải xưng tên.",
+      "tip": "夕 buổi tối + 口 miệng"
+     }
+    },
+    {
+     "zh": "我叫…",
+     "py": ["wǒ", "jiào"],
+     "read": "我叫小兰。",
+     "vi": "Tôi tên là…",
+     "en": "My name is…",
+     "teach": [
+      {"say": "{我叫小兰}. Tôi tên là Tiểu Lan."},
+      {"say": "Tên của bạn cứ đọc bằng tiếng Việt cũng được.", "note": "我叫 + tên của bạn"},
+      {"say": "Chữ này đã có nghĩa tên là, nên không cần thêm chữ {是}.", "note": "Không nói: 我叫是…"}
+     ],
+     "game": {
+      "kind": "reply",
+      "ask": "Đến lượt bạn. Panda hỏi tên, bạn nói tên thật của mình nhé.",
+      "a": {"zh": "你叫什么名字？", "vi": "Bạn tên là gì?"},
+      "hint": "Mình tên là … (tên của bạn)",
+      "help": "我叫 …",
+      "b": {"zh": "我叫小明。", "vi": "Mình tên là Tiểu Minh."}
+     },
+     "write": {"ch": "叫", "hv": "khiếu", "say": "Gọi tên thì phải dùng miệng, nên bên trái là chữ khẩu.", "tip": "口 miệng bên trái"}
+    },
+    {
+     "zh": "我是越南人",
+     "py": ["wǒ", "shì", "yuè", "nán", "rén"],
+     "vi": "Tôi là người Việt Nam",
+     "en": "I'm Vietnamese",
+     "hv": "ngã thị Việt Nam nhân",
+     "teach": [
+      {"say": "{我是越南人}. Tôi là người Việt Nam."},
+      {"say": "{越南} là Việt Nam. Thay tên nước vào là xong: {中国人}, người Trung Quốc.", "note": "越南人: người Việt · 中国人: người Trung"}
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Điền chữ nào vào chỗ trống?",
+      "q": "我 ＿ 越南人",
+      "qs": "Tôi là người Việt Nam",
+      "opts": [{"t": "是"}, {"t": "叫"}],
+      "ans": 0,
+      "why": "{我是越南人}. Nói mình là ai thì dùng {是}. Nói tên thì dùng {叫}.",
+      "note": "是: là · 叫: tên là"
+     },
+     "write": {"ch": "是", "hv": "thị", "say": "Chữ thị có chín nét, mặt trời ở trên.", "tip": "日 ở trên, 9 nét"}
+    },
+    {
+     "zh": "很高兴认识你",
+     "py": ["hěn", "gāo", "xìng", "rèn", "shi", "nǐ"],
+     "vi": "Rất vui được quen bạn",
+     "en": "Nice to meet you",
+     "teach": [
+      {"say": "{很高兴认识你}. Rất vui được quen bạn."},
+      {"say": "{高兴} là cao hứng, nghĩa là vui.", "note": "高兴 cao hứng: vui"},
+      {"say": "{认识} là nhận thức, nghĩa là quen biết.", "note": "认识 nhận thức: quen biết"}
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Xếp thành câu: rất vui được quen bạn.",
+      "goal": "Rất vui được quen bạn",
+      "tiles": ["认识", "你", "很高兴"],
+      "ans": [2, 0, 1],
+      "why": "{很高兴认识你}. Rất vui, quen, bạn.",
+      "note": "很高兴 rất vui · 认识 quen · 你 bạn"
+     },
+     "write": {"ch": "高", "hv": "cao", "say": "Chữ cao trông như một ngôi nhà nhiều tầng. Viết từ mái xuống.", "tip": "Viết từ trên xuống dưới"}
+    },
+    {
+     "zh": "请多关照",
+     "py": ["qǐng", "duō", "guān", "zhào"],
+     "vi": "Mong được giúp đỡ",
+     "en": "Please look after me",
+     "hv": "thỉnh đa quan chiếu",
+     "first": true,
+     "game": {
+      "kind": "pick",
+      "hear": true,
+      "ask": "Nghe câu này: {请多关照}. Âm Hán Việt là thỉnh đa quan chiếu. Theo bạn, nói câu này lúc nào?",
+      "q": "thỉnh đa quan chiếu",
+      "opts": [{"t": "Trả giá ở chợ"}, {"t": "Ngày đầu đi làm"}],
+      "ans": 1,
+      "why": "Quan chiếu là quan tâm, giúp đỡ. Câu này hợp với ngày đầu đi làm.",
+      "note": "关照: quan tâm, giúp đỡ"
+     },
+     "teach": [
+      {"say": "{请多关照}. Mong được mọi người giúp đỡ."},
+      {"say": "Câu này khá trang trọng. Nói ngay sau khi giới thiệu tên.", "note": "Trang trọng, nói sau khi giới thiệu tên"}
+     ],
+     "write": {"ch": "请", "hv": "thỉnh", "say": "Chữ thỉnh có bộ ngôn bên trái, nghĩa là lời nói. Mời ai thì phải nói.", "tip": "讠 bộ ngôn: lời nói"}
+    }
+   ],
+   "talk": {
+    "place": "Ngày đầu đi làm",
+    "say": "Ngày đầu đi làm, Tiểu Lan gặp anh đồng nghiệp. Nghe trước một lần nhé.",
+    "again": "role",
+    "role": "a",
+    "turn": "Bây giờ bạn là người mới. Panda mặc vest hỏi, bạn trả lời thành tiếng.",
+    "lines": [
+     {"who": "a", "zh": "您好！我叫小兰。", "vi": "Chào anh! Em tên là Tiểu Lan.", "you": "Chào anh! Em tên là … (tên của bạn)"},
+     {"who": "b", "zh": "你好！你是哪国人？", "vi": "Chào em! Em là người nước nào?"},
+     {"who": "a", "zh": "我是越南人。", "vi": "Em là người Việt Nam."},
+     {"who": "b", "zh": "很高兴认识你！", "vi": "Rất vui được quen em!"},
+     {"who": "a", "zh": "我也很高兴，请多关照！", "vi": "Em cũng rất vui, mong anh giúp đỡ!"}
+    ]
+   }
+  },
+  {
+   "title": "Cảm ơn, xin lỗi, tạm biệt",
+   "intro": "Phần cuối. Năm câu lịch sự mà ngày nào cũng dùng.",
+   "phrases": [
+    {
+     "zh": "谢谢",
+     "py": ["xiè", "xie"],
+     "vi": "Cảm ơn",
+     "en": "Thank you",
+     "hv": "tạ tạ",
+     "teach": [{"say": "{谢谢}. Cảm ơn."}, {"say": "Chữ này là tạ, như trong cảm tạ.", "note": "谢 tạ: cảm tạ"}],
+     "game": {
+      "kind": "pick",
+      "hear": true,
+      "ask": "Nghe kỹ: {谢谢}. Chữ thứ hai đọc thế nào?",
+      "q": "Chữ thứ hai đọc thế nào?",
+      "opts": [{"t": "Nặng như chữ đầu"}, {"t": "Nhẹ và ngắn"}],
+      "ans": 1,
+      "why": "Chữ thứ hai là thanh nhẹ, đọc lướt nhanh. {谢谢}.",
+      "note": "xiè xie: chữ sau thanh nhẹ"
+     },
+     "write": {"ch": "谢", "hv": "tạ", "say": "Chữ tạ có ba phần: lời nói, thân người và tay. Viết lần lượt từ trái sang phải.", "tip": "讠 + 身 + 寸"}
+    },
+    {
+     "zh": "不客气",
+     "py": ["bú", "kè", "qi"],
+     "vi": "Không có gì",
+     "en": "You're welcome",
+     "hv": "bất khách khí",
+     "teach": [
+      {"say": "{不客气}. Không có gì."},
+      {"say": "{客气} là khách khí. Cả câu là: đừng khách khí.", "note": "客气 khách khí"},
+      {"say": "Chữ bất đứng trước thanh bốn thì đổi sang thanh hai, giọng đi lên.", "note": "不 (bù) + thanh 4 → bú"}
+     ],
+     "game": {
+      "kind": "reply",
+      "ask": "Đến lượt bạn. Panda cảm ơn, bạn đáp lại nhé.",
+      "a": {"zh": "谢谢你！", "vi": "Cảm ơn bạn!"},
+      "hint": "Không có gì!",
+      "help": "bú kèqi",
+      "b": {"zh": "不客气！", "vi": "Không có gì!"}
+     },
+     "write": {"ch": "客", "hv": "khách", "say": "Khách đến nhà, nên trên đầu có mái nhà.", "tip": "宀 mái nhà ở trên"}
+    },
+    {
+     "zh": "对不起",
+     "py": ["duì", "bu", "qǐ"],
+     "vi": "Xin lỗi",
+     "en": "I'm sorry",
+     "hv": "đối bất khởi",
+     "teach": [{"say": "{对不起}. Xin lỗi."}, {"say": "Dùng khi mình có lỗi thật. Chỉ làm phiền một chút thì nói {不好意思}.", "note": "Lỗi nhẹ, làm phiền: 不好意思"}],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn muốn hỏi đường một người lạ. Mở đầu bằng câu nào?",
+      "q": "Hỏi đường người lạ",
+      "opts": [{"t": "你好"}, {"t": "对不起"}],
+      "ans": 0,
+      "why": "Bạn không có lỗi gì cả. Chỉ cần {你好}, rồi nói {请问}, nghĩa là xin hỏi.",
+      "note": "你好，请问… : Chào bạn, cho mình hỏi…"
+     },
+     "write": {"ch": "对", "hv": "đối", "say": "Chữ đối chỉ có năm nét. Một mình chữ này còn có nghĩa là đúng.", "tip": "Đứng một mình: đúng"}
+    },
+    {
+     "zh": "没关系",
+     "py": ["méi", "guān", "xi"],
+     "vi": "Không sao đâu",
+     "en": "It's okay",
+     "teach": [{"say": "{没关系}. Không sao đâu."}, {"say": "{关系} là quan hệ. Cả câu có ý: chuyện này không ảnh hưởng gì.", "note": "关系 quan hệ"}],
+     "game": {
+      "kind": "reply",
+      "ask": "Đến lượt bạn. Panda đến muộn và xin lỗi. Bạn đáp lại nhé.",
+      "a": {"zh": "对不起，我来晚了。", "vi": "Xin lỗi, mình đến muộn."},
+      "hint": "Không sao đâu!",
+      "help": "méi guānxi",
+      "b": {"zh": "没关系！", "vi": "Không sao đâu!"}
+     },
+     "write": {"ch": "没", "hv": "một", "say": "Bên trái là ba chấm thủy, nghĩa là nước. Viết từ trên xuống.", "tip": "氵 ba chấm thủy: nước"}
+    },
+    {
+     "zh": "再见",
+     "py": ["zài", "jiàn"],
+     "vi": "Tạm biệt",
+     "en": "Goodbye",
+     "hv": "tái kiến",
+     "first": true,
+     "game": {
+      "kind": "pick",
+      "hear": true,
+      "ask": "Câu cuối cùng: {再见}. Âm Hán Việt là tái kiến. Nghĩa đen là gì?",
+      "q": "tái kiến",
+      "opts": [{"t": "Gặp lại nhau"}, {"t": "Không gặp nữa"}],
+      "ans": 0,
+      "why": "Tái là lại, kiến là gặp. Người Trung tạm biệt bằng một lời hẹn gặp lại.",
+      "note": "再 tái: lại · 见 kiến: gặp"
+     },
+     "teach": [{"say": "{再见}. Tạm biệt."}, {"say": "Biết ngày gặp lại thì nói rõ hơn: {明天见}, mai gặp nhé.", "note": "Mai gặp: 明天见"}],
+     "write": {"ch": "再", "hv": "tái", "say": "Chữ tái có sáu nét. Nét ngang dài ở dưới viết cuối cùng.", "tip": "6 nét, nét ngang dài viết cuối"}
+    }
+   ],
+   "talk": {
+    "place": "Hẹn nhau đi cà phê",
+    "say": "Một người đến muộn. Nghe trước một lần nhé.",
+    "again": "role",
+    "role": "b",
+    "turn": "Bây giờ bạn là người đang đợi. Panda nói trước, bạn đáp lại.",
+    "lines": [
+     {"who": "a", "zh": "对不起，我来晚了。", "vi": "Xin lỗi, mình đến muộn."},
+     {"who": "b", "zh": "没关系！", "vi": "Không sao đâu!"},
+     {"who": "a", "zh": "谢谢你！", "vi": "Cảm ơn bạn!"},
+     {"who": "b", "zh": "不客气！", "vi": "Không có gì!"},
+     {"who": "a", "zh": "明天见！", "vi": "Mai gặp nhé!"},
+     {"who": "b", "zh": "再见！", "vi": "Tạm biệt!"}
+    ]
+   }
+  }
+ ],
+ "quick": {
+  "title": "Thử thách cuối",
+  "say": "Thử thách cuối. Không nhìn chữ, chỉ nghe. Mười câu, mỗi câu đúng được thêm một điểm.",
+  "ids": [2, 9, 5, 7, 11, 14, 18, 19, 15, 20]
+ },
+ "end": [
+  {"say": "Bạn được bao nhiêu điểm trên ba mươi? Viết vào bình luận nhé."},
+  {"say": "Câu nào khó nhất với bạn? Ngày mai nghe lại câu đó một lần nữa, bạn sẽ nhớ lâu hơn."},
+  {"say": "Hẹn gặp bạn ở bài sau. {再见！}"}
+ ],
+ "score": [["25–30", "Bạn chào hỏi được rồi!"], ["15–24", "Nghe lại những câu còn sai"], ["Dưới 15", "Xem lại từng phần, chậm thôi"]],
+ "youtube": "Trọn bộ 20 câu chào hỏi tiếng Trung cho người mới (kèm cách viết)\n\nBài học tương tác 20 câu chào hỏi tiếng Trung cho người mới bắt đầu. Bạn không chỉ ngồi nghe: ở mỗi câu bạn đoán trước, chọn đáp án, viết theo một chữ Hán từng nét và nói theo ở hai tốc độ. Cuối mỗi phần có một đoạn hội thoại để bạn đóng vai trả lời.\n\nChuẩn bị giấy và bút. Mỗi câu trả lời đúng được 1 điểm, tổng cộng 30 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- 20 câu chào hỏi, hỏi thăm, làm quen, cảm ơn, xin lỗi và tạm biệt\n- Chữ Hán, pinyin có màu theo thanh điệu, nghĩa tiếng Việt và âm Hán Việt\n- Thứ tự nét của 20 chữ Hán\n- 4 đoạn hội thoại ngắn và 10 câu ôn nhanh ở cuối bài\n\nGiọng đọc trong video là giọng máy. Kịch bản, câu hỏi và hình ảnh do kênh tự biên soạn.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #tiengtrungchonguoimoi #tiengtrunggiaotiep"
+}

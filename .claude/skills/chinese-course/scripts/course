@@ -1,0 +1,4 @@
+#!/bin/sh
+# course.py with its Python packages: scripts/course build lessons/<slug>.json
+exec uv run -q --no-project --python 3.12 --with pillow --with numpy --with soundfile --with edge-tts --with pypinyin \
+  --with playwright python "$(dirname "$0")/course.py" "$@"
