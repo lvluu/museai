@@ -1,5 +1,6 @@
 <!doctype html><html lang="vi"><meta charset="utf-8"><title>cover</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@700;900&display=block&text=%%HANZI%%" rel="stylesheet">
+%%PICS%%
 <style>
 %%FONTS%%
 *{box-sizing:border-box;margin:0}
@@ -13,10 +14,15 @@ div{position:absolute}
 .bub b{display:block;font:900 250px/1.12 'Noto Sans SC';color:#1e293b}
 .bub i{display:block;font:700 76px/1.2 IN,INV,sans-serif;color:#2d6a4f}
 .bub:after{content:'';position:absolute;left:46%;bottom:-62px;border:34px solid transparent;border-top:62px solid #3a3540;border-bottom:0}
+.grid{right:90px;top:62px;width:690px;display:grid;gap:24px}
+.grid p{height:292px;border-radius:48px;background:#fffefb;border:7px solid #2d6a4f;display:grid;grid-template-columns:200px 1fr;grid-template-rows:78px 1fr;align-items:center;padding:18px 26px 26px 34px;text-align:center;white-space:nowrap}
+.grid em{grid-row:1/3;font:400 176px/1 'Noto Color Emoji'}
+.grid i{font:700 60px/1 IN,INV,sans-serif;color:#d97706;align-self:end}
+.grid b{font:900 158px/1.08 'Noto Sans SC';color:#1e293b}
 </style>
 <div class="veil"></div><div class="big">%%BIG%%</div><div class="sub">%%SUB%%</div>
-<div class="pa"></div><div class="bub"><i>%%PY%%</i><b>%%ZH%%</b></div>
+%%ART%%
 <script>
-window.ready=Promise.all(["800 90px BG","800 90px BGV","700 90px IN","900 90px 'Noto Sans SC'","700 90px 'Noto Sans SC'"].map(f=>document.fonts.load(f,'Aầ你好'))).then(()=>document.fonts.ready);
-const wide=()=>[...document.querySelectorAll('.big,.sub,.bub')].filter(e=>{const r=e.getBoundingClientRect();return r.left<60||r.right>1870||r.top<40||r.bottom>1040}).map(e=>e.className);
+window.ready=Promise.all(["800 90px BG","800 90px BGV","700 90px IN","900 90px 'Noto Sans SC'","700 90px 'Noto Sans SC'"].map(f=>document.fonts.load(f,'Aầ你好'))).then(()=>Promise.all([...document.fonts].map(f=>f.load().catch(()=>0)))).then(()=>document.fonts.ready);
+const wide=()=>[...document.querySelectorAll('.big,.sub,.bub,.grid p')].filter(e=>{const r=e.getBoundingClientRect();return r.left<60||r.right>1870||r.top<40||r.bottom>1040}).map(e=>e.className);
 </script></html>

@@ -33,6 +33,8 @@ def opened(b, page):
     pg.evaluate("window.ready")
     if not pg.evaluate("document.fonts.check('700 40px \"Noto Sans SC\"','你')"):
         errors.append("the Chinese font did not load")
+    if not pg.evaluate("[...document.fonts].every(f=>f.family.replaceAll('\\\"','')!='Noto Color Emoji'||f.status=='loaded')"):
+        errors.append("the pictures of the words (emoji font) did not load")
     if errors:
         sys.exit("\n".join(errors))
     return pg

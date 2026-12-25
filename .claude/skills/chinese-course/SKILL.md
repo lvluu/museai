@@ -38,9 +38,19 @@ Shorts in the Shorts feed does not count. A lesson must therefore hold the viewe
   `teach` (lines), `write` (one character that no other phrase writes), `read` (what the voice says when `zh` has a gap) and
   one `game`: `pick` (choose the meaning or the phrase), `order` (put the words in order) or `reply` (what do you answer).
   `first: true` = the game comes before the explanation: the viewer guesses. Use it where a guess is possible.
-- `quick`: the final round, 10 questions. `score`: what the points mean. The number of games + 10 is the highest score.
+- A lesson of single words (`lessons/100-tu.json`: 100 words, 10 chapters, about 26 minutes) has `groups`, `games` and `write` in
+  a chapter instead of `phrases`; `talk` is optional there.
+  - A group: five `words`, each `"老师|lǎo shī|thầy cô giáo|lão sư|👩‍🏫"` (Chinese, pinyin with a space between syllables, meaning,
+    Hán Việt or nothing, picture), then a `drill` that asks three of them: `find` (hear it, find the picture; not for words that sound
+    the same), `read` (see the characters, say the meaning) or `say` (see the picture, say it in Chinese).
+  - A picture: one to four emoji with an optional size (`👦*.55 🙂`), short text (`T2–CN`) or `svg:table`, `svg:mug`. They come from Google's
+    Noto Color Emoji, so the Mac and Colab draw the same.
+  - `games`: one `pick` about something Vietnamese learners get wrong, one `order` that makes a sentence of words learned so far.
+  - Sentences and dialogues use only words that came before. `unit` ("Từ") and `quick.q` change the wording of the counters.
+- `quick`: the final round, 10 questions (20 for 100 words); `ids` count the phrases or words from 1. `score`: what the points mean. Every game, every question of a drill
+  and every question of the final round is one point.
 - `youtube`: title with "Trọn bộ" (the related-video rule of the Shorts looks for these words), blank line, description with
-  `%%CHAPTERS%%`. `cover`: 2-5 words.
+  `%%CHAPTERS%%` (and `%%WORDS%%` for the word list). `cover`: 2-5 words, with `zh` and `py` beside the Panda or three word cards (`words`).
 - In a line, `{...}` is Chinese and the Mandarin voice reads it.
 - A real voice is better than a machine voice: `rec/<slug>/<id>.wav|m4a|mp3` (ids from `script`) replaces a Vietnamese line.
 

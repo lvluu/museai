@@ -22,7 +22,7 @@ class FakeVoice:
 
 def built(path):
     lesson = json.loads(path.read_text())
-    strokes = {p["write"]["ch"]: 6 for c in lesson["chapters"] for p in c["phrases"]}
+    strokes = dict.fromkeys(course.writes(lesson), 6)
     return lesson, course.Build(lesson, FakeVoice(), False).run(strokes)
 
 
@@ -34,12 +34,30 @@ def test_lesson(path):
     assert marks[0] == 0 and len(marks) >= 3  # YouTube shows chapters only then
     assert all(y - x >= 10 for x, y in zip(marks, marks[1:], strict=False))
     games = sum(1 for s in b.scenes if s["k"] in ("pick", "order", "reply"))
-    assert games == len(b.phrases)
+    assert games == sum(len(c.get("phrases", [])) + len(c.get("games", [])) for c in lesson["chapters"])
+    games += sum(len(s["asks"]) for s in b.scenes if s["k"] == "drill")
     # the points that the last scene speaks of are the points one can get
     top = max(int(n) for row in lesson["score"] for n in course.re.findall(r"\d+", row[0]))
     assert games + sum(len(s["items"]) for s in b.scenes if s["k"] == "quick") == top
     title, _, text = lesson["youtube"].partition("\n")
     assert "Trọn bộ" in title and len(title) <= 100 and "%%CHAPTERS%%" in text
+
+
+def test_hundred_words():
+    lesson, b = built(SKILL / "lessons/100-tu.json")
+    words = course.entries(lesson)
+    assert len(words) == len({w["zh"] for w in words}) == 100
+    assert all(len(w["py"]) == len(w["zh"]) and w["vi"] and w["pic"] for w in words)
+    ids = lesson["quick"]["ids"]
+    assert len(ids) == len(set(ids)) == 20 and all(1 <= i <= 100 for i in ids)
+    for c in lesson["chapters"]:
+        for g in c["groups"]:
+            asked = [g["words"][i - 1].split("|")[1] for i in g["drill"]["ask"]]
+            # by ear only: two words of the group that sound the same (他, 她) cannot be asked
+            assert g["drill"]["kind"] != "find" or all([w.split("|")[1] for w in g["words"]].count(p) == 1 for p in asked)
+        for g in c["games"]:
+            assert g["kind"] != "order" or sorted(g["ans"]) == list(range(len(g["tiles"])))
+    assert 15 * 60 < b.t < 30 * 60
 
 
 def test_two_voices_at_once_are_found():

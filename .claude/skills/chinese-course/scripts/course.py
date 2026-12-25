@@ -31,6 +31,7 @@ VOICES = {"vi": "vi-VN-HoaiMyNeural", "a": "zh-CN-XiaoxiaoNeural", "b": "zh-CN-Y
 SR, FPS = 48000, 25
 HANZI = re.compile(r"[\u3400-\u9fff]")
 THINK = 3.0  # seconds to answer a question
+FIND = 2.5  # seconds to find a word among five
 
 
 def grid(t):
@@ -51,8 +52,27 @@ def pinyin(zh, given=None):
                        "没关系": [["méi"], ["guān"], ["xi"]], "对不起": [["duì"], ["bu"], ["qǐ"]],
                        "谢谢": [["xiè"], ["xie"]], "名字": [["míng"], ["zi"]], "什么": [["shén"], ["me"]],
                        "不见": [["bú"], ["jiàn"]], "好久不见": [["hǎo"], ["jiǔ"], ["bú"], ["jiàn"]],
-                       "吃了": [["chī"], ["le"]], "来晚了": [["lái"], ["wǎn"], ["le"]]})
+                       "吃了": [["chī"], ["le"]], "来晚了": [["lái"], ["wǎn"], ["le"]],
+                       "喜欢": [["xǐ"], ["huan"]], "漂亮": [["piào"], ["liang"]], "衣服": [["yī"], ["fu"]],
+                       "朋友": [["péng"], ["you"]], "哥哥": [["gē"], ["ge"]], "学生": [["xué"], ["sheng"]],
+                       "多少": [["duō"], ["shao"]], "多少钱": [["duō"], ["shao"], ["qián"]]})
     return [x[0] for x in pp("".join(re.findall(r"[\u3400-\u9fff，。！？、]", zh)), style=Style.TONE) if x[0][0] not in "，。！？、"]
+
+
+def word(x):
+    """'老师|lǎo shī|thầy cô giáo|lão sư|👩' -> a word of a group: Chinese, pinyin, meaning, Hán Việt, picture"""
+    zh, py, vi, hv, pic = x.split("|")
+    return {"zh": zh, "py": py.split(), "vi": vi, "hv": hv, "pic": pic}
+
+
+def entries(spec):
+    """What the final round can ask for: the phrases, or the words of all groups, in the order of the lesson."""
+    return [p for c in spec["chapters"] for p in [*c.get("phrases", []), *(word(x) for g in c.get("groups", []) for x in g["words"])]]
+
+
+def writes(spec):
+    """The characters that the lesson writes stroke by stroke."""
+    return [x["write"]["ch"] for c in spec["chapters"] for x in [*c.get("phrases", []), c] if "write" in x]
 
 
 def split(line):
@@ -149,7 +169,7 @@ class Build:
     def __init__(self, spec, voice, dry):
         self.spec, self.v, self.dry = spec, voice, dry
         self.t, self.clips, self.fx, self.scenes, self.subs, self.marks = 0.0, [], [], [], [], []
-        self.phrases = [p for c in spec["chapters"] for p in c["phrases"]]
+        self.phrases = entries(spec)
         self.ch, self.pill = 0, ""
 
     def put(self, who, text, at, rate=0, rid=None, sub=None):
@@ -185,7 +205,7 @@ class Build:
         return s
 
     def head(self, p):
-        return {"zh": p["zh"], "py": p["py"], "vi": p["vi"], "en": p["en"], "hv": p.get("hv", "")}
+        return {"zh": p["zh"], "py": p["py"], "vi": p["vi"], "en": p.get("en", ""), "hv": p.get("hv", "")}
 
     # --- scenes ---
     def open(self):
@@ -239,11 +259,11 @@ class Build:
         self.sound(t, "click")
         self.sound(t + 0.08, "bells")
 
-    def game(self, n, p):
+    def game(self, n, p, rid=None):
         g, a = p["game"], self.t
         self.sound(a, "whoosh")
         self.t += 0.35
-        rid = f"p{n:02d}-g"
+        rid = rid or f"p{n:02d}-g"
         if g["kind"] == "reply":
             _, _, zh0 = self.line(g["ask"], rid, after=0.3)
             t1 = grid(self.t)
@@ -279,6 +299,49 @@ class Build:
             self.line(g["why"], rid + "w", at=c1 + 0.22 * n_opt + 0.9, after=0.7)
             self.scene("order", a, goal=g["goal"], tiles=g["tiles"], ans=g["ans"], note=g["note"], to=to, c0=c0, c1=c1,
                        ta=c1, n=sum(len(x) for x in g["tiles"]), no_p=n)
+
+    def words(self, n, ws):
+        """Five words: each slowly, its meaning, at normal speed, then time to say it. `n` words came before."""
+        a, items = self.t, []
+        self.sound(a, "whoosh")
+        self.t += 0.3
+        for i, w in enumerate(ws):
+            t = grid(self.t)
+            self.sound(t, "pop", 440 + 60 * i)
+            z1 = self.put("a", w["zh"], t + 0.2, -25)
+            v = grid(z1 + 0.3)
+            z2 = self.put("vi", w["vi"], v, rid=f"w{n + i + 1:03d}")
+            s2 = grid(z2 + 0.3)
+            z3 = self.put("a", w["zh"], s2)
+            r0 = grid(z3 + 0.15)
+            r1 = grid(r0 + max(1.0, (z3 - s2) * 1.1 + 0.4))
+            items.append({**w, "t": t, "v": v, "r0": r0, "r1": r1, "talk": [[t + 0.2, z1], [s2, z3]]})
+            self.t = r1 + 0.1
+        self.t += 0.2
+        self.scene("words", a, items=items, base=n, no_p=n + len(ws))
+
+    def drill(self, n, ws, d, rid):
+        """A game with the five words just learned: `find` (hear it, find the picture), `read` (see the characters, say the
+        meaning) or `say` (see the picture, say it in Chinese)."""
+        a, asks = self.t, []
+        self.sound(a, "whoosh")
+        self.t += 0.35
+        self.line(d["say"], rid, after=0.35)
+        for k in d["ask"]:
+            w, t = ws[k - 1], grid(self.t)
+            self.sound(t, "pop", 520)
+            z = t + 0.35
+            if d["kind"] == "find":
+                z = self.put("a", w["zh"], t + 0.25)
+            self.t = z + 0.15
+            c0, c1 = self.count(FIND)
+            self.right(c1)
+            e = self.put("a", w["zh"], c1 + 0.55)
+            if d["kind"] == "read":
+                e = self.put("vi", w["vi"], e + 0.25, rid=f"w{n - len(ws) + k:03d}")
+            self.t = grid(e + 0.75)
+            asks.append({"i": k - 1, "t": t, "talk": [[t + 0.25, z], [c1 + 0.55, e]], "c0": c0, "c1": c1, "ta": c1, "z": self.t})
+        self.scene("drill", a, mode=d["kind"], items=ws, asks=asks, no_p=n)
 
     def write(self, n, p, strokes):
         w, a = p["write"], self.t
@@ -337,7 +400,7 @@ class Build:
                     e = self.put(x["who"], x["zh"], t + 0.15, sub=None if mode != "text" else f"{x['zh']}\n{x['vi']}")
                     talk[x["who"]].append([t + 0.15, e])
                     self.t = e + (0.9 if mode == "text" else 0.6)
-                lines.append({"who": x["who"], "zh": x["zh"], "py": pinyin(x["zh"]), "vi": x["vi"], "you": x.get("you", ""),
+                lines.append({"who": x["who"], "zh": x["zh"], "py": pinyin(x["zh"], x.get("py")), "vi": x["vi"], "you": x.get("you", ""),
                               "t": t, "e": grid(e), "mode": "you" if you else "nosub" if mode == "nosub" else "text"})
             title = k["place"] + (" · Nghe lại, không có chữ" if mode == "nosub" else " · Đến lượt bạn" if mode == "role" else "")
             passes.append({"a": grid(p0), "z": grid(self.t), "title": title, "lines": lines})
@@ -363,7 +426,7 @@ class Build:
             z2 = self.put("a", p.get("read", p["zh"]), c1 + 0.6)
             self.t = grid(z2 + 0.9)
             items.append({"p": self.head(p), "t": t, "s0": t + 0.25, "s1": z, "c0": c0, "c1": c1, "ta": c1, "z": self.t})
-        self.scene("quick", a, title=q["title"], items=items)
+        self.scene("quick", a, title=q["title"], items=items, **({"q": q["q"]} if "q" in q else {}))
 
     def end(self):
         a, tn = self.t, 0
@@ -384,7 +447,17 @@ class Build:
         n = 0
         for i, c in enumerate(self.spec["chapters"]):
             self.chapter(i, c)
-            for p in c["phrases"]:
+            for g, x in enumerate(c.get("groups", [])):
+                ws = [word(w) for w in x["words"]]
+                self.words(n, ws)
+                n += len(ws)
+                self.drill(n, ws, x["drill"], f"c{i + 1}-d{g + 1}")
+            for g, x in enumerate(c.get("games", [])):
+                self.game(n, {"game": x}, f"c{i + 1}-g{g + 1}")
+            if "write" in c:
+                w = next(p for p in self.phrases[:n][::-1] if c["write"]["ch"] in p["zh"])
+                self.write(n, {**w, "write": c["write"]}, strokes)
+            for p in c.get("phrases", []):
                 n += 1
                 a = self.t
                 self.marks.append((a, None if p.get("first") else p))
@@ -393,7 +466,8 @@ class Build:
                     f(n, p)
                 self.write(n, p, strokes)
                 self.say(n, p)
-            self.talk(i, c)
+            if "talk" in c:
+                self.talk(i, c)
         self.quick()
         self.end()
         self.t = grid(self.t)
@@ -482,22 +556,37 @@ def looks(text):
     return css, urllib.parse.quote("".join(sorted(set(re.findall(r"[\u3000-\u303f\u3400-\u9fff\uff00-\uffef…]", text)))))
 
 
+def pictures(pics):
+    """The link of Google's emoji font for the pictures of the words (the same drawings on the Mac and on Colab)."""
+    import urllib.parse
+
+    signs = "".join(sorted(set(re.findall(r"[^\x00-\x7f–]", re.sub(r"svg:\w+", "", "".join(pics))))))
+    href = f"https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=block&text={urllib.parse.quote(signs)}"
+    return f'<link href="{href}" rel="stylesheet">' if signs else ""
+
+
 def page(b, spec, glyphs, dst):
-    tl = json.dumps({"scenes": b.scenes, "count": len(b.phrases), "dur": b.t}, ensure_ascii=False)
+    tl = json.dumps({"scenes": b.scenes, "count": len(b.phrases), "dur": b.t, "unit": spec.get("unit", "Câu")}, ensure_ascii=False)
     css, hanzi = looks(tl)
     html = (HERE / "page.html").read_text()
-    for k, x in (("%%HANZI%%", hanzi), ("%%FONTS%%", css), ("%%TL%%", tl), ("%%STROKES%%", json.dumps(glyphs))):
+    for k, x in (("%%PICS%%", pictures(p.get("pic", "") for p in b.phrases)), ("%%HANZI%%", hanzi), ("%%FONTS%%", css), ("%%TL%%", tl), ("%%STROKES%%", json.dumps(glyphs))):
         html = html.replace(k, x)
     dst.write_text(html)
 
 
 def cover(path):
-    """1920x1080: the promise in 2-5 words, one Panda, one Chinese word. Bottom right stays free (YouTube's time badge)."""
+    """1920x1080: the promise in 2-5 words and one Panda with a Chinese word, or three word cards (`words`: "学生|xuésheng|🎒").
+    Bottom right stays free (YouTube's time badge)."""
     spec, d = load(path)
     c = spec["cover"]
-    css, hanzi = looks(c["zh"])
+    cards = [w.split("|") for w in c.get("words", [])]
+    css, hanzi = looks(c.get("zh", "") + "".join(w[0] for w in cards))
+    if cards:
+        art = '<div class="grid">' + "".join(f"<p><em>{pic}</em><i>{py}</i><b>{zh}</b></p>" for zh, py, pic in cards) + "</div>"
+    else:
+        art = f'<div class="pa"></div><div class="bub"><i>{c["py"]}</i><b>{c["zh"]}</b></div>'
     html = (HERE / "cover.html").read_text()
-    for k, x in (("%%HANZI%%", hanzi), ("%%FONTS%%", css), ("%%BIG%%", "<br>".join(c["big"])), ("%%SUB%%", c["sub"]), ("%%ZH%%", c["zh"]), ("%%PY%%", c["py"])):
+    for k, x in (("%%HANZI%%", hanzi), ("%%FONTS%%", css), ("%%BIG%%", "<br>".join(c["big"])), ("%%SUB%%", c["sub"]), ("%%ART%%", art), ("%%PICS%%", pictures(w[2] for w in cards))):
         html = html.replace(k, x)
     (d / "cover.html").write_text(html)
     capture(d, "cover.html", "--still", "cover")
@@ -516,7 +605,7 @@ def problems(b):
     bad = []
     c = sorted(b.clips)
     bad += [f"two voices at {y[0]:.2f}: {x[2][1]} / {y[2][1]}" for x, y in zip(c, c[1:], strict=False) if y[0] < x[1] - 0.02]
-    think = [(s["c0"], s["c1"]) for s in b.scenes if "c0" in s] + [(x["c0"], x["c1"]) for s in b.scenes if s["k"] == "quick" for x in s["items"]]
+    think = [(s["c0"], s["c1"]) for s in b.scenes if "c0" in s] + [(x["c0"], x["c1"]) for s in b.scenes for x in s.get("asks", s["items"] if s["k"] == "quick" else [])]
     bad += [f"a voice speaks during the countdown at {a:.2f}: {k[1]}" for a, z, k in c for x, y in think if a < y - 0.02 and z > x + 0.02]
     bad += [f"scene {s['k']} at {s['a']} does not start where the last one ends" for r, s in zip(b.scenes, b.scenes[1:], strict=False) if abs(r["z"] - s["a"]) > 0.05]
     return bad
@@ -534,7 +623,7 @@ def build(path):
 
     spec, d = load(path)
     stroke.CACHE = WORK / "cache"
-    glyphs = {p["write"]["ch"]: stroke.load_char(p["write"]["ch"]) for c in spec["chapters"] for p in c["phrases"]}
+    glyphs = {ch: stroke.load_char(ch) for ch in writes(spec)}
     glyphs = {k: {"strokes": g["strokes"], "medians": g["medians"]} for k, g in glyphs.items()}
     strokes = {k: len(g["strokes"]) for k, g in glyphs.items()}
     v = Voice(spec["slug"])
@@ -564,7 +653,7 @@ def chapters(d):
 def script(path):
     spec, _ = load(path)
     v = Voice(spec["slug"])
-    Build(spec, v, True).run({p["write"]["ch"]: 5 for c in spec["chapters"] for p in c["phrases"]})
+    Build(spec, v, True).run(dict.fromkeys(writes(spec), 5))
     for (who, text, _), rid in v.want.items():
         if who == "vi":
             print(f"{rid}\t{text}")
@@ -573,7 +662,8 @@ def script(path):
 def captions(path):
     spec, d = load(path)
     lines = "\n".join(f"{stamp(t, False)} {x}" for t, x in chapters(d))
-    text = spec["youtube"].replace("%%CHAPTERS%%", lines)
+    words = "\n".join(f"{i}. {p['zh']} {''.join(p['py'])}: {p['vi']}" for i, p in enumerate(entries(spec), 1))
+    text = spec["youtube"].replace("%%CHAPTERS%%", lines).replace("%%WORDS%%", words)
     (d / "captions.txt").write_text(f"=== YouTube ===\n{text}\n")
     sys.path.insert(0, str(SKILL.parent / "social-captions" / "scripts"))
     from captions import check
