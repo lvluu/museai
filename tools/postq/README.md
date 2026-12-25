@@ -9,7 +9,7 @@ Built like hotpot's `bbq` / bb-approve.
 | YouTube (Studio upload dialog) | `youtube` | adapter ready |
 | Facebook + Instagram in one post (Meta Business Suite) | `meta --targets facebook,instagram` | queued only, adapter next |
 | TikTok | `tiktok` | queued only |
-| X | `x` | queued only |
+| X | `x` | paused: never queued (`PAUSED` in `postq`) |
 
 ## Install (once)
 
