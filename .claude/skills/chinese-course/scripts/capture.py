@@ -10,6 +10,8 @@ import shutil
 import subprocess
 import sys
 import time
+from concurrent.futures import ProcessPoolExecutor
+from multiprocessing import get_context
 from pathlib import Path
 
 FPS = 25
@@ -36,6 +38,22 @@ def opened(b, page):
     return pg
 
 
+def shots(page, frames, tmp, who):
+    """One browser photographs its share of the frames."""
+    from playwright.sync_api import sync_playwright
+
+    t0 = time.time()
+    with sync_playwright() as p:
+        b = browser(p)
+        pg = opened(b, page)
+        for i, f in enumerate(frames):
+            pg.evaluate(f"render({f / FPS})")
+            pg.screenshot(path=str(tmp / f"{f:06d}.jpg"), type="jpeg", quality=94)
+            if who == 0 and i % 200 == 0:
+                print(f"{i}/{len(frames)} at {f / FPS:.0f} s, {time.time() - t0:.0f} s", flush=True)
+        b.close()
+
+
 def main():
     from playwright.sync_api import sync_playwright
 
@@ -57,19 +75,20 @@ def main():
         t0 = time.time()
         frames = pg.evaluate(f"plan({a},{z})")
         print(f"{len(frames)} pictures for {z - a:.1f} s (planned in {time.time() - t0:.0f} s)", flush=True)
-        tmp = Path("frames")
-        shutil.rmtree(tmp, ignore_errors=True)
-        tmp.mkdir()
-        end, rows = round(z * FPS), ["ffconcat version 1.0"]
-        for i, f in enumerate(frames):
-            pg.evaluate(f"render({f / FPS})")
-            pg.screenshot(path=str(tmp / f"{f:06d}.jpg"), type="jpeg", quality=94)
-            nxt = frames[i + 1] if i + 1 < len(frames) else end
-            rows += [f"file frames/{f:06d}.jpg", f"duration {(nxt - f) / FPS:.3f}"]
-            if i % 500 == 0:
-                print(f"{i}/{len(frames)} at {f / FPS:.0f} s, {time.time() - t0:.0f} s", flush=True)
-        rows.append(f"file frames/{frames[-1]:06d}.jpg")
         b.close()
+    tmp = Path("frames")
+    shutil.rmtree(tmp, ignore_errors=True)
+    tmp.mkdir()
+    n = 1 if sys.platform == "darwin" else os.cpu_count() or 1
+    size = -(-len(frames) // n)
+    parts = [frames[k : k + size] for k in range(0, len(frames), size)]
+    with ProcessPoolExecutor(n, mp_context=get_context("spawn")) as pool:
+        for x in [pool.submit(shots, args[0], part, tmp, k) for k, part in enumerate(parts)]:
+            x.result()
+    end, rows = round(z * FPS), ["ffconcat version 1.0"]
+    for f, nxt in zip(frames, [*frames[1:], end], strict=True):
+        rows += [f"file frames/{f:06d}.jpg", f"duration {(nxt - f) / FPS:.3f}"]
+    rows.append(f"file frames/{frames[-1]:06d}.jpg")
     Path("list.txt").write_text("\n".join(rows) + "\n")
     here = sys.platform == "darwin"
     cmd = [*(["nice", "-n", "15"] if here else []), "ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "list.txt",
