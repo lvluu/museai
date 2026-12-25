@@ -516,8 +516,9 @@ async function xFlow(item, pg) {
   await pg.step('setVideo', item.video.name, mimeOf(item.video.file));
   await say('Filling text…');
   await pg.step('fill', item);
+  const ai = await pg.step('aiLabel');
   const sched = when ? await pg.step('schedule', when) : null;
-  const note = [sched ? `${sched.line} (${sched.zone})` : 'post now', 'no custom thumbnail on X'].join(' · ');
+  const note = [sched ? `${sched.line} (${sched.zone})` : 'post now', ai, 'no custom thumbnail on X'].join(' · ');
   await say(note);
   // Uploading -> Processing -> Ready; the Schedule/Post button turns on once X has the video.
   const end = Date.now() + UPLOAD_TIMEOUT_MS;
@@ -574,6 +575,13 @@ function titled(title, caption) {
 // time of day, e.g. 16:38 for a 19:00 slot): the item waits until its slot is inside the window.
 const META_MIN_MS = 25 * 60000;
 const META_MAX_MS = 29 * 86400000 - 30 * 60000;
+// Business Suite has no AI label switch (composers and Edit reel checked 2026-12-25), so Facebook and
+// Instagram captions say it. "AI" only in capitals: "ai" is Vietnamese for "who".
+const SAYS_AI = /(?:with|by|bằng|bởi|do) AI(?![\p{L}\p{N}])|(?<![\p{L}\p{N}])AI[- ]?(?:generated|made)|#(?:AI|ai)(?:generated|video|art)?(?![\p{L}\p{N}])/u;
+function aiCaption(caption) {
+  return !caption || SAYS_AI.test(caption) ? caption : `${caption.trimEnd()}\n\n✨ Made with AI`;
+}
+
 function metaWhen(when) {
   if (!when) return when;
   const now = Date.now();
@@ -680,15 +688,17 @@ async function metaFlow(stored, pg) {
       }
     }
   }
-  const captions = await pg.step('fill', item);
-  await pg.step('checkCaptions', item);
+  // Only typed, never searched for: the lists match on how a caption starts.
+  const labelled = { ...item, caption: aiCaption(item.caption), caption_ig: aiCaption(item.caption_ig) };
+  const captions = await pg.step('fill', labelled);
+  await pg.step('checkCaptions', labelled);
   await pg.step('toShare');
   const at = metaWhen(when);
   const sch = await pg.step('schedule', at, item.tz);
   const { story } = await pg.step('extras');
   const note = [
     sch.mode === 'scheduled' ? sch.rows.map((r) => `${r.platform} ${r.date} ${r.time}`).join(', ') + ` (${sch.zone})` : 'share now',
-    captions, item.cover ? 'cover uploaded' : 'no cover', up.check, story ? 'Facebook story share on' : null,
+    captions, 'AI line in caption', item.cover ? 'cover uploaded' : 'no cover', up.check, story ? 'Facebook story share on' : null,
   ].filter(Boolean).join(' · ');
   await say(note);
   if (item.dry_run) return { status: 'dry-run', url: `${BS}/reels_composer/?${q}`, log: `${note} · form filled, not submitted (tab left open)` };
@@ -780,8 +790,9 @@ async function tiktokFlow(stored, pg) {
     await pg.visible();
     await pg.step('setCover', item.cover.name, mimeOf(item.cover.file));
   }
+  const ai = await pg.step('aiLabel');
   const sch = when ? await pg.step('schedule', when) : null;
-  const note = [sch ? `scheduled ${sch.date} ${sch.time} ${sch.zone}` : 'post now', `caption ${chars}`,
+  const note = [sch ? `scheduled ${sch.date} ${sch.time} ${sch.zone}` : 'post now', `caption ${chars}`, ai,
     item.cover ? 'cover uploaded' : 'no cover'].join(' · ');
   await say(note);
   if (item.dry_run) return { status: 'dry-run', url: ADAPTERS.tiktok.url, log: `${note} · form filled, not submitted (tab left open)` };

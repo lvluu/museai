@@ -18,6 +18,8 @@ globalThis.postqAdapters.tiktok ??= (() => {
     coverInput: ['input[type=file][accept*=image]', 'input[type=file][accept*=".jpg"]', 'input[type=file][accept*=".png"]'],
     coverHeaderBtn: 'button.header-button', // "Cancel" / "Save" of the cover editor
     radioSchedule: 'input[type=radio][value=schedule]',
+    moreSettings: ['[data-e2e=advanced_settings_container] .more-btn'], // "Show more" / "Show less"
+    aiSwitch: '[data-e2e=aigc_container] input[type=checkbox]', // "AI-generated content", under Show more
     pickers: '.scheduled-picker .Picker__trigger', // [0] date, [1] time
     pickerValue: '.Picker__value',
     dayButton: '.DatePicker__day',
@@ -198,6 +200,20 @@ globalThis.postqAdapters.tiktok ??= (() => {
       const after = document.querySelector(SEL.coverImg)?.src;
       if (!after || after === before) throw new Error('cover did not change after Save');
       return 'cover uploaded';
+    },
+
+    // Show more -> "AI-generated content" on (checked 2026-12-25).
+    async aiLabel() {
+      const sw = () => document.querySelector(SEL.aiSwitch);
+      if (!sw()) (await waitFor(SEL.moreSettings, { what: 'Show more (settings)' })).click();
+      await waitFor(SEL.aiSwitch, { hidden: true, timeout: 15000, what: '"AI-generated content" switch' });
+      if (!sw().checked) sw().click();
+      await sleep(1000);
+      if (!sw()?.checked) {
+        const dlg = [...document.querySelectorAll(SEL.dialog)].find((d) => d.getClientRects().length);
+        throw new Error(`"AI-generated content" did not switch on${dlg ? ` (dialog: "${text(dlg).slice(0, 120)}")` : ''}`);
+      }
+      return 'AI label on';
     },
 
     // whenMs in the browser's zone (TikTok's zone select says "(GMT+7) Local Time"): Schedule radio,

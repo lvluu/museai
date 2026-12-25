@@ -14,6 +14,7 @@ globalThis.postqAdapters.youtube ??= (() => {
     description: ['#description-textarea #textbox'],
     kids: (mfk) => [`tp-yt-paper-radio-button[name=${mfk ? 'VIDEO_MADE_FOR_KIDS_MFK' : 'VIDEO_MADE_FOR_KIDS_NOT_MFK'}]`],
     showMore: ['ytcp-uploads-details #toggle-button', '#toggle-button'],
+    aiYes: ['tp-yt-paper-radio-button[name=VIDEO_HAS_ALTERED_CONTENT_YES]'], // "AI use", under Show more
     tags: ['#tags-container input', 'ytcp-free-text-chip-bar input'],
     playlistTrigger: ['ytcp-video-metadata-playlists ytcp-dropdown-trigger'],
     playlistItems: 'ytcp-playlist-dialog #items ytcp-ve', // each: span.label + [role=checkbox]
@@ -546,6 +547,13 @@ async function setRelated(want) {
       }
       const kids = $(SEL.kids(item.made_for_kids));
       if (kids && !kids.hasAttribute('checked')) { kids.click(); ok.push('made-for-kids fixed'); }
+      // "AI use" -> Yes, so the video carries YouTube's AI label (checked 2026-12-25).
+      if (!$(SEL.aiYes)) (await waitFor(SEL.showMore, { what: 'Show more' })).click();
+      const ai = await waitFor(SEL.aiYes, { what: '"AI use" Yes' });
+      if (!ai.hasAttribute('checked')) ai.click();
+      await sleep(500);
+      if (!ai.hasAttribute('checked')) throw new Error('edit page: "AI use" did not switch to Yes');
+      ok.push('AI label on');
       if (item.playlist) {
         if (!fold(text($(SEL.playlistTrigger))).includes(fold(item.playlist))) {
           await addToPlaylist(item.playlist);
