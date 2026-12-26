@@ -13,7 +13,9 @@ course = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(course)
 # pypinyin is not a dependency of museai; the times do not depend on the spelling
 course.pinyin = lambda zh, given=None: given or ["mā"] * len(course.HANZI.findall(zh))
-LESSONS = sorted((SKILL / "lessons").glob("*.json"))
+FILES = sorted((SKILL / "lessons").glob("*.json"))
+LISTEN = [p for p in FILES if json.loads(p.read_text()).get("kind") == "listen"]
+LESSONS = [p for p in FILES if p not in LISTEN]
 
 
 class FakeVoice:
@@ -59,6 +61,22 @@ def test_hundred_words():
         for g in c["games"]:
             assert g["kind"] != "order" or sorted(g["ans"]) == list(range(len(g["tiles"])))
     assert 15 * 60 < b.t < 30 * 60
+
+
+@pytest.mark.parametrize("path", LISTEN, ids=lambda p: p.stem)
+def test_listening(path):
+    lesson = json.loads(path.read_text())
+    b = course.timeline(lesson, FakeVoice(), {})
+    assert course.problems(b) == []
+    assert abs(b.t - lesson["minutes"] * 60) < 10  # as long as its title says
+    said = course.entries(lesson)
+    assert len({p["zh"] for p in said}) == len(said) and all(p["vi"] and p["en"] for p in said)
+    assert all(len(p["py"]) == len(course.HANZI.findall(p["zh"])) for p in said)
+    assert str(len(said)) in lesson["youtube"].partition("\n")[0] and "Trọn bộ" in lesson["youtube"].partition("\n")[0]
+    for s, p in zip([s for s in b.scenes if s["k"] == "hear"], said, strict=True):
+        heard = [k for a, _, k in b.clips if s["a"] <= a < s["z"]]
+        assert [k[1] for k in heard] == [p["zh"], p["vi"], p["zh"], p["zh"]]
+    assert {name for _, name, *_ in b.fx} == {"bowl"}  # nothing that clicks
 
 
 def test_two_voices_at_once_are_found():

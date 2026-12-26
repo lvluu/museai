@@ -1,6 +1,6 @@
 ---
 name: chinese-course
-description: Make a long (15-25 min) 16:9 interactive Chinese lesson for Vietnamese learners, "Trọn bộ N câu ..." - the viewer guesses, chooses, writes a character stroke by stroke, says each phrase along and plays a role in short dialogues with two Panda mascots, and keeps a score. One JSON script gives voices, sounds, pictures, subtitles, chapters, cover and description. For the 20:30 full-lesson slot (Tue/Thu/Sat) of the Chinese channel. Use for "bài dài", "bài học dài", "trọn bộ", "long lesson", "full lesson", "chinese course".
+description: Make a long 16:9 video for the Chinese channel - a 60-minute slow listening video ("nghe khi ngủ", "bài nghe") or a 15-25 min interactive Chinese lesson for Vietnamese learners, "Trọn bộ N câu ..." - the viewer guesses, chooses, writes a character stroke by stroke, says each phrase along and plays a role in short dialogues, and keeps a score. One JSON script gives voices, sounds, pictures, subtitles, chapters, cover and description. For the 20:30 full-lesson slot (Tue/Thu/Sat) of the Chinese channel. Use for "bài dài", "bài học dài", "trọn bộ", "long lesson", "full lesson", "chinese course".
 ---
 
 # chinese-course
@@ -47,6 +47,12 @@ Shorts in the Shorts feed does not count. A lesson must therefore hold the viewe
     Noto Color Emoji, so the Mac and Colab draw the same.
   - `games`: one `pick` about something Vietnamese learners get wrong, one `order` that makes a sentence of words learned so far.
   - Sentences and dialogues use only words that came before. `unit` ("Từ") and `quick.q` change the wording of the counters.
+- A listening video (`lessons/nghe-ngu-200.json`: 200 sentences, 60 minutes, to fall asleep with) has `"kind": "listen"`, `minutes`, and
+  `lines` in a chapter: `"我饿了。|wǒ è le|Tôi đói rồi.|I'm hungry."` (Chinese, pinyin as spoken, Vietnamese, English). Each sentence is
+  heard slowly, its meaning, slowly again, then at normal speed by the man. No games, no clicks, one low bell at a chapter and a
+  quiet river (`river`, made here) under it all; the silences stretch until the video lasts `minutes`. `bye`: the two lines of the last
+  scene. It never claims that one learns while asleep. The two rules below about games and about sounds under the voices are
+  for lessons, not for this kind.
 - `quick`: the final round, 10 questions (20 for 100 words); `ids` count the phrases or words from 1. `score`: what the points mean. Every game, every question of a drill
   and every question of the final round is one point.
 - `youtube`: title with "Trọn bộ" (the related-video rule of the Shorts looks for these words), blank line, description with

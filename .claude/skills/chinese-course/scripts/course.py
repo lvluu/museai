@@ -32,6 +32,8 @@ SR, FPS = 48000, 25
 HANZI = re.compile(r"[\u3400-\u9fff]")
 THINK = 3.0  # seconds to answer a question
 FIND = 2.5  # seconds to find a word among five
+# a listening video: the silence before a sentence, before its meaning, before the second and the third reading, and after it
+REST = (0.5, 1.2, 1.4, 2.2, 3.0)
 
 
 def grid(t):
@@ -65,9 +67,17 @@ def word(x):
     return {"zh": zh, "py": py.split(), "vi": vi, "hv": hv, "pic": pic}
 
 
+def sentence(x):
+    """'我饿了。|wǒ è le|Tôi đói rồi.|I'm hungry.' -> a sentence of a listening video"""
+    zh, py, vi, en = x.split("|")
+    return {"zh": zh, "py": py.split(), "vi": vi, "en": en}
+
+
 def entries(spec):
-    """What the final round can ask for: the phrases, or the words of all groups, in the order of the lesson."""
-    return [p for c in spec["chapters"] for p in [*c.get("phrases", []), *(word(x) for g in c.get("groups", []) for x in g["words"])]]
+    """What the final round can ask for: the phrases, or the words of all groups, in the order of the lesson. In a listening
+    video: its sentences."""
+    return [p for c in spec["chapters"] for p in [*c.get("phrases", []), *(word(x) for g in c.get("groups", []) for x in g["words"]),
+                                                  *map(sentence, c.get("lines", []))]]
 
 
 def writes(spec):
@@ -166,8 +176,9 @@ def level(x, rms=0.1):
 class Build:
     """Walks through the lesson. Voices, effects, scenes, subtitles and chapters all take their times from here."""
 
-    def __init__(self, spec, voice, dry):
-        self.spec, self.v, self.dry = spec, voice, dry
+    def __init__(self, spec, voice, dry, gap=1.0):
+        self.spec, self.v, self.dry, self.gap = spec, voice, dry, gap
+        self.calm = spec.get("kind") == "listen"  # to fall asleep with: no clicks, a slower narrator
         self.t, self.clips, self.fx, self.scenes, self.subs, self.marks = 0.0, [], [], [], [], []
         self.phrases = entries(spec)
         self.ch, self.pill = 0, ""
@@ -189,7 +200,7 @@ class Build:
         t = a = self.t if at is None else at
         zh = []
         for k, (who, text) in enumerate(split(say)):
-            z = self.put(who, text, t, rid=f"{rid}-{k}" if who == "vi" else None)
+            z = self.put(who, text, t, -10 if self.calm and who == "vi" else 0, rid=f"{rid}-{k}" if who == "vi" else None)
             if who == "a":
                 zh.append([grid(t), z])
             t = z + (0.28 if who == "a" else gap)
@@ -197,7 +208,8 @@ class Build:
         return grid(a), t, zh
 
     def sound(self, t, name, *a):
-        self.fx.append((grid(t), name, *a))
+        if not self.calm or name == "bowl":
+            self.fx.append((grid(t), name, *a))
 
     def scene(self, k, a, **kw):
         s = {"k": k, "a": grid(a), "z": grid(self.t), "ch": self.ch, "pill": self.pill, **kw}
@@ -441,9 +453,42 @@ class Build:
         self.t += 11  # room for YouTube's end screen
         self.scene("end", a, score=self.spec["score"], next=self.spec["next"], tn=tn)
 
+    def listen(self):
+        """To listen to with closed eyes: every sentence slowly, its meaning, slowly again, then at normal speed by the other
+        voice. The silences between them grow with `gap`."""
+        n, (r0, r1, r2, r3, r4) = 0, (x * self.gap for x in REST)
+        for i, c in enumerate(self.spec["chapters"]):
+            self.ch, self.pill = i, f"Phần {i + 1} · {c['title']}"
+            a = self.t
+            self.marks.append((a, f"Phần {i + 1}: {c['title']}"))
+            self.sound(a + 0.2, "bowl")
+            self.t += 1.6
+            self.line(c["intro"], f"c{i + 1}", after=1.6)
+            self.scene("chap", a, no=i + 1, title=c["title"])
+            for p in map(sentence, c["lines"]):
+                n += 1
+                a = self.t
+                z = self.put("a", p["zh"], a + r0, -30)
+                v = grid(z + r1)
+                z = self.put("vi", p["vi"], v, -10, rid=f"s{n:03d}")
+                z = self.put("a", p["zh"], z + r2, -30)
+                self.t = grid(self.put("b", p["zh"], z + r3, -10) + r4)
+                self.scene("hear", a, p=self.head(p), v=v, no_p=n)
+        a, self.pill = self.t, ""
+        self.marks.append((a, "Chúc ngủ ngon"))
+        self.sound(a + 0.2, "bowl")
+        self.t += 1.6
+        for i, x in enumerate(self.spec["end"]):
+            self.line(x["say"], f"end{i}", after=0.8)
+        self.t = grid(self.t + 14)  # room for YouTube's end screen while the river fades
+        self.scene("bye", a, title=self.spec["bye"][0], sub=self.spec["bye"][1])
+        return self
+
     def run(self, strokes):
         self.marks.append((0, "Bắt đầu"))
         self.open()
+        if self.calm:
+            return self.listen()
         n = 0
         for i, c in enumerate(self.spec["chapters"]):
             self.chapter(i, c)
@@ -514,7 +559,25 @@ def effects():
         "whoosh": lambda: 0.05 * mk(0.34, lambda t: noise[: len(t)] * np.sin(np.pi * t / 0.34) ** 1.5),
         "pen": lambda: 0.045 * mk(0.3, lambda t: pen[: len(t)] * np.minimum(1, t / 0.02) * np.exp(-t * 7)),
         "bells": bells,
+        "bowl": lambda: 0.05 * mk(4.0, lambda t: (np.sin(2 * np.pi * 392 * t) + 0.35 * np.sin(2 * np.pi * 1064 * t) * np.exp(-t * 2)) * np.exp(-t * 1.3) * np.minimum(1, t / 0.03)),
     }
+
+
+def river(n, rms=0.006):
+    """A quiet river for `n` samples, 24 dB under the voices: soft noise that swells slowly, a loop of 40 seconds without a seam."""
+    import numpy as np
+
+    m = SR * 40
+    f = np.fft.rfftfreq(m, 1 / SR)
+    noise = np.fft.rfft(np.random.default_rng(3).standard_normal(m)) * np.exp(-((np.log((f + 1) / 520) / 0.95) ** 2))
+    t = np.arange(m) / m * 2 * np.pi
+    x = np.fft.irfft(noise, m) * (1 + 0.22 * np.sin(3 * t) + 0.14 * np.sin(7 * t + 1))
+    x = (x * (rms / np.sqrt((x**2).mean()))).astype(np.float32)
+    out = np.resize(x, n)
+    k = min(n // 2, SR * 8)
+    out[:k] *= np.linspace(0, 1, k, dtype=np.float32)
+    out[n - k :] *= np.linspace(1, 0, k, dtype=np.float32)
+    return out
 
 
 def mix(b, dst):
@@ -532,6 +595,8 @@ def mix(b, dst):
     for t, name, *args in b.fx:
         add(fx[name](*args), t)
     out = out[: int(b.t * SR)]
+    if b.calm:
+        out += river(len(out))
     raw = dst.with_suffix(".wav")
     sf.write(raw, np.clip(out, -1, 1), SR, subtype="PCM_16")
     log = subprocess.run(["ffmpeg", "-nostats", "-hide_banner", "-i", str(raw), "-af", "ebur128", "-f", "null", "-"],
@@ -631,6 +696,17 @@ def load(path):
     return spec, d
 
 
+def timeline(spec, v, strokes):
+    """The lesson with its real voices. `minutes`: a listening video is exactly that long, its silences make up the difference."""
+    b = Build(spec, v, False).run(strokes)
+    if "minutes" in spec:
+        gap = 1 + (spec["minutes"] * 60 - b.t) / (sum(REST) * len(b.phrases))
+        if not 0.7 <= gap <= 1.8:
+            sys.exit(f"{len(b.phrases)} sentences do not fill {spec['minutes']} minutes well: {b.t / 60:.0f} minutes with normal silences")
+        b = Build(spec, v, False, gap).run(strokes)
+    return b
+
+
 def build(path):
     import stroke
 
@@ -643,7 +719,7 @@ def build(path):
     Build(spec, v, True).run(strokes)
     print(f"voices: {len(v.want)}", flush=True)
     v.load()
-    b = Build(spec, v, False).run(strokes)
+    b = timeline(spec, v, strokes)
     if bad := problems(b):
         sys.exit("\n".join(bad))
     mix(b, d / "mix.m4a")
