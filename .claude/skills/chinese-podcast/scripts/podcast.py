@@ -804,8 +804,9 @@ def cmd_deliver(a):
     if not (list(thumbs.glob("*_9x16.jpg")) and (not wide or list(thumbs.glob("*_16x9.jpg")))):
         stills = sorted((d / "stills").glob("s*.png"))
         tool = SKILL.parent / "thumbnail" / "scripts" / "thumb.py"
-        run(["uv", "run", "--no-project", "--python", "3.12", "--with", "mediapipe==0.10.14", "--with",
-             "opencv-python-headless==4.10.0.84", "--with", "pillow==11.0.0", "--with", "fonttools", "python",
+        # no mediapipe: the podcast style never looks at faces, and its pinned version no longer installs
+        run(["uv", "run", "--no-project", "--python", "3.12", "--with", "opencv-python-headless==4.10.0.84",
+             "--with", "pillow==11.0.0", "--with", "fonttools", "python",
              str(tool), "podcast", str(thumbs), *map(str, stills), "--name", slug, *wide,
              "--title", ep["title_vi"], "--zh", ep["title"], "--badge", "TRUYỆN TIẾNG TRUNG"])
     folder.mkdir(parents=True, exist_ok=True)
