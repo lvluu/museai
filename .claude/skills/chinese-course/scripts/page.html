@@ -135,7 +135,9 @@ window.render=t=>{
 };
 // every 1/25 s: which frames differ from the one before (only those are photographed)
 window.plan=(a,z)=>{const r=[];let last='';for(let f=Math.round(a*25);f<Math.round(z*25);f++){render(f/25);const h=$('stage').innerHTML+$('bg').className;if(h!==last){r.push(f);last=h}}return r};
-window.wide=()=>[...document.querySelectorAll('#scene *')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&getComputedStyle(e).opacity>0&&(r.right>1925||r.left<-5||r.bottom>1085&&!e.classList.contains('pd')||(e.scrollWidth>e.clientWidth+2||e.scrollHeight>e.clientHeight+2)&&/card|note/.test(e.className))}).map(e=>(e.id||e.className)+': '+e.textContent.slice(0,40));
+// the English line and the Hán Việt line share the last row of a card
+const touch=()=>{const w=e=>{const r=document.createRange();r.selectNodeContents(e);return r.getBoundingClientRect()},e=document.querySelector('#cd .en'),h=e&&[...document.querySelectorAll('#cd > .a')].pop();return h&&w(h).left-w(e).right<30&&w(h).top<w(e).bottom?['touches: '+e.textContent+' | '+h.textContent]:[]};
+window.wide=()=>[...document.querySelectorAll('#scene *')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&getComputedStyle(e).opacity>0&&(r.right>1925||r.left<-5||r.bottom>1085&&!e.classList.contains('pd')||(e.scrollWidth>e.clientWidth+2||e.scrollHeight>e.clientHeight+2)&&/card|note/.test(e.className))}).map(e=>(e.id||e.className)+': '+e.textContent.slice(0,40)).concat(touch());
 window.ready=document.fonts.ready.then(()=>Promise.all([...document.fonts].map(f=>f.load().catch(()=>0)))).then(()=>1);
 if(!location.search.includes('capture')){const t0=performance.now();(function f(){render((performance.now()-t0)/1000+(+new URLSearchParams(location.search).get('t')||0));requestAnimationFrame(f)})()}
 </script></html>

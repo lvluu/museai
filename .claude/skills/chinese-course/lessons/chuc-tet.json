@@ -1,0 +1,1853 @@
+{
+ "slug": "chuc-tet",
+ "title": "30 câu chúc Tết|tiếng Trung",
+ "sub": "Nghe, đoán, nói theo, viết theo",
+ "next": "Xem tiếp: 100 từ đầu tiên",
+ "cover": {
+  "big": [
+   "30 câu",
+   "chúc Tết"
+  ],
+  "sub": "Kèm cách viết",
+  "words": [
+   "发财|fācái|🧧",
+   "大吉|dàjí|🍊",
+   "羊年|yángnián|🐐"
+  ]
+ },
+ "open": [
+  {
+   "say": "Tết này bạn muốn chúc một người Trung Quốc. Ngoài cung hỷ phát tài, bạn còn biết câu nào?"
+  },
+  {
+   "say": "{恭喜发财！} {万事如意！} {羊年大吉！}",
+   "flash": true
+  },
+  {
+   "say": "Trong bài này có ba mươi câu, để chúc ông bà, thầy cô, bạn bè, đồng nghiệp, và để đáp lại."
+  },
+  {
+   "say": "Mỗi câu có một thử thách nhỏ. Làm đúng thì bạn tự cộng một điểm. Cuối bài, xem mình được bao nhiêu nhé."
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Câu ai cũng nói được",
+   "intro": "Phần một. Năm câu ai cũng nói được.",
+   "phrases": [
+    {
+     "zh": "新年好",
+     "py": [
+      "xīn",
+      "nián",
+      "hǎo"
+     ],
+     "vi": "Chúc năm mới",
+     "en": "Happy New Year",
+     "hv": "tân niên hảo",
+     "teach": [
+      {
+       "say": "{新年好}. Chúc năm mới."
+      },
+      {
+       "say": "Tân niên là năm mới, hảo là tốt. Câu này ngắn, gặp ai cũng dùng được.",
+       "note": "新年 tân niên: năm mới · 好 hảo: tốt"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Sáng mồng một, bạn gặp bác hàng xóm và chào nhanh một câu. Chọn câu nào?",
+      "q": "Chào bác hàng xóm sáng mồng một",
+      "opts": [
+       {
+        "t": "新年好"
+       },
+       {
+        "t": "晚上好"
+       }
+      ],
+      "ans": 0,
+      "why": "{新年好}. Câu kia là chào buổi tối.",
+      "note": "晚上好: chào buổi tối"
+     },
+     "write": {
+      "ch": "新",
+      "hv": "tân",
+      "say": "Chữ tân có mười ba nét. Viết nửa bên trái trước, nửa bên phải sau.",
+      "tip": "亲 + 斤, 13 nét"
+     }
+    },
+    {
+     "zh": "新年快乐",
+     "py": [
+      "xīn",
+      "nián",
+      "kuài",
+      "lè"
+     ],
+     "vi": "Chúc mừng năm mới",
+     "en": "Happy New Year",
+     "hv": "tân niên khoái lạc",
+     "teach": [
+      {
+       "say": "{新年快乐}. Chúc mừng năm mới."
+      },
+      {
+       "say": "Khoái lạc ở đây chỉ là vui vẻ thôi.",
+       "note": "快乐 khoái lạc: vui vẻ"
+      },
+      {
+       "say": "Tết Dương lịch hay Tết Âm lịch đều nói được.",
+       "note": "Dùng cho cả Tết Dương lịch và Tết Âm lịch"
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Xếp bốn chữ này thành câu: chúc mừng năm mới.",
+      "goal": "Chúc mừng năm mới",
+      "tiles": [
+       "乐",
+       "新",
+       "快",
+       "年"
+      ],
+      "ans": [
+       1,
+       3,
+       2,
+       0
+      ],
+      "why": "{新年快乐}. Năm mới đứng trước, vui vẻ đứng sau.",
+      "note": "新年 năm mới · 快乐 vui vẻ"
+     },
+     "write": {
+      "ch": "乐",
+      "hv": "lạc",
+      "say": "Chữ lạc chỉ có năm nét. Nét sổ ở giữa có móc.",
+      "tip": "5 nét, nét sổ giữa có móc"
+     }
+    },
+    {
+     "zh": "春节快乐",
+     "py": [
+      "chūn",
+      "jié",
+      "kuài",
+      "lè"
+     ],
+     "vi": "Chúc Tết vui vẻ",
+     "en": "Happy Spring Festival",
+     "hv": "xuân tiết khoái lạc",
+     "first": true,
+     "teach": [
+      {
+       "say": "{春节快乐}. Chúc Tết vui vẻ."
+      },
+      {
+       "say": "Khác với câu trước, câu này chỉ dành cho Tết Âm lịch.",
+       "note": "Chỉ dùng cho Tết Âm lịch"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "{春节}, âm Hán Việt là xuân tiết. Theo bạn, đó là dịp nào?",
+      "q": "春节 là dịp nào?",
+      "opts": [
+       {
+        "t": "Tết Âm lịch"
+       },
+       {
+        "t": "Ngày đi chơi xuân"
+       }
+      ],
+      "ans": 0,
+      "why": "{春节} là Tết Âm lịch, dịp lễ lớn nhất trong năm của người Trung Quốc.",
+      "note": "春节: Tết Âm lịch"
+     },
+     "write": {
+      "ch": "春",
+      "hv": "xuân",
+      "say": "Ba nét ngang viết trước, rồi hai nét xòe ra hai bên. Chữ nhật, nghĩa là mặt trời, viết cuối cùng.",
+      "tip": "Dưới cùng: 日 mặt trời"
+     }
+    },
+    {
+     "zh": "过年好",
+     "py": [
+      "guò",
+      "nián",
+      "hǎo"
+     ],
+     "vi": "Chúc Tết",
+     "en": "Happy New Year (warm, informal)",
+     "hv": "quá niên hảo",
+     "teach": [
+      {
+       "say": "{过年好}. Chúc Tết."
+      },
+      {
+       "say": "{过年} là ăn Tết. Câu này nghe thân mật, người miền Bắc Trung Quốc rất hay nói.",
+       "note": "过年: ăn Tết"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Chữ nào nghĩa là ăn Tết?",
+      "q": "Ăn Tết nói thế nào?",
+      "opts": [
+       {
+        "t": "新年"
+       },
+       {
+        "t": "过年"
+       }
+      ],
+      "ans": 1,
+      "why": "{过年} là ăn Tết. Còn {新年} là năm mới.",
+      "note": "过年 ăn Tết · 新年 năm mới"
+     },
+     "write": {
+      "ch": "年",
+      "hv": "niên",
+      "say": "Chữ niên có sáu nét. Nét sổ dài ở giữa viết cuối cùng.",
+      "tip": "6 nét, nét sổ dài viết cuối"
+     }
+    },
+    {
+     "zh": "给您拜年了",
+     "py": [
+      "gěi",
+      "nín",
+      "bài",
+      "nián",
+      "le"
+     ],
+     "vi": "Con xin chúc Tết ạ",
+     "en": "My New Year greetings to you (polite)",
+     "teach": [
+      {
+       "say": "{给您拜年了}. Con xin chúc Tết ạ."
+      },
+      {
+       "say": "{拜年} là đi chúc Tết.",
+       "note": "拜年 bái niên: chúc Tết"
+      },
+      {
+       "say": "Nói với ông bà, thầy cô khi vừa bước vào nhà.",
+       "note": "Nói với người lớn tuổi, thầy cô"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn đến chúc Tết thầy giáo. Nói câu nào cho lễ phép?",
+      "q": "Chúc Tết thầy giáo",
+      "opts": [
+       {
+        "t": "给你拜年了"
+       },
+       {
+        "t": "给您拜年了"
+       }
+      ],
+      "ans": 1,
+      "why": "{给您拜年了}. Chữ này có chữ tâm ở dưới, dùng cho người mình kính trọng.",
+      "note": "您 lịch sự hơn 你"
+     },
+     "write": {
+      "ch": "拜",
+      "hv": "bái",
+      "say": "Nửa trái là bàn tay. Nửa phải có bốn nét ngang, rồi một nét sổ.",
+      "tip": "Bên phải: 4 nét ngang, 1 nét sổ"
+     }
+    }
+   ],
+   "talk": {
+    "place": "Đến nhà thầy giáo",
+    "say": "Sáng mồng một, một bạn học sinh đến chúc Tết thầy giáo. Bạn nghe được mấy câu?",
+    "again": "nosub",
+    "lines": [
+     {
+      "who": "a",
+      "zh": "老师，新年好！",
+      "py": [
+       "lǎo",
+       "shī",
+       "xīn",
+       "nián",
+       "hǎo"
+      ],
+      "vi": "Em chúc thầy năm mới ạ!"
+     },
+     {
+      "who": "b",
+      "zh": "新年好！快请进！",
+      "py": [
+       "xīn",
+       "nián",
+       "hǎo",
+       "kuài",
+       "qǐng",
+       "jìn"
+      ],
+      "vi": "Chúc em năm mới! Mau vào nhà đi!"
+     },
+     {
+      "who": "a",
+      "zh": "给您拜年了！",
+      "py": [
+       "gěi",
+       "nín",
+       "bài",
+       "nián",
+       "le"
+      ],
+      "vi": "Em xin chúc Tết thầy ạ!"
+     },
+     {
+      "who": "b",
+      "zh": "谢谢你！春节快乐！",
+      "py": [
+       "xiè",
+       "xie",
+       "nǐ",
+       "chūn",
+       "jié",
+       "kuài",
+       "lè"
+      ],
+      "vi": "Cảm ơn em! Tết vui vẻ nhé!"
+     }
+    ]
+   }
+  },
+  {
+   "title": "Tiền vào như nước",
+   "intro": "Phần hai. Chúc tiền vào như nước.",
+   "phrases": [
+    {
+     "zh": "恭喜发财",
+     "py": [
+      "gōng",
+      "xǐ",
+      "fā",
+      "cái"
+     ],
+     "vi": "Chúc phát tài",
+     "en": "Wishing you wealth",
+     "hv": "cung hỷ phát tài",
+     "first": true,
+     "teach": [
+      {
+       "say": "{恭喜发财}. Cung hỷ phát tài."
+      },
+      {
+       "say": "Câu này hợp với bạn bè, đồng nghiệp và người làm ăn. Với ông bà, thầy cô thì nên chúc sức khỏe.",
+       "note": "Hợp với bạn bè, người làm ăn"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "hear": true,
+      "ask": "Câu này có trong nhiều bài hát Tết. {恭喜发财}. Bốn chữ này chúc điều gì?",
+      "q": "恭喜发财 chúc điều gì?",
+      "opts": [
+       {
+        "t": "Sống lâu"
+       },
+       {
+        "t": "Có nhiều tiền"
+       }
+      ],
+      "ans": 1,
+      "why": "Cung hỷ là chúc mừng. Phát tài là có nhiều tiền.",
+      "note": "恭喜 cung hỷ: chúc mừng · 发财 phát tài"
+     },
+     "write": {
+      "ch": "财",
+      "hv": "tài",
+      "say": "Bên trái là chữ bối, chỉ tiền của. Bên phải cho biết cách đọc.",
+      "tip": "贝 tiền của + 才 (cái) gợi âm đọc"
+     }
+    },
+    {
+     "zh": "大吉大利",
+     "py": [
+      "dà",
+      "jí",
+      "dà",
+      "lì"
+     ],
+     "vi": "Đại cát đại lợi",
+     "en": "Great luck and great profit",
+     "hv": "đại cát đại lợi",
+     "teach": [
+      {
+       "say": "{大吉大利}. Đại cát đại lợi."
+      },
+      {
+       "say": "Cát là may mắn, lợi là thuận lợi. Câu này hay in trên phong bao lì xì.",
+       "note": "吉 cát: may mắn · 利 lợi: thuận lợi"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "hear": true,
+      "ask": "Nghe kỹ nhé. {大吉大利}. Chữ nào được nói hai lần?",
+      "q": "Chữ nào được nói hai lần?",
+      "opts": [
+       {
+        "t": "大"
+       },
+       {
+        "t": "吉"
+       }
+      ],
+      "ans": 0,
+      "why": "{大}, nghĩa là lớn. May mắn lớn, thuận lợi lớn.",
+      "note": "大 đại: lớn"
+     },
+     "write": {
+      "ch": "吉",
+      "hv": "cát",
+      "say": "Trên là chữ sĩ, dưới là cái miệng. Nét ngang đầu tiên dài hơn nét ngang thứ hai.",
+      "tip": "士 sĩ + 口 miệng"
+     }
+    },
+    {
+     "zh": "财源广进",
+     "py": [
+      "cái",
+      "yuán",
+      "guǎng",
+      "jìn"
+     ],
+     "vi": "Tiền vào như nước",
+     "en": "Wealth from all sides",
+     "hv": "tài nguyên quảng tiến",
+     "teach": [
+      {
+       "say": "{财源广进}. Tiền vào như nước."
+      },
+      {
+       "say": "{财源} là nguồn tiền. {广进} là vào từ khắp nơi.",
+       "note": "财源: nguồn tiền · 广进: vào từ khắp nơi"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Câu này hợp nhất để chúc ai?",
+      "q": "财源广进 hợp nhất với ai?",
+      "opts": [
+       {
+        "t": "Chủ cửa hàng"
+       },
+       {
+        "t": "Em bé lớp một"
+       }
+      ],
+      "ans": 0,
+      "why": "Chủ cửa hàng nghe câu này sẽ rất vui. {财源广进}.",
+      "note": "Chúc người mở cửa hàng, làm kinh doanh"
+     },
+     "write": {
+      "ch": "进",
+      "hv": "tiến",
+      "say": "Viết phần bên trong trước. Nét ôm bên dưới viết sau cùng.",
+      "tip": "井 trước, 辶 viết sau cùng"
+     }
+    },
+    {
+     "zh": "年年有余",
+     "py": [
+      "nián",
+      "nián",
+      "yǒu",
+      "yú"
+     ],
+     "vi": "Năm nào cũng dư dả",
+     "en": "Abundance every year",
+     "hv": "niên niên hữu dư",
+     "first": true,
+     "teach": [
+      {
+       "say": "{年年有余}. Năm nào cũng dư dả."
+      },
+      {
+       "say": "Ăn cá ngày Tết là để mong năm mới có của ăn của để.",
+       "note": "年年: năm nào cũng · 有余 hữu dư: có dư"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Mâm cơm Tết của người Trung Quốc thường có cá. Vì sao?",
+      "q": "Vì sao mâm cơm Tết có cá?",
+      "opts": [
+       {
+        "t": "Vì cá dễ nấu"
+       },
+       {
+        "t": "Vì cá đọc giống dư"
+       }
+      ],
+      "ans": 1,
+      "why": "{鱼} là cá. {余} là dư. Hai chữ đọc giống hệt nhau.",
+      "note": "鱼 yú: cá · 余 yú: dư"
+     },
+     "write": {
+      "ch": "余",
+      "hv": "dư",
+      "say": "Chữ dư có bảy nét. Hai nét xòe trên cùng viết trước.",
+      "tip": "7 nét, từ trên xuống dưới"
+     }
+    },
+    {
+     "zh": "红包拿来",
+     "py": [
+      "hóng",
+      "bāo",
+      "ná",
+      "lái"
+     ],
+     "vi": "Lì xì đâu nào?",
+     "en": "Hand over the red envelope!",
+     "hv": "hồng bao nã lai",
+     "teach": [
+      {
+       "say": "{红包拿来}. Lì xì đâu nào?"
+      },
+      {
+       "say": "{红包} là bao đỏ, tức là phong bao lì xì. {拿来} là đưa đây.",
+       "note": "红包 hồng bao: phong bao lì xì"
+      },
+      {
+       "say": "Đây là câu nói đùa, chỉ nên nói với người thân.",
+       "note": "Nói đùa với người thân"
+      }
+     ],
+     "game": {
+      "kind": "reply",
+      "ask": "Đến lượt bạn. Người thân chúc bạn phát tài, bạn đùa lại nhé.",
+      "a": {
+       "zh": "恭喜发财！",
+       "vi": "Chúc phát tài!"
+      },
+      "hint": "Lì xì đâu nào!",
+      "help": "hóngbāo ná lái",
+      "b": {
+       "zh": "红包拿来！",
+       "vi": "Lì xì đâu nào!"
+      }
+     },
+     "write": {
+      "ch": "红",
+      "hv": "hồng",
+      "say": "Bên trái là sợi tơ. Bên phải là chữ công, cho biết cách đọc.",
+      "tip": "纟 sợi tơ + 工 (gōng) gợi âm đọc"
+     }
+    }
+   ],
+   "talk": {
+    "place": "Hai người bạn thân",
+    "say": "Hai người bạn thân gặp nhau ngày Tết. Nghe xem ai được lì xì nhé.",
+    "again": "nosub",
+    "lines": [
+     {
+      "who": "b",
+      "zh": "恭喜发财！",
+      "py": [
+       "gōng",
+       "xǐ",
+       "fā",
+       "cái"
+      ],
+      "vi": "Chúc phát tài!"
+     },
+     {
+      "who": "a",
+      "zh": "红包拿来！",
+      "py": [
+       "hóng",
+       "bāo",
+       "ná",
+       "lái"
+      ],
+      "vi": "Lì xì đâu nào!"
+     },
+     {
+      "who": "b",
+      "zh": "好，给你！大吉大利！",
+      "py": [
+       "hǎo",
+       "gěi",
+       "nǐ",
+       "dà",
+       "jí",
+       "dà",
+       "lì"
+      ],
+      "vi": "Được, của bạn đây! Đại cát đại lợi!"
+     },
+     {
+      "who": "a",
+      "zh": "谢谢！祝你财源广进！",
+      "py": [
+       "xiè",
+       "xie",
+       "zhù",
+       "nǐ",
+       "cái",
+       "yuán",
+       "guǎng",
+       "jìn"
+      ],
+      "vi": "Cảm ơn! Chúc bạn tiền vào như nước!"
+     }
+    ]
+   }
+  },
+  {
+   "title": "Sức khỏe và gia đình",
+   "intro": "Phần ba. Chúc sức khỏe và gia đình.",
+   "phrases": [
+    {
+     "zh": "身体健康",
+     "py": [
+      "shēn",
+      "tǐ",
+      "jiàn",
+      "kāng"
+     ],
+     "vi": "Mạnh khỏe",
+     "en": "Good health",
+     "hv": "thân thể kiện khang",
+     "teach": [
+      {
+       "say": "{身体健康}. Mạnh khỏe."
+      },
+      {
+       "say": "{身体} là thân thể. {健康} là khỏe mạnh.",
+       "note": "身体 thân thể · 健康 kiện khang: khỏe mạnh"
+      },
+      {
+       "say": "Chúc ông bà, cha mẹ, thầy cô thì đây là câu hợp nhất.",
+       "note": "Hợp nhất với ông bà, cha mẹ, thầy cô"
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Thêm chữ chúc ở đầu là thành câu đầy đủ. Xếp câu: chúc bà mạnh khỏe.",
+      "goal": "Chúc bà mạnh khỏe",
+      "tiles": [
+       "健康",
+       "祝",
+       "身体",
+       "您"
+      ],
+      "ans": [
+       1,
+       3,
+       2,
+       0
+      ],
+      "why": "{祝您身体健康}. Chúc, bà, thân thể, khỏe mạnh.",
+      "note": "祝您… : Chúc ông, bà, thầy, cô…"
+     },
+     "write": {
+      "ch": "康",
+      "hv": "khang",
+      "say": "Chữ khang có mười một nét. Phần mái viết trước, phần trong viết sau.",
+      "tip": "广 viết trước, 11 nét"
+     }
+    },
+    {
+     "zh": "平平安安",
+     "py": [
+      "píng",
+      "píng",
+      "ān",
+      "ān"
+     ],
+     "vi": "Bình an",
+     "en": "Safe and sound",
+     "hv": "bình bình an an",
+     "teach": [
+      {
+       "say": "{平平安安}. Bình an."
+      },
+      {
+       "say": "Nói {平安} là đủ nghĩa. Nhắc lại từng chữ thì nghe tình cảm hơn.",
+       "note": "平安 bình an → 平平安安"
+      },
+      {
+       "say": "Cha mẹ hay nói câu này khi con cái đi xa.",
+       "note": "Hay nói với người sắp đi xa"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn của bạn sắp lên tàu về quê ăn Tết. Chúc câu nào?",
+      "q": "Chúc người sắp lên tàu về quê",
+      "opts": [
+       {
+        "t": "平平安安"
+       },
+       {
+        "t": "红包拿来"
+       }
+      ],
+      "ans": 0,
+      "why": "{平平安安}. Đi đường bình an.",
+      "note": "红包拿来: Lì xì đâu nào?"
+     },
+     "write": {
+      "ch": "平",
+      "hv": "bình",
+      "say": "Ngang, chấm, phẩy, rồi nét ngang dài. Nét sổ viết cuối cùng.",
+      "tip": "5 nét, nét sổ viết cuối"
+     }
+    },
+    {
+     "zh": "岁岁平安",
+     "py": [
+      "suì",
+      "suì",
+      "píng",
+      "ān"
+     ],
+     "vi": "Năm nào cũng bình an",
+     "en": "Peace year after year",
+     "hv": "tuế tuế bình an",
+     "first": true,
+     "teach": [
+      {
+       "say": "{岁岁平安}. Năm nào cũng bình an."
+      },
+      {
+       "say": "Tuế là tuổi, là năm, giống trong chữ vạn tuế.",
+       "note": "岁 tuế: tuổi, năm"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Ngày Tết lỡ làm vỡ cái bát, người Trung Quốc nói ngay {岁岁平安}. Vì sao?",
+      "q": "Vỡ bát thì nói 岁岁平安. Vì sao?",
+      "opts": [
+       {
+        "t": "Vỡ đọc giống tuổi"
+       },
+       {
+        "t": "Để khỏi phải quét"
+       }
+      ],
+      "ans": 0,
+      "why": "{碎} là vỡ. {岁} là tuổi, là năm. Hai chữ đọc giống nhau, nên câu xui thành câu chúc.",
+      "note": "碎 suì: vỡ · 岁 suì: tuổi, năm"
+     },
+     "write": {
+      "ch": "岁",
+      "hv": "tuế",
+      "say": "Trên là chữ sơn, ngọn núi. Dưới là chữ tịch, buổi tối.",
+      "tip": "山 núi + 夕 buổi tối"
+     }
+    },
+    {
+     "zh": "健康长寿",
+     "py": [
+      "jiàn",
+      "kāng",
+      "cháng",
+      "shòu"
+     ],
+     "vi": "Khỏe mạnh, sống lâu",
+     "en": "Health and long life",
+     "hv": "kiện khang trường thọ",
+     "teach": [
+      {
+       "say": "{健康长寿}. Khỏe mạnh, sống lâu."
+      },
+      {
+       "say": "{长寿} là trường thọ. Câu này chỉ dành cho người lớn tuổi.",
+       "note": "长寿 trường thọ: sống lâu"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Điền chữ còn thiếu để chúc ông sống lâu.",
+      "q": "健康长 ＿",
+      "qs": "Khỏe mạnh, sống lâu",
+      "opts": [
+       {
+        "t": "寿"
+       },
+       {
+        "t": "春"
+       }
+      ],
+      "ans": 0,
+      "why": "{健康长寿}. Chữ thọ nghĩa là sống lâu.",
+      "note": "寿 thọ · 春 xuân"
+     },
+     "write": {
+      "ch": "寿",
+      "hv": "thọ",
+      "say": "Chữ thọ có bảy nét. Ba nét ngang và nét phẩy dài viết trước, chữ thốn viết sau.",
+      "tip": "Dưới cùng: 寸 thốn"
+     }
+    },
+    {
+     "zh": "合家欢乐",
+     "py": [
+      "hé",
+      "jiā",
+      "huān",
+      "lè"
+     ],
+     "vi": "Cả nhà vui vẻ",
+     "en": "Joy to the whole family",
+     "hv": "hợp gia hoan lạc",
+     "teach": [
+      {
+       "say": "{合家欢乐}. Cả nhà vui vẻ."
+      },
+      {
+       "say": "{合家} là cả nhà. {欢乐} là vui vẻ.",
+       "note": "合家 hợp gia: cả nhà · 欢乐 hoan lạc: vui vẻ"
+      },
+      {
+       "say": "Câu này rất hợp để viết thiệp Tết.",
+       "note": "Hợp để viết thiệp Tết"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Câu nào chúc cho cả gia đình?",
+      "q": "Chúc cả gia đình",
+      "opts": [
+       {
+        "t": "恭喜发财"
+       },
+       {
+        "t": "合家欢乐"
+       }
+      ],
+      "ans": 1,
+      "why": "{合家欢乐}. Trong câu có chữ gia, nghĩa là nhà.",
+      "note": "家 gia: nhà"
+     },
+     "write": {
+      "ch": "合",
+      "hv": "hợp",
+      "say": "Mái nhà ở trên, một nét ngang, rồi cái miệng. Mẹo nhớ: cả nhà ăn cơm dưới một mái nhà.",
+      "tip": "人 + 一 + 口, 6 nét"
+     }
+    }
+   ],
+   "talk": {
+    "place": "Chúc Tết nhà chú",
+    "say": "Tiểu Lan đến chúc Tết nhà chú. Nghe trước một lần nhé.",
+    "again": "role",
+    "role": "a",
+    "turn": "Bây giờ bạn là người đi chúc Tết. Chú nói, bạn trả lời thành tiếng.",
+    "lines": [
+     {
+      "who": "a",
+      "zh": "叔叔，过年好！",
+      "py": [
+       "shū",
+       "shu",
+       "guò",
+       "nián",
+       "hǎo"
+      ],
+      "vi": "Cháu chúc Tết chú ạ!"
+     },
+     {
+      "who": "b",
+      "zh": "过年好！快进来！",
+      "py": [
+       "guò",
+       "nián",
+       "hǎo",
+       "kuài",
+       "jìn",
+       "lái"
+      ],
+      "vi": "Chúc Tết cháu! Mau vào nhà đi!"
+     },
+     {
+      "who": "a",
+      "zh": "祝您身体健康！",
+      "py": [
+       "zhù",
+       "nín",
+       "shēn",
+       "tǐ",
+       "jiàn",
+       "kāng"
+      ],
+      "vi": "Chúc chú mạnh khỏe ạ!"
+     },
+     {
+      "who": "b",
+      "zh": "谢谢！祝你们合家欢乐！",
+      "py": [
+       "xiè",
+       "xie",
+       "zhù",
+       "nǐ",
+       "men",
+       "hé",
+       "jiā",
+       "huān",
+       "lè"
+      ],
+      "vi": "Cảm ơn cháu! Chúc cả nhà cháu vui vẻ!"
+     },
+     {
+      "who": "a",
+      "zh": "谢谢叔叔！",
+      "py": [
+       "xiè",
+       "xie",
+       "shū",
+       "shu"
+      ],
+      "vi": "Cháu cảm ơn chú!"
+     }
+    ]
+   }
+  },
+  {
+   "title": "May mắn và như ý",
+   "intro": "Phần bốn. Chúc may mắn và như ý.",
+   "phrases": [
+    {
+     "zh": "万事如意",
+     "py": [
+      "wàn",
+      "shì",
+      "rú",
+      "yì"
+     ],
+     "vi": "Vạn sự như ý",
+     "en": "May everything go as you wish",
+     "hv": "vạn sự như ý",
+     "first": true,
+     "teach": [
+      {
+       "say": "{万事如意}. Vạn sự như ý."
+      },
+      {
+       "say": "Đây là câu an toàn nhất. Ai cũng chúc được, dịp nào cũng hợp.",
+       "note": "Ai cũng chúc được, dịp nào cũng hợp"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "{万}, âm Hán Việt là vạn, nghĩa là mười nghìn. Vậy {万事} là gì?",
+      "q": "万事 là gì?",
+      "opts": [
+       {
+        "t": "Mọi việc"
+       },
+       {
+        "t": "Mười nghìn đồng"
+       }
+      ],
+      "ans": 0,
+      "why": "{万事} là vạn sự, tức là mọi việc. {万事如意}. Mọi việc đều như ý.",
+      "note": "万 vạn · 事 sự: việc"
+     },
+     "write": {
+      "ch": "万",
+      "hv": "vạn",
+      "say": "Chữ vạn chỉ có ba nét: ngang, gập có móc, rồi phẩy.",
+      "tip": "3 nét: ngang, gập móc, phẩy"
+     }
+    },
+    {
+     "zh": "心想事成",
+     "py": [
+      "xīn",
+      "xiǎng",
+      "shì",
+      "chéng"
+     ],
+     "vi": "Muốn gì được nấy",
+     "en": "May all your wishes come true",
+     "hv": "tâm tưởng sự thành",
+     "teach": [
+      {
+       "say": "{心想事成}. Muốn gì được nấy."
+      },
+      {
+       "say": "Tâm tưởng sự thành: trong lòng nghĩ gì, việc ấy thành.",
+       "note": "心想 tâm tưởng: lòng nghĩ · 事成 sự thành: việc thành"
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Xếp theo thứ tự này nhé: lòng, nghĩ, việc, thành.",
+      "goal": "Lòng nghĩ, việc thành",
+      "tiles": [
+       "成",
+       "心",
+       "事",
+       "想"
+      ],
+      "ans": [
+       1,
+       3,
+       2,
+       0
+      ],
+      "why": "{心想事成}. Câu này hay đi liền với câu trước: {万事如意，心想事成}.",
+      "note": "万事如意，心想事成"
+     },
+     "write": {
+      "ch": "心",
+      "hv": "tâm",
+      "say": "Chữ tâm có bốn nét: một chấm, một nét cong có móc, rồi hai chấm.",
+      "tip": "4 nét: chấm, cong móc, chấm, chấm"
+     }
+    },
+    {
+     "zh": "好运连连",
+     "py": [
+      "hǎo",
+      "yùn",
+      "lián",
+      "lián"
+     ],
+     "vi": "May mắn liên tiếp",
+     "en": "One stroke of luck after another",
+     "hv": "hảo vận liên liên",
+     "teach": [
+      {
+       "say": "{好运连连}. May mắn liên tiếp."
+      },
+      {
+       "say": "{好运} là vận may. {连连} là hết cái này đến cái khác.",
+       "note": "好运 hảo vận: vận may · 连连 liên liên: liên tiếp"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn của bạn sắp đi thi. Chúc may mắn thì nói câu nào?",
+      "q": "Chúc may mắn",
+      "opts": [
+       {
+        "t": "祝你好吃"
+       },
+       {
+        "t": "祝你好运"
+       }
+      ],
+      "ans": 1,
+      "why": "{祝你好运}. Chúc bạn may mắn. Câu này dùng được quanh năm.",
+      "note": "祝你好运: Chúc bạn may mắn"
+     },
+     "write": {
+      "ch": "运",
+      "hv": "vận",
+      "say": "Phần trên là chữ vân, đám mây. Nét ôm bên dưới viết sau cùng.",
+      "tip": "云 mây + 辶, 7 nét"
+     }
+    },
+    {
+     "zh": "一切顺利",
+     "py": [
+      "yí",
+      "qiè",
+      "shùn",
+      "lì"
+     ],
+     "vi": "Mọi việc thuận lợi",
+     "en": "May everything go smoothly",
+     "hv": "nhất thiết thuận lợi",
+     "teach": [
+      {
+       "say": "{一切顺利}. Mọi việc thuận lợi."
+      },
+      {
+       "say": "{一切} là tất cả. {顺利} là thuận lợi.",
+       "note": "一切: tất cả · 顺利 thuận lợi"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "hear": true,
+      "ask": "Nghe kỹ nhé. {一切顺利}. Chữ đầu đọc giống bên nào?",
+      "q": "Chữ đầu đọc thế nào?",
+      "opts": [
+       {
+        "t": "yī",
+        "s": "thanh 1, đi ngang"
+       },
+       {
+        "t": "yí",
+        "s": "thanh 2, đi lên"
+       }
+      ],
+      "ans": 1,
+      "why": "Chữ này đứng trước thanh bốn thì đổi sang thanh hai, giọng đi lên. {一切}.",
+      "note": "一 (yī) + thanh 4 → yí"
+     },
+     "write": {
+      "ch": "顺",
+      "hv": "thuận",
+      "say": "Bên trái là ba nét như dòng sông. Bên phải có sáu nét.",
+      "tip": "川 dòng sông + 页, 9 nét"
+     }
+    },
+    {
+     "zh": "福到了",
+     "py": [
+      "fú",
+      "dào",
+      "le"
+     ],
+     "vi": "Phúc đến rồi",
+     "en": "Good fortune has arrived",
+     "hv": "phúc đáo liễu",
+     "first": true,
+     "teach": [
+      {
+       "say": "{福到了}. Phúc đến rồi."
+      },
+      {
+       "say": "Thấy nhà ai dán chữ phúc lộn ngược, bạn nói câu này, chủ nhà sẽ rất vui.",
+       "note": "Nói khi thấy chữ 福 dán ngược"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Ngày Tết, nhiều nhà Trung Quốc dán chữ phúc lộn ngược. Vì sao?",
+      "q": "Vì sao chữ 福 dán lộn ngược?",
+      "opts": [
+       {
+        "t": "Vì dán nhầm"
+       },
+       {
+        "t": "Ngược đọc giống đến"
+       }
+      ],
+      "ans": 1,
+      "why": "{倒} là lộn ngược. {到} là đến. Hai chữ đọc giống nhau, nên phúc lộn ngược thành phúc đến.",
+      "note": "倒 dào: lộn ngược · 到 dào: đến"
+     },
+     "write": {
+      "ch": "福",
+      "hv": "phúc",
+      "say": "Bên trái có bốn nét. Bên phải, từ trên xuống là: một, miệng, ruộng.",
+      "tip": "礻 + 一 + 口 + 田, 13 nét"
+     }
+    }
+   ],
+   "talk": {
+    "place": "Trước cửa nhà bạn",
+    "say": "Trước cửa nhà có dán một chữ phúc. Nghe xem hai người nói gì.",
+    "again": "nosub",
+    "lines": [
+     {
+      "who": "a",
+      "zh": "你家的福字倒了！",
+      "py": [
+       "nǐ",
+       "jiā",
+       "de",
+       "fú",
+       "zì",
+       "dào",
+       "le"
+      ],
+      "vi": "Chữ phúc nhà bạn lộn ngược rồi!"
+     },
+     {
+      "who": "b",
+      "zh": "对，福到了！",
+      "py": [
+       "duì",
+       "fú",
+       "dào",
+       "le"
+      ],
+      "vi": "Đúng rồi, phúc đến rồi!"
+     },
+     {
+      "who": "a",
+      "zh": "祝你好运连连！",
+      "py": [
+       "zhù",
+       "nǐ",
+       "hǎo",
+       "yùn",
+       "lián",
+       "lián"
+      ],
+      "vi": "Chúc bạn may mắn liên tiếp!"
+     },
+     {
+      "who": "b",
+      "zh": "谢谢！祝你万事如意！",
+      "py": [
+       "xiè",
+       "xie",
+       "zhù",
+       "nǐ",
+       "wàn",
+       "shì",
+       "rú",
+       "yì"
+      ],
+      "vi": "Cảm ơn! Chúc bạn vạn sự như ý!"
+     }
+    ]
+   }
+  },
+  {
+   "title": "Công việc và học hành",
+   "intro": "Phần năm. Chúc công việc và học hành.",
+   "phrases": [
+    {
+     "zh": "工作顺利",
+     "py": [
+      "gōng",
+      "zuò",
+      "shùn",
+      "lì"
+     ],
+     "vi": "Công việc thuận lợi",
+     "en": "Success at work",
+     "hv": "công tác thuận lợi",
+     "first": true,
+     "teach": [
+      {
+       "say": "{工作顺利}. Công việc thuận lợi."
+      },
+      {
+       "say": "Câu này hợp với đồng nghiệp, khách hàng và cấp trên.",
+       "note": "Hợp với đồng nghiệp, khách hàng, cấp trên"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "{工作}, âm Hán Việt là công tác. Vậy có phải là đi công tác không?",
+      "q": "工作 = đi công tác?",
+      "opts": [
+       {
+        "t": "Đúng"
+       },
+       {
+        "t": "Sai"
+       }
+      ],
+      "ans": 1,
+      "why": "{工作} là công việc, là làm việc. Còn đi công tác là {出差}.",
+      "note": "工作: công việc · 出差 (chūchāi): đi công tác"
+     },
+     "write": {
+      "ch": "工",
+      "hv": "công",
+      "say": "Ba nét: ngang ngắn, sổ, rồi ngang dài.",
+      "tip": "3 nét: ngang, sổ, ngang dài"
+     }
+    },
+    {
+     "zh": "步步高升",
+     "py": [
+      "bù",
+      "bù",
+      "gāo",
+      "shēng"
+     ],
+     "vi": "Thăng tiến từng bước",
+     "en": "Rise step by step",
+     "hv": "bộ bộ cao thăng",
+     "teach": [
+      {
+       "say": "{步步高升}. Thăng tiến từng bước."
+      },
+      {
+       "say": "Bộ là bước chân. Mỗi bước lại cao hơn một chút.",
+       "note": "步步 bộ bộ: từng bước · 高升 cao thăng: lên cao"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Anh đồng nghiệp sắp được lên chức. Chúc câu nào hợp nhất?",
+      "q": "Chúc người sắp lên chức",
+      "opts": [
+       {
+        "t": "步步高升"
+       },
+       {
+        "t": "健康长寿"
+       }
+      ],
+      "ans": 0,
+      "why": "{步步高升}. Câu kia chúc sống lâu, để dành cho ông bà nhé.",
+      "note": "健康长寿: khỏe mạnh, sống lâu"
+     },
+     "write": {
+      "ch": "步",
+      "hv": "bộ",
+      "say": "Chữ bộ có bảy nét. Nửa dưới chỉ có một chấm bên trái, đừng thêm chấm bên phải.",
+      "tip": "7 nét, không có chấm bên phải"
+     }
+    },
+    {
+     "zh": "生意兴隆",
+     "py": [
+      "shēng",
+      "yi",
+      "xīng",
+      "lóng"
+     ],
+     "vi": "Buôn bán phát đạt",
+     "en": "May your business prosper",
+     "hv": "sinh ý hưng long",
+     "teach": [
+      {
+       "say": "{生意兴隆}. Buôn bán phát đạt."
+      },
+      {
+       "say": "{生意} là việc buôn bán. {兴隆} là phát đạt.",
+       "note": "生意: buôn bán · 兴隆 hưng long: phát đạt"
+      }
+     ],
+     "game": {
+      "kind": "reply",
+      "ask": "Đến lượt bạn. Chủ quán chúc bạn năm mới, bạn chúc lại quán nhé.",
+      "a": {
+       "zh": "新年快乐！",
+       "vi": "Chúc mừng năm mới!"
+      },
+      "hint": "Chúc buôn bán phát đạt!",
+      "help": "shēngyi xīnglóng",
+      "b": {
+       "zh": "生意兴隆！",
+       "vi": "Chúc buôn bán phát đạt!"
+      }
+     },
+     "write": {
+      "ch": "兴",
+      "hv": "hưng",
+      "say": "Ba nét ngắn ở trên, một nét ngang dài, rồi hai nét ở dưới.",
+      "tip": "6 nét, nét ngang ở giữa dài nhất"
+     }
+    },
+    {
+     "zh": "学业进步",
+     "py": [
+      "xué",
+      "yè",
+      "jìn",
+      "bù"
+     ],
+     "vi": "Học hành tiến bộ",
+     "en": "Progress in your studies",
+     "hv": "học nghiệp tiến bộ",
+     "first": true,
+     "teach": [
+      {
+       "say": "{学业进步}. Học hành tiến bộ."
+      },
+      {
+       "say": "{学业} là việc học. Khi lì xì cho trẻ con đi học, bạn nói câu này.",
+       "note": "学业 học nghiệp: việc học · 进步 tiến bộ"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "hear": true,
+      "ask": "Nghe và đoán nhé. {学业进步}. Câu này chúc điều gì?",
+      "q": "Câu này chúc điều gì?",
+      "opts": [
+       {
+        "t": "Học hành tiến bộ"
+       },
+       {
+        "t": "Đi đường bình an"
+       }
+      ],
+      "ans": 0,
+      "why": "Học nghiệp tiến bộ, tức là học hành tiến bộ.",
+      "note": "学 học · 进步 tiến bộ"
+     },
+     "write": {
+      "ch": "学",
+      "hv": "học",
+      "say": "Ba nét ngắn, rồi mái che. Dưới mái che là chữ tử, đứa trẻ.",
+      "tip": "冖 mái che + 子 đứa trẻ"
+     }
+    },
+    {
+     "zh": "越来越漂亮",
+     "py": [
+      "yuè",
+      "lái",
+      "yuè",
+      "piào",
+      "liang"
+     ],
+     "vi": "Ngày càng xinh đẹp",
+     "en": "More and more beautiful",
+     "teach": [
+      {
+       "say": "{越来越漂亮}. Ngày càng xinh đẹp."
+      },
+      {
+       "say": "{越来越} là càng ngày càng. Thay chữ đứng sau là có câu mới.",
+       "note": "越来越…: càng ngày càng…"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Muốn chúc một cô ngày càng trẻ, điền chữ nào?",
+      "q": "越来越 ＿",
+      "qs": "Càng ngày càng trẻ",
+      "opts": [
+       {
+        "t": "年轻",
+        "s": "niánqīng"
+       },
+       {
+        "t": "快乐",
+        "s": "kuàilè"
+       }
+      ],
+      "ans": 0,
+      "why": "{越来越年轻}. Càng ngày càng trẻ. Câu này ai nghe cũng thích.",
+      "note": "年轻: trẻ · 快乐: vui vẻ"
+     },
+     "write": {
+      "ch": "来",
+      "hv": "lai",
+      "say": "Chữ lai có bảy nét. Nét sổ ở giữa viết trước, hai nét xòe viết sau cùng.",
+      "tip": "7 nét, hai nét xòe viết cuối"
+     }
+    }
+   ],
+   "talk": {
+    "place": "Gặp khách hàng đầu năm",
+    "say": "Đầu năm, Tiểu Lan gặp một khách hàng. Nghe trước một lần nhé.",
+    "again": "role",
+    "role": "a",
+    "turn": "Bây giờ bạn là Tiểu Lan. Hãy trả lời khách hàng thành tiếng.",
+    "lines": [
+     {
+      "who": "b",
+      "zh": "新年快乐！",
+      "py": [
+       "xīn",
+       "nián",
+       "kuài",
+       "lè"
+      ],
+      "vi": "Chúc mừng năm mới!"
+     },
+     {
+      "who": "a",
+      "zh": "新年快乐！祝您生意兴隆！",
+      "py": [
+       "xīn",
+       "nián",
+       "kuài",
+       "lè",
+       "zhù",
+       "nín",
+       "shēng",
+       "yi",
+       "xīng",
+       "lóng"
+      ],
+      "vi": "Chúc mừng năm mới! Chúc anh buôn bán phát đạt!"
+     },
+     {
+      "who": "b",
+      "zh": "谢谢！祝你工作顺利！",
+      "py": [
+       "xiè",
+       "xie",
+       "zhù",
+       "nǐ",
+       "gōng",
+       "zuò",
+       "shùn",
+       "lì"
+      ],
+      "vi": "Cảm ơn! Chúc em công việc thuận lợi!"
+     },
+     {
+      "who": "a",
+      "zh": "谢谢您！",
+      "py": [
+       "xiè",
+       "xie",
+       "nín"
+      ],
+      "vi": "Em cảm ơn anh!"
+     }
+    ]
+   }
+  },
+  {
+   "title": "Năm Mùi và cách đáp lại",
+   "intro": "Phần sáu. Câu chúc năm Mùi và cách đáp lại.",
+   "phrases": [
+    {
+     "zh": "羊年大吉",
+     "py": [
+      "yáng",
+      "nián",
+      "dà",
+      "jí"
+     ],
+     "vi": "Năm Mùi đại cát",
+     "en": "Lucky Year of the Goat",
+     "hv": "dương niên đại cát",
+     "teach": [
+      {
+       "say": "{羊年大吉}. Năm Mùi đại cát."
+      },
+      {
+       "say": "{羊} là con dê, cũng là con cừu. Tết này bắt đầu năm Mùi.",
+       "note": "羊年: năm Mùi (Tết 2027)"
+      },
+      {
+       "say": "Sang năm khác, bạn chỉ cần đổi tên con vật.",
+       "note": "Đổi con vật là dùng được cho năm khác"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Sau năm con dê là năm con khỉ. Câu nào chúc năm con khỉ?",
+      "q": "Chúc năm con khỉ",
+      "opts": [
+       {
+        "t": "马年大吉"
+       },
+       {
+        "t": "猴年大吉"
+       }
+      ],
+      "ans": 1,
+      "why": "{猴年大吉}. {猴} là khỉ, còn {马} là ngựa.",
+      "note": "猴 (hóu): khỉ · 马 (mǎ): ngựa"
+     },
+     "write": {
+      "ch": "羊",
+      "hv": "dương",
+      "say": "Hai nét đầu như hai cái sừng, rồi ba nét ngang. Nét sổ viết cuối cùng.",
+      "tip": "Hai sừng, ba ngang, một sổ"
+     }
+    },
+    {
+     "zh": "祝你天天开心",
+     "py": [
+      "zhù",
+      "nǐ",
+      "tiān",
+      "tiān",
+      "kāi",
+      "xīn"
+     ],
+     "vi": "Chúc bạn ngày nào cũng vui",
+     "en": "Be happy every day",
+     "hv": "chúc nhĩ thiên thiên khai tâm",
+     "teach": [
+      {
+       "say": "{祝你天天开心}. Chúc bạn ngày nào cũng vui."
+      },
+      {
+       "say": "{天天} là ngày nào cũng. {开心} là vui.",
+       "note": "天天: ngày nào cũng · 开心 khai tâm: vui"
+      },
+      {
+       "say": "Nhớ khung này nhé: {祝你}, rồi thêm điều muốn chúc.",
+       "note": "祝你 + điều muốn chúc"
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Xếp thành câu: chúc bạn ngày nào cũng vui.",
+      "goal": "Chúc bạn ngày nào cũng vui",
+      "tiles": [
+       "开心",
+       "你",
+       "天天",
+       "祝"
+      ],
+      "ans": [
+       3,
+       1,
+       2,
+       0
+      ],
+      "why": "{祝你天天开心}. Chữ chúc luôn đứng đầu câu.",
+      "note": "祝 chúc: đứng đầu câu"
+     },
+     "write": {
+      "ch": "祝",
+      "hv": "chúc",
+      "say": "Bên trái giống chữ phúc. Bên phải là chữ huynh, người anh.",
+      "tip": "礻 + 兄 huynh, 9 nét"
+     }
+    },
+    {
+     "zh": "同喜同喜",
+     "py": [
+      "tóng",
+      "xǐ",
+      "tóng",
+      "xǐ"
+     ],
+     "vi": "Cùng vui, cùng vui",
+     "en": "Same joy to you",
+     "hv": "đồng hỷ đồng hỷ",
+     "first": true,
+     "teach": [
+      {
+       "say": "{同喜同喜}. Cùng vui, cùng vui."
+      },
+      {
+       "say": "Đồng là cùng, hỷ là vui mừng. Ai chúc mừng bạn thì đáp câu này.",
+       "note": "同 đồng: cùng · 喜 hỷ: vui mừng"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Có người nói với bạn {恭喜恭喜}. Bạn đáp lại câu nào?",
+      "q": "Đáp lại 恭喜恭喜",
+      "opts": [
+       {
+        "t": "同喜同喜"
+       },
+       {
+        "t": "没关系"
+       }
+      ],
+      "ans": 0,
+      "why": "{同喜同喜}. Nghĩa là: niềm vui này cũng là của bạn.",
+      "note": "没关系: không sao"
+     },
+     "write": {
+      "ch": "喜",
+      "hv": "hỷ",
+      "say": "Chữ hỷ có mười hai nét, viết lần lượt từ trên xuống dưới.",
+      "tip": "Đám cưới viết hai chữ liền: 囍"
+     }
+    },
+    {
+     "zh": "也祝你新年快乐",
+     "py": [
+      "yě",
+      "zhù",
+      "nǐ",
+      "xīn",
+      "nián",
+      "kuài",
+      "lè"
+     ],
+     "vi": "Cũng chúc bạn năm mới vui vẻ",
+     "en": "Happy New Year to you too",
+     "teach": [
+      {
+       "say": "{也祝你新年快乐}. Cũng chúc bạn năm mới vui vẻ."
+      },
+      {
+       "say": "{也} là cũng. Nếu quên hết các câu khác, bạn chỉ cần nhớ câu này để đáp lại.",
+       "note": "也: cũng"
+      }
+     ],
+     "game": {
+      "kind": "reply",
+      "ask": "Đến lượt bạn. Có người chúc bạn, bạn chúc lại nhé.",
+      "a": {
+       "zh": "祝你新年快乐！",
+       "vi": "Chúc bạn năm mới vui vẻ!"
+      },
+      "hint": "Cũng chúc bạn năm mới vui vẻ!",
+      "help": "yě zhù nǐ xīnnián kuàilè",
+      "b": {
+       "zh": "也祝你新年快乐！",
+       "vi": "Cũng chúc bạn năm mới vui vẻ!"
+      }
+     },
+     "write": {
+      "ch": "也",
+      "hv": "dã",
+      "say": "Chỉ có ba nét. Nét cuối cong dài và có móc.",
+      "tip": "3 nét, nét cuối có móc"
+     }
+    },
+    {
+     "zh": "除夕快乐",
+     "py": [
+      "chú",
+      "xī",
+      "kuài",
+      "lè"
+     ],
+     "vi": "Giao thừa vui vẻ",
+     "en": "Happy New Year's Eve",
+     "hv": "trừ tịch khoái lạc",
+     "teach": [
+      {
+       "say": "{除夕快乐}. Giao thừa vui vẻ."
+      },
+      {
+       "say": "{除夕} là trừ tịch, đêm cuối cùng của năm cũ.",
+       "note": "除夕 trừ tịch: đêm giao thừa"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Đã sang mồng một rồi thì câu nào không hợp nữa?",
+      "q": "Sang mồng một, câu nào không hợp nữa?",
+      "opts": [
+       {
+        "t": "新年快乐"
+       },
+       {
+        "t": "除夕快乐"
+       }
+      ],
+      "ans": 1,
+      "why": "{除夕快乐} chỉ dùng trong ngày cuối năm. Sang mồng một thì nói {新年快乐}.",
+      "note": "除夕快乐: chỉ dùng ngày cuối năm"
+     },
+     "write": {
+      "ch": "夕",
+      "hv": "tịch",
+      "say": "Chữ tịch có ba nét, trông như vầng trăng khuyết buổi tối.",
+      "tip": "3 nét, như trăng khuyết"
+     }
+    }
+   ],
+   "talk": {
+    "place": "Gọi điện đêm giao thừa",
+    "say": "Đêm giao thừa, hai người bạn gọi điện cho nhau. Nghe trước một lần nhé.",
+    "again": "role",
+    "role": "b",
+    "turn": "Bây giờ bạn là người nghe điện thoại. Bạn của bạn nói trước, bạn đáp lại.",
+    "lines": [
+     {
+      "who": "a",
+      "zh": "除夕快乐！",
+      "py": [
+       "chú",
+       "xī",
+       "kuài",
+       "lè"
+      ],
+      "vi": "Giao thừa vui vẻ!"
+     },
+     {
+      "who": "b",
+      "zh": "除夕快乐！",
+      "py": [
+       "chú",
+       "xī",
+       "kuài",
+       "lè"
+      ],
+      "vi": "Giao thừa vui vẻ!"
+     },
+     {
+      "who": "a",
+      "zh": "祝你羊年大吉！",
+      "py": [
+       "zhù",
+       "nǐ",
+       "yáng",
+       "nián",
+       "dà",
+       "jí"
+      ],
+      "vi": "Chúc bạn năm Mùi đại cát!"
+     },
+     {
+      "who": "b",
+      "zh": "谢谢！也祝你天天开心！",
+      "py": [
+       "xiè",
+       "xie",
+       "yě",
+       "zhù",
+       "nǐ",
+       "tiān",
+       "tiān",
+       "kāi",
+       "xīn"
+      ],
+      "vi": "Cảm ơn! Cũng chúc bạn ngày nào cũng vui!"
+     },
+     {
+      "who": "a",
+      "zh": "明年见！",
+      "py": [
+       "míng",
+       "nián",
+       "jiàn"
+      ],
+      "vi": "Sang năm gặp nhé!"
+     },
+     {
+      "who": "b",
+      "zh": "明年见！",
+      "py": [
+       "míng",
+       "nián",
+       "jiàn"
+      ],
+      "vi": "Sang năm gặp nhé!"
+     }
+    ]
+   }
+  }
+ ],
+ "quick": {
+  "title": "Thử thách cuối",
+  "say": "Thử thách cuối. Không nhìn chữ, chỉ nghe. Mười câu, mỗi câu đúng được thêm một điểm.",
+  "ids": [
+   2,
+   6,
+   9,
+   11,
+   13,
+   16,
+   18,
+   22,
+   24,
+   28
+  ]
+ },
+ "score": [
+  [
+   "33–40",
+   "Bạn chúc Tết được rồi!"
+  ],
+  [
+   "20–32",
+   "Nghe lại những câu còn sai"
+  ],
+  [
+   "Dưới 20",
+   "Xem lại từng phần nhé"
+  ]
+ ],
+ "end": [
+  {
+   "say": "Bạn được bao nhiêu điểm trên bốn mươi? Viết vào bình luận nhé."
+  },
+  {
+   "say": "Chọn ba câu bạn thích nhất, rồi gửi cho một người bạn vào dịp Tết này."
+  },
+  {
+   "say": "Chúc bạn năm mới vui vẻ. {新年快乐！}"
+  }
+ ],
+ "youtube": "Trọn bộ 30 câu chúc Tết tiếng Trung hay và dễ nhớ (kèm cách viết)\n\n30 câu chúc Tết tiếng Trung cho Tết Đinh Mùi 2027: chúc ông bà, thầy cô, bạn bè, đồng nghiệp và người làm ăn, và cách đáp lại khi có người chúc bạn. Đây là bài học tương tác: mỗi câu có một thử thách nhỏ để bạn đoán, chọn hoặc xếp chữ, rồi viết theo một chữ Hán từng nét và nói theo thành tiếng.\n\nChuẩn bị giấy và bút. Mỗi câu trả lời đúng được 1 điểm, tổng cộng 40 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- 30 câu chúc với chữ Hán, pinyin có màu theo thanh điệu, nghĩa tiếng Việt và âm Hán Việt\n- Câu nào hợp với ai: ông bà, thầy cô, bạn bè, chủ cửa hàng, trẻ con\n- Vì sao mâm cơm Tết có cá, chữ 福 dán lộn ngược, và vỡ bát thì nói gì\n- Thứ tự nét của 30 chữ Hán\n- 6 đoạn hội thoại ngắn và 10 câu ôn nhanh ở cuối bài\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #chuctettiengtrung #tiengtrunggiaotiep"
+}
