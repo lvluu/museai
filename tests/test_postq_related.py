@@ -12,15 +12,17 @@ pytestmark = pytest.mark.skipif(not shutil.which("node"), reason="node not insta
 # setRelated with a fake picker: a list of cards, and the field that shows the clicked one.
 HARNESS = r"""
 const fs = require('fs'), vm = require('vm');
-const [, file, want, titles] = process.argv;
+const [, file, want, titles, covered] = process.argv;
 let shown = '', searched = null;
-const cards = JSON.parse(titles).map((t) => ({ getBoundingClientRect: () => ({ height: 9 }),
+const cards = JSON.parse(titles).map((t) => ({ getBoundingClientRect: () => ({ height: covered ? 0 : 9 }),
   querySelector: () => ({ innerText: t }), click: () => { shown = 'Related video ' + t; } }));
 const el = (sel) => { const s = String(sel);
   return s.includes('search-yours') ? { search: true } : s === '#linked-video-editor-link' ? { innerText: shown } : { click: () => {} }; };
-const lib = { sleep: async () => {}, visible: () => true, $: el, waitFor: async (s) => el(s), typeInto: () => {}, key: () => {},
+const lib = { sleep: async () => {}, visible: () => true, $: el, typeInto: () => {}, key: () => {},
+  waitFor: async (s) => { if (covered && String(s).includes('entity-card')) throw new Error('not laid out'); return el(s); },
   setValue: (_e, v) => { searched = v; }, takeFile: () => {}, attach: () => {} };
-const ctx = { console, postqLib: lib, postqAdapters: {}, document: { querySelectorAll: () => cards, querySelector: () => null } };
+const ctx = { console, postqLib: lib, postqAdapters: {}, document: { hidden: !!covered, body: {}, querySelectorAll: () => cards,
+  querySelector: () => (covered ? { querySelectorAll: () => cards, innerText: 'Choose specific video' } : null) } };
 ctx.globalThis = ctx;
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(file, 'utf8'), ctx);
@@ -30,8 +32,8 @@ ctx.postqAdapters.youtube.setRelated(want).then((picked) => ({ picked }), (e) =>
 STORIES = ["Lỡ chuyến xe cuối 🌙", "Con mèo dưới lầu 🐈"]
 
 
-def pick(want, titles):
-    out = subprocess.run(["node", "-e", HARNESS, str(ADAPTER), want, json.dumps(titles)],
+def pick(want, titles, covered=False):
+    out = subprocess.run(["node", "-e", HARNESS, str(ADAPTER), want, json.dumps(titles), "covered" if covered else ""],
                          capture_output=True, text=True, check=True).stdout
     return json.loads(out)
 
@@ -58,3 +60,13 @@ def test_a_named_video_that_is_missing_still_fails():
 
 def test_an_empty_list_still_fails():
     assert "no public video" in pick("latest:Trọn bộ", [])["error"]
+
+
+def test_a_covered_window_still_gets_its_related_video():
+    # Chrome lays nothing out there: the dialog holds the cards but never shows.
+    assert pick("latest:", STORIES, covered=True)["shown"].endswith(STORIES[0])
+
+
+def test_a_covered_window_whose_cards_stay_empty_fails_and_says_it_is_hidden():
+    res = pick("latest:", ["", ""], covered=True)
+    assert "did not open after 3 clicks" in res["error"] and "hidden=true" in res["error"] and res["shown"] == ""
