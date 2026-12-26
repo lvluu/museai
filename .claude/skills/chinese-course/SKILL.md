@@ -52,7 +52,9 @@ Shorts in the Shorts feed does not count. A lesson must therefore hold the viewe
 - `youtube`: title with "Trọn bộ" (the related-video rule of the Shorts looks for these words), blank line, description with
   `%%CHAPTERS%%` (and `%%WORDS%%` for the word list). `cover`: 2-5 words, with `zh` and `py` beside the Panda or three word cards (`words`).
 - `theme`: the look, a file in `scripts/themes/` (colours, letters, background, the two speakers). New lessons take a light one:
-  `bac-ha` (mint hills, cream cards, apricot) or `mat-ong` (honey hills, burnt orange). Not `panda`: the owner wants this channel to
+  `bac-ha` (river at dawn with lotus, mint and apricot) or `mat-ong` (village on an autumn evening, honey and orange). Their
+  background is a watercolour from museai (`<theme>.webp` beside the css, `--hero`), because the owner likes a painting better than
+  plain shapes. Not `panda`: the owner wants this channel to
   look different from Panda English, with a light, warm, calm main look instead of a dark one (26 December 2026). `bang-dem` (dark
   writing board, amber) and `do-vang` (red, gold) only when the owner asks for them. Without `theme` a lesson gets `panda`; only the first two
   lessons (`chao-hoi`, `100-tu`) have it. A new theme defines every variable that `panda.css` defines.

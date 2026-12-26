@@ -549,13 +549,15 @@ def looks(text, theme):
     characters used in `text`."""
     import urllib.parse
 
-    def uri(name, kind):
-        return f"data:{kind};base64,{base64.b64encode((ASSETS / name).read_bytes()).decode()}"
+    def uri(name, kind, folder=ASSETS):
+        return f"data:{kind};base64,{base64.b64encode((folder / name).read_bytes()).decode()}"
 
     css = (HERE / "themes" / f"{theme}.css").read_text()
     text += "".join(re.findall(r"content:'(.)'", css))
     hanzi = urllib.parse.quote("".join(sorted(set(re.findall(r"[\u3000-\u303f\u3400-\u9fff\uff00-\uffef…]", text)))))
     if theme != "panda":
+        if (HERE / "themes" / f"{theme}.webp").exists():  # its painting
+            css += f":root{{--hero:url({uri(theme + '.webp', 'image/webp', HERE / 'themes')})}}\n"
         return css, hanzi
     faces = {"BG": "bricolage-grotesque-latin", "BGV": "bricolage-grotesque-vietnamese", "IN": "inter-latin", "INV": "inter-vietnamese"}
     css += "".join(f"@font-face{{font-family:{k};font-weight:100 900;src:url({uri(v + '-wght-normal.woff2', 'font/woff2')})}}\n" for k, v in faces.items())

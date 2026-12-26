@@ -86,3 +86,5 @@ def test_a_lesson_gets_its_theme(tmp_path):
     course.page(b, lesson | {"theme": "bang-dem"}, {}, tmp_path / "page.html")
     html = (tmp_path / "page.html").read_text()
     assert "--paper:#14151c" in html and "Be+Vietnam+Pro" in html and "%%" not in html
+    course.page(b, lesson | {"theme": "bac-ha"}, {}, tmp_path / "page.html")
+    assert "--hero:url(data:image/webp;base64," in (tmp_path / "page.html").read_text()
