@@ -144,32 +144,51 @@ async function setRelated(want) {
   const timeFor = (when, shown) => when.toLocaleTimeString(/am|pm/i.test(shown) ? 'en-US' : 'en-GB',
     { hour: 'numeric', minute: '2-digit', hour12: /am|pm/i.test(shown) });
 
+  // Chrome sends no focus events in a window that is not in front, so a field that stores its value on blur
+  // would show the typed text and keep the old one: send them there.
+  function focusEvents(el, types) {
+    if (document.hasFocus()) return;
+    for (const type of types) el.dispatchEvent(new FocusEvent(type, { bubbles: /^focus(in|out)$/.test(type), composed: true }));
+  }
+
   // Fills the open schedule picker (upload form or edit page popover) with `when`, local time.
-  // Date first: changing the date resets the time to 12:00 AM, and the date can land a moment late,
-  // so the time is re-read after a pause and typed again when it got reset.
+  // Date first: changing the date resets the time to 12:00 AM, and the date can land seconds late on a busy
+  // machine (2026-12-26: saved as midnight, and the repair too). So a date that is right already is left alone,
+  // and the time has to hold for 5 s before it counts; it is typed again whenever it got reset.
   async function setWhen(when) {
     const lang = document.documentElement.lang || 'en';
-    (await waitFor(SEL.dateTrigger)).click();
-    const dateInput = await waitFor(SEL.dateInput, { what: 'date input' });
+    const trigger = await waitFor(SEL.dateTrigger);
     const date = when.toLocaleDateString(lang, { month: 'short', day: 'numeric', year: 'numeric' });
-    setValue(dateInput, date);
-    // A synthetic Enter does not commit the picker; submitting its form does (checked 2026-11).
-    dateInput.closest('form').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
-    await sleep(500);
-    if ($(SEL.dateInput)) $(SEL.dateTrigger)?.click(); // close the calendar if it stayed open
-    await sleep(800);
+    const at = text(trigger).indexOf(date);
+    if (at < 0 || /\d/.test(text(trigger)[at - 1] || '')) {
+      trigger.click();
+      const dateInput = await waitFor(SEL.dateInput, { what: 'date input' });
+      setValue(dateInput, date);
+      // A synthetic Enter does not commit the picker; submitting its form does (checked 2026-11).
+      dateInput.closest('form').dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+      await sleep(500);
+      if ($(SEL.dateInput)) $(SEL.dateTrigger)?.click(); // close the calendar if it stayed open
+      await sleep(800);
+    }
     const shownDate = text($(SEL.dateTrigger));
     if (!shownDate.includes(String(when.getFullYear())) || !shownDate.includes(String(when.getDate()))) {
       throw new Error(`date reads back as "${shownDate}", wanted ${date}`);
     }
-    const timeInput = await waitFor(SEL.timeInput, { what: 'time input' });
+    let timeInput = await waitFor(SEL.timeInput, { what: 'time input' });
     const time = timeFor(when, timeInput.value);
-    for (let i = 0; i < 3 && !sameTime(timeInput.value, time); i++) {
-      timeInput.focus();
-      setValue(timeInput, time);
-      key(timeInput, 'Enter');
-      timeInput.blur();
-      await sleep(1500);
+    for (let typed = 0, held = 0; held < 10; held++) {
+      timeInput = $(SEL.timeInput) || timeInput; // a late reset can also redraw the field
+      if (!sameTime(timeInput.value, time)) {
+        if (++typed > 5) break;
+        timeInput.focus();
+        focusEvents(timeInput, ['focus', 'focusin']);
+        setValue(timeInput, time);
+        key(timeInput, 'Enter');
+        timeInput.blur();
+        focusEvents(timeInput, ['blur', 'focusout']);
+        held = 0;
+      }
+      await sleep(500);
     }
     if (!sameTime(timeInput.value, time)) throw new Error(`time reads back as "${timeInput.value}", wanted ${time}`);
     return { shownDate: text($(SEL.dateTrigger)), shownTime: timeInput.value };
@@ -195,6 +214,7 @@ async function setRelated(want) {
   }
 
   return {
+    setWhen, // not a flow step: visibility and the edit-page check call it; here for the tests
     setRelated, // not a flow step: fill and the edit-page check call it; here for the tests
     async ready() {
       await waitFor(SEL.fileInput, { hidden: true, timeout: 45000, what: 'upload dialog (are you logged in to YouTube?)' });
@@ -642,7 +662,7 @@ async function setRelated(want) {
           // Diagnostics for the next failure: what the picker shows now, wanted vs read back.
           const now = await readSchedule().catch(() => null);
           throw new Error(`edit page: schedule fix (was ${was}) did not make the page savable · wanted ${when.toISOString()} ` +
-            `· picker now "${now?.date}" "${now?.time}" right=${now?.right}`);
+            `· picker now "${now?.date}" "${now?.time}" right=${now?.right} · window focus=${document.hasFocus()} hidden=${document.hidden}`);
         }
         $(SEL.save).click();
         for (const end = Date.now() + 90000; dirty() && Date.now() < end;) await sleep(500);
