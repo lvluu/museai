@@ -49,7 +49,8 @@ Work folder `~/dev/museai-work/chinese-podcast/<epNNN-slug>/`. Python deps:
    redo any with text, faces to camera or a wrong look. Then `python3 scripts/podcast.py clips DIR` (after `voice`,
    so each clip is asked for its shot's length) → `stills/sNN.mp4` per line through muse-video, the still as first
    frame. Compose uses the mp4; a clip shorter than its shot plays slower, never loops. Check `clips.log` and watch
-   two clips; `--only` redoes lines. A line left with only a png falls back to a push-in: never deliver that.
+   two clips; `--only` redoes lines. Run `../muse-video/scripts/jumps.py` on each clip: a snap in its first half second
+   (muse leaves the first frame for its own framing) needs `"in": 0.5` on that line, not a new clip. A line left with only a png falls back to a push-in: never deliver that.
 5. `python3 scripts/podcast.py music DIR` → `music.m4a` (ACE on Colab; length = film + 8 s). Always the healing-video
    soft preset and its calm gate: a take that is busy, bright or swells is refused and the next seed runs (`--tries`).
    Never `BUSY_OK`: the user hears those as dramatic.
