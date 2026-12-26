@@ -1,0 +1,62 @@
+"""chinese-podcast in 16:9 and 9:16 (no network, no fonts, no ffmpeg)."""
+
+import importlib.util
+import json
+from pathlib import Path
+
+import pytest
+
+SKILL = Path(__file__).resolve().parents[1] / ".claude/skills/chinese-podcast"
+spec = importlib.util.spec_from_file_location("podcast", SKILL / "scripts/podcast.py")
+podcast = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(podcast)
+
+
+class Mono:
+    """A font whose every letter is 10 px wide."""
+
+    def getbbox(self, s):
+        return 0, 0, 10 * len(s), 10
+
+
+@pytest.fixture(autouse=True)
+def wide_again():
+    yield
+    podcast.set_aspect("16:9")
+
+
+def episode(tmp_path, **kw):
+    (tmp_path / "episode.json").write_text(json.dumps({"lines": [], **kw}))
+    podcast.ep_load(tmp_path)
+
+
+def test_the_episode_decides_the_frame(tmp_path):
+    episode(tmp_path)
+    assert (podcast.W, podcast.H) == (1920, 1080)
+    assert podcast.no_text().startswith("16:9 horizontal frame.")
+    episode(tmp_path, aspect="9:16")
+    assert (podcast.W, podcast.H) == (1080, 1920)
+    assert podcast.no_text().startswith("9:16 vertical frame.")
+    with pytest.raises(SystemExit):
+        episode(tmp_path, aspect="4:5")
+
+
+def test_a_vertical_line_takes_as_many_rows_as_it_needs(tmp_path):
+    line = [(c, "") for c in "早上好，今天是十二月三十一号，星期四。"]
+    assert len(podcast.ruby_rows(line, Mono(), Mono(), 110)) == 2  # 16:9 keeps its two rows
+    episode(tmp_path, aspect="9:16")
+    rows = ["".join(c for c, *_ in r) for r in podcast.ruby_rows(line, Mono(), Mono(), 110)]
+    assert rows == ["早上好，", "今天是十二月三十一号，", "星期四。"]
+
+
+def test_wrap_fills_the_lines_evenly():
+    text = "Chào buổi sáng, hôm nay là ngày 31 tháng 12, Thứ Năm."
+    assert podcast.wrap(Mono(), text, 1000) == [text]
+    rows = podcast.wrap(Mono(), text, 480)
+    assert " ".join(rows) == text and len(rows) == 2
+    assert min(map(len, rows)) > 20
+
+
+def test_the_crop_follows_the_subject():
+    assert "iw*0.5-ow/2" in podcast.cover(1080, 1920)
+    assert "crop=1080:1920:'max(0,min(iw-ow,iw*0.78-ow/2))'" in podcast.cover(1080, 1920, 0.78)

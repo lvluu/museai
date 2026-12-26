@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""chinese-podcast: a 16:9 Mandarin "emotional radio" story video with pinyin + Vietnamese captions.
+"""chinese-podcast: a Mandarin "emotional radio" story video with pinyin + Vietnamese captions, 16:9, or 9:16
+when episode.json says "aspect": "9:16".
 
   podcast.py bank                       (re)write bank/scripts.json: 1000 seeds = 50 themes x 20 story frames
   podcast.py next [--n 3] [--seed ID]   pick unused seeds + a random look / voice / music mix (prints JSON)
-  podcast.py new DIR [--seed ID] [--date YYYY-MM-DD]
+  podcast.py new DIR [--seed ID] [--date YYYY-MM-DD] [--aspect 9:16]
                                         next pick -> DIR/episode.json skeleton dated tomorrow (episodes go out
                                         the next day); write the lines, then go on
   podcast.py voice DIR                  edge-tts narration per line -> DIR/vo/lNN.wav + vo/durations.json
@@ -38,12 +39,20 @@ from pathlib import Path
 SKILL = Path(__file__).resolve().parents[1]
 BANK = SKILL / "bank"
 HIST = Path.home() / ".config/museai/chinese-podcast-history.json"
-W, H, FPS = 1920, 1080, 30
+FPS = 30
+# hz / py / vi = caption type sizes, side = free margin left and right of a caption, bottom = free space under it.
+# 9:16 keeps clear of the Shorts / TikTok / Reels buttons (right edge) and title (bottom quarter).
+LAYOUTS = {
+    "16:9": {"size": (1920, 1080), "hz": 60, "py": 28, "vi": 31, "side": 110, "bottom": 70, "card_y": 150, "word_y": 60},
+    "9:16": {"size": (1080, 1920), "hz": 66, "py": 31, "vi": 37, "side": 130, "bottom": 440, "card_y": 400, "word_y": 210},
+}
+ASPECT, L = "16:9", LAYOUTS["16:9"]
+W, H = L["size"]
 LEAD = 3.2  # date card alone before the first line
 OFF = 0.5  # voice starts this long after a shot's dissolve begins
 XF = 0.9  # dissolve between shots
 OUTRO = 7.0  # word recap at the end
-NO_TEXT = "16:9 horizontal frame. No text, letters, subtitles, captions, logos or watermarks anywhere in the image."
+NO_TEXT = "No text, letters, subtitles, captions, logos or watermarks anywhere in the image."
 
 
 def load(name):
@@ -61,8 +70,23 @@ def history():
         return []
 
 
+def set_aspect(aspect):
+    """Frame of the whole run. It lives in episode.json, so the render runtime sees it too."""
+    global ASPECT, L, W, H
+    if aspect not in LAYOUTS:
+        sys.exit(f"aspect {aspect}: use {' or '.join(LAYOUTS)}")
+    ASPECT, L = aspect, LAYOUTS[aspect]
+    W, H = L["size"]
+
+
 def ep_load(d):
-    return json.loads((Path(d) / "episode.json").read_text())
+    ep = json.loads((Path(d) / "episode.json").read_text())
+    set_aspect(ep.get("aspect", "16:9"))
+    return ep
+
+
+def no_text():
+    return f"{ASPECT} {'vertical' if H > W else 'horizontal'} frame. {NO_TEXT}"
 
 
 def run(cmd, **kw):
@@ -135,7 +159,8 @@ def cmd_new(a):
     if f.exists():
         sys.exit(f"{f} exists")
     ep = {"seed": p["id"], "theme": p["theme"], "frame": p["frame"], "look": p["look"], "voice": p["voice"],
-          "music": p["music"], "date": a.date or (date.today() + timedelta(days=1)).isoformat(), "slug": d.name, "title": "", "title_vi": "",
+          "music": p["music"], "date": a.date or (date.today() + timedelta(days=1)).isoformat(), "slug": d.name, "aspect": a.aspect,
+          "title": "", "title_vi": "",
           "brief": {"truth": p["truth"], "shape": p["shape"], "theme": f"{p['theme_zh']} ({p['theme_vi']})"},
           "lines": [{"zh": "", "vi": "", "shot": "", "word": None}]}
     f.write_text(json.dumps(ep, ensure_ascii=False, indent=1) + "\n")
@@ -266,7 +291,27 @@ def ruby_rows(pairs, fh, fp, maxw):
             if best is None or abs(acc - mid) < abs(best[1] - mid):
                 best = (i + 1, acc)
     cut = best[0] if best else next(i for i, x in enumerate(cells) if sum(w for *_, w in cells[: i + 1]) >= mid)
-    return [cells[:cut], cells[cut:]]
+    halves = [pairs[:cut], pairs[cut:]]
+    if not all(halves) or H < W:  # 16:9 has room for two rows of any line
+        return [cells[:cut], cells[cut:]]
+    return [row for half in halves for row in ruby_rows(half, fh, fp, maxw)]
+
+
+def wrap(f, text, maxw):
+    """Lines of ``text`` no wider than ``maxw``, evenly filled (no single word left on the last line)."""
+    def fill(limit):
+        rows = [[]]
+        for word in text.split():
+            if rows[-1] and tw(f, " ".join([*rows[-1], word])) > limit:
+                rows.append([])
+            rows[-1].append(word)
+        return [" ".join(r) for r in rows]
+
+    n = len(fill(maxw))
+    limit = maxw
+    while n > 1 and len(fill(limit - 10)) == n:
+        limit -= 10
+    return fill(limit)
 
 
 def draw_shadow_text(img, xy, text, f, fill, shadow=150, r=3):
@@ -287,7 +332,7 @@ def draw_shadow_text(img, xy, text, f, fill, shadow=150, r=3):
 
 def draw_ruby(img, pairs, y, hz_size=60, py_size=28, color=(255, 255, 255, 255), pycolor=(*CREAM, 235)):
     fh, fp = font(FONT_HZ, hz_size), font(FONT_LAT, py_size)
-    rows = ruby_rows(pairs, fh, fp, W - 220)
+    rows = ruby_rows(pairs, fh, fp, W - 2 * L["side"])
     row_h = py_size + hz_size + 22
     for r, cells in enumerate(rows):
         x = (W - sum(w for *_, w in cells)) / 2
@@ -303,14 +348,16 @@ def draw_ruby(img, pairs, y, hz_size=60, py_size=28, color=(255, 255, 255, 255),
 def pill(img, cx, y, text, f, fg=INK, bg=(250, 247, 240, 228), padx=22, pady=10):
     from PIL import Image, ImageDraw
 
-    w = tw(f, text)
-    asc, desc = f.getmetrics()
+    rows = wrap(f, text, W - 2 * L["side"])
+    w = max(tw(f, r) for r in rows)
+    row_h = sum(f.getmetrics())
     box = Image.new("RGBA", img.size, (0, 0, 0, 0))
     dr = ImageDraw.Draw(box)
-    dr.rounded_rectangle((cx - w / 2 - padx, y, cx + w / 2 + padx, y + asc + desc + 2 * pady), radius=10, fill=bg)
-    dr.text((cx - w / 2, y + pady), text, font=f, fill=fg)
+    dr.rounded_rectangle((cx - w / 2 - padx, y, cx + w / 2 + padx, y + len(rows) * row_h + 2 * pady), radius=10, fill=bg)
+    for k, r in enumerate(rows):
+        dr.text((cx - tw(f, r) / 2, y + pady + k * row_h), r, font=f, fill=fg)
     img.alpha_composite(box)
-    return y + asc + desc + 2 * pady
+    return y + len(rows) * row_h + 2 * pady
 
 
 def gradient(img, top, alpha):
@@ -328,13 +375,14 @@ def caption_png(ln, out):
 
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     pairs = syllables(ln["zh"], ln.get("py"))
-    fh, fp = font(FONT_HZ, 60), font(FONT_LAT, 28)
-    rows = len(ruby_rows(pairs, fh, fp, W - 220))
-    block = rows * (28 + 60 + 22) + 70
-    y0 = H - 70 - block
+    hz, py, fv = L["hz"], L["py"], font(FONT_LAT, L["vi"])
+    maxw = W - 2 * L["side"]
+    rows = len(ruby_rows(pairs, font(FONT_HZ, hz), font(FONT_LAT, py), maxw))
+    block = rows * (py + hz + 22) + 70 + (len(wrap(fv, ln["vi"], maxw)) - 1) * sum(fv.getmetrics())
+    y0 = H - ln.get("bottom", L["bottom"]) - block
     gradient(img, max(0, y0 - 160), 175)
-    y = draw_ruby(img, pairs, y0)
-    pill(img, W / 2, y + 6, ln["vi"], font(FONT_LAT, 31))
+    y = draw_ruby(img, pairs, y0, hz_size=hz, py_size=py)
+    pill(img, W / 2, y + 6, ln["vi"], fv)
     img.save(out)
 
 
@@ -359,15 +407,17 @@ def card_png(ep, out):
     img.alpha_composite(veil)
     big = font(FONT_IT, 150)
     s = f"{d.strftime('%b')}. {d.day}"
-    draw_shadow_text(img, ((W - tw(big, s)) / 2, 150), s, big, (255, 255, 255, 205), shadow=90, r=6)
+    top = L["card_y"]
+    draw_shadow_text(img, ((W - tw(big, s)) / 2, top), s, big, (255, 255, 255, 205), shadow=90, r=6)
     lf = font(FONT_SERIF_HZ, 40)
     ll = lunar_line(d)
-    draw_shadow_text(img, ((W - tw(lf, ll)) / 2, 345), ll, lf, (*CREAM, 240))
-    ImageDraw.Draw(img).line([(W / 2 - 60, 420), (W / 2 + 60, 420)], fill=(*CREAM, 200), width=2)
+    draw_shadow_text(img, ((W - tw(lf, ll)) / 2, top + 195), ll, lf, (*CREAM, 240))
+    ImageDraw.Draw(img).line([(W / 2 - 60, top + 270), (W / 2 + 60, top + 270)], fill=(*CREAM, 200), width=2)
     pairs = syllables(ep["title"], ep.get("title_py"))
-    y = draw_ruby(img, pairs, 470, hz_size=92, py_size=34)
+    y = draw_ruby(img, pairs, top + 320, hz_size=92, py_size=34)
     vf = font(FONT_IT, 40)
-    draw_shadow_text(img, ((W - tw(vf, ep["title_vi"])) / 2, y + 12), ep["title_vi"], vf, (*CREAM, 235))
+    for k, row in enumerate(wrap(vf, ep["title_vi"], W - 2 * L["side"])):
+        draw_shadow_text(img, ((W - tw(vf, row)) / 2, y + 12 + k * 54), row, vf, (*CREAM, 235))
     img.save(out)
 
 
@@ -378,7 +428,7 @@ def word_png(wd, out):
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     fh, fp, fv, fl = font(FONT_HZ, 58), font(FONT_LAT, 28), font(FONT_IT, 28), font(FONT_LAT, 20)
     w = max(tw(fh, wd["zh"]), tw(fp, wd["py"]), tw(fv, wd["vi"]), tw(fl, "生词 · từ mới")) + 56
-    x0, y0 = W - 70 - w, 60
+    x0, y0 = W - 70 - w, L["word_y"]
     box = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     ImageDraw.Draw(box).rounded_rectangle((x0, y0, x0 + w, y0 + 224), radius=16, fill=(20, 18, 16, 150))
     img.alpha_composite(box)
@@ -400,13 +450,20 @@ def outro_png(ep, out):
     # Songti has no "ừ" (drew "T hôm nay"): the Vietnamese half needs its own font
     head = [("今天的词 · ", font(FONT_SERIF_HZ, 50)), ("Từ hôm nay", font(FONT_VI, 50))]
     x = (W - sum(f.getlength(t) for t, f in head)) / 2
-    base = 150 + head[0][1].getmetrics()[0]
+    tall = H > W
+    base = (400 if tall else 150) + head[0][1].getmetrics()[0]
     for t, f in head:
         draw_shadow_text(img, (x, base - f.getmetrics()[0]), t, f, (*CREAM, 255))
         x += f.getlength(t)
     fh, fp, fv = font(FONT_HZ, 54), font(FONT_LAT, 32), font(FONT_IT, 34)
-    y = 270
+    y = 540 if tall else 270
     for wd in words:
+        if tall:  # hanzi and pinyin on one row, the meaning under them
+            dr.text((200, y), wd["zh"], font=fh, fill=(255, 255, 255, 255))
+            dr.text((200 + tw(fh, wd["zh"]) + 36, y + 14), wd["py"], font=fp, fill=(*CREAM, 240))
+            dr.text((200, y + 74), wd["vi"], font=fv, fill=(*CREAM, 220))
+            y += 160
+            continue
         dr.text((560, y), wd["zh"], font=fh, fill=(255, 255, 255, 255))
         dr.text((860, y + 14), wd["py"], font=fp, fill=(*CREAM, 240))
         dr.text((1160, y + 12), wd["vi"], font=fv, fill=(*CREAM, 220))
@@ -443,7 +500,7 @@ def still(prompt, out, key):
     import base64
     import urllib.request
 
-    body = json.dumps({"prompt": prompt, "n": 1, "size": "1920x1080", "response_format": "b64_json"}).encode()
+    body = json.dumps({"prompt": prompt, "n": 1, "size": f"{W}x{H}", "response_format": "b64_json"}).encode()
     base = os.environ.get("MUSEAI_BASE", "http://127.0.0.1:18610")
     for k in range(6):
         try:
@@ -472,7 +529,7 @@ def cmd_stills(a):
     for i, ln in enumerate(ep["lines"]):
         out = st / f"s{i:02d}.png"
         if not out.exists() or (a.only and i in a.only):
-            jobs.append((f"{look['block']} {ln['shot']} {NO_TEXT}", out))
+            jobs.append((f"{look['block']} {ln['shot']} {no_text()}", out))
     with ThreadPoolExecutor(a.j) as ex:
         res = list(ex.map(lambda j: (j[1].name, still(j[0], j[1], key)), jobs))
     bad = [n for n, ok in res if not ok]
@@ -506,7 +563,7 @@ CLIP_MOTION = ("One continuous real video shot from a locked camera on a tripod:
 
 
 def cmd_clips(a):
-    """Real muse video per line (the user wants video, not a moving still): muse-video, 16:9, the line's still as
+    """Real muse video per line (the user wants video, not a moving still): muse-video, the line's still as
     first frame when there is one so the look matches the date card and the other shots."""
     from concurrent.futures import ThreadPoolExecutor
 
@@ -521,7 +578,7 @@ def cmd_clips(a):
 
     def one(i):
         ln, out = ep["lines"][i], st / f"s{i:02d}.mp4"
-        env = {**os.environ, "SIZE": "16:9", "NO_OPEN": "1", "OUT_NAME": out.name, "RETAKE": "1",
+        env = {**os.environ, "SIZE": ASPECT, "NO_OPEN": "1", "OUT_NAME": out.name, "RETAKE": "1",
                "DURATION": str(min(10, max(6, int(segs.get(i, 8)) + 1)))}
         first = st / f"s{i:02d}.png"
         if first.exists():
@@ -530,7 +587,7 @@ def cmd_clips(a):
             img = st / f".first{i:02d}{ext}"
             img.write_bytes(first.read_bytes())
             env["IMAGE"] = str(img)
-        prompt = f"{look['block']} {ln['shot']} {CLIP_MOTION} {NO_TEXT}"
+        prompt = f"{look['block']} {ln['shot']} {CLIP_MOTION} {no_text()}"
         with open(d / "clips.log", "a") as log:
             r = subprocess.run([str(mv), prompt, str(st)], env=env, stdout=log, stderr=subprocess.STDOUT)
         if "IMAGE" in env:
@@ -562,6 +619,13 @@ def plan(d, ep):
     return out
 
 
+def cover(w, h, cx=0.5):
+    """Fill w x h from any frame; ``cx`` = where the subject is across the source (0 left, 1 right), so a 16:9
+    clip in a 9:16 film keeps it in view."""
+    return (f"scale={w}:{h}:force_original_aspect_ratio=increase:flags=lanczos,"
+            f"crop={w}:{h}:'max(0,min(iw-ow,iw*{cx}-ow/2))':(ih-oh)/2")
+
+
 def seg_video(d, p, ln, build, enc):
     i = p["i"]
     src = d / "stills" / f"s{i:02d}.mp4"
@@ -574,13 +638,13 @@ def seg_video(d, p, ln, build, enc):
         dx = [0.5, 0.45, 0.55][i % 3]
         z = f"{z0}+({z1 - z0})*on/{frames}"
         inp = ["-loop", "1", "-framerate", str(FPS), "-t", f"{p['seg']:.3f}", "-i", str(src)]
-        base = (f"[0:v]scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase,crop={W * 2}:{H * 2},"
+        base = (f"[0:v]{cover(W * 2, H * 2, ln.get('cx', 0.5))},"
                 f"zoompan=z='{z}':x='(iw-iw/zoom)*{dx}':y='(ih-ih/zoom)/2':d=1:s={W}x{H}:fps={FPS}")
     else:
         slow = max(1.0, p["seg"] / max(dur(src), 0.1))  # a short clip plays slower, never loops (a loop jumps)
         inp = ["-t", f"{p['seg']:.3f}", "-i", str(src)] if slow == 1.0 else ["-i", str(src)]
-        base = (f"[0:v]setpts={slow:.4f}*(PTS-STARTPTS),scale={W}:{H}:force_original_aspect_ratio=increase,"
-                f"crop={W}:{H},fps={FPS},trim=0:{p['seg']:.3f},setpts=PTS-STARTPTS")
+        base = (f"[0:v]setpts={slow:.4f}*(PTS-STARTPTS),{cover(W, H, ln.get('cx', 0.5))},"
+                f"fps={FPS},trim=0:{p['seg']:.3f},setpts=PTS-STARTPTS")
     grade = "eq=contrast=0.97:saturation=0.9:gamma=1.02,noise=alls=5:allf=t,vignette=PI/5"
     fc = [f"{base},{grade},format=rgba[v0]"]
     ov = []  # (png, t0, t1)
@@ -718,23 +782,24 @@ def cmd_deliver(a):
     video = d / f"{slug}.mp4"
     if not video.is_file() or dur(video) < 30:
         sys.exit(f"deliver: {video} missing or unreadable: compose it first")
+    wide = ["--wide"] if W > H else []  # a vertical film is a Short / Reel: no 16:9 cover or caption rules
     cj = d / "captions.json"
     if not cj.is_file():
         sys.exit(f"deliver: write {cj} first (social-captions skill: one caption per platform)")
     if subprocess.run([sys.executable, str(SKILL.parent / "social-captions/scripts/captions.py"), "check",
-                       str(cj), "--wide"]).returncode:
-        sys.exit(f"deliver: {cj} fails the 16:9 caption check (social-captions 'CHINESE PODCAST'): rewrite it")
+                       str(cj), *wide]).returncode:
+        sys.exit(f"deliver: {cj} fails the caption check (social-captions 'CHINESE PODCAST'): rewrite it")
     caps = json.loads(cj.read_text())
     day = date.fromisoformat(ep["date"])
     hhmm = a.time.replace(":", "h")
     folder = desktop_slot(Path(os.environ.get("DEST", Path.home() / "Desktop")), slug, day, hhmm)
     thumbs = d / "thumbs"
-    if not (list(thumbs.glob("*_9x16.jpg")) and list(thumbs.glob("*_16x9.jpg"))):
+    if not (list(thumbs.glob("*_9x16.jpg")) and (not wide or list(thumbs.glob("*_16x9.jpg")))):
         stills = sorted((d / "stills").glob("s*.png"))
         tool = SKILL.parent / "thumbnail" / "scripts" / "thumb.py"
         run(["uv", "run", "--no-project", "--python", "3.12", "--with", "mediapipe==0.10.14", "--with",
              "opencv-python-headless==4.10.0.84", "--with", "pillow==11.0.0", "--with", "fonttools", "python",
-             str(tool), "podcast", str(thumbs), *map(str, stills), "--name", slug, "--wide",
+             str(tool), "podcast", str(thumbs), *map(str, stills), "--name", slug, *wide,
              "--title", ep["title_vi"], "--zh", ep["title"], "--badge", "TRUYỆN TIẾNG TRUNG"])
     folder.mkdir(parents=True, exist_ok=True)
     when = f"{day:%a %d-%m} {a.time.replace('h', ':')}"
@@ -772,6 +837,7 @@ def main():
     p.add_argument("dir")
     p.add_argument("--seed")
     p.add_argument("--date", help="episode date (default tomorrow: episodes go out the next day)")
+    p.add_argument("--aspect", choices=list(LAYOUTS), default="16:9", help="9:16 = a vertical film")
     p = sp.add_parser("voice")
     p.add_argument("dir")
     p.add_argument("--fresh", action="store_true")
