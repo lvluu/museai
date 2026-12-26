@@ -60,3 +60,10 @@ def test_wrap_fills_the_lines_evenly():
 def test_the_crop_follows_the_subject():
     assert "iw*0.5-ow/2" in podcast.cover(1080, 1920)
     assert "crop=1080:1920:'max(0,min(iw-ow,iw*0.78-ow/2))'" in podcast.cover(1080, 1920, 0.78)
+
+
+def test_a_clip_can_start_after_its_first_frame_snap():
+    assert podcast.clip_input("s.mp4", 5.0, 6.0) == (["-t", "5.000", "-i", "s.mp4"], 1.0)
+    assert podcast.clip_input("s.mp4", 5.0, 6.0, 0.5) == (["-ss", "0.50", "-t", "5.000", "-i", "s.mp4"], 1.0)
+    inp, slow = podcast.clip_input("s.mp4", 6.0, 6.5, 0.5 + 1.0)  # what is left is shorter than the shot
+    assert inp == ["-ss", "1.50", "-i", "s.mp4"] and slow == pytest.approx(1.2)

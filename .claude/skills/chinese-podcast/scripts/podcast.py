@@ -626,6 +626,14 @@ def cover(w, h, cx=0.5):
             f"crop={w}:{h}:'max(0,min(iw-ow,iw*{cx}-ow/2))':(ih-oh)/2")
 
 
+def clip_input(src, seg, length, start=0.0):
+    """ffmpeg input of a clip and how much slower it plays to fill ``seg`` seconds. ``start`` skips the clip's first
+    seconds: muse clips made from a first frame often snap to their own framing about 0.33 s in."""
+    slow = max(1.0, seg / max(length - start, 0.1))  # a short clip plays slower, never loops (a loop jumps)
+    skip = ["-ss", f"{start:.2f}"] if start else []
+    return [*skip, *(["-t", f"{seg:.3f}"] if slow == 1.0 else []), "-i", str(src)], slow
+
+
 def seg_video(d, p, ln, build, enc):
     i = p["i"]
     src = d / "stills" / f"s{i:02d}.mp4"
@@ -641,8 +649,7 @@ def seg_video(d, p, ln, build, enc):
         base = (f"[0:v]{cover(W * 2, H * 2, ln.get('cx', 0.5))},"
                 f"zoompan=z='{z}':x='(iw-iw/zoom)*{dx}':y='(ih-ih/zoom)/2':d=1:s={W}x{H}:fps={FPS}")
     else:
-        slow = max(1.0, p["seg"] / max(dur(src), 0.1))  # a short clip plays slower, never loops (a loop jumps)
-        inp = ["-t", f"{p['seg']:.3f}", "-i", str(src)] if slow == 1.0 else ["-i", str(src)]
+        inp, slow = clip_input(src, p["seg"], dur(src), ln.get("in", 0.0))
         base = (f"[0:v]setpts={slow:.4f}*(PTS-STARTPTS),{cover(W, H, ln.get('cx', 0.5))},"
                 f"fps={FPS},trim=0:{p['seg']:.3f},setpts=PTS-STARTPTS")
     grade = "eq=contrast=0.97:saturation=0.9:gamma=1.02,noise=alls=5:allf=t,vignette=PI/5"
