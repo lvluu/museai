@@ -93,21 +93,24 @@ async function rows50() {
   }
 
 async function setRelated(want) {
+    const title = (c) => text(c.querySelector('.title'));
+    const allCards = () => [...document.querySelectorAll(SEL.relatedCards)];
     // The trigger sometimes opens nothing (click lands before Studio wires it): retry the click, not just wait.
     let opened = false;
     for (let attempt = 1; attempt <= 3 && !opened; attempt++) {
       (await waitFor(SEL.relatedTrigger, { what: 'Related video field' })).click();
       opened = await waitFor([SEL.relatedCards], { timeout: 12000, what: 'related video list' }).then(() => true, () => false);
-      // Dialog in the DOM but cards not laid out yet (slow channel list): give it time instead of closing it.
+      // Dialog in the DOM but not laid out: a slow channel list, or a window that others cover (Chrome draws
+      // nothing there, so the dialog never shows, 2026-12-26). Its cards take a click as soon as they carry titles.
       if (!opened && document.querySelector('ytcp-video-pick-dialog')) {
-        opened = await waitFor([SEL.relatedCards], { timeout: 45000, what: 'related video list (slow)' }).then(() => true, () => false);
+        for (let t = 0; t < 90 && !(opened = allCards().some(title)); t++) await sleep(500);
       }
       if (!opened) { $(SEL.relatedClose)?.click(); key(document.body, 'Escape'); await sleep(1500); }
     }
     if (!opened) {
       const dlg = document.querySelector('ytcp-video-pick-dialog');
       const state = dlg
-        ? `dialog open, ${dlg.querySelectorAll('ytcp-entity-card').length} cards, text "${text(dlg).slice(0, 80)}"`
+        ? `dialog open, ${dlg.querySelectorAll('ytcp-entity-card').length} cards, hidden=${document.hidden}, text "${text(dlg).replace(/\s+/g, ' ').slice(0, 80)}"`
         : `no dialog, hidden=${document.hidden}, field "${text($(SEL.relatedShown, { hidden: true })).slice(0, 60)}"`;
       throw new Error(`related video list did not open after 3 clicks (${state})`);
     }
@@ -116,8 +119,8 @@ async function setRelated(want) {
       setValue(search, want);
       await sleep(2000);
     }
-    const cards = [...document.querySelectorAll(SEL.relatedCards)].filter((c) => c.getBoundingClientRect().height);
-    const title = (c) => text(c.querySelector('.title'));
+    const laidOut = allCards().filter((c) => c.getBoundingClientRect().height);
+    const cards = laidOut.length ? laidOut : allCards().filter(title);
     const { n, instead } = pickRelated(cards.map(title), want);
     const card = cards[n];
     if (!card) {
@@ -128,7 +131,11 @@ async function setRelated(want) {
     card.click();
     await sleep(1000);
     if ($(SEL.relatedClose)) $(SEL.relatedClose).click();
-    const shown = text($(SEL.relatedShown));
+    let shown = text($(SEL.relatedShown));
+    for (let t = 0; t < 20 && !fold(shown).includes(fold(picked)); t++) { // the field fills late under machine load
+      await sleep(500);
+      shown = text($(SEL.relatedShown));
+    }
     if (!fold(shown).includes(fold(picked))) throw new Error(`related video reads back as "${shown}", wanted "${picked}"`);
     return instead ? `${picked} (no public "${want.slice(7)}" video yet: newest one instead)` : picked;
   }
