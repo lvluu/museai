@@ -1,6 +1,6 @@
 ---
 name: chinese-podcast
-description: Make a 16:9 Mandarin "emotional radio" story video (情感电台 / 林晚电台 style) that people both listen to and learn Chinese from - a calm close-mic narrator tells one small deep story (the road home, mother's phone call, a cup of tea, a letter to your 18-year-old self) over real slow muse video clips, a calm healing piano / guzheng / guitar bed, a date card with the lunar date, and captions with tone-marked pinyin over every hanzi plus a Vietnamese line, new-word cards and a word recap at the end. 1000 script seeds (50 themes x 20 story frames) and banks of voices, music moods and visual looks, mixed at random so no two episodes look or sound alike; a history keeps seeds from repeating. Use for "chinese podcast video", "pinyin caption story", "情感电台", "林晚电台 style", "deep chinese story video", "learn chinese with a story", or "next chinese podcast".
+description: Make a 16:9 (or vertical 9:16) Mandarin "emotional radio" story video (情感电台 / 林晚电台 style) that people both listen to and learn Chinese from - a calm close-mic narrator tells one small deep story (the road home, mother's phone call, a cup of tea, a letter to your 18-year-old self) over real slow muse video clips, a calm healing piano / guzheng / guitar bed, a date card with the lunar date, and captions with tone-marked pinyin over every hanzi plus a Vietnamese line, new-word cards and a word recap at the end. 1000 script seeds (50 themes x 20 story frames) and banks of voices, music moods and visual looks, mixed at random so no two episodes look or sound alike; a history keeps seeds from repeating. Use for "chinese podcast video", "pinyin caption story", "情感电台", "林晚电台 style", "deep chinese story video", "learn chinese with a story", "deep chinese video 9:16", or "next chinese podcast".
 ---
 
 # chinese-podcast
@@ -67,6 +67,14 @@ Work folder `~/dev/museai-work/chinese-podcast/<epNNN-slug>/`. Python deps:
    folder (and anything named after the slug beside it in `~/dev/museai-work/chinese-podcast`) to the Trash, deletes this episode's `<time>-<slug>-compose` folders from the render queue's done/ and
    failed/ on the drive, and records the history. Look at both thumbnails afterwards. Leave nothing in
    `~/dev/museai-work` or `muse-renderer` for a finished episode.
+
+## Vertical 9:16
+`"aspect": "9:16"` in `episode.json` (`new DIR --aspect 9:16`) makes every step 1080x1920: larger captions in up to
+three rows, clear of the Shorts / TikTok / Reels buttons and title, a wrapped Vietnamese line, a stacked recap, only the
+9x16 thumbnail. An episode shot in 16:9 can become vertical without new clips: work in a copy of its folder with its
+own slug (`deliver` trashes everything named after the slug), look at a contact sheet with the 9:16 box drawn on each
+frame, and give a line `"cx": 0.7` (0 left .. 1 right, default 0.5) when its subject is outside the centre crop,
+or `"bottom": 820` (free px under the caption, default 440) when the caption covers it.
 
 ## Film grammar (encoded in `compose`)
 16:9 1920x1080 30 fps. Date card alone for 3.2 s, then one muse video clip per line,
