@@ -81,6 +81,17 @@ async function rows50() {
   await sleep(400);
 }
 
+  // Which of the picker's titles (Studio lists newest first) is `want`; n -1 = none.
+  function pickRelated(titles, want) {
+    const latest = want.startsWith('latest:');
+    const prefix = fold(latest ? want.slice(7) : want);
+    // "Tập 3" must not pick "Tập 30": the prefix has to end at a non-digit. "latest:" alone = the newest video.
+    const n = titles.map(fold).findIndex((t) => !prefix || t === prefix
+      || (t.startsWith(prefix) && !/\d/.test(t[prefix.length] || '')));
+    // A series rule can name a kind the channel has not published yet: that must not stop the post.
+    return n < 0 && latest && titles.length ? { n: 0, instead: true } : { n, instead: false };
+  }
+
 async function setRelated(want) {
     // The trigger sometimes opens nothing (click lands before Studio wires it): retry the click, not just wait.
     let opened = false;
@@ -100,21 +111,15 @@ async function setRelated(want) {
         : `no dialog, hidden=${document.hidden}, field "${text($(SEL.relatedShown, { hidden: true })).slice(0, 60)}"`;
       throw new Error(`related video list did not open after 3 clicks (${state})`);
     }
-    const latest = want.startsWith('latest:');
-    const prefix = fold(latest ? want.slice(7) : want);
     const search = $(SEL.relatedSearch);
-    if (search && !latest) {
+    if (search && !want.startsWith('latest:')) {
       setValue(search, want);
       await sleep(2000);
     }
     const cards = [...document.querySelectorAll(SEL.relatedCards)].filter((c) => c.getBoundingClientRect().height);
     const title = (c) => text(c.querySelector('.title'));
-    // "Tập 3" must not pick "Tập 30": the prefix has to end at a non-digit.
-    // "latest:" alone = the newest video in the list (Studio lists newest first).
-    const card = cards.find((c) => {
-      const t = fold(title(c));
-      return !prefix || t === prefix || (t.startsWith(prefix) && !/\d/.test(t[prefix.length] || ''));
-    });
+    const { n, instead } = pickRelated(cards.map(title), want);
+    const card = cards[n];
     if (!card) {
       $(SEL.relatedClose)?.click();
       throw new Error(`no public video "${want}" to set as related (first shown: ${cards.slice(0, 3).map(title).join(' / ')})`);
@@ -125,7 +130,7 @@ async function setRelated(want) {
     if ($(SEL.relatedClose)) $(SEL.relatedClose).click();
     const shown = text($(SEL.relatedShown));
     if (!fold(shown).includes(fold(picked))) throw new Error(`related video reads back as "${shown}", wanted "${picked}"`);
-    return picked;
+    return instead ? `${picked} (no public "${want.slice(7)}" video yet: newest one instead)` : picked;
   }
 
   const sameTime = (a, b) => a.replace(/\s/g, '').toLowerCase() === b.replace(/\s/g, '').toLowerCase();
@@ -183,6 +188,7 @@ async function setRelated(want) {
   }
 
   return {
+    setRelated, // not a flow step: fill and the edit-page check call it; here for the tests
     async ready() {
       await waitFor(SEL.fileInput, { hidden: true, timeout: 45000, what: 'upload dialog (are you logged in to YouTube?)' });
       return location.href.split('?')[0];
