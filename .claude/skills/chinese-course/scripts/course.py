@@ -58,7 +58,8 @@ def pinyin(zh, given=None):
                        "吃了": [["chī"], ["le"]], "来晚了": [["lái"], ["wǎn"], ["le"]],
                        "喜欢": [["xǐ"], ["huan"]], "漂亮": [["piào"], ["liang"]], "衣服": [["yī"], ["fu"]],
                        "朋友": [["péng"], ["you"]], "哥哥": [["gē"], ["ge"]], "学生": [["xué"], ["sheng"]],
-                       "多少": [["duō"], ["shao"]], "多少钱": [["duō"], ["shao"], ["qián"]]})
+                       "多少": [["duō"], ["shao"]], "多少钱": [["duō"], ["shao"], ["qián"]],
+                       "师傅": [["shī"], ["fu"]], "生意": [["shēng"], ["yi"]], "兴隆": [["xīng"], ["lóng"]]})
     return [x[0] for x in pp("".join(re.findall(r"[\u3400-\u9fff，。！？、]", zh)), style=Style.TONE) if x[0][0] not in "，。！？、"]
 
 
@@ -74,11 +75,21 @@ def sentence(x):
     return {"zh": zh, "py": py.split(), "vi": vi, "en": en}
 
 
+def spoken(x):
+    """'b|师傅，去火车站。|shī fu qù huǒ chē zhàn|Bác tài, ra ga tàu hỏa.|2.6-4.5' -> a line of a situation: speaker, Chinese, pinyin,
+    meaning, its seconds in the clip. A sixth part is a word to learn: '|火车站,huǒ chē zhàn,ga tàu hỏa'"""
+    who, zh, py, vi, at, *word = x.split("|")
+    a, z = map(float, at.split("-"))
+    w = dict(zip(("zh", "py", "vi"), word[0].split(","), strict=True)) if word else None
+    return {"who": who, "zh": zh, "py": py.split(), "vi": vi, "a": a, "z": z, "word": w and {**w, "py": w["py"].split()}}
+
+
 def entries(spec):
     """What the final round can ask for: the phrases, or the words of all groups, in the order of the lesson. In a listening
-    video: its sentences."""
+    video: its sentences. With situations: the first line of each, or its line number `key`."""
     return [p for c in spec["chapters"] for p in [*c.get("phrases", []), *(word(x) for g in c.get("groups", []) for x in g["words"]),
-                                                  *map(sentence, c.get("lines", []))]]
+                                                  *map(sentence, c.get("lines", [])),
+                                                  *(spoken(x["lines"][x.get("key", 1) - 1]) for x in c.get("situations", []))]]
 
 
 def writes(spec):
@@ -103,7 +114,7 @@ class Voice:
     """Every line is asked for once (add), read together (load), then used by (voice, text, rate)."""
 
     def __init__(self, slug):
-        self.want, self.got, self.rec = {}, {}, SKILL / "rec" / slug
+        self.want, self.got, self.rec, self.slug = {}, {}, SKILL / "rec" / slug, slug
 
     def add(self, who, text, rate=0, rid=None):
         self.want[(who, text, rate)] = rid
@@ -124,6 +135,10 @@ class Voice:
 
         async def one(key, rid):
             who, text, rate = key
+            if who == "clip":
+                async with trim:
+                    self.got[key] = level(await asyncio.to_thread(decode, WORK / self.slug / "clips" / text, rate))
+                return
             f = self.own(rid) or mp3s / f"{hashlib.sha1(f'{text}|{VOICES[who]}|{rate}'.encode()).hexdigest()[:12]}.mp3"
             for _ in range(20):
                 if f.exists():
@@ -153,12 +168,17 @@ class Voice:
         return len(self.got[key]) / SR
 
 
-def decode(f):
+def decode(f, part=None):
+    """The sound of a voice file, or of the seconds `part` of a clip."""
     import numpy as np
 
     # without the silence at both ends; in memory, no file (Sophos takes many new files at once for an attack)
     trim = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
-    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-af", trim, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
+    cut = []
+    if part:
+        n = part[1] - part[0]
+        cut, trim = ["-ss", str(part[0]), "-t", f"{n:.3f}"], f"afade=d=0.02,afade=t=out:st={n - 0.03:.3f}:d=0.03,apad=whole_dur={n:.3f}"
+    raw = subprocess.run(["ffmpeg", "-v", "error", *cut, "-i", str(f), "-vn", "-af", trim, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"],
                          check=True, capture_output=True).stdout
     return np.frombuffer(raw, dtype=np.float32)
 
@@ -195,6 +215,18 @@ class Build:
         self.clips.append((at, z, key))
         self.subs.append((at, z, sub or text))
         return z
+
+    def play(self, f, x, at, sub=False):
+        """The line `x` of clip `f` with its own sound at second `at`; returns its end and what the page shows."""
+        at, n = grid(at), grid(x["z"] - x["a"])
+        key = ("clip", f, (x["a"], round(x["a"] + n, 3)))
+        if self.dry:
+            self.v.add(*key)
+        else:
+            self.clips.append((at, at + n, key))
+            if sub:
+                self.subs.append((at, at + n, f"{x['zh']}\n{x['vi']}"))
+        return grid(at + n), {"at": at, "f": f, "s": x["a"], "n": round(n * FPS)}
 
     def line(self, say, rid, at=None, gap=0.12, after=0.35):
         """A narration line with Chinese inside. Returns (start, end, [[a, z] of the Chinese parts])."""
@@ -356,6 +388,59 @@ class Build:
             asks.append({"i": k - 1, "t": t, "talk": [[t + 0.25, z], [c1 + 0.55, e]], "c0": c0, "c1": c1, "ta": c1, "z": self.t})
         self.scene("drill", a, mode=d["kind"], items=ws, asks=asks, no_p=n)
 
+    def situation(self, n, x):
+        """A short scene from a clip: heard first, without any text and with one question; then line by line with the text, a
+        slow reading and time to repeat."""
+        a, f, lines, vids = self.t, x["clip"], [spoken(s) for s in x["lines"]], []
+        look = {"title": x["title"], "top": x.get("top", 150), "hide": x.get("hide"), "no_p": n}
+        self.sound(a, "whoosh")
+        self.t += 0.35
+        b, e, _ = self.line(x["ask"], f"s{n:02d}-q", after=0.3)
+        to = [grid(e - 0.5), grid(e - 0.15)]
+        for i, t in enumerate(to):
+            self.sound(t, "pop", 460 + 90 * i)
+        for s in lines:
+            self.t, v = self.play(f, s, self.t)
+            vids.append(v)
+        self.t += 0.1
+        c0, c1 = self.count(FIND)
+        self.right(c1)
+        self.t = grid(c1 + 1.7)
+        self.scene("watch", a, q=x["ask"], opts=x["opts"], ans=x["ans"], to=to, c0=c0, c1=c1, ta=c1, vids=vids, **look)
+        a, rows, vids = self.t, [], []
+        self.sound(a, "whoosh")
+        self.t += 0.3
+        for s in lines:
+            t = grid(self.t)
+            z, v = self.play(f, s, t, sub=True)
+            vids.append(v)
+            s1 = grid(z + 0.3)
+            z = self.put(s["who"], s["zh"], s1, -30)
+            r0 = grid(z + 0.15)
+            r1 = grid(r0 + max(1.5, (z - s1) * 1.05 + 0.4))
+            self.sound(r0, "pop", 640)
+            rows.append({k: s[k] for k in ("zh", "py", "vi", "word")} | {"t": t, "r0": r0, "r1": r1})
+            self.t = r1 + 0.15
+        self.t = grid(self.t + 0.3)
+        self.scene("learn", a, rows=rows, vids=vids, **look)
+
+    def table(self, i, c):
+        """The words of a part in one table, each in Chinese and Vietnamese."""
+        a, items = self.t, []
+        self.sound(a, "whoosh")
+        self.t += 0.35
+        self.line(c.get("table_say", "Ôn lại các từ vừa gặp. Nhìn chữ và đọc theo."), "table", after=0.4)
+        for k, x in enumerate(c["table"]):
+            zh, py, vi = x.split("|")
+            t = grid(self.t)
+            self.sound(t, "pop", 440 + 40 * (k % 5))
+            z = self.put("a", zh, t + 0.15, -20)
+            v = grid(z + 0.9)  # time to say what it means
+            self.t = grid(self.put("vi", vi, v, rid=f"c{i + 1}-v{k + 1}") + 0.45)
+            items.append({"zh": zh, "py": py.split(), "vi": vi, "t": t, "v": v, "z": self.t})
+        self.t = grid(self.t + 0.4)
+        self.scene("table", a, items=items)
+
     def write(self, n, p, strokes):
         w, a = p["write"], self.t
         self.sound(a, "whoosh")
@@ -498,6 +583,11 @@ class Build:
                 self.words(n, ws)
                 n += len(ws)
                 self.drill(n, ws, x["drill"], f"c{i + 1}-d{g + 1}")
+            for x in c.get("situations", []):
+                n += 1
+                self.situation(n, x)
+            if "table" in c:
+                self.table(i, c)
             for g, x in enumerate(c.get("games", [])):
                 self.game(n, {"game": x}, f"c{i + 1}-g{g + 1}")
             if "write" in c:
@@ -642,8 +732,18 @@ def links(pics, theme):
     return "".join(f'<link href="{x}" rel="stylesheet">' for x in ([href] if signs else []) + ([letters] if theme != "panda" else []))
 
 
+def footage(b):
+    """clip -> the seconds of it that the page shows, for capture.py: from, to, and how much of the top is cut off."""
+    out = {}
+    for s in b.scenes:
+        for v in s.get("vids", []):
+            o = out.setdefault(v["f"], [v["s"], 0, s["top"]])
+            o[0], o[1] = min(o[0], v["s"]), max(o[1], round(v["s"] + v["n"] / FPS, 3))
+    return out
+
+
 def page(b, spec, glyphs, dst):
-    tl = json.dumps({"scenes": b.scenes, "count": len(b.phrases), "dur": b.t, "unit": spec.get("unit", "Câu")}, ensure_ascii=False)
+    tl = json.dumps({"scenes": b.scenes, "count": len(b.phrases), "dur": b.t, "unit": spec.get("unit", "Câu"), "clips": footage(b)}, ensure_ascii=False)
     theme = spec.get("theme", "bac-ha")
     css, hanzi = looks(tl, theme)
     html = (HERE / "page.html").read_text()

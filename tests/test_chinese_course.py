@@ -79,6 +79,24 @@ def test_listening(path):
     assert {name for _, name, *_ in b.fx} == {"bowl"}  # nothing that clicks
 
 
+def test_a_situation_from_a_clip():
+    lines = ["a|师傅，去火车站。|shī fu qù huǒ chē zhàn|Bác tài, ra ga.|2.6-4.52|火车站,huǒ chē zhàn,ga tàu hỏa", "b|好的。|hǎo de|Được.|4.64-6.04"]
+    lesson = {"kind": "", "chapters": [{"situations": [{"title": "Đi taxi", "clip": "taxi.mp4", "ask": "Cô ấy đi đâu?", "opts": ["Sân bay", "Ga"],
+                                                        "ans": 1, "lines": lines}], "table": ["火车站|huǒ chē zhàn|ga tàu hỏa"]}]}
+    b = course.Build(lesson, FakeVoice(), False)
+    b.situation(1, lesson["chapters"][0]["situations"][0])
+    b.table(0, lesson["chapters"][0])
+    assert course.problems(b) == [] and [s["k"] for s in b.scenes] == ["watch", "learn", "table"]
+    watch, learn, _ = b.scenes
+    own = [(a, z, k) for a, z, k in b.clips if k[0] == "clip"]
+    assert [k[2] for _, _, k in own] == [(2.6, 4.52), (4.64, 6.04)] * 2  # heard twice, the picture with its own sound
+    assert [v["at"] for s in (watch, learn) for v in s["vids"]] == [a for a, _, _ in own]
+    assert all(v["n"] == round((z - a) * course.FPS) for v, (a, z, _) in zip(watch["vids"] + learn["vids"], own, strict=True))
+    assert not [t for a, _, t in b.subs if a < watch["z"] and "师傅" in t]  # first without any text
+    assert course.footage(b) == {"taxi.mp4": [2.6, 6.04, 150]}
+    assert course.entries(lesson)[0]["py"] == ["shī", "fu", "qù", "huǒ", "chē", "zhàn"]
+
+
 def test_two_voices_at_once_are_found():
     _, b = built(LESSONS[0])
     a, z, key = b.clips[0]

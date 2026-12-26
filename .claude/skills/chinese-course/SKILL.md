@@ -53,6 +53,16 @@ Shorts in the Shorts feed does not count. A lesson must therefore hold the viewe
   quiet river (`river`, made here) under it all; the silences stretch until the video lasts `minutes`. `bye`: the two lines of the last
   scene. It never claims that one learns while asleep. The two rules below about games and about sounds under the voices are
   for lessons, not for this kind.
+- Short scenes from clips that exist already have `situations` in a chapter: `title`, `clip` (a file in `<work folder>/clips/`; a hard
+  link is enough), `ask` with two `opts` and `ans`, and 2-4 `lines`:
+  `"a|师傅，去火车站。|shī fu qù huǒ chē zhàn|Bác tài, ra ga tàu hỏa.|2.6-4.52|火车站,huǒ chē zhàn,ga tàu hỏa"` (speaker, Chinese, pinyin,
+  meaning, its seconds in the clip, a word to learn or nothing). First the clip alone with the question, then line by line: the
+  clip, our text, a slow reading, time to repeat. `table`: 6-10 words of the part, asked and answered.
+  - The page shows a field of 1070x920 pixels from `top` (150) of an upright 1080x1920 clip, above its burned-in subtitles. Nothing
+    burned in may be seen: take lines without a banner or word card, or cover a card that stays in one place with `hide`
+    (`[x, y, width, height]` in the clip); look at the first, middle and last picture of every line.
+  - Only the talk of an old clip is used, never its hook, recap or quiz, and never two situations alike: the same video again with
+    little added is what YouTube calls repeated content.
 - `quick`: the final round, 10 questions (20 for 100 words); `ids` count the phrases or words from 1. `score`: what the points mean. Every game, every question of a drill
   and every question of the final round is one point.
 - `youtube`: title with "Trọn bộ" (the related-video rule of the Shorts looks for these words), blank line, description with

@@ -37,7 +37,35 @@ def opened(b, page):
         errors.append("fonts that did not load: " + ", ".join(sorted(missing)))
     if errors:
         sys.exit("\n".join(errors))
+    clips(pg)
     return pg
+
+
+def clips(pg):
+    """The page asks for the pictures of its clips one by one (window.shown): ffmpeg cuts them, they stay in memory and never
+    touch the disk."""
+    wins, got = pg.evaluate("TL.clips||{}"), {}
+
+    def answer(route):
+        name, k = route.request.url.split("/")[-2:]
+        if name not in got:
+            a, z, top = wins[name]
+            raw = subprocess.run(["ffmpeg", "-v", "error", "-threads", "2", "-ss", str(a), "-t", str(z - a + 0.1), "-i", f"clips/{name}", "-an", "-vf",
+                                  f"fps={FPS},crop=1070:920:5:{top},scale=860:740", "-c:v", "mjpeg", "-q:v", "2", "-f", "image2pipe", "-"],
+                                 capture_output=True, check=True).stdout
+            got.clear()  # one clip at a time
+            got[name] = split(raw)
+        pics = got[name]
+        route.fulfill(body=pics[min(int(k), len(pics) - 1)], content_type="image/jpeg")
+
+    if wins:
+        pg.route("http://clip.invalid/**", answer)
+
+
+def split(raw):
+    """A stream of JPEGs -> its pictures. Each ends with FF D9, and the next begins with FF D8."""
+    parts = raw.split(b"\xff\xd9\xff\xd8")
+    return [(b"" if i == 0 else b"\xff\xd8") + x + (b"" if i == len(parts) - 1 else b"\xff\xd9") for i, x in enumerate(parts)]
 
 
 def shots(page, frames):
@@ -49,7 +77,7 @@ def shots(page, frames):
         b = browser(p)
         pg = opened(b, page)
         for i, f in enumerate(frames):
-            pg.evaluate(f"render({f / FPS})")
+            pg.evaluate(f"render({f / FPS}),shown()")
             yield f, pg.screenshot(type="jpeg", quality=94)
             if i % 200 == 0:
                 print(f"{i}/{len(frames)} at {f / FPS:.0f} s, {time.time() - t0:.0f} s", flush=True)
@@ -71,7 +99,7 @@ def main():
         pg = opened(b, args[0])
         if "--still" in args:
             for t in args[args.index("--still") + 1 :]:
-                pg.evaluate(f"render({float(t)})" if t != "cover" else "0")
+                pg.evaluate(f"render({float(t)}),shown()" if t != "cover" else "0")
                 pg.screenshot(path=f"still-{t}.jpg", type="jpeg", quality=88)
                 wide = pg.evaluate("wide()")
                 print(f"still-{t}.jpg", *(f"TOO WIDE {w}" for w in wide))
