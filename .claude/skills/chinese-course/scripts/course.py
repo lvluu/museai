@@ -34,6 +34,7 @@ THINK = 3.0  # seconds to answer a question
 FIND = 2.5  # seconds to find a word among five
 # a listening video: the silence before a sentence, before its meaning, before the second and the third reading, and after it
 REST = (0.5, 1.2, 1.4, 2.2, 3.0)
+SLOW, EASY = -45, -20  # its slow readings (about 3 syllables a second) and the last one, in % of the normal speed
 
 
 def grid(t):
@@ -468,11 +469,11 @@ class Build:
             for p in map(sentence, c["lines"]):
                 n += 1
                 a = self.t
-                z = self.put("a", p["zh"], a + r0, -30)
+                z = self.put("a", p["zh"], a + r0, SLOW)
                 v = grid(z + r1)
                 z = self.put("vi", p["vi"], v, -10, rid=f"s{n:03d}")
-                z = self.put("a", p["zh"], z + r2, -30)
-                self.t = grid(self.put("b", p["zh"], z + r3, -10) + r4)
+                z = self.put("a", p["zh"], z + r2, SLOW)
+                self.t = grid(self.put("b", p["zh"], z + r3, EASY) + r4)
                 self.scene("hear", a, p=self.head(p), v=v, no_p=n)
         a, self.pill = self.t, ""
         self.marks.append((a, "Chúc ngủ ngon"))
