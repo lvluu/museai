@@ -51,9 +51,10 @@ Shorts in the Shorts feed does not count. A lesson must therefore hold the viewe
   and every question of the final round is one point.
 - `youtube`: title with "Trọn bộ" (the related-video rule of the Shorts looks for these words), blank line, description with
   `%%CHAPTERS%%` (and `%%WORDS%%` for the word list). `cover`: 2-5 words, with `zh` and `py` beside the Panda or three word cards (`words`).
-- `theme`: the look, a file in `scripts/themes/` (colours, letters, background, the two speakers). New lessons take `bang-dem` (dark
-  writing board, amber, like the channel's "Cách viết" Shorts) or `do-vang` (red, gold, cream cards), never `panda`: the owner wants
-  this channel to look different from Panda English (26 December 2026). Without `theme` a lesson gets `panda`; only the first two
+- `theme`: the look, a file in `scripts/themes/` (colours, letters, background, the two speakers). New lessons take a light one:
+  `bac-ha` (mint hills, cream cards, apricot) or `mat-ong` (honey hills, burnt orange). Not `panda`: the owner wants this channel to
+  look different from Panda English, with a light, warm, calm main look instead of a dark one (26 December 2026). `bang-dem` (dark
+  writing board, amber) and `do-vang` (red, gold) only when the owner asks for them. Without `theme` a lesson gets `panda`; only the first two
   lessons (`chao-hoi`, `100-tu`) have it. A new theme defines every variable that `panda.css` defines.
 - In a line, `{...}` is Chinese and the Mandarin voice reads it.
 - A real voice is better than a machine voice: `rec/<slug>/<id>.wav|m4a|mp3` (ids from `script`) replaces a Vietnamese line.
