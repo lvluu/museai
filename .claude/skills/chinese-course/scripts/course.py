@@ -578,7 +578,7 @@ def links(pics, theme):
 
 def page(b, spec, glyphs, dst):
     tl = json.dumps({"scenes": b.scenes, "count": len(b.phrases), "dur": b.t, "unit": spec.get("unit", "Câu")}, ensure_ascii=False)
-    theme = spec.get("theme", "panda")
+    theme = spec.get("theme", "bac-ha")
     css, hanzi = looks(tl, theme)
     html = (HERE / "page.html").read_text()
     for k, x in (("%%PICS%%", links((p.get("pic", "") for p in b.phrases), theme)), ("%%HANZI%%", hanzi), ("%%FONTS%%", css), ("%%TL%%", tl), ("%%STROKES%%", json.dumps(glyphs))):
@@ -592,12 +592,12 @@ def cover(path):
     spec, d = load(path)
     c = spec["cover"]
     cards = [w.split("|") for w in c.get("words", [])]
-    theme = spec.get("theme", "panda")
+    theme = spec.get("theme", "bac-ha")
     css, hanzi = looks(c.get("zh", "") + "".join(w[0] for w in cards), theme)
     if cards:
         art = '<div class="grid">' + "".join(f"<p><em>{pic}</em><i>{py}</i><b>{zh}</b></p>" for zh, py, pic in cards) + "</div>"
     else:
-        art = f'<div class="pa"></div><div class="bub"><i>{c["py"]}</i><b>{c["zh"]}</b></div>'
+        art = f'<div class="pa pd"></div><div class="bub"><i>{c["py"]}</i><b>{c["zh"]}</b></div>'
     html = (HERE / "cover.html").read_text()
     for k, x in (("%%HANZI%%", hanzi), ("%%FONTS%%", css), ("%%BIG%%", "<br>".join(c["big"])), ("%%SUB%%", c["sub"]), ("%%ART%%", art), ("%%PICS%%", links((w[2] for w in cards), theme))):
         html = html.replace(k, x)
