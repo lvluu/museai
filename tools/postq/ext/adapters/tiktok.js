@@ -54,14 +54,15 @@ globalThis.postqAdapters.tiktok ??= (() => {
   };
 
   // "Nov 12, 7:00 AM (GMT+7) Saigon" -> epoch ms (year: the one that puts it nearest to now).
+  // Another year's row carries it: "Jan 1, 2027, 6:30 PM (GMT+7) Saigon" (2026-12-26).
   function rowTime(s) {
-    const m = s.replace(/\s+/g, ' ').match(/(\w{3}) (\d{1,2}), (\d{1,2}):(\d{2}) ?([AP]M) \(GMT([+-])(\d{1,2})(?::(\d{2}))?\)/i);
+    const m = s.replace(/\s+/g, ' ').match(/(\w{3}) (\d{1,2}),(?: (\d{4}),)? (\d{1,2}):(\d{2}) ?([AP]M) \(GMT([+-])(\d{1,2})(?::(\d{2}))?\)/i);
     if (!m) return NaN;
-    const [, mon, d, h, mi, ap, sign, oh, om] = m;
+    const [, mon, d, year, h, mi, ap, sign, oh, om] = m;
     const off = (sign === '-' ? -1 : 1) * (Number(oh) * 60 + Number(om || 0));
     const hour = (Number(h) % 12) + (/pm/i.test(ap) ? 12 : 0);
     const y = new Date().getFullYear();
-    const at = [y - 1, y, y + 1].map((yy) => Date.UTC(yy, MONTHS.indexOf(mon), Number(d), hour, Number(mi)) - off * 60000);
+    const at = (year ? [Number(year)] : [y - 1, y, y + 1]).map((yy) => Date.UTC(yy, MONTHS.indexOf(mon), Number(d), hour, Number(mi)) - off * 60000);
     return at.sort((a, b) => Math.abs(a - Date.now()) - Math.abs(b - Date.now()))[0];
   }
 
