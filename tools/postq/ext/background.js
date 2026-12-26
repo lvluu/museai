@@ -244,6 +244,7 @@ function page(tabId, platform, adapter) {
       target: { tabId: id() }, func: () => (document.body?.innerText || '').slice(0, 3000),
     });
     if (platform === 'meta' && BLOCKED.test(text)) throw new Blocked(`${adapter.host} says: ${text.trim().split('\n').slice(0, 2).join(' ').slice(0, 160)}`);
+    if (platform === 'youtube') await main(framesWhileCovered);
     await chrome.scripting.executeScript({ target: { tabId: id() }, files: adapter.files });
   }
   async function step(name, ...args) {
@@ -538,6 +539,24 @@ async function xFlow(item, pg) {
   const got = await pg.step('findScheduled', item.caption, when);
   if (!got?.line) throw new Error(`pressed "${sent.button}" but the Scheduled list has no matching post${got?.wrong ? ` (found ${got.wrong})` : ''}`);
   return { status: 'scheduled', url: X_SCHEDULED, log: `${note} · on the Scheduled list: ${got.line}` };
+}
+
+// MAIN world: Studio opens its dialogs and popovers in requestAnimationFrame, which Chrome pauses while other
+// windows cover this one, so they never showed (2026-12-26). Every callback also gets a timer: the first runs it.
+function framesWhileCovered() {
+  if (window.__postqFrames) return;
+  window.__postqFrames = true;
+  const raf = window.requestAnimationFrame.bind(window);
+  const caf = window.cancelAnimationFrame.bind(window);
+  const timers = new Map(); // frame id -> its timer; gone once the callback ran or was cancelled
+  const drop = (id) => { clearTimeout(timers.get(id)); caf(id); return timers.delete(id); };
+  window.requestAnimationFrame = (cb) => {
+    const run = (now) => { if (drop(id)) cb(now); };
+    const id = raf(run);
+    timers.set(id, setTimeout(() => run(performance.now()), 100));
+    return id;
+  };
+  window.cancelAnimationFrame = (id) => { drop(id); };
 }
 
 // MAIN world: Business Suite opens its file picker with .click() on a detached <input type=file>.

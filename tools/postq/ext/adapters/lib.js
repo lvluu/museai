@@ -21,7 +21,7 @@ globalThis.postqLib ??= (() => {
       if (el) return el;
       await sleep(250);
     }
-    throw new Error(`not found after ${timeout / 1000}s: ${what || [].concat(selectors).join(' | ')}`);
+    throw new Error(`not found after ${timeout / 1000}s: ${what || [].concat(selectors).join(' | ')}${document.hidden ? ' (window covered by others)' : ''}`);
   }
 
   // Contenteditable boxes (YouTube title/description, Meta/X composers): select all + insertText
