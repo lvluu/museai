@@ -49,7 +49,7 @@ Shorts in the Shorts feed does not count. A lesson must therefore hold the viewe
   - Sentences and dialogues use only words that came before. `unit` ("Từ") and `quick.q` change the wording of the counters.
 - A listening video (`lessons/nghe-ngu-200.json`: 200 sentences, 60 minutes, to fall asleep with) has `"kind": "listen"`, `minutes`, and
   `lines` in a chapter: `"我饿了。|wǒ è le|Tôi đói rồi.|I'm hungry."` (Chinese, pinyin as spoken, Vietnamese, English). Each sentence is
-  heard slowly, its meaning, slowly again, then at normal speed by the man. No games, no clicks, one low bell at a chapter and a
+  heard slowly, its meaning, slowly again, then a little faster by the man (`SLOW`, `EASY` in course.py). No games, no clicks, one low bell at a chapter and a
   quiet river (`river`, made here) under it all; the silences stretch until the video lasts `minutes`. `bye`: the two lines of the last
   scene. It never claims that one learns while asleep. The two rules below about games and about sounds under the voices are
   for lessons, not for this kind.

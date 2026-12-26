@@ -455,7 +455,7 @@ class Build:
         self.scene("end", a, score=self.spec["score"], next=self.spec["next"], tn=tn)
 
     def listen(self):
-        """To listen to with closed eyes: every sentence slowly, its meaning, slowly again, then at normal speed by the other
+        """To listen to with closed eyes: every sentence slowly, its meaning, slowly again, then a little faster by the other
         voice. The silences between them grow with `gap`."""
         n, (r0, r1, r2, r3, r4) = 0, (x * self.gap for x in REST)
         for i, c in enumerate(self.spec["chapters"]):
