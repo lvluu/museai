@@ -544,33 +544,42 @@ def mix(b, dst):
 
 
 # ---------- page ----------
-def looks(text):
-    """Fonts and pictures as CSS, and the address part that asks for exactly the Chinese characters used in `text`."""
+def looks(text, theme):
+    """A theme (themes/*.css) with its fonts and pictures as CSS, and the address part that asks for exactly the Chinese
+    characters used in `text`."""
     import urllib.parse
 
     def uri(name, kind):
         return f"data:{kind};base64,{base64.b64encode((ASSETS / name).read_bytes()).decode()}"
 
+    css = (HERE / "themes" / f"{theme}.css").read_text()
+    text += "".join(re.findall(r"content:'(.)'", css))
+    hanzi = urllib.parse.quote("".join(sorted(set(re.findall(r"[\u3000-\u303f\u3400-\u9fff\uff00-\uffef…]", text)))))
+    if theme != "panda":
+        return css, hanzi
     faces = {"BG": "bricolage-grotesque-latin", "BGV": "bricolage-grotesque-vietnamese", "IN": "inter-latin", "INV": "inter-vietnamese"}
-    css = "".join(f"@font-face{{font-family:{k};font-weight:100 900;src:url({uri(v + '-wght-normal.woff2', 'font/woff2')})}}\n" for k, v in faces.items())
+    css += "".join(f"@font-face{{font-family:{k};font-weight:100 900;src:url({uri(v + '-wght-normal.woff2', 'font/woff2')})}}\n" for k, v in faces.items())
     css += f":root{{--hero:url({uri('hero.webp', 'image/webp')});--pa:url({uri('panda-speaking.webp', 'image/webp')});--pb:url({uri('panda-business.webp', 'image/webp')})}}\n"
-    return css, urllib.parse.quote("".join(sorted(set(re.findall(r"[\u3000-\u303f\u3400-\u9fff\uff00-\uffef…]", text)))))
+    return css, hanzi
 
 
-def pictures(pics):
-    """The link of Google's emoji font for the pictures of the words (the same drawings on the Mac and on Colab)."""
+def links(pics, theme):
+    """Google's fonts: the emoji font for the pictures of the words (the same drawings on the Mac and on Colab), and the letters
+    of a theme without the Pandas, whose two speakers are emoji too."""
     import urllib.parse
 
-    signs = "".join(sorted(set(re.findall(r"[^\x00-\x7f–]", re.sub(r"svg:\w+", "", "".join(pics))))))
+    signs = "".join(sorted(set(re.findall(r"[^\x00-\x7f–]", re.sub(r"svg:\w+", "", "".join(pics) + ("" if theme == "panda" else "👩👨"))))))
     href = f"https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&display=block&text={urllib.parse.quote(signs)}"
-    return f'<link href="{href}" rel="stylesheet">' if signs else ""
+    letters = "https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800&display=block"
+    return "".join(f'<link href="{x}" rel="stylesheet">' for x in ([href] if signs else []) + ([letters] if theme != "panda" else []))
 
 
 def page(b, spec, glyphs, dst):
     tl = json.dumps({"scenes": b.scenes, "count": len(b.phrases), "dur": b.t, "unit": spec.get("unit", "Câu")}, ensure_ascii=False)
-    css, hanzi = looks(tl)
+    theme = spec.get("theme", "panda")
+    css, hanzi = looks(tl, theme)
     html = (HERE / "page.html").read_text()
-    for k, x in (("%%PICS%%", pictures(p.get("pic", "") for p in b.phrases)), ("%%HANZI%%", hanzi), ("%%FONTS%%", css), ("%%TL%%", tl), ("%%STROKES%%", json.dumps(glyphs))):
+    for k, x in (("%%PICS%%", links((p.get("pic", "") for p in b.phrases), theme)), ("%%HANZI%%", hanzi), ("%%FONTS%%", css), ("%%TL%%", tl), ("%%STROKES%%", json.dumps(glyphs))):
         html = html.replace(k, x)
     dst.write_text(html)
 
@@ -581,13 +590,14 @@ def cover(path):
     spec, d = load(path)
     c = spec["cover"]
     cards = [w.split("|") for w in c.get("words", [])]
-    css, hanzi = looks(c.get("zh", "") + "".join(w[0] for w in cards))
+    theme = spec.get("theme", "panda")
+    css, hanzi = looks(c.get("zh", "") + "".join(w[0] for w in cards), theme)
     if cards:
         art = '<div class="grid">' + "".join(f"<p><em>{pic}</em><i>{py}</i><b>{zh}</b></p>" for zh, py, pic in cards) + "</div>"
     else:
         art = f'<div class="pa"></div><div class="bub"><i>{c["py"]}</i><b>{c["zh"]}</b></div>'
     html = (HERE / "cover.html").read_text()
-    for k, x in (("%%HANZI%%", hanzi), ("%%FONTS%%", css), ("%%BIG%%", "<br>".join(c["big"])), ("%%SUB%%", c["sub"]), ("%%ART%%", art), ("%%PICS%%", pictures(w[2] for w in cards))):
+    for k, x in (("%%HANZI%%", hanzi), ("%%FONTS%%", css), ("%%BIG%%", "<br>".join(c["big"])), ("%%SUB%%", c["sub"]), ("%%ART%%", art), ("%%PICS%%", links((w[2] for w in cards), theme))):
         html = html.replace(k, x)
     (d / "cover.html").write_text(html)
     capture(d, "cover.html", "--still", "cover")

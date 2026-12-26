@@ -2,6 +2,7 @@
 
 import importlib.util
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -72,3 +73,16 @@ def test_a_voice_during_the_countdown_is_found():
     s = next(s for s in b.scenes if "c0" in s)
     b.clips.append((s["c0"] + 0.5, s["c0"] + 1, ("vi", "đáp án", 0)))
     assert any("countdown" in x for x in course.problems(b))
+
+
+@pytest.mark.parametrize("theme", sorted((SKILL / "scripts" / "themes").glob("*.css")), ids=lambda p: p.stem)
+def test_a_theme_defines_every_colour(theme):
+    used = {v for f in ("page.html", "cover.html") for v in re.findall(r"var\((--\w+)\)", (SKILL / "scripts" / f).read_text())}
+    assert used - {"--hero", "--pa", "--pb"} <= set(re.findall(r"(--\w+):", theme.read_text()))
+
+
+def test_a_lesson_gets_its_theme(tmp_path):
+    lesson, b = built(SKILL / "lessons/100-tu.json")
+    course.page(b, lesson | {"theme": "bang-dem"}, {}, tmp_path / "page.html")
+    html = (tmp_path / "page.html").read_text()
+    assert "--paper:#14151c" in html and "Be+Vietnam+Pro" in html and "%%" not in html

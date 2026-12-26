@@ -2,27 +2,27 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@700;900&display=block&text=%%HANZI%%" rel="stylesheet">
 %%PICS%%
 <style>
-%%FONTS%%
 *{box-sizing:border-box;margin:0}
-body{width:1920px;height:1080px;overflow:hidden;position:relative;background:#fcfaf4 var(--hero) -1900px -900px/4200px auto no-repeat}
+body{width:1920px;height:1080px;overflow:hidden;position:relative;background:var(--coverbg)}
 div{position:absolute}
-.veil{inset:0;background:linear-gradient(90deg,#fcfaf4 0,#fcfaf4ee 42%,#fcfaf400 74%)}
-.big{left:96px;top:120px;font:800 262px/1 BG,BGV,sans-serif;letter-spacing:-.04em;color:#2d6a4f}
-.sub{left:104px;top:780px;padding:22px 46px 28px;border-radius:36px;background:#d97706;color:#fffefb;font:800 82px/1.1 BG,BGV,sans-serif;letter-spacing:-.01em;white-space:nowrap}
+.veil{inset:0;background:var(--coverveil)}
+.big{left:96px;top:120px;font:800 262px/1 var(--dis);letter-spacing:-.04em;color:var(--big)}
+.sub{left:104px;top:780px;padding:22px 46px 28px;border-radius:36px;background:var(--sub);color:var(--subink);font:800 82px/1.1 var(--dis);letter-spacing:-.01em;white-space:nowrap}
 .pa{right:90px;bottom:-60px;width:700px;height:640px;background:var(--pa) center bottom/contain no-repeat;clip-path:polygon(0 0,71% 0,71% 49%,100% 49%,100% 100%,0 100%)}
-.bub{right:110px;top:70px;padding:8px 60px 30px;border-radius:64px;background:#fffefb;border:9px solid #3a3540;text-align:center;white-space:nowrap}
-.bub b{display:block;font:900 250px/1.12 'Noto Sans SC';color:#1e293b}
-.bub i{display:block;font:700 76px/1.2 IN,INV,sans-serif;color:#2d6a4f}
-.bub:after{content:'';position:absolute;left:46%;bottom:-62px;border:34px solid transparent;border-top:62px solid #3a3540;border-bottom:0}
+.bub{right:110px;top:70px;padding:8px 60px 30px;border-radius:64px;background:var(--card);border:9px solid var(--bub);text-align:center;white-space:nowrap}
+.bub b{display:block;font:900 250px/1.12 var(--han);color:var(--ink)}
+.bub i{display:block;font:700 76px/1.2 var(--txt);color:var(--vi)}
+.bub:after{content:'';position:absolute;left:46%;bottom:-62px;border:34px solid transparent;border-top:62px solid var(--bub);border-bottom:0}
 .grid{right:90px;top:62px;width:690px;display:grid;gap:24px}
-.grid p{height:292px;border-radius:48px;background:#fffefb;border:7px solid #2d6a4f;display:grid;grid-template-columns:200px 1fr;grid-template-rows:78px 1fr;align-items:center;padding:18px 26px 26px 34px;text-align:center;white-space:nowrap}
+.grid p{height:292px;border-radius:48px;background:var(--card);border:7px solid var(--coverline);display:grid;grid-template-columns:200px 1fr;grid-template-rows:78px 1fr;align-items:center;padding:18px 26px 26px 34px;text-align:center;white-space:nowrap}
 .grid em{grid-row:1/3;font:400 176px/1 'Noto Color Emoji'}
-.grid i{font:700 60px/1 IN,INV,sans-serif;color:#d97706;align-self:end}
-.grid b{font:900 158px/1.08 'Noto Sans SC';color:#1e293b}
+.grid i{font:700 60px/1 var(--txt);color:var(--pt);align-self:end}
+.grid b{font:900 158px/1.08 var(--han);color:var(--ink)}
+%%FONTS%%
 </style>
 <div class="veil"></div><div class="big">%%BIG%%</div><div class="sub">%%SUB%%</div>
 %%ART%%
 <script>
-window.ready=Promise.all(["800 90px BG","800 90px BGV","700 90px IN","900 90px 'Noto Sans SC'","700 90px 'Noto Sans SC'"].map(f=>document.fonts.load(f,'Aầ你好'))).then(()=>Promise.all([...document.fonts].map(f=>f.load().catch(()=>0)))).then(()=>document.fonts.ready);
+window.ready=document.fonts.ready.then(()=>Promise.all([...document.fonts].map(f=>f.load().catch(()=>0)))).then(()=>document.fonts.ready);
 const wide=()=>[...document.querySelectorAll('.big,.sub,.bub,.grid p')].filter(e=>{const r=e.getBoundingClientRect();return r.left<60||r.right>1870||r.top<40||r.bottom>1040}).map(e=>e.className);
 </script></html>

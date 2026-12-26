@@ -1,0 +1,9 @@
+/* the look of the Panda English films: watercolour meadow, green and amber, two Pandas */
+:root{--paper:#fcfaf4;--bgink:#1e293b;--bgink2:#475569;--bgacc:#d97706;--veil:linear-gradient(#fcfaf4 0,#fcfaf4d9 34%,#fcfaf400 78%);
+--next:#2d6a4f;--pill:#2d6a4f;--pillink:#fcfaf4;--track:#e0dbcc;--fill:#2d6a4f;
+--card:#fffefb;--ink:#1e293b;--ink2:#475569;--mute:#6b7280;--line:#ebe6d8;--shade:rgba(30,60,45,.16);--soft:#efe9da;--slot:#c9c2ae;--slotbg:#fffefb88;--line2:#e0d9c6;--ghost:#ebe5d5;
+--vi:#2d6a4f;--acc:#d97706;--accink:#fffefb;--ok:#2d6a4f;--okink:#fffefb;--oksoft:#e6f2ea;--note:#fffefbeb;--pt:#c2620a;
+--bub:#3a3540;--bubb:#e6f2ea;--bubbl:#2d6a4f;--you:#fff7e6;
+--t1:#c2410c;--t2:#a16207;--t3:#2d6a4f;--t4:#1d4ed8;--t0:#64748b;
+--coverbg:#fcfaf4 var(--hero) -1900px -900px/4200px auto no-repeat;--coverveil:linear-gradient(90deg,#fcfaf4 0,#fcfaf4ee 42%,#fcfaf400 74%);--big:#2d6a4f;--sub:#d97706;--subink:#fffefb;--coverline:#2d6a4f;
+--dis:BG,BGV,'Noto Sans SC',sans-serif;--txt:IN,INV,'Noto Sans SC',sans-serif;--han:'Noto Sans SC',sans-serif}

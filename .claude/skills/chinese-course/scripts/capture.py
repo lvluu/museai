@@ -31,10 +31,10 @@ def opened(b, page):
     pg.on("pageerror", lambda e: errors.append(str(e)))
     pg.goto(f"file://{Path(page).resolve()}?capture", wait_until="load")
     pg.evaluate("window.ready")
-    if not pg.evaluate("document.fonts.check('700 40px \"Noto Sans SC\"','你')"):
-        errors.append("the Chinese font did not load")
-    if not pg.evaluate("[...document.fonts].every(f=>f.family.replaceAll('\\\"','')!='Noto Color Emoji'||f.status=='loaded')"):
-        errors.append("the pictures of the words (emoji font) did not load")
+    fonts = pg.evaluate("""[...document.fonts].map(f=>[f.family.replace(/["']/g,''),f.status])""")
+    missing = {f for f, state in fonts if state != "loaded"} | ({"Noto Sans SC"} - {f for f, _ in fonts})
+    if missing:
+        errors.append("fonts that did not load: " + ", ".join(sorted(missing)))
     if errors:
         sys.exit("\n".join(errors))
     return pg

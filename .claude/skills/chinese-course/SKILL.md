@@ -51,6 +51,10 @@ Shorts in the Shorts feed does not count. A lesson must therefore hold the viewe
   and every question of the final round is one point.
 - `youtube`: title with "Trọn bộ" (the related-video rule of the Shorts looks for these words), blank line, description with
   `%%CHAPTERS%%` (and `%%WORDS%%` for the word list). `cover`: 2-5 words, with `zh` and `py` beside the Panda or three word cards (`words`).
+- `theme`: the look, a file in `scripts/themes/` (colours, letters, background, the two speakers). New lessons take `bang-dem` (dark
+  writing board, amber, like the channel's "Cách viết" Shorts) or `do-vang` (red, gold, cream cards), never `panda`: the owner wants
+  this channel to look different from Panda English (26 December 2026). Without `theme` a lesson gets `panda`; only the first two
+  lessons (`chao-hoi`, `100-tu`) have it. A new theme defines every variable that `panda.css` defines.
 - In a line, `{...}` is Chinese and the Mandarin voice reads it.
 - A real voice is better than a machine voice: `rec/<slug>/<id>.wav|m4a|mp3` (ids from `script`) replaces a Vietnamese line.
 
@@ -58,7 +62,7 @@ Shorts in the Shorts feed does not count. A lesson must therefore hold the viewe
 - The answer is never seen or heard before the time to think is up; one voice at a time. `build` stops when this is broken.
 - Never more than about 20 seconds without something for the viewer to do. Mix the games, and change what a `pick` asks (meaning, sound, situation, missing word).
 - One short sound for each action on the screen, the same sound for the same action. No music under the voices.
-- Two people in a dialogue: one female, one male voice. No name labels. The Pandas come from
+- Two people in a dialogue: one female, one male voice. No name labels. The Pandas of the `panda` theme come from
   `~/dev/social-marketing/films/shared/assets` (`PANDA_ASSETS`); not `panda-hero.webp` (its book says "ENGLISH PASSPORT").
 - Each lesson has its own phrases, dialogues and examples. The same template with a few words changed is what YouTube calls
   inauthentic content, and a channel can be refused for it.
