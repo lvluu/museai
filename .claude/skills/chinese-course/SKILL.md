@@ -58,15 +58,26 @@ Shorts in the Shorts feed does not count. A lesson must therefore hold the viewe
   `"a|师傅，去火车站。|shī fu qù huǒ chē zhàn|Bác tài, ra ga tàu hỏa.|2.6-4.52|火车站,huǒ chē zhàn,ga tàu hỏa"` (speaker, Chinese, pinyin,
   meaning, its seconds in the clip, a word to learn or nothing). First the clip alone with the question, then line by line: the
   clip, our text, a slow reading, time to repeat. `table`: 6-10 words of the part, asked and answered.
-  - The page shows a field of 1070x920 pixels from `top` (150) of an upright 1080x1920 clip, above its burned-in subtitles. Nothing
-    burned in may be seen: take lines without a banner or word card, or cover a card that stays in one place with `hide`
-    (`[x, y, width, height]` in the clip); look at the first, middle and last picture of every line.
+  - The page shows the part of an upright 1080x1920 clip from `top` (150) down to its burned-in subtitles (y 1114), at most
+    1070x920 pixels; a larger `top` is a closer picture. Nothing burned in may be seen: take lines without a banner or word card,
+    cut them off with `top`, or cover a card that stays in one place with `hide` (`[x, y, width, height]` in the clip; one that
+    starts above `top` hangs from the edge). Look at the first, middle and last picture of every line. In our old clips:
+    costume dramas have the word card at x 360-720, y 70-356, so `top` 356 is clean and faces still fit in most of them; modern
+    ones have a banner down to y 212 (`top` 214) and the card at x 108-476 in one place per clip (y 232, 308 or 800).
+    Subtitles whose translation has two lines start at y 1085: `bottom` 1080. A card that only some lines have: `on` with their
+    numbers (from 1), and ours is there only in these.
+  - A line whose first pictures still show the shot before it (a dissolve) gets their number after the seconds: `2.6-4.52/3/0`
+    (3 at the start, none at the end); the first clean picture stands still until then. The last picture stays for seconds
+    (question, slow reading, repeating): no dissolve and no closed eyes there either.
+  - What is said and when: `faster-whisper` (`small`, `word_timestamps`) on the sound of the clip, then trimmed to the pauses. It
+    must hear the same words as our text; cut a name at the start only where there is a pause after it.
   - Only the talk of an old clip is used, never its hook, recap or quiz, and never two situations alike: the same video again with
     little added is what YouTube calls repeated content.
 - `quick`: the final round, 10 questions (20 for 100 words); `ids` count the phrases or words from 1. `score`: what the points mean. Every game, every question of a drill
   and every question of the final round is one point.
 - `youtube`: title with "Trọn bộ" (the related-video rule of the Shorts looks for these words), blank line, description with
-  `%%CHAPTERS%%` (and `%%WORDS%%` for the word list). `cover`: 2-5 words, with `zh` and `py` beside the Panda or three word cards (`words`).
+  `%%CHAPTERS%%` (and `%%WORDS%%` for the word list). `cover`: 2-5 words, with `zh` and `py` beside the Panda, three word cards (`words`), or a face from a clip
+  with the word (`photo`: `["taxi.mp4", 3.4, 285, 330, 780]` = clip, second, x, y, height; no old text in it). Look at it: words must not touch.
 - `theme`: leave it out. Every new lesson gets `bac-ha`, the channel's main look: a watercolour river at dawn with lotus, mint and
   apricot (owner, 26 December 2026: light, warm and calm, a painting, not dark and not like Panda English). The first two lessons
   (`chao-hoi`, `100-tu`) keep `panda`. The other files in `scripts/themes/` are for when the owner asks: `mat-ong` (autumn village,

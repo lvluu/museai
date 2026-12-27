@@ -1,0 +1,1017 @@
+{
+ "slug": "40-tinh-huong",
+ "title": "40 tình huống|tiếng Trung",
+ "sub": "Nghe, hiểu, nhắc lại",
+ "unit": "Tình huống",
+ "next": "Bài sau: 30 câu chúc Tết",
+ "cover": {
+  "big": [
+   "40 tình",
+   "huống"
+  ],
+  "sub": "Nghe, hiểu, nhắc lại",
+  "zh": "师傅！",
+  "py": "shīfu",
+  "photo": [
+   "taxi.mp4",
+   3.4,
+   285,
+   330,
+   780
+  ]
+ },
+ "open": [
+  {
+   "say": "Lên taxi, bạn nói gì với tài xế?"
+  },
+  {
+   "say": "{师傅！} {去火车站。}",
+   "flash": true
+  },
+  {
+   "say": "Đây là bốn mươi tình huống ngắn."
+  },
+  {
+   "say": "Nghe một lần không có chữ, đoán ý, rồi nói theo."
+  }
+ ],
+ "quick": {
+  "title": "Thử thách cuối",
+  "say": "Thử thách cuối. Không nhìn chữ, chỉ nghe. Mười câu, mỗi câu đúng được thêm một điểm.",
+  "ids": [
+   5,
+   6,
+   11,
+   13,
+   17,
+   23,
+   26,
+   30,
+   36,
+   38
+  ]
+ },
+ "end": [
+  {
+   "say": "Bạn được bao nhiêu điểm trên năm mươi? Viết vào bình luận nhé."
+  },
+  {
+   "say": "Tình huống nào bạn hay gặp nhất?"
+  },
+  {
+   "say": "Hẹn gặp bạn ở bài sau. {再见！}"
+  }
+ ],
+ "score": [
+  [
+   "40–50",
+   "Bạn nghe rất tốt!"
+  ],
+  [
+   "25–39",
+   "Nghe lại những câu còn sai"
+  ],
+  [
+   "Dưới 25",
+   "Xem lại từng phần nhé"
+  ]
+ ],
+ "youtube": "Trọn bộ 40 tình huống tiếng Trung hằng ngày: nghe, hiểu, nhắc lại\n\n40 cảnh ngắn người Trung nói chuyện hằng ngày: đi taxi, hỏi đường, gọi món, mua rau, trả hàng, xin nghỉ phép, mua thuốc, mời bạn ăn cơm... Mỗi tình huống bạn nghe một lần không có chữ và đoán ý, sau đó xem từng câu có chữ Hán, pinyin có màu theo thanh điệu và nghĩa tiếng Việt, nghe lại thật chậm rồi nói theo.\n\nMỗi câu trả lời đúng được 1 điểm, tổng cộng 50 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- 40 tình huống, mỗi tình huống 3 đến 4 câu nói thật ngắn\n- 40 câu hỏi nghe hiểu và 10 câu nghe nhanh ở cuối bài\n- Câu đọc chậm và khoảng nghỉ để bạn nhắc lại thành tiếng\n- 8 bảng ôn từ vựng, mỗi phần một bảng\n\nHình ảnh trong video được tạo bằng AI, giọng đọc là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #tiengtrunggiaotiep #luyennghetiengtrung",
+ "chapters": [
+  {
+   "title": "Đi lại",
+   "intro": "Phần một. Đi lại.",
+   "situations": [
+    {
+     "title": "Đi taxi",
+     "clip": "taxi.mp4",
+     "hide": [
+      108,
+      216,
+      374,
+      311
+     ],
+     "ask": "Nghe xem cô ấy muốn đi đâu?",
+     "opts": [
+      "Ra sân bay",
+      "Ra ga tàu hỏa"
+     ],
+     "ans": 1,
+     "key": 1,
+     "lines": [
+      "a|师傅，去火车站。|shī fu qù huǒ chē zhàn|Bác tài, ra ga tàu hỏa.|2.6-4.44|火车站,huǒ chē zhàn,ga tàu hỏa",
+      "b|好的，坐稳了。|hǎo de zuò wěn le|Được, ngồi vững nhé.|4.6-5.88",
+      "a|我赶时间，能快一点吗？|wǒ gǎn shí jiān néng kuài yì diǎn ma|Tôi đang vội, đi nhanh một chút được không?|6.04-8.24|赶时间,gǎn shí jiān,đang vội",
+      "b|放心，二十分钟就到。|fàng xīn èr shí fēn zhōng jiù dào|Yên tâm, hai mươi phút là tới.|8.44-10.12|放心,fàng xīn,yên tâm"
+     ]
+    },
+    {
+     "title": "Hỏi đường ra tàu điện",
+     "clip": "tau-dien.mp4",
+     "top": 214,
+     "bottom": 1080,
+     "hide": [
+      104,
+      228,
+      376,
+      292
+     ],
+     "ask": "Đến ngã tư thì rẽ hướng nào?",
+     "opts": [
+      "Rẽ trái",
+      "Rẽ phải"
+     ],
+     "ans": 0,
+     "lines": [
+      "a|请问，地铁站怎么走？|qǐng wèn dì tiě zhàn zěn me zǒu|Cho hỏi, ga tàu điện ngầm đi thế nào?|3.40-5.36|地铁站,dì tiě zhàn,ga tàu điện ngầm",
+      "b|一直往前走，到路口左转。|yì zhí wǎng qián zǒu dào lù kǒu zuǒ zhuǎn|Cứ đi thẳng, đến ngã tư thì rẽ trái.|5.54-8.28|左转,zuǒ zhuǎn,rẽ trái",
+      "a|远不远？|yuǎn bu yuǎn|Có xa không?|8.50-9.40/2/0",
+      "b|不远，走路五分钟。|bù yuǎn zǒu lù wǔ fēn zhōng|Không xa, đi bộ năm phút.|9.72-11.42|走路,zǒu lù,đi bộ"
+     ]
+    },
+    {
+     "title": "Đổi chỗ trên tàu",
+     "clip": "doi-cho.mp4",
+     "top": 214,
+     "bottom": 1080,
+     "hide": [
+      104,
+      796,
+      376,
+      292
+     ],
+     "ask": "Chỗ của cô ấy ở đâu?",
+     "opts": [
+      "Cạnh cửa sổ",
+      "Cạnh lối đi"
+     ],
+     "ans": 0,
+     "lines": [
+      "a|你好，可以换个座位吗？|nǐ hǎo kě yǐ huàn ge zuò wèi ma|Chào anh, đổi chỗ ngồi được không?|3.66-5.64|座位,zuò wèi,chỗ ngồi",
+      "b|可以，你的座位在哪儿？|kě yǐ nǐ de zuò wèi zài nǎ r|Được, chỗ của chị ở đâu?|7.88-10.00",
+      "a|在前面，靠窗的。|zài qián miàn kào chuāng de|Ở phía trước, cạnh cửa sổ.|10.08-11.80|靠窗,kào chuāng,cạnh cửa sổ",
+      "b|靠窗啊？好，没问题。|kào chuāng a hǎo méi wèn tí|Cạnh cửa sổ à? Được, không vấn đề gì.|12.92-14.88|没问题,méi wèn tí,không vấn đề gì"
+     ]
+    },
+    {
+     "title": "Sắp trễ chuyến bay",
+     "clip": "san-bay.mp4",
+     "top": 214,
+     "bottom": 1080,
+     "hide": [
+      104,
+      304,
+      376,
+      292
+     ],
+     "ask": "Cô ấy có kịp chuyến bay không?",
+     "opts": [
+      "Đã muộn mất rồi",
+      "Vẫn còn kịp"
+     ],
+     "ans": 1,
+     "lines": [
+      "a|请问，登机口在哪里？|qǐng wèn dēng jī kǒu zài nǎ lǐ|Cho hỏi, cửa ra máy bay ở đâu?|2.96-4.70|登机口,dēng jī kǒu,cửa ra máy bay",
+      "b|十二号登机口，还来得及。|shí èr hào dēng jī kǒu hái lái de jí|Cửa số mười hai, vẫn còn kịp.|10.70-12.58|来得及,lái de jí,còn kịp",
+      "a|真的吗？走过去远吗？|zhēn de ma zǒu guò qù yuǎn ma|Thật à? Đi bộ qua đó có xa không?|13.18-15.44",
+      "b|不远，直走五分钟就到。|bù yuǎn zhí zǒu wǔ fēn zhōng jiù dào|Không xa, đi thẳng năm phút là tới.|15.86-18.06|直走,zhí zǒu,đi thẳng"
+     ]
+    },
+    {
+     "title": "Sợ lạc đường",
+     "clip": "lac-duong.mp4",
+     "top": 356,
+     "ask": "Người hỏi đường sợ điều gì?",
+     "opts": [
+      "Sợ đến muộn",
+      "Sợ lạc đường"
+     ],
+     "ans": 1,
+     "key": 3,
+     "lines": [
+      "b|离这儿远吗？|lí zhè r yuǎn ma|Cách đây xa không?|8.60-9.44|离,lí,cách",
+      "a|不远，走几步。|bù yuǎn zǒu jǐ bù|Không xa, đi vài bước thôi.|9.74-11.18",
+      "b|我怕会迷路。|wǒ pà huì mí lù|Tôi sợ bị lạc đường.|11.42-12.54|迷路,mí lù,lạc đường",
+      "a|别怕，跟我走。|bié pà gēn wǒ zǒu|Đừng sợ, đi theo tôi.|12.90-14.28/1/0|跟我走,gēn wǒ zǒu,đi theo tôi"
+     ]
+    }
+   ],
+   "table": [
+    "火车站|huǒ chē zhàn|ga tàu hỏa",
+    "赶时间|gǎn shí jiān|đang vội",
+    "地铁站|dì tiě zhàn|ga tàu điện ngầm",
+    "左转|zuǒ zhuǎn|rẽ trái",
+    "座位|zuò wèi|chỗ ngồi",
+    "靠窗|kào chuāng|cạnh cửa sổ",
+    "登机口|dēng jī kǒu|cửa ra máy bay",
+    "来得及|lái de jí|còn kịp",
+    "迷路|mí lù|lạc đường"
+   ]
+  },
+  {
+   "title": "Ăn uống ở quán",
+   "intro": "Phần hai. Ăn uống ở quán.",
+   "situations": [
+    {
+     "title": "Chờ bàn",
+     "clip": "cho-ban.mp4",
+     "top": 214,
+     "bottom": 1080,
+     "hide": [
+      104,
+      304,
+      376,
+      292
+     ],
+     "ask": "Phải chờ bao lâu?",
+     "opts": [
+      "Khoảng hai mươi phút",
+      "Khoảng mười phút"
+     ],
+     "ans": 0,
+     "key": 1,
+     "lines": [
+      "a|我们四位，要等多久？|wǒ men sì wèi yào děng duō jiǔ|Chúng tôi bốn người, phải chờ bao lâu?|5.18-7.06|等多久,děng duō jiǔ,chờ bao lâu",
+      "b|四位的话，大概等二十分钟。|sì wèi de huà dà gài děng èr shí fēn zhōng|Bốn người thì chờ khoảng hai mươi phút.|7.44-9.70|大概,dà gài,khoảng chừng",
+      "a|可以先排号吗？|kě yǐ xiān pái hào ma|Lấy số trước được không?|9.70-10.92|排号,pái hào,lấy số chờ",
+      "b|可以，请问您贵姓？|kě yǐ qǐng wèn nín guì xìng|Được, xin hỏi chị họ gì?|11.54-13.20|贵姓,guì xìng,họ gì"
+     ]
+    },
+    {
+     "title": "Gọi lẩu cay nhẹ",
+     "clip": "lau.mp4",
+     "top": 214,
+     "bottom": 1080,
+     "hide": [
+      104,
+      304,
+      376,
+      292
+     ],
+     "ask": "Cô ấy muốn ăn lẩu thế nào?",
+     "opts": [
+      "Cay nhẹ thôi",
+      "Thật cay"
+     ],
+     "ans": 0,
+     "lines": [
+      "a|你好，能做微辣吗？|nǐ hǎo néng zuò wēi là ma|Chào anh, làm cay nhẹ được không?|3.42-5.06|微辣,wēi là,cay nhẹ",
+      "b|可以，要鸳鸯锅吗？|kě yǐ yào yuān yāng guō ma|Được, chị lấy nồi lẩu hai ngăn không?|6.12-7.06|鸳鸯锅,yuān yāng guō,nồi lẩu hai ngăn",
+      "a|会很辣吗？|huì hěn là ma|Có cay lắm không?|16.42-17.30",
+      "b|不会，刚刚好。|bú huì gāng gāng hǎo|Không đâu, vừa ăn thôi.|17.68-18.78|刚刚好,gāng gāng hǎo,vừa đúng"
+     ]
+    },
+    {
+     "title": "Hỏi món đặc sản",
+     "clip": "dac-san.mp4",
+     "top": 214,
+     "bottom": 1080,
+     "hide": [
+      104,
+      228,
+      376,
+      292
+     ],
+     "ask": "Món thịt kho có vị gì?",
+     "opts": [
+      "Hơi ngọt",
+      "Hơi cay"
+     ],
+     "ans": 0,
+     "lines": [
+      "a|你好，你们有什么特色菜？|nǐ hǎo nǐ men yǒu shén me tè sè cài|Chào anh, ở đây có món đặc sản gì?|4.84-7.02|特色菜,tè sè cài,món đặc sản",
+      "b|我们的红烧肉很有名。|wǒ men de hóng shāo ròu hěn yǒu míng|Thịt kho của chúng tôi rất nổi tiếng.|7.34-8.98|有名,yǒu míng,nổi tiếng",
+      "a|辣不辣？|là bu là|Có cay không?|9.20-9.98",
+      "b|不辣，有点甜。|bú là yǒu diǎn tián|Không cay, hơi ngọt.|10.64-12.32|甜,tián,ngọt"
+     ]
+    },
+    {
+     "title": "Mì bò không rau mùi",
+     "clip": "mi-bo.mp4",
+     "top": 356,
+     "ask": "Cô ấy không ăn thứ gì?",
+     "opts": [
+      "Thịt bò",
+      "Rau mùi"
+     ],
+     "ans": 1,
+     "lines": [
+      "a|来碗牛肉面，不要香菜。|lái wǎn niú ròu miàn bú yào xiāng cài|Cho bát mì bò, không rau mùi.|1.72-4.46/0/1|不要香菜,bú yào xiāng cài,không rau mùi",
+      "b|好，不要香菜。|hǎo bú yào xiāng cài|Được, không rau mùi.|4.64-6.06",
+      "a|药店没人，我饿了。|yào diàn méi rén wǒ è le|Hiệu thuốc không có khách, tôi đói rồi.|8.46-11.04/7/4|饿,è,đói"
+     ]
+    },
+    {
+     "title": "Gọi món và tính tiền",
+     "clip": "tinh-tien.mp4",
+     "top": 356,
+     "ask": "Cô ấy lấy bát nào?",
+     "opts": [
+      "Bát nhỏ",
+      "Bát to"
+     ],
+     "ans": 0,
+     "key": 3,
+     "lines": [
+      "b|大碗还是小碗？|dà wǎn hái shi xiǎo wǎn|Bát to hay bát nhỏ?|5.78-7.62/0/2|还是,hái shi,hay là",
+      "a|小碗就够了。|xiǎo wǎn jiù gòu le|Bát nhỏ là đủ rồi.|7.68-8.66|够了,gòu le,đủ rồi",
+      "a|一共多少钱？|yí gòng duō shao qián|Tổng cộng bao nhiêu tiền?|13.66-14.66|一共,yí gòng,tổng cộng",
+      "b|一共十块。|yí gòng shí kuài|Tổng cộng mười tệ.|15.48-16.26"
+     ]
+    },
+    {
+     "title": "Mì nguội, xin đổi bát",
+     "clip": "mi-nguoi.mp4",
+     "top": 356,
+     "ask": "Bát mì bị làm sao?",
+     "opts": [
+      "Mì bị nguội",
+      "Mì mặn quá"
+     ],
+     "ans": 0,
+     "key": 2,
+     "lines": [
+      "a|这碗面凉了。|zhè wǎn miàn liáng le|Bát mì này nguội rồi.|1.46-2.42|凉了,liáng le,nguội rồi",
+      "b|对不起，我马上换。|duì bu qǐ wǒ mǎ shàng huàn|Xin lỗi, tôi đổi ngay.|2.60-4.78/0/3|马上,mǎ shàng,ngay lập tức",
+      "b|热的来了，小心烫。|rè de lái le xiǎo xīn tàng|Bát nóng đây, cẩn thận bỏng.|8.84-11.64/0/5|小心烫,xiǎo xīn tàng,cẩn thận bỏng",
+      "a|谢谢你，很好吃。|xiè xie nǐ hěn hǎo chī|Cảm ơn, ngon lắm.|15.14-17.26/8/0"
+     ]
+    }
+   ],
+   "table": [
+    "等多久|děng duō jiǔ|chờ bao lâu",
+    "排号|pái hào|lấy số chờ",
+    "微辣|wēi là|cay nhẹ",
+    "特色菜|tè sè cài|món đặc sản",
+    "不要香菜|bú yào xiāng cài|không rau mùi",
+    "一共|yí gòng|tổng cộng",
+    "马上|mǎ shàng|ngay lập tức",
+    "小心烫|xiǎo xīn tàng|cẩn thận bỏng"
+   ]
+  },
+  {
+   "title": "Mua sắm",
+   "intro": "Phần ba. Mua sắm.",
+   "situations": [
+    {
+     "title": "Mua rau ở chợ",
+     "clip": "mua-rau.mp4",
+     "top": 214,
+     "bottom": 1080,
+     "hide": [
+      104,
+      796,
+      376,
+      292
+     ],
+     "ask": "Tổng cộng bao nhiêu tiền?",
+     "opts": [
+      "Năm tệ",
+      "Tám tệ"
+     ],
+     "ans": 1,
+     "lines": [
+      "a|你好，青菜一斤多少钱？|nǐ hǎo qīng cài yì jīn duō shao qián|Chào anh, rau cải bao nhiêu tiền nửa ký?|2.94-5.26|一斤,yì jīn,nửa ký",
+      "b|五块钱一斤，很新鲜。|wǔ kuài qián yì jīn hěn xīn xiān|Năm tệ nửa ký, tươi lắm.|5.74-7.82",
+      "a|再来两个番茄。|zài lái liǎng ge fān qié|Thêm hai quả cà chua nữa.|12.88-14.26|番茄,fān qié,cà chua",
+      "b|好，一共八块。|hǎo yí gòng bā kuài|Được, tổng cộng tám tệ.|14.76-16.20"
+     ]
+    },
+    {
+     "title": "Mua cá, mặc cả",
+     "clip": "mua-ca.mp4",
+     "top": 356,
+     "ask": "Con cá này thế nào?",
+     "opts": [
+      "Sáng nay mới vớt",
+      "Để từ hôm qua"
+     ],
+     "ans": 0,
+     "key": 3,
+     "lines": [
+      "a|大叔，这鱼新鲜吗？|dà shū zhè yú xīn xiān ma|Chú ơi, cá này có tươi không?|0.00-2.50|新鲜,xīn xiān,tươi",
+      "b|新鲜，早上刚捞的。|xīn xiān zǎo shang gāng lāo de|Tươi, sáng nay mới vớt.|2.76-4.96",
+      "a|太贵了，便宜点吧。|tài guì le pián yi diǎn ba|Đắt quá, rẻ chút đi.|7.74-9.18/2/0|便宜点,pián yi diǎn,rẻ một chút",
+      "a|那我要这条大的。|nà wǒ yào zhè tiáo dà de|Vậy tôi lấy con to này.|11.08-12.36|大的,dà de,cái to"
+     ]
+    },
+    {
+     "title": "Trả lại ấm hỏng",
+     "clip": "tra-hang.mp4",
+     "top": 214,
+     "bottom": 1080,
+     "hide": [
+      104,
+      304,
+      376,
+      292
+     ],
+     "ask": "Người bán hỏi cô ấy có gì?",
+     "opts": [
+      "Hóa đơn",
+      "Hộp đựng"
+     ],
+     "ans": 0,
+     "key": 2,
+     "lines": [
+      "a|你好，这个水壶坏了。|nǐ hǎo zhè ge shuǐ hú huài le|Chào anh, cái ấm này hỏng rồi.|3.58-5.56|坏了,huài le,hỏng rồi",
+      "a|不能加热，可以退货吗？|bù néng jiā rè kě yǐ tuì huò ma|Không đun được, trả hàng được không?|7.64-9.74|退货,tuì huò,trả hàng",
+      "b|可以，请问有发票吗？|kě yǐ qǐng wèn yǒu fā piào ma|Được, chị có hóa đơn không?|10.16-11.86|发票,fā piào,hóa đơn",
+      "a|有，昨天刚买的。|yǒu zuó tiān gāng mǎi de|Có, hôm qua mới mua.|12.08-13.42"
+     ]
+    },
+    {
+     "title": "Đổi tiền ở ngân hàng",
+     "clip": "doi-tien.mp4",
+     "top": 214,
+     "bottom": 1080,
+     "hide": [
+      104,
+      304,
+      376,
+      292
+     ],
+     "ask": "Cô ấy mang tiền gì đi đổi?",
+     "opts": [
+      "Nhân dân tệ",
+      "Đô la Mỹ"
+     ],
+     "ans": 1,
+     "lines": [
+      "a|你好，我想换美元。|nǐ hǎo wǒ xiǎng huàn měi yuán|Xin chào, tôi muốn đổi đô la Mỹ.|3.88-5.36|换,huàn,đổi",
+      "b|好的，换成人民币，对吗？|hǎo de huàn chéng rén mín bì duì ma|Vâng, đổi sang nhân dân tệ, đúng không?|6.72-8.64|人民币,rén mín bì,nhân dân tệ",
+      "a|对，今天的汇率是多少？|duì jīn tiān de huì lǜ shì duō shao|Đúng, hôm nay tỷ giá bao nhiêu?|9.02-11.34|汇率,huì lǜ,tỷ giá",
+      "b|今天一比七点二。|jīn tiān yī bǐ qī diǎn èr|Hôm nay một đổi bảy phẩy hai.|11.70-12.92"
+     ]
+    },
+    {
+     "title": "Mua sách cho cháu",
+     "clip": "mua-sach.mp4",
+     "top": 240,
+     "hide": [
+      356,
+      66,
+      368,
+      294
+     ],
+     "on": [
+      4
+     ],
+     "ask": "Cuốn sách giá bao nhiêu?",
+     "opts": [
+      "Tặng, không lấy tiền",
+      "Mười tệ"
+     ],
+     "ans": 0,
+     "key": 4,
+     "lines": [
+      "b|您想找什么书？|nín xiǎng zhǎo shén me shū|Bác muốn tìm sách gì?|0.58-1.70|找,zhǎo,tìm",
+      "b|我给小意买本书。|wǒ gěi xiǎo yì mǎi běn shū|Tôi mua cho Tiểu Ý một cuốn sách.|2.38-3.88",
+      "b|这本多少钱呢？|zhè běn duō shao qián ne|Cuốn này bao nhiêu tiền?|17.14-18.46|这本,zhè běn,cuốn này",
+      "b|送给您，不收钱。|sòng gěi nín bù shōu qián|Tặng bác, không lấy tiền.|19.06-20.46|送给,sòng gěi,tặng cho"
+     ]
+    }
+   ],
+   "table": [
+    "新鲜|xīn xiān|tươi",
+    "便宜点|pián yi diǎn|rẻ một chút",
+    "坏了|huài le|hỏng rồi",
+    "退货|tuì huò|trả hàng",
+    "发票|fā piào|hóa đơn",
+    "换|huàn|đổi",
+    "汇率|huì lǜ|tỷ giá",
+    "送给|sòng gěi|tặng cho"
+   ]
+  },
+  {
+   "title": "Bữa cơm ở nhà",
+   "intro": "Phần bốn. Bữa cơm ở nhà.",
+   "situations": [
+    {
+     "title": "Mời bạn ăn cơm",
+     "clip": "moi-com.mp4",
+     "top": 356,
+     "ask": "Anh ấy sẽ mang gì đến?",
+     "opts": [
+      "Bánh ngọt",
+      "Hoa quả"
+     ],
+     "ans": 1,
+     "lines": [
+      "a|今晚来我家吃饭吧。|jīn wǎn lái wǒ jiā chī fàn ba|Tối nay qua nhà tôi ăn cơm nhé.|0.42-1.94/0/3|今晚,jīn wǎn,tối nay",
+      "b|好啊！你做什么菜？|hǎo a nǐ zuò shén me cài|Được chứ! Bạn nấu món gì?|2.14-4.50",
+      "a|有鱼，也有豆腐汤。|yǒu yú yě yǒu dòu fu tāng|Có cá, có cả canh đậu phụ.|4.88-6.60",
+      "b|那我带点水果吧。|nà wǒ dài diǎn shuǐ guǒ ba|Vậy tôi mang ít hoa quả nhé.|10.44-11.58/2/3|水果,shuǐ guǒ,hoa quả"
+     ]
+    },
+    {
+     "title": "Bữa sáng",
+     "clip": "bua-sang.mp4",
+     "top": 356,
+     "ask": "Sáng nay ăn gì?",
+     "opts": [
+      "Cháo và dưa muối",
+      "Bánh bao"
+     ],
+     "ans": 0,
+     "lines": [
+      "a|老爹，早饭好了。|lǎo diē zǎo fàn hǎo le|Cha ơi, bữa sáng xong rồi.|0.68-1.74|早饭,zǎo fàn,bữa sáng",
+      "b|今天吃什么？|jīn tiān chī shén me|Hôm nay ăn gì?|2.12-3.18",
+      "a|喝粥，还有咸菜。|hē zhōu hái yǒu xián cài|Ăn cháo, còn có dưa muối.|6.20-8.02|喝粥,hē zhōu,ăn cháo",
+      "b|再来碗吧。|zài lái wǎn ba|Cho thêm bát nữa nhé.|17.34-18.24|再来,zài lái,thêm nữa"
+     ]
+    },
+    {
+     "title": "Gói sủi cảo",
+     "clip": "sui-cao.mp4",
+     "top": 356,
+     "ask": "Trước khi gói, bé làm gì?",
+     "opts": [
+      "Ăn cơm",
+      "Rửa tay"
+     ],
+     "ans": 1,
+     "lines": [
+      "a|来包饺子吧。|lái bāo jiǎo zi ba|Lại gói sủi cảo nào.|1.04-1.98|包饺子,bāo jiǎo zi,gói sủi cảo",
+      "a|好！我先洗手。|hǎo wǒ xiān xǐ shǒu|Vâng! Con rửa tay trước.|2.38-4.22/8/0|洗手,xǐ shǒu,rửa tay",
+      "a|看！我包好了！|kàn wǒ bāo hǎo le|Xem này! Con gói xong rồi!|13.84-15.84",
+      "a|真好看，下锅吧。|zhēn hǎo kàn xià guō ba|Đẹp quá, cho vào nồi thôi.|16.76-19.82|下锅,xià guō,cho vào nồi"
+     ]
+    },
+    {
+     "title": "Ăn cháo của ông",
+     "clip": "chao-ong.mp4",
+     "top": 356,
+     "ask": "Lúc đầu cô bé nói gì?",
+     "opts": [
+      "Cháu đói lắm",
+      "Cháu không đói"
+     ],
+     "ans": 1,
+     "key": 2,
+     "lines": [
+      "b|来吃饭了。|lái chī fàn le|Đến ăn cơm nào.|1.68-2.58",
+      "a|爷爷，我不饿。|yé ye wǒ bú è|Ông ơi, cháu không đói.|3.14-5.18|不饿,bú è,không đói",
+      "b|多吃点，才会长高。|duō chī diǎn cái huì zhǎng gāo|Ăn nhiều vào mới cao lên được.|11.72-14.02|长高,zhǎng gāo,cao lên",
+      "a|爷爷，我吃饱了。|yé ye wǒ chī bǎo le|Ông ơi, cháu ăn no rồi.|14.34-16.02|吃饱了,chī bǎo le,ăn no rồi"
+     ]
+    },
+    {
+     "title": "Trời nóng, ăn dưa hấu",
+     "clip": "dua-hau.mp4",
+     "top": 356,
+     "ask": "Cô bé muốn ăn gì?",
+     "opts": [
+      "Dưa hấu",
+      "Kem"
+     ],
+     "ans": 0,
+     "lines": [
+      "a|爷爷，今天好热！|yé ye jīn tiān hǎo rè|Ông ơi, hôm nay nóng quá!|0.42-2.72|好热,hǎo rè,nóng quá",
+      "b|来，喝口凉茶。|lái hē kǒu liáng chá|Nào, uống ngụm trà mát.|3.34-5.16",
+      "a|我想吃西瓜。|wǒ xiǎng chī xī guā|Cháu muốn ăn dưa hấu.|5.70-7.30/1/7|西瓜,xī guā,dưa hấu",
+      "b|又甜又凉，尝尝。|yòu tián yòu liáng cháng chang|Vừa ngọt vừa mát, nếm thử đi.|12.16-13.76|尝尝,cháng chang,nếm thử"
+     ]
+    }
+   ],
+   "table": [
+    "今晚|jīn wǎn|tối nay",
+    "水果|shuǐ guǒ|hoa quả",
+    "早饭|zǎo fàn|bữa sáng",
+    "包饺子|bāo jiǎo zi|gói sủi cảo",
+    "洗手|xǐ shǒu|rửa tay",
+    "吃饱了|chī bǎo le|ăn no rồi",
+    "西瓜|xī guā|dưa hấu",
+    "尝尝|cháng chang|nếm thử"
+   ]
+  },
+  {
+   "title": "Gặp gỡ",
+   "intro": "Phần năm. Gặp gỡ.",
+   "situations": [
+    {
+     "title": "Hàng xóm mới",
+     "clip": "hang-xom.mp4",
+     "top": 214,
+     "bottom": 1080,
+     "hide": [
+      104,
+      228,
+      376,
+      292
+     ],
+     "ask": "Hai người này là gì của nhau?",
+     "opts": [
+      "Đồng nghiệp",
+      "Hàng xóm"
+     ],
+     "ans": 1,
+     "key": 3,
+     "lines": [
+      "a|你好，你是新搬来的吗？|nǐ hǎo nǐ shì xīn bān lái de ma|Chào bạn, bạn mới chuyển đến à?|4.28-6.08|搬来,bān lái,chuyển đến",
+      "b|对，我刚搬来。|duì wǒ gāng bān lái|Ừ, tôi vừa chuyển đến.|6.34-7.88/0/3",
+      "a|欢迎！我是你的邻居。|huān yíng wǒ shì nǐ de lín jū|Chào mừng! Tôi là hàng xóm của bạn.|8.22-10.62|邻居,lín jū,hàng xóm",
+      "b|很高兴认识你！|hěn gāo xìng rèn shi nǐ|Rất vui được quen bạn!|10.72-12.10/0/4|认识,rèn shi,quen biết"
+     ]
+    },
+    {
+     "title": "Rủ bạn đi xem phim",
+     "clip": "xem-phim.mp4",
+     "top": 214,
+     "bottom": 1080,
+     "hide": [
+      104,
+      228,
+      376,
+      292
+     ],
+     "ask": "Cuối tuần họ định làm gì?",
+     "opts": [
+      "Đi xem phim",
+      "Đi mua sắm"
+     ],
+     "ans": 0,
+     "key": 3,
+     "lines": [
+      "a|周末你有空吗？|zhōu mò nǐ yǒu kòng ma|Cuối tuần bạn rảnh không?|3.84-5.68|有空,yǒu kòng,rảnh",
+      "b|有空，怎么了？|yǒu kòng zěn me le|Rảnh, sao thế?|8.20-9.64",
+      "a|我们一起去看电影吧！|wǒ men yì qǐ qù kàn diàn yǐng ba|Mình cùng đi xem phim nhé!|10.72-12.92|看电影,kàn diàn yǐng,xem phim",
+      "b|好啊，看什么电影？|hǎo a kàn shén me diàn yǐng|Được đó, xem phim gì?|13.58-15.30"
+     ]
+    },
+    {
+     "title": "Xách đồ giúp",
+     "clip": "xach-do.mp4",
+     "top": 240,
+     "hide": [
+      356,
+      66,
+      368,
+      294
+     ],
+     "on": [
+      2,
+      3
+     ],
+     "ask": "Anh ấy muốn giúp việc gì?",
+     "opts": [
+      "Gọi xe",
+      "Xách đồ"
+     ],
+     "ans": 1,
+     "key": 2,
+     "lines": [
+      "a|好重啊！|hǎo zhòng a|Nặng quá!|0.32-1.14|重,zhòng,nặng",
+      "b|我来帮你拿。|wǒ lái bāng nǐ ná|Để tôi xách giúp.|2.14-2.98/0/3|帮你,bāng nǐ,giúp bạn",
+      "a|不用麻烦你了。|bú yòng má fan nǐ le|Không cần phiền anh đâu.|3.24-4.32|麻烦,má fan,làm phiền",
+      "b|别客气，给我吧。|bié kè qi gěi wǒ ba|Đừng khách sáo, đưa tôi.|4.60-5.82"
+     ]
+    },
+    {
+     "title": "Biếu bánh tự làm",
+     "clip": "bieu-banh.mp4",
+     "top": 356,
+     "ask": "Cô ấy mang gì đến?",
+     "opts": [
+      "Bánh tự làm",
+      "Trà ngon"
+     ],
+     "ans": 0,
+     "lines": [
+      "a|这是我做的糕。|zhè shì wǒ zuò de gāo|Đây là bánh cháu làm.|4.08-6.18/3/0|糕,gāo,bánh",
+      "a|您喜欢吗？|nín xǐ huan ma|Bác có thích không?|11.66-12.56|喜欢,xǐ huan,thích",
+      "b|喜欢，谢谢你。|xǐ huan xiè xie nǐ|Thích lắm, cảm ơn cháu.|12.80-14.94",
+      "a|不客气，送给您。|bú kè qi sòng gěi nín|Bác đừng khách sáo, biếu bác ạ.|15.64-16.94"
+     ]
+    },
+    {
+     "title": "Sinh nhật",
+     "clip": "sinh-nhat.mp4",
+     "top": 356,
+     "ask": "Cô bé lên mấy tuổi?",
+     "opts": [
+      "Chín tuổi",
+      "Sáu tuổi"
+     ],
+     "ans": 1,
+     "key": 2,
+     "lines": [
+      "a|爷爷，我六岁了！|yé ye wǒ liù suì le|Ông ơi, cháu sáu tuổi rồi!|0.42-2.74|六岁,liù suì,sáu tuổi",
+      "b|生日快乐，小意！|shēng rì kuài lè xiǎo yì|Sinh nhật vui vẻ, Tiểu Ý!|3.00-5.32|生日快乐,shēng rì kuài lè,sinh nhật vui vẻ",
+      "a|还有礼物吗？|hái yǒu lǐ wù ma|Còn có quà không ạ?|9.64-10.74|礼物,lǐ wù,quà",
+      "b|有，你闭上眼睛。|yǒu nǐ bì shang yǎn jing|Có, cháu nhắm mắt lại đi.|10.88-12.78/1/0"
+     ]
+    }
+   ],
+   "table": [
+    "邻居|lín jū|hàng xóm",
+    "有空|yǒu kòng|rảnh",
+    "看电影|kàn diàn yǐng|xem phim",
+    "帮你|bāng nǐ|giúp bạn",
+    "麻烦|má fan|làm phiền",
+    "喜欢|xǐ huan|thích",
+    "生日快乐|shēng rì kuài lè|sinh nhật vui vẻ",
+    "礼物|lǐ wù|quà"
+   ]
+  },
+  {
+   "title": "Công việc và sức khỏe",
+   "intro": "Phần sáu. Công việc và sức khỏe.",
+   "situations": [
+    {
+     "title": "Xin nghỉ phép",
+     "clip": "nghi-phep.mp4",
+     "top": 214,
+     "bottom": 1080,
+     "hide": [
+      104,
+      304,
+      376,
+      292
+     ],
+     "ask": "Cô ấy xin nghỉ ngày nào?",
+     "opts": [
+      "Hôm nay",
+      "Ngày mai"
+     ],
+     "ans": 1,
+     "lines": [
+      "a|经理，我想请一天假。|jīng lǐ wǒ xiǎng qǐng yì tiān jià|Thưa quản lý, em muốn xin nghỉ một ngày.|3.86-5.94|经理,jīng lǐ,quản lý",
+      "b|好，哪天请假？|hǎo nǎ tiān qǐng jià|Được, nghỉ ngày nào?|6.16-7.86|请假,qǐng jià,xin nghỉ",
+      "a|明天，我有点不舒服。|míng tiān wǒ yǒu diǎn bù shū fu|Ngày mai, em hơi khó chịu trong người.|8.20-10.22|不舒服,bù shū fu,khó chịu",
+      "b|好，我批准了。|hǎo wǒ pī zhǔn le|Được, tôi duyệt rồi.|15.64-16.98|批准,pī zhǔn,duyệt"
+     ]
+    },
+    {
+     "title": "Mua thuốc",
+     "clip": "mua-thuoc.mp4",
+     "top": 356,
+     "ask": "Uống thuốc lúc nào?",
+     "opts": [
+      "Sau bữa ăn",
+      "Trước bữa ăn"
+     ],
+     "ans": 0,
+     "key": 3,
+     "lines": [
+      "b|左腿，走路很疼。|zuǒ tuǐ zǒu lù hěn téng|Chân trái, đi lại rất đau.|7.48-9.16|疼,téng,đau",
+      "a|这药，每天三次。|zhè yào měi tiān sān cì|Thuốc này, mỗi ngày ba lần.|9.40-11.38|每天三次,měi tiān sān cì,ngày ba lần",
+      "b|饭前还是饭后？|fàn qián hái shi fàn hòu|Trước hay sau bữa ăn?|11.64-12.92",
+      "a|饭后吃，多喝水。|fàn hòu chī duō hē shuǐ|Uống sau bữa ăn, uống nhiều nước.|13.36-15.34|饭后,fàn hòu,sau bữa ăn"
+     ]
+    },
+    {
+     "title": "Thăm người ốm",
+     "clip": "tham-om.mp4",
+     "top": 356,
+     "ask": "Bác ấy còn sốt không?",
+     "opts": [
+      "Hết sốt rồi",
+      "Vẫn còn sốt"
+     ],
+     "ans": 0,
+     "key": 3,
+     "lines": [
+      "a|您好点了吗？|nín hǎo diǎn le ma|Bác đỡ hơn chưa ạ?|1.64-2.62|好点了,hǎo diǎn le,đỡ hơn rồi",
+      "b|好多了，谢谢你。|hǎo duō le xiè xie nǐ|Đỡ nhiều rồi, cảm ơn cháu.|2.84-4.74",
+      "a|您还发烧吗？|nín hái fā shāo ma|Bác còn sốt không ạ?|8.88-9.98|发烧,fā shāo,sốt",
+      "b|不烧了，只是没力气。|bù shāo le zhǐ shì méi lì qi|Hết sốt rồi, chỉ là không có sức.|10.26-12.46|没力气,méi lì qi,không có sức"
+     ]
+    },
+    {
+     "title": "Bé bị ốm",
+     "clip": "be-om.mp4",
+     "top": 356,
+     "ask": "Vì sao bé không chịu uống thuốc?",
+     "opts": [
+      "Thuốc nóng quá",
+      "Thuốc đắng quá"
+     ],
+     "ans": 1,
+     "key": 2,
+     "lines": [
+      "b|你哪里不舒服？|nǐ nǎ lǐ bù shū fu|Con khó chịu ở đâu?|0.68-1.72|哪里,nǎ lǐ,ở đâu",
+      "a|爸爸，我头疼。|bà ba wǒ tóu téng|Bố ơi, con đau đầu.|2.00-4.30/2/0|头疼,tóu téng,đau đầu",
+      "b|有点烧，先喝药。|yǒu diǎn shāo xiān hē yào|Hơi sốt, uống thuốc trước đã.|8.62-9.98/0/14|喝药,hē yào,uống thuốc",
+      "a|药太苦了，不喝。|yào tài kǔ le bù hē|Thuốc đắng quá, con không uống.|10.34-12.30/10/3|苦,kǔ,đắng"
+     ]
+    }
+   ],
+   "table": [
+    "请假|qǐng jià|xin nghỉ",
+    "批准|pī zhǔn|duyệt",
+    "不舒服|bù shū fu|khó chịu",
+    "每天三次|měi tiān sān cì|ngày ba lần",
+    "饭后|fàn hòu|sau bữa ăn",
+    "发烧|fā shāo|sốt",
+    "头疼|tóu téng|đau đầu",
+    "喝药|hē yào|uống thuốc"
+   ]
+  },
+  {
+   "title": "Việc trong nhà",
+   "intro": "Phần bảy. Việc trong nhà.",
+   "situations": [
+    {
+     "title": "Dọn phòng",
+     "clip": "don-phong.mp4",
+     "top": 356,
+     "ask": "Cuốn sách ở đâu?",
+     "opts": [
+      "Trên bàn",
+      "Trên giường"
+     ],
+     "ans": 0,
+     "key": 2,
+     "lines": [
+      "b|收拾房间吧。|shōu shi fáng jiān ba|Dọn phòng nào.|1.24-2.18|收拾,shōu shi,dọn dẹp",
+      "a|哎呀，书不见了！|āi yā shū bú jiàn le|Ôi, sách đâu mất rồi!|9.34-11.06/9/0|不见了,bú jiàn le,mất rồi",
+      "b|书在桌子上面。|shū zài zhuō zi shàng miàn|Sách ở trên bàn.|11.36-12.48|桌子,zhuō zi,cái bàn",
+      "a|找到了，谢谢！|zhǎo dào le xiè xie|Tìm thấy rồi, cảm ơn!|12.92-14.60|找到了,zhǎo dào le,tìm thấy rồi"
+     ]
+    },
+    {
+     "title": "Giặt quần áo",
+     "clip": "giat-ao.mp4",
+     "top": 356,
+     "ask": "Nước thế nào?",
+     "opts": [
+      "Nước lạnh",
+      "Nước ấm"
+     ],
+     "ans": 1,
+     "lines": [
+      "a|来洗衣服吧。|lái xǐ yī fu ba|Lại giặt quần áo nào.|1.22-2.18/0/1|洗衣服,xǐ yī fu,giặt quần áo",
+      "a|好！水凉不凉？|hǎo shuǐ liáng bu liáng|Vâng! Nước có lạnh không?|2.46-4.56",
+      "a|不凉，水是温的。|bù liáng shuǐ shì wēn de|Không lạnh, nước ấm mà.|5.04-7.72|温的,wēn de,ấm",
+      "a|我洗好了，你看！|wǒ xǐ hǎo le nǐ kàn|Con giặt xong rồi, chị xem!|11.48-13.50/0/17|洗好了,xǐ hǎo le,giặt xong rồi"
+     ]
+    },
+    {
+     "title": "Cắt tóc",
+     "clip": "cat-toc.mp4",
+     "top": 356,
+     "ask": "Người cha dặn điều gì?",
+     "opts": [
+      "Đừng cắt ngắn quá",
+      "Cắt thật ngắn"
+     ],
+     "ans": 0,
+     "lines": [
+      "b|您的头发长了。|nín de tóu fa cháng le|Tóc cha dài rồi.|0.96-1.98|头发,tóu fa,tóc",
+      "b|别剪太短。|bié jiǎn tài duǎn|Đừng cắt ngắn quá.|6.84-7.78|剪,jiǎn,cắt",
+      "b|放心，我会小心的。|fàng xīn wǒ huì xiǎo xīn de|Cha yên tâm, con sẽ cẩn thận.|9.18-10.54|小心,xiǎo xīn,cẩn thận",
+      "b|您看，这样可以吗？|nín kàn zhè yàng kě yǐ ma|Cha xem, thế này được không?|12.66-14.32/0/7|这样,zhè yàng,thế này"
+     ]
+    },
+    {
+     "title": "Giờ đi ngủ",
+     "clip": "di-ngu.mp4",
+     "top": 356,
+     "ask": "Cô bé muốn nghe chuyện con gì?",
+     "opts": [
+      "Chú gấu",
+      "Chú thỏ"
+     ],
+     "ans": 1,
+     "lines": [
+      "a|爷爷，我困了。|yé ye wǒ kùn le|Ông ơi, cháu buồn ngủ.|0.42-2.06|困了,kùn le,buồn ngủ",
+      "b|快去洗脸。|kuài qù xǐ liǎn|Mau đi rửa mặt.|4.44-5.36|洗脸,xǐ liǎn,rửa mặt",
+      "a|爷爷，讲小兔的故事！|yé ye jiǎng xiǎo tù de gù shi|Ông ơi, kể chuyện chú thỏ đi!|10.00-12.02|故事,gù shi,câu chuyện",
+      "b|晚安，做个好梦。|wǎn ān zuò ge hǎo mèng|Ngủ ngon, mơ đẹp nhé.|20.82-22.72|好梦,hǎo mèng,giấc mơ đẹp"
+     ]
+    },
+    {
+     "title": "Tập viết chữ",
+     "clip": "viet-chu.mp4",
+     "top": 356,
+     "ask": "Bé viết gì trước?",
+     "opts": [
+      "Tên của mình",
+      "Số một, hai, ba"
+     ],
+     "ans": 0,
+     "lines": [
+      "a|好！我先写什么？|hǎo wǒ xiān xiě shén me|Vâng! Con viết gì trước ạ?|2.44-4.14|先,xiān,trước tiên",
+      "a|先写你的名字。|xiān xiě nǐ de míng zi|Viết tên của con trước.|4.86-5.86/0/3|名字,míng zi,tên",
+      "a|这样对不对？|zhè yàng duì bu duì|Thế này đúng không ạ?|8.84-9.88|对不对,duì bu duì,đúng không",
+      "a|真漂亮，写得很好。|zhēn piào liang xiě de hěn hǎo|Đẹp quá, viết tốt lắm.|14.42-16.08/0/15"
+     ]
+    }
+   ],
+   "table": [
+    "收拾|shōu shi|dọn dẹp",
+    "找到了|zhǎo dào le|tìm thấy rồi",
+    "洗衣服|xǐ yī fu|giặt quần áo",
+    "头发|tóu fa|tóc",
+    "困了|kùn le|buồn ngủ",
+    "故事|gù shi|câu chuyện",
+    "名字|míng zi|tên",
+    "对不对|duì bu duì|đúng không"
+   ]
+  },
+  {
+   "title": "Chuyện bất ngờ",
+   "intro": "Phần tám. Chuyện bất ngờ.",
+   "situations": [
+    {
+     "title": "Lỡ tay làm vỡ bát",
+     "clip": "vo-bat.mp4",
+     "top": 190,
+     "ask": "Anh ấy làm vỡ bát. Cô chủ quán có giận không?",
+     "opts": [
+      "Có, cô ấy đòi tiền",
+      "Không, cô ấy bảo đừng lo"
+     ],
+     "ans": 1,
+     "key": 1,
+     "lines": [
+      "b|对不起，碗碎了。|duì bu qǐ wǎn suì le|Xin lỗi, bát vỡ rồi.|0.36-1.64",
+      "a|别在意，碗不贵。|bié zài yì wǎn bú guì|Đừng bận tâm, bát không đắt.|5.0-6.72",
+      "b|我给你买新的。|wǒ gěi nǐ mǎi xīn de|Tôi mua cái mới cho cô.|6.96-7.92",
+      "a|不用，快来坐吧。|bú yòng kuài lái zuò ba|Không cần đâu, mau lại ngồi đi.|8.16-9.6"
+     ]
+    },
+    {
+     "title": "Mất ví",
+     "clip": "mat-vi.mp4",
+     "top": 356,
+     "ask": "Cô ấy bị mất gì?",
+     "opts": [
+      "Ví tiền",
+      "Điện thoại"
+     ],
+     "ans": 0,
+     "key": 1,
+     "lines": [
+      "a|哎呀，我的钱包不见了！|āi yā wǒ de qián bāo bú jiàn le|Ôi, ví của tôi mất rồi!|0.12-2.22/0/2|钱包,qián bāo,ví tiền",
+      "b|别着急，你再想想。|bié zháo jí nǐ zài xiǎng xiang|Đừng lo, bạn nghĩ lại xem.|2.48-4.12|别着急,bié zháo jí,đừng lo",
+      "b|你看，那是不是你的？|nǐ kàn nà shì bu shì nǐ de|Nhìn kìa, có phải của bạn không?|12.78-14.26/0/4",
+      "a|啊，就是它！太好了！|ā jiù shì tā tài hǎo le|A, đúng nó rồi! Tốt quá!|14.66-16.90/0/3|太好了,tài hǎo le,tốt quá"
+     ]
+    },
+    {
+     "title": "Trời mưa, mượn ô",
+     "clip": "muon-o.mp4",
+     "top": 356,
+     "ask": "Cô ấy quên mang gì?",
+     "opts": [
+      "Áo khoác",
+      "Ô che mưa"
+     ],
+     "ans": 1,
+     "key": 2,
+     "lines": [
+      "b|天阴了，要下雨了。|tiān yīn le yào xià yǔ le|Trời âm u rồi, sắp mưa rồi.|0.28-2.58|下雨,xià yǔ,mưa",
+      "a|是啊，我没带伞。|shì a wǒ méi dài sǎn|Vâng, cháu không mang ô.|2.64-4.76|伞,sǎn,cái ô",
+      "b|拿我的伞去吧。|ná wǒ de sǎn qù ba|Cầm ô của ông mà đi.|4.90-6.02",
+      "a|谢谢，明天送回来。|xiè xie míng tiān sòng huí lái|Cảm ơn ông, mai cháu mang trả.|10.68-12.30|送回来,sòng huí lái,mang trả lại"
+     ]
+    },
+    {
+     "title": "Trời lạnh, vào quán",
+     "clip": "troi-lanh.mp4",
+     "top": 356,
+     "ask": "Ngoài trời thế nào?",
+     "opts": [
+      "Rất nóng",
+      "Rất lạnh"
+     ],
+     "ans": 1,
+     "lines": [
+      "b|真的？外面冷吗？|zhēn de wài miàn lěng ma|Thật à? Ngoài trời lạnh không?|3.74-5.68|外面,wài miàn,bên ngoài",
+      "a|好冷，手都红了。|hǎo lěng shǒu dōu hóng le|Lạnh quá, tay đỏ hết rồi.|6.30-7.82|冷,lěng,lạnh",
+      "b|快进来，坐这儿。|kuài jìn lái zuò zhè r|Mau vào đây, ngồi chỗ này.|8.26-9.54|快进来,kuài jìn lái,mau vào đây",
+      "a|来碗热面，谢谢。|lái wǎn rè miàn xiè xie|Cho tôi bát mì nóng, cảm ơn.|10.62-12.68|热面,rè miàn,mì nóng"
+     ]
+    },
+    {
+     "title": "Hàng xóm chuyển nhà",
+     "clip": "chuyen-nha.mp4",
+     "top": 356,
+     "ask": "Bà Lý sẽ chuyển đến đâu?",
+     "opts": [
+      "Nhà con trai",
+      "Nhà con gái"
+     ],
+     "ans": 1,
+     "lines": [
+      "a|李奶奶要搬家了。|lǐ nǎi nai yào bān jiā le|Bà Lý sắp chuyển nhà rồi.|2.42-3.78/1/0|搬家,bān jiā,chuyển nhà",
+      "b|真的吗？搬去哪儿？|zhēn de ma bān qù nǎ r|Thật à? Chuyển đi đâu?|4.24-5.80/2/0",
+      "a|听说去女儿家住。|tīng shuō qù nǚ ér jiā zhù|Nghe nói đến ở nhà con gái.|6.02-7.42/2/0|听说,tīng shuō,nghe nói"
+     ]
+    }
+   ],
+   "table": [
+    "碎了|suì le|vỡ rồi",
+    "别在意|bié zài yì|đừng bận tâm",
+    "钱包|qián bāo|ví tiền",
+    "别着急|bié zháo jí|đừng lo",
+    "伞|sǎn|cái ô",
+    "冷|lěng|lạnh",
+    "搬家|bān jiā|chuyển nhà",
+    "听说|tīng shuō|nghe nói"
+   ]
+  }
+ ]
+}

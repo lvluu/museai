@@ -44,14 +44,14 @@ def opened(b, page):
 def clips(pg):
     """The page asks for the pictures of its clips one by one (window.shown): ffmpeg cuts them, they stay in memory and never
     touch the disk."""
-    wins, got = pg.evaluate("TL.clips||{}"), {}
+    wins, got = pg.evaluate("typeof TL==='undefined'?{}:TL.clips||{}"), {}  # the cover has no TL
 
     def answer(route):
         name, k = route.request.url.split("/")[-2:]
         if name not in got:
-            a, z, top = wins[name]
+            a, z, (x, y, w, h) = wins[name]
             raw = subprocess.run(["ffmpeg", "-v", "error", "-threads", "2", "-ss", str(a), "-t", str(z - a + 0.1), "-i", f"clips/{name}", "-an", "-vf",
-                                  f"fps={FPS},crop=1070:920:5:{top},scale=860:740", "-c:v", "mjpeg", "-q:v", "2", "-f", "image2pipe", "-"],
+                                  f"fps={FPS},crop={w}:{h}:{x}:{y},scale=860:740", "-c:v", "mjpeg", "-q:v", "2", "-f", "image2pipe", "-"],
                                  capture_output=True, check=True).stdout
             got.clear()  # one clip at a time
             got[name] = split(raw)

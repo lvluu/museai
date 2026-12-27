@@ -39,6 +39,7 @@ def test_lesson(path):
     games = sum(1 for s in b.scenes if s["k"] in ("pick", "order", "reply"))
     assert games == sum(len(c.get("phrases", [])) + len(c.get("games", [])) for c in lesson["chapters"])
     games += sum(len(s["asks"]) for s in b.scenes if s["k"] == "drill")
+    games += sum(1 for s in b.scenes if s["k"] == "watch")  # one question for each situation
     # the points that the last scene speaks of are the points one can get
     top = max(int(n) for row in lesson["score"] for n in course.re.findall(r"\d+", row[0]))
     assert games + sum(len(s["items"]) for s in b.scenes if s["k"] == "quick") == top
@@ -86,6 +87,10 @@ def test_a_situation_from_a_clip():
     b = course.Build(lesson, FakeVoice(), False)
     b.situation(1, lesson["chapters"][0]["situations"][0])
     b.table(0, lesson["chapters"][0])
+    c = course.Build(lesson, FakeVoice(), False)
+    c.situation(1, lesson["chapters"][0]["situations"][0] | {"hide": [104, 228, 376, 292], "on": [2]})
+    assert [v.get("bare") for s in c.scenes for v in s["vids"]] == [1, None] * 2  # our card only where the old one is
+    assert not [v for s in b.scenes for v in s.get("vids", []) if "bare" in v]
     assert course.problems(b) == [] and [s["k"] for s in b.scenes] == ["watch", "learn", "table"]
     watch, learn, _ = b.scenes
     own = [(a, z, k) for a, z, k in b.clips if k[0] == "clip"]
@@ -93,8 +98,23 @@ def test_a_situation_from_a_clip():
     assert [v["at"] for s in (watch, learn) for v in s["vids"]] == [a for a, _, _ in own]
     assert all(v["n"] == round((z - a) * course.FPS) for v, (a, z, _) in zip(watch["vids"] + learn["vids"], own, strict=True))
     assert not [t for a, _, t in b.subs if a < watch["z"] and "师傅" in t]  # first without any text
-    assert course.footage(b) == {"taxi.mp4": [2.6, 6.04, 150]}
+    assert course.footage(b) == {"taxi.mp4": [2.6, 6.04, [5, 150, 1070, 920]]}
     assert course.entries(lesson)[0]["py"] == ["shī", "fu", "qù", "huǒ", "chē", "zhàn"]
+
+
+def test_the_field_of_a_clip_and_the_card_over_an_old_card():
+    assert course.Build.field(150) == ([5, 150, 1070, 920], None)
+    f, h = course.Build.field(356)
+    assert f == [100, 356, 880, 758] and h is None and f[1] + f[3] == 1114  # never down to the burned-in subtitles
+    f, h = course.Build.field(240, [356, 66, 368, 294])  # the old card starts above the field: ours hangs from its edge
+    assert h["tab"] and h["y"] == -8 and h["y"] + h["h"] >= (66 + 294 - 240) * 860 / f[2]
+    f, h = course.Build.field(214, [104, 228, 376, 292])
+    assert not h["tab"] and not h["foot"]
+    f, h = course.Build.field(214, [104, 796, 376, 292], 1080)  # it ends below the field: ours stands on the lower edge
+    assert h["foot"] and h["y"] + h["h"] == 740
+    assert course.Build.field(214, None, 1080)[0] == [37, 214, 1006, 866]  # subtitles with two lines of translation
+    x = course.spoken("a|好的。|hǎo de|Được.|2.6-4.52/3/0")
+    assert (x["a"], x["z"], x["hold"]) == (2.6, 4.52, [3, 0]) and course.spoken("a|好的。|hǎo de|Được.|2.6-4.52")["hold"] == []
 
 
 def test_two_voices_at_once_are_found():

@@ -14,6 +14,11 @@ div{position:absolute}
 .bub b{display:block;font:900 250px/1.12 var(--han);color:var(--ink)}
 .bub i{display:block;font:700 76px/1.2 var(--txt);color:var(--vi)}
 .bub:after{content:'';position:absolute;left:46%;bottom:-62px;border:34px solid transparent;border-top:62px solid var(--bub);border-bottom:0}
+img{position:absolute;right:90px;top:62px;width:690px;height:956px;border-radius:60px;border:9px solid var(--bub);object-fit:cover}
+img+.bub{right:auto;left:1040px;top:auto;bottom:118px;padding:4px 44px 20px}
+img+.bub b{font-size:172px}
+img+.bub i{font-size:64px}
+img+.bub:after{left:76%;top:-62px;bottom:auto;border:34px solid transparent;border-bottom:62px solid var(--bub);border-top:0}
 .grid{right:90px;top:62px;width:690px;display:grid;gap:24px}
 .grid p{height:292px;border-radius:48px;background:var(--card);border:7px solid var(--coverline);display:grid;grid-template-columns:200px 1fr;grid-template-rows:78px 1fr;align-items:center;padding:18px 26px 26px 34px;text-align:center;white-space:nowrap}
 .grid em{grid-row:1/3;font:400 176px/1 'Noto Color Emoji'}

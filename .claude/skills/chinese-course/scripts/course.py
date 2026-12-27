@@ -77,11 +77,13 @@ def sentence(x):
 
 def spoken(x):
     """'b|师傅，去火车站。|shī fu qù huǒ chē zhàn|Bác tài, ra ga tàu hỏa.|2.6-4.5' -> a line of a situation: speaker, Chinese, pinyin,
-    meaning, its seconds in the clip. A sixth part is a word to learn: '|火车站,huǒ chē zhàn,ga tàu hỏa'"""
+    meaning, its seconds in the clip. A sixth part is a word to learn: '|火车站,huǒ chē zhàn,ga tàu hỏa'. '2.6-4.5/3/0': its first
+    3 pictures still show the shot before it (a dissolve), so the fourth one stands still until then; the same at the end."""
     who, zh, py, vi, at, *word = x.split("|")
+    at, *hold = at.split("/")
     a, z = map(float, at.split("-"))
     w = dict(zip(("zh", "py", "vi"), word[0].split(","), strict=True)) if word else None
-    return {"who": who, "zh": zh, "py": py.split(), "vi": vi, "a": a, "z": z, "word": w and {**w, "py": w["py"].split()}}
+    return {"who": who, "zh": zh, "py": py.split(), "vi": vi, "a": a, "z": z, "hold": [int(k) for k in hold], "word": w and {**w, "py": w["py"].split()}}
 
 
 def entries(spec):
@@ -226,7 +228,7 @@ class Build:
             self.clips.append((at, at + n, key))
             if sub:
                 self.subs.append((at, at + n, f"{x['zh']}\n{x['vi']}"))
-        return grid(at + n), {"at": at, "f": f, "s": x["a"], "n": round(n * FPS)}
+        return grid(at + n), {"at": at, "f": f, "s": x["a"], "n": round(n * FPS)} | ({"hold": x["hold"]} if any(x["hold"]) else {})
 
     def line(self, say, rid, at=None, gap=0.12, after=0.35):
         """A narration line with Chinese inside. Returns (start, end, [[a, z] of the Chinese parts])."""
@@ -388,20 +390,37 @@ class Build:
             asks.append({"i": k - 1, "t": t, "talk": [[t + 0.25, z], [c1 + 0.55, e]], "c0": c0, "c1": c1, "ta": c1, "z": self.t})
         self.scene("drill", a, mode=d["kind"], items=ws, asks=asks, no_p=n)
 
+    @staticmethod
+    def field(top, hide=None, bottom=1114):
+        """The part of a 1080x1920 clip that the page shows in 860x740: from `top` down to the burned-in subtitles (`bottom`), not
+        more than 1070x920. And where our own card lies over the old one, in pixels of the page; one that starts above the field hangs from
+        its edge (`tab`), one that ends below it stands on the lower edge (`foot`)."""
+        h = min(920, bottom - top)
+        w = 2 * round(h * 860 / 740 / 2)
+        f = [(1080 - w) // 2, top, w, h]
+        if not hide:
+            return f, None
+        k, y = 860 / w, max(hide[1], top)
+        up, end = round((y - top) * k - 8), round((hide[1] + hide[3] - top) * k + 8)
+        return f, {"x": round((hide[0] - f[0]) * k - 8), "y": up, "w": round(hide[2] * k + 16), "h": min(end, 740) - up,
+                   "tab": hide[1] < top, "foot": end > 740}
+
     def situation(self, n, x):
         """A short scene from a clip: heard first, without any text and with one question; then line by line with the text, a
         slow reading and time to repeat."""
         a, f, lines, vids = self.t, x["clip"], [spoken(s) for s in x["lines"]], []
-        look = {"title": x["title"], "top": x.get("top", 150), "hide": x.get("hide"), "no_p": n}
+        field, hide = self.field(x.get("top", 150), x.get("hide"), x.get("bottom", 1114))
+        bare = [{} if i in x.get("on", [i]) else {"bare": 1} for i in range(1, len(lines) + 1)]  # lines without the old card
+        look = {"title": x["title"], "field": field, "hide": hide, "no_p": n}
         self.sound(a, "whoosh")
         self.t += 0.35
         b, e, _ = self.line(x["ask"], f"s{n:02d}-q", after=0.3)
         to = [grid(e - 0.5), grid(e - 0.15)]
         for i, t in enumerate(to):
             self.sound(t, "pop", 460 + 90 * i)
-        for s in lines:
+        for s, no in zip(lines, bare, strict=True):
             self.t, v = self.play(f, s, self.t)
-            vids.append(v)
+            vids.append(v | no)
         self.t += 0.1
         c0, c1 = self.count(FIND)
         self.right(c1)
@@ -410,10 +429,10 @@ class Build:
         a, rows, vids = self.t, [], []
         self.sound(a, "whoosh")
         self.t += 0.3
-        for s in lines:
+        for s, no in zip(lines, bare, strict=True):
             t = grid(self.t)
             z, v = self.play(f, s, t, sub=True)
-            vids.append(v)
+            vids.append(v | no)
             s1 = grid(z + 0.3)
             z = self.put(s["who"], s["zh"], s1, -30)
             r0 = grid(z + 0.15)
@@ -733,11 +752,11 @@ def links(pics, theme):
 
 
 def footage(b):
-    """clip -> the seconds of it that the page shows, for capture.py: from, to, and how much of the top is cut off."""
+    """clip -> the seconds of it that the page shows, for capture.py: from, to, and the field of the picture."""
     out = {}
     for s in b.scenes:
         for v in s.get("vids", []):
-            o = out.setdefault(v["f"], [v["s"], 0, s["top"]])
+            o = out.setdefault(v["f"], [v["s"], 0, s["field"]])
             o[0], o[1] = min(o[0], v["s"]), max(o[1], round(v["s"] + v["n"] / FPS, 3))
     return out
 
@@ -753,7 +772,8 @@ def page(b, spec, glyphs, dst):
 
 
 def cover(path):
-    """1920x1080: the promise in 2-5 words and one Panda with a Chinese word, or three word cards (`words`: "学生|xuésheng|🎒").
+    """1920x1080: the promise in 2-5 words and one Panda with a Chinese word, three word cards (`words`: "学生|xuésheng|🎒"), or
+    a picture from a clip with the word (`photo`: clip, second, then x, y and height of the part, without old text in it).
     Bottom right stays free (YouTube's time badge)."""
     spec, d = load(path)
     c = spec["cover"]
@@ -763,7 +783,13 @@ def cover(path):
     if cards:
         art = '<div class="grid">' + "".join(f"<p><em>{pic}</em><i>{py}</i><b>{zh}</b></p>" for zh, py, pic in cards) + "</div>"
     else:
-        art = f'<div class="pa pd"></div><div class="bub"><i>{c["py"]}</i><b>{c["zh"]}</b></div>'
+        who = '<div class="pa pd"></div>'
+        if "photo" in c:
+            clip, at, x, y, h = c["photo"]
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(at), "-i", str(d / "clips" / clip), "-frames:v", "1", "-update", "1",
+                            "-vf", f"crop={round(h * 690 / 956)}:{h}:{x}:{y},scale=1380:-2:flags=lanczos", "-q:v", "2", str(d / "cover-photo.jpg")], check=True)
+            who = '<img src="cover-photo.jpg" alt="">'
+        art = f'{who}<div class="bub"><i>{c["py"]}</i><b>{c["zh"]}</b></div>'
     html = (HERE / "cover.html").read_text()
     for k, x in (("%%HANZI%%", hanzi), ("%%FONTS%%", css), ("%%BIG%%", "<br>".join(c["big"])), ("%%SUB%%", c["sub"]), ("%%ART%%", art), ("%%PICS%%", links((w[2] for w in cards), theme))):
         html = html.replace(k, x)
