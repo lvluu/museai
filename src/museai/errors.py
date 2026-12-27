@@ -79,7 +79,8 @@ class UpstreamQuotaError(UpstreamError):
 
 class VideoLimitReached(UpstreamQuotaError):
     """muse's agent replied that the account hit a rolling video limit (hourly, daily or weekly).
-    Only videos are blocked, so new video jobs skip the account for a while instead of each losing a minute on it."""
+    Only videos are blocked, so new video jobs skip the account for a while instead of each losing
+    a minute on it."""
 
 
 class UpstreamTimeout(UpstreamError):
