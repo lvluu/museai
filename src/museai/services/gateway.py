@@ -12,6 +12,7 @@ from typing import TypeVar
 
 from ..accounts.model import Account, AccountStatus
 from ..accounts.pool import AccountPool, Lease
+from ..core.prompt import SOUND_ONLY
 from ..drivers.base import ChatRequest, ImageRequest, MediaResult, MuseDriver, VideoRequest
 from ..errors import GenerationTimeout, UpstreamError, UpstreamQuotaError, VideoLimitReached
 
@@ -62,7 +63,7 @@ class Gateway:
             return
         async with self.pool.lease(exclude=exclude, hint=hint, timeout=timeout,
                                    owner=owner, avoid=avoid or (),
-                                   video=kind == "video") as lease:
+                                   video=self._needs_video(kind, prompt)) as lease:
             job = {"kind": kind, "prompt": prompt[:200], "since": time.time()}
             jobs = self.jobs.setdefault(lease.account.id, [])
             jobs.append(job)
@@ -82,11 +83,18 @@ class Gateway:
             for a in accounts
         )
 
-    def _blocks_account(self, exc: UpstreamError, kind: str) -> bool:
+    @staticmethod
+    def _needs_video(kind: str, prompt: str) -> bool:
+        """Whether the job needs real motion. A sound-only job does not: an account at its video
+        limit still renders its voice or song over a still picture."""
+        return kind == "video" and not SOUND_ONLY.search(prompt)
+
+    def _blocks_account(self, exc: UpstreamError, kind: str, prompt: str = "") -> bool:
         """Whether releasing the lease with ``exc`` keeps ``kind`` jobs off the account for a
         while: out of quota (cooling), or at its video limit for a video job."""
         if isinstance(exc, VideoLimitReached):
-            return kind == "video" and self.pool.video_limit_cooldown > 0
+            # A sound-only job still gets this account, so it must count it as tried instead.
+            return self._needs_video(kind, prompt) and self.pool.video_limit_cooldown > 0
         return isinstance(exc, UpstreamQuotaError) and self.pool.quota_cooldown > 0
 
     def _stuck_accounts(self) -> list[str]:
@@ -142,7 +150,7 @@ class Gateway:
                     return await fn(lease.account)
                 except UpstreamError as exc:
                     lease.fail(exc)
-                    if self._blocks_account(exc, kind):
+                    if self._blocks_account(exc, kind, prompt):
                         # Out of quota or at the video limit: releasing the lease blocks the
                         # account, so the job moves to a ready one. Not a failure of the job:
                         # with every account blocked it waits for the first to come back.

@@ -29,7 +29,7 @@ from urllib.parse import urlsplit
 from ...accounts.model import Account
 from ...config import Settings
 from ...core.media import is_still, mp4_complete
-from ...core.prompt import followup_text
+from ...core.prompt import SOUND_ONLY, followup_text
 from ...errors import (
     BrowserTimeout,
     GenerationTimeout,
@@ -102,8 +102,6 @@ STILL_CLIP = re.compile(
     r"|\b(?:assembled|made|built|created) from an? (?:single )?still\b",
     re.I,
 )
-# Jobs that keep only the sound: the voice (tools/tts-shim) and the song (gown-run/scripts/song).
-SOUND_ONLY = re.compile(r"\bplain still scene\b|\bSOUND \(most important\)", re.I)
 STILL_TEXT_WAIT = 15.0  # the reply that names a still clip can finish after the file is attached
 
 

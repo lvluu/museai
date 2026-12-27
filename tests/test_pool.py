@@ -282,6 +282,24 @@ async def test_video_limit_moves_job_to_ready_account_without_using_failovers(tm
     assert pool.get("a0").video_blocked() and pool.get("a0").status == AccountStatus.ACTIVE
 
 
+async def test_sound_only_job_uses_an_account_at_its_video_limit(tmp_path):
+    pool = await _pool(tmp_path, n=1)
+    pool.get("a0").video_blocked_until = time.time() + 60
+    gw = Gateway(pool, MockDriver(), max_failover=0, media_queue_timeout=0.2)
+    assert (await gw.generate_video(VideoRequest(prompt="A plain still scene. Hi.", model="m"))).data
+    with pytest.raises(NoAccountAvailable):
+        await gw.generate_video(VideoRequest(prompt="a boat", model="m"))
+
+
+async def test_sound_only_job_refused_at_the_limit_everywhere_ends(tmp_path):
+    pool = await _pool(tmp_path, n=2)
+    driver = _LimitedDriver({"a0", "a1"})
+    gw = Gateway(pool, driver, max_failover=5, media_queue_timeout=0.2)
+    with pytest.raises(VideoLimitReached):
+        await gw.generate_video(VideoRequest(prompt="A plain still scene. Hi.", model="m"))
+    assert sorted(driver.calls) == ["a0", "a1"]
+
+
 async def test_video_limit_keeps_chat_on_the_account(tmp_path):
     pool = await _pool(tmp_path, n=1)
     gw = Gateway(pool, _LimitedDriver({"a0"}), max_failover=0, media_queue_timeout=0.2)

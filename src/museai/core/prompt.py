@@ -7,8 +7,12 @@ drivers can attach them as files.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from typing import Any
+
+# Jobs that keep only the sound: the voice (tools/tts-shim) and the song (gown-run/scripts/song).
+SOUND_ONLY = re.compile(r"\bplain still scene\b|\bSOUND \(most important\)", re.I)
 
 ROLE_LABELS = {
     "system": "System",
