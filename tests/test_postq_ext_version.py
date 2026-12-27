@@ -1,5 +1,6 @@
 """postq refuses a post-approve extension older than the one shipped beside it (loaded from a stale checkout)."""
 import json
+import re
 from importlib.machinery import SourceFileLoader
 from pathlib import Path
 
@@ -11,6 +12,14 @@ def test_shipped_version_passes():
     assert postq.ext_stale(SHIPPED) is None
     major, minor = SHIPPED.split(".")
     assert postq.ext_stale(f"{major}.{int(minor) + 1}") is None
+
+
+def test_the_code_reports_its_own_version_not_the_manifests():
+    """A cached old service worker under a new manifest must still see that it is old, and reload."""
+    code = (postq.EXT_DIR / "background.js").read_text(encoding="utf-8")
+    assert re.findall(r"^const CODE = '([\d.]+)';$", code, re.M) == [SHIPPED], "bump CODE with manifest.json"
+    assert "getManifest().version" not in code
+    assert "'X-Postq-Ext': CODE" in code and "'X-Postq-Poller': CODE" in code and "disk === CODE" in code
 
 
 def test_older_extension_is_refused_with_the_folder_to_load():
