@@ -78,8 +78,9 @@ class UpstreamQuotaError(UpstreamError):
 
 
 class VideoLimitReached(UpstreamQuotaError):
-    """muse's agent replied that the account hit its rolling 24-hour video limit. Only videos are
-    blocked, so new video jobs skip the account for a while instead of each losing a minute on it."""
+    """muse's agent replied that the account hit a rolling video limit (hourly, daily or weekly).
+    Only videos are blocked, so new video jobs skip the account for a while instead of each losing
+    a minute on it."""
 
 
 class UpstreamTimeout(UpstreamError):
@@ -116,7 +117,8 @@ class UpstreamRefused(UpstreamError):
 
 class StillClip(UpstreamRefused):
     """muse attached an MP4 made from one still picture because the account cannot generate video
-    (its country or region, or a used-up limit) and said so in its reply. A finished-looking file
-    with no motion, so the job fails with muse's own reason instead of being saved as a clip."""
+    (its country or region, or a used-up limit): its reply says so, or the file itself never moves.
+    A finished-looking file with no motion, so the job fails with muse's own reason instead of
+    being saved as a clip."""
 
     code = "upstream_still_clip"

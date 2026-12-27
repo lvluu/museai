@@ -28,8 +28,8 @@ from urllib.parse import urlsplit
 
 from ...accounts.model import Account
 from ...config import Settings
-from ...core.media import mp4_complete
-from ...core.prompt import followup_text
+from ...core.media import is_still, mp4_complete
+from ...core.prompt import SOUND_ONLY, followup_text
 from ...errors import (
     BrowserTimeout,
     GenerationTimeout,
@@ -84,7 +84,11 @@ STATE_POLL_TIMEOUT = 60.0  # one tab poll may not hang longer than this
 STALL_LIMIT = 900.0  # a tab silent this long (15 min) fails the job so it moves to another account
 # Short final replies meaning muse's generator lost the clip ("Video not found"), not a refusal.
 # The agent answers in text when the account's rolling video limit is used up.
-VIDEO_LIMIT = re.compile(r"\b(video|daily|usage|24[- ]hour)\s+limit\b|\blimit for the last 24 hours\b", re.I)
+VIDEO_LIMIT = re.compile(
+    r"\b(video|daily|weekly|hourly|usage|24[- ]hour|\d+[- ]day|video[- ]generation)\s+limit\b"
+    r"|\blimit for the last 24 hours\b",
+    re.I,
+)
 LOST_MEDIA = re.compile(r"\b(not found|went wrong|failed|error)\b", re.I)
 # muse's agent attaches a still picture as an MP4 when the account cannot generate video, and says
 # so: "True video generation isn't available for this account in its country or region, so this is
@@ -94,13 +98,19 @@ STILL_CLIP = re.compile(
     r"|\bat the [\w-]+ limit)"
     r"|\b(?:this is|it['\u2019]s|it is|as) an? (?:labell?ed )?still[- ](?:frame|image|picture|photo)\b"
     r"|(?<!not a )(?<!never a )(?<!no )\bstill[- ](?:frame|scene|image|picture|photo)(?:[- ]based)? "
-    r"(?:version|mp4|video|clip|draft|substitute|file)\b"
+    r"(?:version|mp4|video|clip|draft|substitute|file|fallback)\b"
     r"|\b(?:assembled|made|built|created) from an? (?:single )?still\b",
     re.I,
 )
-# Jobs that keep only the sound: the voice (tools/tts-shim) and the song (gown-run/scripts/song).
-SOUND_ONLY = re.compile(r"\bplain still scene\b|\bSOUND \(most important\)", re.I)
 STILL_TEXT_WAIT = 15.0  # the reply that names a still clip can finish after the file is attached
+
+
+def _still_error(reply: str) -> UpstreamError:
+    """The error for a still picture sent as a video, with muse's reply in it."""
+    said = " ".join(reply.split())[:300]
+    if VIDEO_LIMIT.search(reply):
+        return VideoLimitReached(f"muse.ai video limit reached, sent a still picture: {said}")
+    return StillClip(f"muse sent a still picture, not a video: {said}")
 
 
 def is_thread_url(url: str) -> bool:
@@ -771,10 +781,11 @@ class BrowserDriver(MuseDriver):
             f"{kind} generation timed out after {timeout:.0f}s; raise MUSE2API_{kind.upper()}_TIMEOUT"
         )
 
-    async def _reject_still(self, tab: _Tab, base: dict, prompt: str) -> None:
-        """Raise ``StillClip`` when muse's reply says the attached video is a still picture."""
+    async def _reject_still(self, tab: _Tab, base: dict, prompt: str) -> str:
+        """Raise when muse's reply says the attached video is a still picture:
+        ``VideoLimitReached`` if it blames a video limit, else ``StillClip``. Returns the reply."""
         if SOUND_ONLY.search(prompt):
-            return
+            return ""
         deadline = time.monotonic() + STILL_TEXT_WAIT
         while True:
             st: dict = {}
@@ -782,9 +793,9 @@ class BrowserDriver(MuseDriver):
                 st = await asyncio.wait_for(self._state(tab, base, check=False), STILL_TEXT_WAIT)
             text = st.get("lastText", "") if st.get("agentCount", 0) > base.get("agentCount", 0) else ""
             if STILL_CLIP.search(text):
-                raise StillClip(f"muse sent a still picture, not a video: {' '.join(text.split())[:300]}")
+                raise _still_error(text)
             if (text and not st.get("generating")) or time.monotonic() >= deadline:
-                return
+                return text
             await asyncio.sleep(0.6)
 
     async def _download(self, tab: _Tab, att: dict, kind: str) -> MediaResult:
@@ -839,12 +850,17 @@ class BrowserDriver(MuseDriver):
             for _ in range(MAX_STALE_MEDIA):
                 left = max(1.0, deadline - time.monotonic())
                 att = await self._wait_media(tab, base, kind, left, on_progress, cancel)
+                reply = ""
                 if kind == "video":
-                    await self._reject_still(tab, base, prompt)
+                    reply = await self._reject_still(tab, base, prompt)
                 res = await self._download(tab, att, kind)
                 digest = hashlib.sha256(res.data).hexdigest()
                 if digest not in self._media_digests:
                     self._remember_media(digest)
+                    # muse does not always admit to a still picture: look at the file itself.
+                    if (kind == "video" and not SOUND_ONLY.search(prompt)
+                            and await asyncio.to_thread(is_still, res.data)):
+                        raise _still_error(reply)
                     return res
                 log.warning(
                     "%s %s matches one returned before (sha256 %s), waiting for the new one",
