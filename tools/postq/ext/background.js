@@ -1,4 +1,8 @@
 importScripts('follow.js'); // followDashboard: the badge counts the popup's list, the dashboard's "Ready to post"
+// The version of this file, same as manifest.json (tests/test_postq_ext_version.py). Not getManifest():
+// after an update while Chrome was closed, Chrome starts with the new manifest but the old cached
+// service worker (2026-12-27: 0.61 code ran as "0.62", so it neither reloaded nor was refused).
+const CODE = '0.64';
 const QUEUE = 'http://127.0.0.1:8766';
 const DASH = 'http://127.0.0.1:18610/dashboard/posts';
 const CHUNK = 4 * 1024 * 1024; // bytes per executeScript call while moving a video into the tab
@@ -15,7 +19,7 @@ const ADAPTERS = {
 
 const api = (path, body) => fetch(`${QUEUE}/api/items${path}`, {
   method: 'POST',
-  headers: { 'X-Postq': '1', 'X-Postq-Ext': chrome.runtime.getManifest().version, 'Content-Type': 'application/json' },
+  headers: { 'X-Postq': '1', 'X-Postq-Ext': CODE, 'Content-Type': 'application/json' },
   body: JSON.stringify(body ?? {}),
 });
 
@@ -34,11 +38,11 @@ async function reloadIfUpdated() {
   if (running.size || starting.size) return false;
   let disk;
   try { disk = (await (await fetch(chrome.runtime.getURL('manifest.json'), { cache: 'no-store' })).json()).version; } catch { return false; }
-  if (!disk || disk === chrome.runtime.getManifest().version) return false;
+  if (!disk || disk === CODE) return false;
   const { reloadedAt = 0 } = await chrome.storage.local.get('reloadedAt');
   if (Date.now() - reloadedAt < 10 * 60000) return false;
   await chrome.storage.local.set({ reloadedAt: Date.now() });
-  log('folder has', disk, 'running', chrome.runtime.getManifest().version, ': reloading');
+  log('folder has', disk, 'running', CODE, ': reloading');
   chrome.runtime.reload();
   return true;
 }
@@ -47,7 +51,7 @@ async function refreshBadge() {
   if (await reloadIfUpdated()) return;
   try {
     // The header tells the queue server the extension is alive (`postq approve` warns when it is not).
-    const res = await fetch(`${QUEUE}/api/items`, { headers: { 'X-Postq-Poller': chrome.runtime.getManifest().version } });
+    const res = await fetch(`${QUEUE}/api/items`, { headers: { 'X-Postq-Poller': CODE } });
     // The folder Chrome loads is older than postq (a feature-branch checkout): a reload cannot help.
     const stale = res.headers.get('X-Postq-Ext-Stale');
     chrome.action.setTitle({ title: stale ? `post-approve: OUTDATED - ${stale}` : 'post-approve: pending posts' });
