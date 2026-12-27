@@ -29,6 +29,18 @@ def built(path):
     return lesson, course.Build(lesson, FakeVoice(), False).run(strokes)
 
 
+def gives_away(x):
+    """The words that only the right answer has and that the title shows while the viewer still has to guess."""
+    words = lambda s: set(course.re.findall(r"\w+", s.lower()))  # noqa: E731
+    return words(x["opts"][x["ans"]]) & words(x["title"]) - words(x["opts"][1 - x["ans"]]) - words(x["ask"])
+
+
+def test_no_title_gives_the_answer_away():
+    assert gives_away({"title": "Mất ví", "ask": "Cô ấy bị mất gì?", "opts": ["Ví tiền", "Điện thoại"], "ans": 0}) == {"ví"}
+    every = [x for p in LESSONS for c in json.loads(p.read_text())["chapters"] for x in c.get("situations", [])]
+    assert len(every) >= 40 and {x["title"]: w for x in every if (w := gives_away(x))} == {}
+
+
 @pytest.mark.parametrize("path", LESSONS, ids=lambda p: p.stem)
 def test_lesson(path):
     lesson, b = built(path)

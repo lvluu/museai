@@ -154,7 +154,7 @@
      ]
     },
     {
-     "title": "Sắp trễ chuyến bay",
+     "title": "Ở sân bay",
      "clip": "san-bay.mp4",
      "top": 214,
      "bottom": 1080,
@@ -178,7 +178,7 @@
      ]
     },
     {
-     "title": "Sợ lạc đường",
+     "title": "Hỏi đường trong phố",
      "clip": "lac-duong.mp4",
      "top": 356,
      "ask": "Người hỏi đường sợ điều gì?",
@@ -238,7 +238,7 @@
      ]
     },
     {
-     "title": "Gọi lẩu cay nhẹ",
+     "title": "Gọi lẩu",
      "clip": "lau.mp4",
      "top": 214,
      "bottom": 1080,
@@ -286,7 +286,7 @@
      ]
     },
     {
-     "title": "Mì bò không rau mùi",
+     "title": "Ở quán mì",
      "clip": "mi-bo.mp4",
      "top": 356,
      "ask": "Cô ấy không ăn thứ gì?",
@@ -320,7 +320,7 @@
      ]
     },
     {
-     "title": "Mì nguội, xin đổi bát",
+     "title": "Xin đổi bát mì",
      "clip": "mi-nguoi.mp4",
      "top": 356,
      "ask": "Bát mì bị làm sao?",
@@ -557,7 +557,7 @@
      ]
     },
     {
-     "title": "Trời nóng, ăn dưa hấu",
+     "title": "Ngày nắng nóng",
      "clip": "dua-hau.mp4",
      "top": 356,
      "ask": "Cô bé muốn ăn gì?",
@@ -590,7 +590,7 @@
    "intro": "Phần năm. Gặp gỡ.",
    "situations": [
     {
-     "title": "Hàng xóm mới",
+     "title": "Làm quen",
      "clip": "hang-xom.mp4",
      "top": 214,
      "bottom": 1080,
@@ -615,7 +615,7 @@
      ]
     },
     {
-     "title": "Rủ bạn đi xem phim",
+     "title": "Hẹn cuối tuần",
      "clip": "xem-phim.mp4",
      "top": 214,
      "bottom": 1080,
@@ -640,7 +640,7 @@
      ]
     },
     {
-     "title": "Xách đồ giúp",
+     "title": "Giúp một tay",
      "clip": "xach-do.mp4",
      "top": 240,
      "hide": [
@@ -668,7 +668,7 @@
      ]
     },
     {
-     "title": "Biếu bánh tự làm",
+     "title": "Món quà nhỏ",
      "clip": "bieu-banh.mp4",
      "top": 356,
      "ask": "Cô ấy mang gì đến?",
@@ -933,7 +933,7 @@
      ]
     },
     {
-     "title": "Mất ví",
+     "title": "Mất đồ",
      "clip": "mat-vi.mp4",
      "top": 356,
      "ask": "Cô ấy bị mất gì?",
@@ -951,7 +951,7 @@
      ]
     },
     {
-     "title": "Trời mưa, mượn ô",
+     "title": "Trước khi ra ngoài",
      "clip": "muon-o.mp4",
      "top": 356,
      "ask": "Cô ấy quên mang gì?",
@@ -969,7 +969,7 @@
      ]
     },
     {
-     "title": "Trời lạnh, vào quán",
+     "title": "Vào quán ăn",
      "clip": "troi-lanh.mp4",
      "top": 356,
      "ask": "Ngoài trời thế nào?",
