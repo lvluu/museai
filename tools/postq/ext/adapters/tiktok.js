@@ -283,10 +283,10 @@ globalThis.postqAdapters.tiktok ??= (() => {
     },
 
     // On /tiktokstudio/content: every row with caption, time ("Nov 12, 7:00 AM (GMT+7) Saigon" for a
-    // scheduled one) and match = same caption.
-    async findScheduled(caption) {
+    // scheduled one) and match = same caption as any of `captions`.
+    async findScheduled(...captions) {
       const rows = await listRows();
-      return rows.map((r) => ({ ...r, match: same(r.caption, caption) }));
+      return rows.map((r) => ({ ...r, match: captions.some((c) => c && same(r.caption, c)) }));
     },
   };
 })();
