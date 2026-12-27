@@ -766,7 +766,9 @@ const TT_CONTENT = 'https://www.tiktok.com/tiktokstudio/content';
 // Like Meta: the content list is checked first, the item is marked before the press, and only a
 // row with this caption at this time counts as done.
 async function tiktokFlow(stored, pg) {
-  const item = { ...stored, caption: titled(stored.title, stored.caption) };
+  // `plain`: the same video may have gone out from an item without a title (2026-12-26: queued by hand,
+  // then queued again by the dashboard sync with one), so the list is searched for both captions.
+  const item = { ...stored, caption: titled(stored.title, stored.caption), plain: stored.caption };
   const say = (line) => progress(item.id, line);
   const when = item.schedule_at ? Date.parse(item.schedule_at) : null;
   await say('Opening TikTok Studio…');
@@ -779,7 +781,7 @@ async function tiktokFlow(stored, pg) {
   if (!item.dry_run) {
     await say(`@${who.id} ✓ · checking the post list…`);
     await pg.go(TT_CONTENT);
-    const rows = await pg.step('findScheduled', item.caption);
+    const rows = await pg.step('findScheduled', item.caption, item.plain);
     if (item.video_id || rows.some((r) => r.match)) {
       await say('Already on TikTok · checking it');
       return checkTiktokList(item, pg, when, 'resumed', rows);
@@ -830,7 +832,7 @@ async function checkTiktokList(item, pg, when, note, rows) {
   for (let i = 0; i < 10 && !row; i++) {
     if (i) await new Promise((r) => setTimeout(r, 6000));
     await pg.go(TT_CONTENT);
-    row = (await pg.step('findScheduled', item.caption)).find((r) => r.match);
+    row = (await pg.step('findScheduled', item.caption, item.plain)).find((r) => r.match);
   }
   if (!row) throw new Error(`no post with this caption in ${TT_CONTENT}${item.video_id ? ' (item is marked submitted, so it is never posted again; if nothing went out, clear its video_id)' : ''}`);
   if (when && row.at !== when) throw new Error(`video ${row.id} is "${row.line || 'not scheduled'}", wanted ${new Date(when).toISOString()}`);
