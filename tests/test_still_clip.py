@@ -193,8 +193,16 @@ def test_motion_ignores_grain_and_light_but_sees_movement():
     grain = bytes(v + (i % 3) - 1 for i, v in enumerate(still))
     brighter = bytes(min(255, v + 5) for v in still)
     moved = _frame(range(500, 600))
-    assert media.motion([still, grain, brighter]) < media.STILL_MEAN
-    assert media.motion([still, grain, moved]) > media.STILL_MEAN
+    mean, strong = media.motion([still, grain, brighter])
+    assert mean < media.STILL_MEAN and strong < media.STILL_STRONG
+    mean, strong = media.motion([still, grain, moved])
+    assert mean > media.STILL_MEAN and strong > media.STILL_STRONG
+
+
+def test_small_strong_movement_counts():
+    """A lone dancer in a wide static shot barely moves the mean."""
+    mean, strong = media.motion([_frame(range(0, 10)), _frame(range(500, 510))])
+    assert mean < media.STILL_MEAN + 1 and strong > media.STILL_STRONG
 
 
 def test_unreadable_video_is_not_called_still():

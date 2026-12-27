@@ -21,9 +21,12 @@ log = logging.getLogger(__name__)
 # Frames for the still check: small enough that film grain averages out.
 _STILL_SIDE = 96
 _STILL_FPS = 4
-# A clip is still when no frame differs from the first one by this many grey levels on average.
-# Measured 2026-12-27: frozen pictures with grain or steam stay under 1.8, real clips reach 4.0.
+# A clip is still when no frame gets past both of these, compared with the first one: the mean
+# pixel difference (grey levels) and the share of pixels that changed a lot (by more than 25).
+# Measured 2026-12-27: frozen pictures with grain or steam stay under 2.1 and 0.7 %, calm real clips
+# (one small dancer in a static wide shot) reach 2.8 and 2.7 %.
 STILL_MEAN = 2.5
+STILL_STRONG = 0.013
 
 _EXT_BY_MIME = {
     "image/png": ".png",
@@ -61,15 +64,18 @@ def mp4_complete(data: bytes) -> bool:
     return {b"moov", b"mdat"} <= kinds
 
 
-def motion(frames: list[bytes]) -> float:
-    """How far a clip gets from its first grey frame: the largest mean pixel difference of any
-    later frame, with a change of overall brightness (flicker, fade of the light) taken out."""
+def motion(frames: list[bytes]) -> tuple[float, float]:
+    """How far a clip gets from its first grey frame, over all later frames: the largest mean
+    pixel difference and the largest share of strongly changed pixels. A change of overall
+    brightness (flicker, fade of the light) is taken out."""
     first, n = frames[0], len(frames[0])
-    base, most = sum(first), 0.0
+    base, mean, strong = sum(first), 0.0, 0.0
     for frame in frames[1:]:
         shift = round((sum(frame) - base) / n)
-        most = max(most, sum(abs(b - a - shift) for a, b in zip(first, frame, strict=True)) / n)
-    return most
+        diff = [abs(b - a - shift) for a, b in zip(first, frame, strict=True)]
+        mean = max(mean, sum(diff) / n)
+        strong = max(strong, sum(d > 25 for d in diff) / n)
+    return mean, strong
 
 
 def is_still(data: bytes) -> bool:
@@ -90,7 +96,10 @@ def is_still(data: bytes) -> bool:
         log.warning("cannot check the video for a still picture: %s", exc)
         return False
     frames = [raw[i:i + size] for i in range(0, len(raw) - size + 1, size)]
-    return len(frames) > 1 and motion(frames) < STILL_MEAN
+    if len(frames) < 2:
+        return False
+    mean, strong = motion(frames)
+    return mean < STILL_MEAN and strong < STILL_STRONG
 
 
 class MediaStore:
