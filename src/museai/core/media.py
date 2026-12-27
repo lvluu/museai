@@ -3,15 +3,27 @@
 from __future__ import annotations
 
 import base64
+import logging
 import mimetypes
 import re
 import struct
+import subprocess
+import tempfile
 import uuid
 from pathlib import Path
 
 import httpx
 
 from ..errors import InvalidRequest, NotFound
+
+log = logging.getLogger(__name__)
+
+# Frames for the still check: small enough that film grain averages out.
+_STILL_SIDE = 96
+_STILL_FPS = 4
+# A clip is still when no frame differs from the first one by this many grey levels on average.
+# Measured 2026-12-27: frozen pictures with grain or steam stay under 1.8, real clips reach 4.0.
+STILL_MEAN = 2.5
 
 _EXT_BY_MIME = {
     "image/png": ".png",
@@ -47,6 +59,38 @@ def mp4_complete(data: bytes) -> bool:
         kinds.add(kind)
         pos += size
     return {b"moov", b"mdat"} <= kinds
+
+
+def motion(frames: list[bytes]) -> float:
+    """How far a clip gets from its first grey frame: the largest mean pixel difference of any
+    later frame, with a change of overall brightness (flicker, fade of the light) taken out."""
+    first, n = frames[0], len(frames[0])
+    base, most = sum(first), 0.0
+    for frame in frames[1:]:
+        shift = round((sum(frame) - base) / n)
+        most = max(most, sum(abs(b - a - shift) for a, b in zip(first, frame, strict=True)) / n)
+    return most
+
+
+def is_still(data: bytes) -> bool:
+    """True when the video is one picture all the way through, even with grain or a little steam
+    on top. False when that cannot be checked (no ffmpeg, unreadable file): never fail a job on
+    a guess. Blocking: call it off the event loop."""
+    size = _STILL_SIDE * _STILL_SIDE
+    try:
+        with tempfile.NamedTemporaryFile(suffix=".mp4") as f:
+            f.write(data)
+            f.flush()
+            raw = subprocess.run(
+                ["ffmpeg", "-v", "error", "-i", f.name, "-vf",
+                 f"fps={_STILL_FPS},scale={_STILL_SIDE}:{_STILL_SIDE}:flags=area,format=gray",
+                 "-f", "rawvideo", "-"],
+                capture_output=True, timeout=60, check=True).stdout
+    except (OSError, subprocess.SubprocessError) as exc:
+        log.warning("cannot check the video for a still picture: %s", exc)
+        return False
+    frames = [raw[i:i + size] for i in range(0, len(raw) - size + 1, size)]
+    return len(frames) > 1 and motion(frames) < STILL_MEAN
 
 
 class MediaStore:
