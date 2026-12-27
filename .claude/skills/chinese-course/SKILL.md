@@ -65,7 +65,7 @@ Shorts in the Shorts feed does not count. A lesson must therefore hold the viewe
     costume dramas have the word card at x 360-720, y 70-356, so `top` 356 is clean and faces still fit in most of them; modern
     ones have a banner down to y 212 (`top` 214) and the card at x 108-476 in one place per clip (y 232, 308 or 800).
     Subtitles whose translation has two lines start at y 1085: `bottom` 1080. A card that only some lines have: `on` with their
-    numbers (from 1), and ours is there only in these.
+    numbers (from 1), and ours is there only in these. A face that `top` 356 cuts: `top` 240 with `hide` [356, 66, 368, 294] and `on`.
   - A line whose first pictures still show the shot before it (a dissolve) gets their number after the seconds: `2.6-4.52/3/0`
     (3 at the start, none at the end); the first clean picture stands still until then. The last picture stays for seconds
     (question, slow reading, repeating): no dissolve and no closed eyes there either.

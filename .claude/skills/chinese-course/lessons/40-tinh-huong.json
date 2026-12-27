@@ -380,7 +380,17 @@
     {
      "title": "Mua cá, mặc cả",
      "clip": "mua-ca.mp4",
-     "top": 356,
+     "top": 240,
+     "hide": [
+      356,
+      66,
+      368,
+      294
+     ],
+     "on": [
+      1,
+      3
+     ],
      "ask": "Con cá này thế nào?",
      "opts": [
       "Sáng nay mới vớt",
