@@ -220,6 +220,13 @@ def music(work, secs, word):
     return sf.read(wav)[0].astype(np.float32)
 
 
+def loudness(wav):
+    """Integrated loudness of a sound file in LUFS."""
+    cmd = ["ffmpeg", "-hide_banner", "-i", str(wav), "-af", "ebur128", "-f", "null", "-"]
+    res = subprocess.run(cmd, capture_output=True, text=True, check=True)
+    return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", res.stderr)[-1])
+
+
 # ---------- title card ----------
 def leaf(layer, x, y, length, angle, colour):
     big = Image.new("RGBA", (length * 2, length * 2), (0, 0, 0, 0))
@@ -604,12 +611,14 @@ def main():
         mix += bed * fade * (rms(v["word"]) / rms(bed) * 0.6)  # about 4 dB under the voice, as in the reference
     mix /= max(1.0, float(np.abs(mix).max()) / 0.95)
     sf.write(work / "mix.wav", mix, SR)
+    # one fixed gain: loudnorm in one pass lifts the music in the gaps to the level of the voice
+    sound = f"volume={-14 - loudness(work / 'mix.wav'):.2f}dB,alimiter=limit=0.84:level=false"
 
     ff = subprocess.Popen(
         ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
          "-i", "-", "-i", str(work / "mix.wav"), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
          "-threads", "4", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
-         "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-shortest", str(out)],
+         "-af", sound, "-shortest", str(out)],
         stdin=subprocess.PIPE,
     )  # fmt: skip
     stills = {id(first): first.tobytes(), id(last): last.tobytes() if last else b""}
