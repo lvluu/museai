@@ -52,7 +52,7 @@ def pinyin(zh, given=None):
 
     # words whose second syllable is light in speech; 不 before a 4th tone
     load_phrases_dict({"早上": [["zǎo"], ["shang"]], "晚上": [["wǎn"], ["shang"]], "早上好": [["zǎo"], ["shang"], ["hǎo"]], "晚上好": [["wǎn"], ["shang"], ["hǎo"]],
-                       "客气": [["kè"], ["qi"]],
+                       "客气": [["kè"], ["qi"]], "看看": [["kàn"], ["kan"]],
                        "不客气": [["bú"], ["kè"], ["qi"]], "关系": [["guān"], ["xi"]], "认识": [["rèn"], ["shi"]],
                        "没关系": [["méi"], ["guān"], ["xi"]], "对不起": [["duì"], ["bu"], ["qǐ"]],
                        "谢谢": [["xiè"], ["xie"]], "名字": [["míng"], ["zi"]], "什么": [["shén"], ["me"]],

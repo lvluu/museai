@@ -91,7 +91,7 @@ const talks=(t,w)=>(w||[]).some(([a,b])=>t>=a&&t<b);
 const mascot=(id,t,w,a=-9)=>{const e=$(id);if(!e)return;const u=q(t,.12),on=talks(t,w),s=on?Math.abs(Math.sin(u*7.5)):0;css(e,{transform:`translateY(${(-16*s+(1-E(t,a))*80).toFixed(1)}px) rotate(${(on?1.6*Math.sin(u*5):0).toFixed(2)}deg)`,opacity:E(t,a).toFixed(3)})};
 const SPK='<svg width="58%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/></svg>';
 const MIC='<svg width="54%" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/></svg>';
-const size=(zh,w)=>{const n=[...zh].reduce((s,c)=>s+(HZ.test(c)?1:.55),0);return Math.min(176,Math.floor(w/n/1.09))};
+const size=(zh,w)=>{const n=[...zh].reduce((s,c)=>s+(HZ.test(c)?1:c=='，'?1.3:.55),0);return Math.min(176,Math.floor(w/n/1.09))};
 const left=(t,a,b)=>(100*(1-cl((q(t,.12)-a)/(b-a)))).toFixed(1)+'%',fill=(t,a,b)=>(100*cl((q(t,.12)-a)/(b-a))).toFixed(1)+'%';
 // pictures of the words: emoji with an optional size ("👦*.55 🙂"), a word in letters, or a small drawing (emoji has no table)
 const SVG={table:'<svg width="1.1em" height="1em" viewBox="0 0 110 100"><path d="M8 34h94l-9-16H17z" fill="#c98b4b"/><path d="M8 34h94v11H8z" fill="#a8692f"/><path d="M16 45h10v47H16zM84 45h10v47H84z" fill="#8a5424"/></svg>',
