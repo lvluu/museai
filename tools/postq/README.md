@@ -101,7 +101,7 @@ Planner, turns the label on, saves, opens the post again to read the switch, and
 editors work: the full page with the switch, and the "Edit post" dialog with its "AI label off" button. It never touches "Boost post".
 The healing channel (Slow Sunlit Days) is left without this label (user, 2026-12-28).
 Allow facebook.com once: popup → **Allow**. When the label cannot be set the reel stays scheduled, the log says "⚠ Facebook AI label NOT
-set" ("saved but not checked" when only the second look failed), and the popup lists it with a **Set AI label** button. Facebook must be in English. Instagram offers its label
+set" ("saved but not checked" when only the second look failed), and the popup lists it with a **Set AI label** button. The extension also tries again by itself, up to 3 times, while nothing is being posted. Facebook must be in English. Instagram offers its label
 only on a reel that is already public, so there the caption line is all the extension can do.
 
 A post that ends scheduled/posted also ticks its platform on the museai dashboard's card
