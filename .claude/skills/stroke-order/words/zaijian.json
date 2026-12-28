@@ -1,0 +1,21 @@
+{
+ "word": "再见",
+ "pinyin": [
+  "zài",
+  "jiàn"
+ ],
+ "tones": [
+  4,
+  4
+ ],
+ "vi": "Tạm biệt",
+ "en": "Goodbye",
+ "hanviet": "tái kiến",
+ "example": {
+  "zh": "老师，再见！",
+  "py": "Lǎo shī, zài jiàn",
+  "vi": "Chào cô, em về ạ!"
+ },
+ "scene": "two smiling school children with backpacks waving goodbye to their teacher in front of a small red school building with a flag",
+ "picture": "pictures/zaijian.jpg"
+}
