@@ -163,13 +163,13 @@
       "q": "扫码点菜",
       "opts": [
        {
-        "t": "Gọi món"
+        "t": "Vào wifi"
        },
        {
-        "t": "Vào wifi"
+        "t": "Gọi món"
        }
       ],
-      "ans": 0,
+      "ans": 1,
       "why": "{扫码} là quét mã, {点菜} là gọi món.",
       "note": "扫码 quét mã · 点菜 gọi món"
      },
@@ -878,15 +878,15 @@
       "q": "Không ăn hành",
       "opts": [
        {
-        "t": "不要放葱",
-        "s": "bú yào fàng cōng"
-       },
-       {
         "t": "多放一点葱",
         "s": "duō fàng yìdiǎn cōng"
+       },
+       {
+        "t": "不要放葱",
+        "s": "bú yào fàng cōng"
        }
       ],
-      "ans": 0,
+      "ans": 1,
       "why": "{不要放葱}. Câu kia là bỏ thêm hành vào.",
       "note": "不要放 đừng bỏ · 多放 bỏ thêm"
      },
@@ -1062,13 +1062,13 @@
       "q": "马上来！",
       "opts": [
        {
-        "t": "Có ngay ạ!"
+        "t": "Hết món rồi ạ!"
        },
        {
-        "t": "Hết món rồi ạ!"
+        "t": "Có ngay ạ!"
        }
       ],
-      "ans": 0,
+      "ans": 1,
       "why": "{马上} là ngay lập tức. Dịch từng chữ là trên lưng ngựa, hèn gì nhanh.",
       "note": "马上: ngay lập tức"
      },

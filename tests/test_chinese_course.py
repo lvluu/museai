@@ -55,6 +55,8 @@ def test_lesson(path):
     # the points that the last scene speaks of are the points one can get
     top = max(int(n) for row in lesson["score"] for n in course.re.findall(r"\d+", row[0]))
     assert games + sum(len(s["items"]) for s in b.scenes if s["k"] == "quick") == top
+    right = [s["ans"] for s in b.scenes if s["k"] in ("pick", "watch")]
+    assert max(map(right.count, (0, 1))) <= len(right) * 2 / 3  # who always says A gets few points
     title, _, text = lesson["youtube"].partition("\n")
     assert "Trọn bộ" in title and len(title) <= 100 and "%%CHAPTERS%%" in text
 
