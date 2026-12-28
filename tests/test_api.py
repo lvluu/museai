@@ -681,7 +681,7 @@ def test_posting_channel_from_file_name():
         assert posting._channel(name, {}) == "dream", name
     for name in ("healing-highland-pear-compote.mp4", "Provence herbs - healing-video.mp4"):
         assert posting._channel(name, {}) == "healing", name
-    for name in ("me-0002-final-v5-raw1080.mp4", "Bakery meet-cute - movies-english.mp4"):
+    for name in ("me-0002-final-v5-raw1080.mp4", "Bakery meet-cute - movies-english.mp4", "panda-i-think.mp4"):
         assert posting._channel(name, {}) == "english", name
     for name in ("EVERYDAY CHINESE 13 - Finding the subway.mp4", "Tiếng Trung mỗi ngày 16 - Đi cắt tóc.mp4",
                  "lesson-bi-so-sanh_vertical_9x16.mp4", "Zoomed lesson.mp4"):
@@ -978,3 +978,25 @@ def test_chinese_plan_one_slot_per_kind(tmp_path):
     cal = {d["date"]: [s["key"][-1] for s in d["slots"]] for d in posting._calendar(state, {n: n for n in names}, now)["chinese"]}
     assert cal["2026-11-26"] == ["1", "2", "3"] and cal["2026-11-27"] == ["1", "2"] and cal["2026-11-28"] == ["1", "2", "3"]
     assert not posting._assign_slots(state, videos, now)
+
+
+def test_english_section_holds_drama_and_panda_films(tmp_path):
+    import os
+    from datetime import datetime
+
+    from museai.api.routes import posting
+
+    # Monday 2027-01-25: Panda English lesson films take Tue, Thu and Sat 20:00, drama keeps 07:00 and 19:00.
+    now = datetime(2027, 1, 25, 21, 0, tzinfo=posting.TZ)
+    names = ("panda-i-think.mp4", "panda-beautiful.mp4", "me-0002-final.mp4", "Bakery meet-cute - movies-english.mp4")
+    videos = []
+    for i, name in enumerate(names):
+        (p := tmp_path / name).write_bytes(b"v")
+        os.utime(p, (1000 + i, 1000 + i))
+        videos.append(p)
+    state: dict = {}
+    assert posting._assign_slots(state, videos, now)
+    assert [state[n]["slot"] for n in names] == ["2027-01-26/3", "2027-01-28/3", "2027-01-26/1", "2027-01-26/2"]
+    assert posting._folder_name(1, names[0], state[names[0]]) == "English 01 · Tue 26-01 20h00 · panda-i-think"
+    assert posting._platforms(videos[0], {}) == ["youtube", "tiktok", "facebook", "instagram"]
+    assert "threads" in posting._platforms(videos[2], {})

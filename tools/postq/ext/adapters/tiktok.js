@@ -19,6 +19,7 @@ globalThis.postqAdapters.tiktok ??= (() => {
     coverHeaderBtn: 'button.header-button', // "Cancel" / "Save" of the cover editor
     radioSchedule: 'input[type=radio][value=schedule]',
     moreSettings: ['[data-e2e=advanced_settings_container] .more-btn'], // "Show more" / "Show less"
+    discloseSwitch: '[data-e2e=disclose_content_container] input[role=switch]', // "Disclose post content"
     aiSwitch: '[data-e2e=aigc_container] input[type=checkbox]', // "AI-generated content", under Show more
     pickers: '.scheduled-picker .Picker__trigger', // [0] date, [1] time
     pickerValue: '.Picker__value',
@@ -215,6 +216,22 @@ globalThis.postqAdapters.tiktok ??= (() => {
         throw new Error(`"AI-generated content" did not switch on${dlg ? ` (dialog: "${text(dlg).slice(0, 120)}")` : ''}`);
       }
       return 'AI label on';
+    },
+
+    // "Disclose post content" -> "Your brand" on, "Branded content" off.
+    async ownBrand() {
+      const sw = () => document.querySelector(SEL.discloseSwitch);
+      await waitFor(SEL.discloseSwitch, { hidden: true, timeout: 15000, what: '"Disclose post content" switch' });
+      if (!sw().checked) sw().click();
+      const box = (label) => [...document.querySelectorAll('span, div, label, p')]
+        .find((e) => !e.children.length && text(e) === label)?.parentElement.querySelector('input');
+      for (let i = 0; i < 20 && !box('Your brand'); i++) await sleep(300);
+      if (!box('Your brand')) throw new Error('no "Your brand" box under Disclose post content');
+      if (!box('Your brand').checked) box('Your brand').click();
+      await sleep(800);
+      if (!sw()?.checked || !box('Your brand')?.checked) throw new Error('"Your brand" did not switch on');
+      if (box('Branded content')?.checked) throw new Error('"Branded content" is on, this is our own brand');
+      return 'own brand disclosed';
     },
 
     // whenMs in the browser's zone (TikTok's zone select says "(GMT+7) Local Time"): Schedule radio,

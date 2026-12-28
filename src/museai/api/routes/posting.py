@@ -92,9 +92,11 @@ CHANNELS = {
     "healing": ("Healing", {1: "7 AM: Americas afternoon / evening, East Asia morning",
                             2: "7 PM: Europe lunch / afternoon, South and East Asia evening"}),
     # English drama (movies-english, me-NNNN files) posts on accounts of its own (user rule 2026-11-05),
-    # on the Travel plan: its viewers are English speakers around the world too.
-    "english": ("English drama", {1: "7 AM: Americas afternoon / evening, East Asia morning",
-                                  2: "7 PM: Europe lunch / afternoon, South and East Asia evening"}),
+    # on the Travel plan: its viewers are English speakers around the world too. Slot 3 is the Panda English
+    # lesson film (panda-<slug> files, user 2026-12-28): Vietnamese learners, Tue, Thu and Sat evening.
+    "english": ("English", {1: "7 AM drama: Americas afternoon / evening, East Asia morning",
+                            2: "7 PM drama: Europe lunch / afternoon, South and East Asia evening",
+                            3: "8 PM Panda English lesson film (Tue, Thu, Sat)"}),
 }
 # Short name of an audience clock, shown beside the GMT+7 time so the user sees whose evening a slot is.
 CLOCKS = {"Europe/London": "London", "America/New_York": "New York"}
@@ -105,7 +107,7 @@ AUDIENCE = {"chinese": (ZoneInfo("Asia/Ho_Chi_Minh"),) * 3,
             "travel": (ZoneInfo("Asia/Ho_Chi_Minh"),) * 2,
             "dream": (ZoneInfo("Asia/Ho_Chi_Minh"),) * 2,
             "healing": (ZoneInfo("Asia/Ho_Chi_Minh"),) * 2,
-            "english": (ZoneInfo("Asia/Ho_Chi_Minh"),) * 2}
+            "english": (ZoneInfo("Asia/Ho_Chi_Minh"),) * 3}
 # The format skills name their files <prefix>-<slug> (muse-video SKILL.md "Format skills"); a renamed file
 # that still names its format ("Kelingking Beach - zoominview.mp4") is travel too. The English formats
 # (nostalgia, gown, ...) post on the Travel accounts: their viewers share its clock. Dream-life and healing
@@ -113,6 +115,7 @@ AUDIENCE = {"chinese": (ZoneInfo("Asia/Ho_Chi_Minh"),) * 3,
 DREAM_NAME = re.compile(r"^dream[-_ ]|\bdream-life\b", re.IGNORECASE)
 HEALING_NAME = re.compile(r"^healing[-_ ]|\bhealing-video\b", re.IGNORECASE)
 ENGLISH_NAME = re.compile(r"^me-\d|\bmovies-english\b", re.IGNORECASE)  # movies-english: me-NNNN
+PANDA_NAME = re.compile(r"^panda-", re.IGNORECASE)  # Panda English lesson films
 # YouTube playlists for Dream life, picked from the file's theme slug (dream-<slug>, dream-life
 # themes.py): the first rule that matches wins, the rest are cozy everyday jobs. Playlists keep a viewer watching the
 # next video and give the channel page shelves; Instagram and Facebook Reels have none.
@@ -161,7 +164,10 @@ TIMES = {
     # change a Short's long-term reach: the opening shot and retention matter more.
     "travel": {p: ["07:00 19:00"] * 7 for p in ("youtube", "tiktok", "facebook", "instagram", "x", "threads")},
 }  # fmt: skip
-TIMES["dream"] = TIMES["english"] = TIMES["travel"]
+TIMES["dream"] = TIMES["travel"]
+TIMES["english"] = {p: ["07:00 19:00 20:00"] * 7 for p in TIMES["travel"]}
+# Panda English has no X account, and its Threads posts are scheduled from the social-marketing repo.
+PANDA_PLATFORMS = ("youtube", "tiktok", "facebook", "instagram")
 # Healing posts only to YouTube, Facebook and Instagram (user rule 2026-11-16): no X, TikTok or Threads.
 TIMES["healing"] = {p: t for p, t in TIMES["travel"].items() if p in ("youtube", "facebook", "instagram")}
 # A 16:9 (landscape) video goes to YouTube only, as a regular video: Facebook and Instagram Reels take
@@ -171,8 +177,9 @@ LANDSCAPE_PLATFORMS = ("youtube",)
 LANDSCAPE_ALL_CHANNELS = ("chinese",)
 # Chinese: each slot takes one kind of video (``_kind``), so the dashboard says what to make each day. A kind
 # without a slot here (the old "Tập" and quiz videos) gets none. The full lesson's slot 3 exists on Tue, Thu, Sat.
-SLOT_KINDS = {"chinese": {1: "stroke", 2: "podcast", 3: "course"}}
-SLOT_DAYS = {("chinese", 3): {1, 3, 5}}  # Monday = 0
+SLOT_KINDS = {"chinese": {1: "stroke", 2: "podcast", 3: "course"},
+              "english": {1: "drama", 2: "drama", 3: "panda"}}
+SLOT_DAYS = {("chinese", 3): {1, 3, 5}, ("english", 3): {1, 3, 5}}  # Monday = 0
 SLOT_KEY = re.compile(r"^(\d{4}-\d{2}-\d{2})/([1-4])$")
 PARK_PREFIX = ".museai-renaming-"  # a folder waiting for its new name while the others are renumbered
 FOLDER_MARK = ".museai-post"  # marks a folder this module made for one video
@@ -252,7 +259,7 @@ def _channel(name: str, entry: dict) -> str:
         return "dream"
     if HEALING_NAME.search(name):
         return "healing"
-    if ENGLISH_NAME.search(name):
+    if ENGLISH_NAME.search(name) or PANDA_NAME.search(name):
         return "english"
     return "travel" if TRAVEL_NAME.search(name) else "chinese"
 
@@ -271,7 +278,8 @@ def _kind(name: str) -> str:
     """What a video is, from its format prefix (healing, gown, nostalgia, ...): a day mixes kinds. Place
     reels (drone drops, scenery) are one kind, zoom-in views another."""
     low = name.lower()
-    for kind, rule in (("course", COURSE_NAME), ("stroke", STROKE_NAME), ("podcast", PODCAST_NAME)):
+    for kind, rule in (("course", COURSE_NAME), ("stroke", STROKE_NAME), ("podcast", PODCAST_NAME),
+                       ("panda", PANDA_NAME), ("drama", ENGLISH_NAME)):
         if rule.search(Path(low).stem):
             return kind
     if "zoominview" in low:
@@ -331,6 +339,8 @@ def _platforms(path: Path, entry: dict) -> list[str]:
     """Platforms this video posts on: its channel's, only YouTube for a landscape video (Chinese: all)."""
     channel = _channel(path.name, entry)
     own = list(TIMES[channel])
+    if channel == "english" and PANDA_NAME.search(path.name):
+        own = [p for p in own if p in PANDA_PLATFORMS]
     size = _video_size(path)
     if size and size[0] > size[1] and channel not in LANDSCAPE_ALL_CHANNELS:
         return [p for p in own if p in LANDSCAPE_PLATFORMS]

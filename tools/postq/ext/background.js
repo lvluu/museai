@@ -2,7 +2,7 @@ importScripts('follow.js'); // followDashboard: the badge counts the popup's lis
 // The version of this file, same as manifest.json (tests/test_postq_ext_version.py). Not getManifest():
 // after an update while Chrome was closed, Chrome starts with the new manifest but the old cached
 // service worker (2026-12-27: 0.61 code ran as "0.62", so it neither reloaded nor was refused).
-const CODE = '0.64';
+const CODE = '0.65';
 const QUEUE = 'http://127.0.0.1:8766';
 const DASH = 'http://127.0.0.1:18610/dashboard/posts';
 const CHUNK = 4 * 1024 * 1024; // bytes per executeScript call while moving a video into the tab
@@ -718,10 +718,10 @@ async function metaFlow(stored, pg) {
   await pg.step('toShare');
   const at = metaWhen(when);
   const sch = await pg.step('schedule', at, item.tz);
-  const { story } = await pg.step('extras');
+  const { story } = await pg.step('extras', a.story);
   const note = [
     sch.mode === 'scheduled' ? sch.rows.map((r) => `${r.platform} ${r.date} ${r.time}`).join(', ') + ` (${sch.zone})` : 'share now',
-    captions, 'AI line in caption', item.cover ? 'cover uploaded' : 'no cover', up.check, story ? 'Facebook story share on' : null,
+    captions, 'AI line in caption', item.cover ? 'cover uploaded' : 'no cover', up.check, story ? 'Facebook story share on' : a.story === false ? 'Facebook story share off' : null,
   ].filter(Boolean).join(' · ');
   await say(note);
   if (item.dry_run) return { status: 'dry-run', url: `${BS}/reels_composer/?${q}`, log: `${note} · form filled, not submitted (tab left open)` };
@@ -816,9 +816,10 @@ async function tiktokFlow(stored, pg) {
     await pg.step('setCover', item.cover.name, mimeOf(item.cover.file));
   }
   const ai = await pg.step('aiLabel');
+  const brand = item.own_brand ? await pg.step('ownBrand') : null;
   const sch = when ? await pg.step('schedule', when) : null;
-  const note = [sch ? `scheduled ${sch.date} ${sch.time} ${sch.zone}` : 'post now', `caption ${chars}`, ai,
-    item.cover ? 'cover uploaded' : 'no cover'].join(' · ');
+  const note = [sch ? `scheduled ${sch.date} ${sch.time} ${sch.zone}` : 'post now', `caption ${chars}`, ai, brand,
+    item.cover ? 'cover uploaded' : 'no cover'].filter(Boolean).join(' · ');
   await say(note);
   if (item.dry_run) return { status: 'dry-run', url: ADAPTERS.tiktok.url, log: `${note} · form filled, not submitted (tab left open)` };
   // Marked before the press: a retry finds video_id and only checks the list, never posts twice.
