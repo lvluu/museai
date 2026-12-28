@@ -55,7 +55,7 @@ def test_lesson(path):
     assert all(y - x >= 10 for x, y in zip(marks, marks[1:], strict=False))
     games = sum(1 for s in b.scenes if s["k"] in ("pick", "order", "reply"))
     assert games == sum(len(c.get("phrases", [])) + len(c.get("games", [])) for c in lesson["chapters"])
-    games += sum(len(s["asks"]) for s in b.scenes if s["k"] in ("drill", "board", "digits", "deal", "menu"))
+    games += sum(len(s["asks"]) for s in b.scenes if s["k"] in ("drill", "board", "digits", "deal", "menu", "profile"))
     games += sum(1 for s in b.scenes if s["k"] == "watch")  # one question for each situation
     # the points that the last scene speaks of are the points one can get
     top = max(int(n) for row in lesson["score"] for n in course.re.findall(r"\d+", row[0]))
@@ -227,3 +227,24 @@ def test_a_lesson_gets_its_theme(tmp_path):
     course.page(b, {k: v for k, v in lesson.items() if k != "theme"}, {}, tmp_path / "page.html")
     html = (tmp_path / "page.html").read_text()
     assert "--hero:url(data:image/webp;base64," in html and "Be+Vietnam+Pro" in html  # the main look, without the Pandas
+
+
+def test_introducing_oneself():
+    lesson, b = built(SKILL / "lessons/gioi-thieu.json")
+    him, her, own = [s for s in b.scenes if s["k"] == "profile"]
+    said = lambda x: [(a, k[0], k[1]) for a, _, k in b.clips if x["t"] <= a < x["z"]]  # noqa: E731
+    for card, who in ((him, "b"), (her, "a")):
+        for x in card["asks"]:
+            assert len(x["py"]) == len(course.HANZI.findall(x["zh"]))
+            assert [(w, zh) for _, w, zh in said(x)] == [(who, x["zh"])] * 3  # twice before the answer, once with the words
+            nos = course.re.findall(r"\d+", x["show"])
+            assert all(course.number(int(n))[0] in x["zh"] or (n == "2" and "两" in x["zh"]) for n in nos)  # the card says what the voice says
+    learned = "".join(p["zh"] + "".join(x["say"] for x in p.get("teach", [])) for p in course.entries(lesson)) + "大家很高兴认识"
+    for x in own["asks"]:
+        assert len(x["fpy"]) == len(course.HANZI.findall(x["frame"]))
+        assert course.re.fullmatch(x["frame"].replace("＿＿", ".+"), x["zh"])  # the example fills the frame
+        assert set(course.HANZI.findall(x["frame"])) <= set(learned)  # nothing that the lesson did not teach
+        assert min(a for a, _, zh in said(x) if zh == x["zh"]) > x["c1"]  # the viewer first, then the voice
+    run = own["run"]
+    assert run["secs"] / len(own["asks"]) >= 4  # time to say each line
+    assert not [k for a, z, k in b.clips if a < run["g1"] and z > run["g0"]]  # and nobody else speaks

@@ -35,6 +35,7 @@ THINK = 3.0  # seconds to answer a question
 FIND = 2.5  # seconds to find a word among five
 DEAL = 4.0  # seconds to choose between two answers in Chinese
 BILL = 8.0  # to add up the prices of a bill
+OWN = 4.5  # to say something about oneself
 # a listening video: the silence before a sentence, before its meaning, before the second and the third reading, and after it
 REST = (0.5, 1.2, 1.4, 2.2, 3.0)
 SLOW, EASY = -45, -20  # its slow readings (about 3 syllables a second) and the last one, in % of the normal speed
@@ -546,6 +547,49 @@ class Build:
             self.line(k["done"], f"c{i + 1}-done", at=end["td"] + 0.4, after=0.9)
         self.scene("menu", a, title=m["title"], name=m["name"], dishes=dishes, asks=asks, **end)
 
+    def profile(self, i, c):
+        """A card with facts about a person. Rows with `zh`: somebody says one sentence, twice, and the viewer guesses what the card
+        gets. Rows with `b`: the viewer answers the question with their own facts in a frame (`frame`, a gap is ＿＿), then hears a
+        model. `run`: all the frames once more, one after another, and the viewer says them without a stop."""
+        k, a, asks, end = c["profile"], self.t, [], {}
+        self.sound(a, "whoosh")
+        self.t += 0.35
+        self.line(k["say"], f"c{i + 1}-card", after=0.5)
+        for x in k["rows"]:
+            t, own = grid(self.t), "b" in x
+            said, who = (x["model"], "a") if own else (x, k["who"])
+            self.sound(t, "pop", 640 if own else 520)
+            if own:
+                z1 = self.put("b", x["b"]["zh"], t + 0.25, sub=f"{x['b']['zh']}\n{x['b']['vi']}")
+                talk, tf = [[t + 0.25, z1]], grid(z1 + 0.35)
+                self.sound(tf, "pop", 480)
+                self.t = tf + 0.5
+            else:
+                z1 = self.put(who, x["zh"], t + 0.25)
+                b = grid(z1 + 0.6)
+                z2 = self.put(who, x["zh"], b, -15)
+                self.t, talk, tf = z2 + 0.15, [[t + 0.25, z1], [b, z2]], 0
+            c0, c1 = self.count(OWN if own else THINK)
+            self.right(c1)
+            self.t = grid(self.put(who, said["zh"], c1 + 0.6, sub=f"{said['zh']}\n{said['vi']}") + (1.0 if own else 1.5))
+            r = {"pic": x["pic"], "label": x["label"], "zh": said["zh"], "py": pinyin(said["zh"], said["py"]), "vi": said["vi"]}
+            r |= {"b": {**x["b"], "py": pinyin(x["b"]["zh"], x["b"]["py"])}, "hint": x["hint"], "frame": x["frame"], "fpy": x["fpy"], "tf": tf} if own else {"q": x["q"], "show": x["show"]}
+            asks.append({**r, "t": t, "talk": talk, "c0": c0, "c1": c1, "ta": c1, "z": self.t})
+        if "run" in k:
+            r, t = k["run"], grid(self.t)
+            self.sound(t, "whoosh")
+            self.line(r["say"], f"c{i + 1}-run", at=t + 0.3, after=0.3)
+            g0, step = grid(self.t), r["secs"] / len(asks)
+            for n in range(r["secs"]):
+                self.sound(g0 + n, "wood", n % 2)
+            for n in range(len(asks)):
+                self.sound(g0 + n * step, "pop", 440 + 40 * n)
+            self.t = td = grid(g0 + r["secs"])
+            end = {"run": {"t": t, "g0": g0, "g1": td, "text": r["text"], "secs": r["secs"]}, "td": td, "won": r["won"]}
+            self.sound(td, "bells")
+            self.line(r["done"], f"c{i + 1}-done", at=td + 0.4, after=0.9)
+        self.scene("profile", a, title=k["title"], pic=k.get("pic", ""), asks=asks, **end)
+
     @staticmethod
     def field(top, hide=None, bottom=1114):
         """The part of a 1080x1920 clip that the page shows in 860x740: from `top` down to the burned-in subtitles (`bottom`), not
@@ -787,6 +831,8 @@ class Build:
                 self.deal(i, c)
             if "menu" in c:
                 self.menu(i, c)
+            if "profile" in c:
+                self.profile(i, c)
         self.quick()
         self.end()
         self.t = grid(self.t)
@@ -930,7 +976,7 @@ def page(b, spec, glyphs, dst):
     theme = spec.get("theme", "bac-ha")
     css, hanzi = looks(tl, theme)
     html = (HERE / "page.html").read_text()
-    for k, x in (("%%PICS%%", links([x.get("pic", "") + x.get("item", "") for x in [*b.phrases, *b.scenes, *(d for s in b.scenes for d in s.get("dishes", []))]], theme)), ("%%HANZI%%", hanzi), ("%%FONTS%%", css), ("%%TL%%", tl), ("%%STROKES%%", json.dumps(glyphs))):
+    for k, x in (("%%PICS%%", links([x.get("pic", "") + x.get("item", "") for x in [*b.phrases, *b.scenes, *(d for s in b.scenes for d in [*s.get("dishes", []), *s.get("asks", [])])]], theme)), ("%%HANZI%%", hanzi), ("%%FONTS%%", css), ("%%TL%%", tl), ("%%STROKES%%", json.dumps(glyphs))):
         html = html.replace(k, x)
     dst.write_text(html)
 

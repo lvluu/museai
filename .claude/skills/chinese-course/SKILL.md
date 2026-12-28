@@ -62,6 +62,12 @@ Shorts in the Shorts feed does not count. A lesson must therefore hold the viewe
     with `say`, `q` and `sum` is a bill to add up from the prices.
   - `rounds` in a later chapter, without `dishes`: the same menu, and the viewer orders. The waiter says `b`, the viewer picks one
     of two answers as in `deal`, and `add` puts the dishes on their own bill. `done`, `won` and `sum` close it. One point for each.
+- `profile` (`lessons/gioi-thieu.json`): a card with facts about a person (`title`), up to seven `rows` (`pic`, `label` up to 8 letters). One point a row.
+  - Listening: `who` ("a" or "b") and `pic` of the person; each row has `zh`, `py`, `vi`, the question `q` and what the card gets (`show`, up to
+    18 letters). Heard twice, guessed, then written on the card.
+  - The viewer's own card: each row has the question `b`, a `hint` in Vietnamese, a `frame` with its gap ("我来自＿＿。", pinyin of the
+    characters in `fpy`) and a `model` that fills it. `run` (`say`, `text`, `secs`, `done`, `won`) shows all the frames once more, one
+    after another: the viewer says them without a stop, at least 4 seconds a line.
 - A listening video (`lessons/nghe-ngu-200.json`: 200 sentences, 60 minutes, to fall asleep with) has `"kind": "listen"`, `minutes`, and
   `lines` in a chapter: `"我饿了。|wǒ è le|Tôi đói rồi.|I'm hungry."` (Chinese, pinyin as spoken, Vietnamese, English). Each sentence is
   heard slowly, its meaning, slowly again, then at normal speed by the man. No games, no clicks, one low bell at a chapter and a
