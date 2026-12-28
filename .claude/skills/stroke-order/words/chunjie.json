@@ -1,0 +1,20 @@
+{
+ "word": "春节",
+ "pinyin": [
+  "Chūn",
+  "jié"
+ ],
+ "tones": [
+  1,
+  2
+ ],
+ "vi": "Tết Nguyên Đán",
+ "en": "Spring Festival",
+ "hanviet": "xuân tiết",
+ "example": {
+  "zh": "春节我们回家。",
+  "py": "Chūnjié wǒmen huí jiā",
+  "vi": "Tết chúng mình về nhà."
+ },
+ "scene": "a young couple with suitcases arriving home, parents welcoming them at a door with plain unmarked red lanterns"
+}

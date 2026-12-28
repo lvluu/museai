@@ -1,0 +1,20 @@
+{
+ "word": "喜欢",
+ "pinyin": [
+  "xǐ",
+  "huan"
+ ],
+ "tones": [
+  3,
+  0
+ ],
+ "vi": "Thích",
+ "en": "Like",
+ "hanviet": "hỉ hoan",
+ "example": {
+  "zh": "我喜欢喝茶。",
+  "py": "Wǒ xǐhuan hē chá",
+  "vi": "Mình thích uống trà."
+ },
+ "scene": "a young woman happily holding a warm cup of tea at a small table with a teapot"
+}

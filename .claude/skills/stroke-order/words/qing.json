@@ -1,0 +1,18 @@
+{
+ "word": "请",
+ "pinyin": [
+  "qǐng"
+ ],
+ "tones": [
+  3
+ ],
+ "vi": "Mời, xin",
+ "en": "Please",
+ "hanviet": "thỉnh",
+ "example": {
+  "zh": "请喝茶。",
+  "py": "Qǐng hē chá",
+  "vi": "Mời bạn uống trà."
+ },
+ "scene": "a hostess offering a cup of tea with both hands to a seated guest"
+}

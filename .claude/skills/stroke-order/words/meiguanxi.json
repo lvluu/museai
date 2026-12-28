@@ -1,0 +1,22 @@
+{
+ "word": "没关系",
+ "pinyin": [
+  "méi ",
+  "guān",
+  "xi"
+ ],
+ "tones": [
+  2,
+  1,
+  0
+ ],
+ "vi": "Không sao",
+ "en": "It's okay",
+ "hanviet": "một quan hệ",
+ "example": {
+  "zh": "没关系，别担心。",
+  "py": "Méi guānxi, bié dānxīn",
+  "vi": "Không sao, đừng lo."
+ },
+ "scene": "a girl gently patting a worried friend on the shoulder beside a table with a tipped over cup"
+}
