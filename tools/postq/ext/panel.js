@@ -195,14 +195,15 @@ chrome.storage.onChanged.addListener((ch, area) => area === 'session' && ch.prog
 
 // Fixed filter lists: every channel and every platform is always listed (with its count, 0 included),
 // so a channel or platform with nothing queued still shows, as an empty list with a note.
-const CHANS = [['chinese', 'Chinese'], ['healing', 'Healing'], ['dream', 'Dream Jobs'], ['travel', 'Travel']];
+// Every section of the dashboard is here (tests/test_postq_panel_channels.py).
+const CHANS = [['chinese', 'Chinese'], ['english', 'English'], ['healing', 'Healing'], ['dream', 'Dream Jobs'], ['travel', 'Travel']];
 const PLATS = [['youtube', 'YouTube'], ['meta', 'Meta'], ['x', 'X'], ['tiktok', 'TikTok']];
 // The platforms each channel posts to (dashboard TIMES): the platform list shows only those of the
 // chosen channel. The dashboard feed's `channels` replaces this default once it answers.
 const chanPlats = { chinese: ['youtube', 'meta', 'tiktok'], healing: ['youtube', 'meta'] };
 const platsOf = (chan) => PLATS.filter(([v]) => !chan || !chanPlats[chan] || chanPlats[chan].includes(v));
 // Older queue items have no channel field: the account names the series.
-const ACCOUNT_CHAN = [['Chinese', 'chinese'], ['Slow Sunlit', 'healing'], ['Dream Jobs', 'dream'], ['Blue Eyes', 'travel'], ['BlueEyes', 'travel'], ['blue_eyes', 'travel']];
+const ACCOUNT_CHAN = [['Chinese', 'chinese'], ['Panda English', 'english'], ['panda_english', 'english'], ['Slow Sunlit', 'healing'], ['Dream Jobs', 'dream'], ['Blue Eyes', 'travel'], ['BlueEyes', 'travel'], ['blue_eyes', 'travel']];
 const chanOf = (i) => i.channel || ACCOUNT_CHAN.find(([a]) => i.account?.startsWith(a))?.[1] || '';
 const chanSel = document.getElementById('chan');
 const hideDone = document.getElementById('hide');
