@@ -45,7 +45,7 @@ if (mode === 'weeks') {
       return 'saved';
     }
   } };
-  const item = { id: 'i', title: 'T', caption: 'C', account: 'Panda English', schedule_at: '2027-01-26T20:00:00+07:00',
+  const item = { id: 'i', title: 'T', caption: 'C', account: 'Panda English', channel: mode === 'healing' ? 'healing' : 'english', schedule_at: '2027-01-26T20:00:00+07:00',
     targets: mode === 'instagram' ? ['instagram'] : ['facebook', 'instagram'] };
   ctx.metaFlow(item, { other: () => fb }).then((r) => console.log(JSON.stringify({ ...r, steps, me, kept: kept.unlabelled || [], acting: kept.fbActing || '' })));
 }
@@ -106,6 +106,11 @@ def test_a_failed_switch_back_is_in_the_log_and_the_popup():
 
 def test_an_instagram_only_reel_never_opens_facebook():
     assert run("instagram")["steps"] == []
+
+
+def test_a_healing_reel_goes_without_the_label():
+    res = run("healing")
+    assert res["steps"] == [] and res["log"] == "posted once" and res["kept"] == []
 
 
 def test_planner_week():

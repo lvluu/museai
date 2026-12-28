@@ -99,6 +99,7 @@ Facebook's own "Add AI label" switch exists only on facebook.com. After a reel i
 Facebook, switches to the Page (the whole browser acts as the Page for about a minute), finds the reel in the
 Planner, turns the label on, saves, opens the post again to read the switch, and switches back. Both of Facebook's
 editors work: the full page with the switch, and the "Edit post" dialog with its "AI label off" button. It never touches "Boost post".
+The healing channel (Slow Sunlit Days) is left without this label (user, 2026-12-28).
 Allow facebook.com once: popup → **Allow**. When the label cannot be set the reel stays scheduled, the log says "⚠ Facebook AI label NOT
 set" ("saved but not checked" when only the second look failed), and the popup lists it with a **Set AI label** button. Facebook must be in English. Instagram offers its label
 only on a reel that is already public, so there the caption line is all the extension can do.
