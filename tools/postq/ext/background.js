@@ -2,7 +2,7 @@ importScripts('follow.js'); // followDashboard: the badge counts the popup's lis
 // The version of this file, same as manifest.json (tests/test_postq_ext_version.py). Not getManifest():
 // after an update while Chrome was closed, Chrome starts with the new manifest but the old cached
 // service worker (2026-12-27: 0.61 code ran as "0.62", so it neither reloaded nor was refused).
-const CODE = '0.69';
+const CODE = '0.70';
 const QUEUE = 'http://127.0.0.1:8766';
 const DASH = 'http://127.0.0.1:18610/dashboard/posts';
 const CHUNK = 4 * 1024 * 1024; // bytes per executeScript call while moving a video into the tab
@@ -618,12 +618,15 @@ function metaWhen(when) {
   return when;
 }
 
+// Channels whose reels go without Facebook's label (user, 2026-12-28).
+const NO_FB_LABEL = new Set(['healing']);
+
 // The reel first, then its real AI label on Facebook. The reel is scheduled by then, so a label that does
 // not turn on never fails the item (a retry must not post twice): the log and the popup say so, and the popup
 // has a button that tries the label again.
 async function metaFlow(stored, pg) {
   const result = await metaPost(stored, pg);
-  if (result.status === 'dry-run' || !stored.targets.includes('facebook')) return result;
+  if (result.status === 'dry-run' || !stored.targets.includes('facebook') || NO_FB_LABEL.has(stored.channel)) return result;
   const note = await label(stored, pg);
   return { ...result, log: [result.log, note].filter(Boolean).join(' · ') };
 }
