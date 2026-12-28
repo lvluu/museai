@@ -90,9 +90,13 @@ def test_a_film_without_music_keeps_its_voice(tmp_path, monkeypatch):
     assert inp.count("-i") == 2 and fc[-1].startswith("[vs]volume=7.00dB")
 
 
-def test_new_sound_refuses_a_film_of_another_length(tmp_path, monkeypatch):
+def test_new_sound_needs_the_music_and_a_film_of_the_same_length(tmp_path, monkeypatch):
     (tmp_path / "episode.json").write_text(json.dumps({"lines": []}))
     monkeypatch.setattr(podcast, "plan", lambda d, ep: PLAN)
     monkeypatch.setattr(podcast, "dur", lambda p: 13.0)
+    args = argparse.Namespace(dir=str(tmp_path), video="film.mp4", out=str(tmp_path / "n.mp4"), music=None)
+    with pytest.raises(SystemExit, match="lose its music"):
+        podcast.cmd_sound(args)
+    (tmp_path / "music.m4a").write_bytes(b"")
     with pytest.raises(SystemExit, match="miss their captions"):
-        podcast.cmd_sound(argparse.Namespace(dir=str(tmp_path), video="film.mp4", out=str(tmp_path / "n.mp4"), music=None))
+        podcast.cmd_sound(args)

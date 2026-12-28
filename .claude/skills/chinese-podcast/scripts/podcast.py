@@ -730,13 +730,16 @@ def cmd_sound(a):
     d = Path(a.dir).resolve()
     video = Path(a.video).resolve()
     out = Path(a.out).resolve()
+    music = Path(a.music).resolve() if a.music else d / "music.m4a"
     pl = plan(d, ep_load(d))
+    if not music.is_file():
+        sys.exit(f"sound: {music} missing: the film would lose its music")
     if out == video:
         sys.exit("sound: --out must be another file than the video")
     if abs(dur(video) - pl[-1]["end"]) > 0.1:
         sys.exit(f"sound: {video.name} runs {dur(video):.2f} s, this folder's voice needs {pl[-1]['end']:.2f} s: "
                  "the lines would miss their captions")
-    inp, fc = sound(d, pl, Path(a.music).resolve() if a.music else d / "music.m4a", 1)
+    inp, fc = sound(d, pl, music, 1)
     run(["ffmpeg", "-v", "error", "-y", "-i", str(video), *inp, "-filter_complex", ";".join(fc), "-map", "0:v",
          "-map", "[aout]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
          "-t", f"{pl[-1]['end']:.3f}", "-movflags", "+faststart", str(out)])
