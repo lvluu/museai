@@ -6,8 +6,8 @@ series (reference: youtube.com/shorts/7YV4U8QT8ro, 很): a cream title card, the
 every stroke is drawn in order (grey to blue to black), one character at a time, then an example sentence with
 a picture on a yellow page, piano music under it all. No muse clips. The word is checked against ledger.json first: a word the series
 already has is refused. Stroke data: hanzi-writer-data (Make Me a Hanzi), downloaded once per character from
-cdn.jsdelivr.net and cached in scripts/.cache/hanzi/. Voice: edge-tts zh-CN-XiaoxiaoNeural. Music: royalty-free
-Apple Loops through healing-video/scripts/loops.py. Times measured on the reference's frames and sound.
+cdn.jsdelivr.net and cached in scripts/.cache/hanzi/. Voice: edge-tts zh-CN-XiaoxiaoNeural. Music: "Hovering Thoughts" by Spence (YouTube Audio
+Library, the track on the reference; STROKE_MUSIC for another file). Times measured on the reference's frames and sound.
 --preview=DIR  write stills of the parts only (no voice, no video, ledger untouched)
 --picture      draw the example picture from the word's "scene" text with the local museai server
 """
@@ -57,8 +57,8 @@ YELLOW = (243, 229, 115)
 BOX = (60, 772, 1020, 1710)  # practice box
 COVER, GAP, BETWEEN, SCENE = 0.9, 0.2, 0.4, 4.3  # seconds: title card, after a stroke, a character; example
 FIRST, SECOND = 0.95, 2.15  # the word is read twice as the writing starts
-LOOPS = SKILL.parent / "healing-video/scripts/loops.py"
-PIANOS = ("Breathless", "Early Days", "Twilight", "Distant Memories")
+# the series' own track (YouTube Audio Library, free in YouTube videos; not for this public repo)
+MUSIC = Path(os.environ.get("STROKE_MUSIC", Path.home() / "dev/museai-renders/music/Hovering Thoughts - Spence.mp3"))
 VOICE, RATE = "zh-CN-XiaoxiaoNeural", -10
 
 
@@ -207,16 +207,13 @@ async def say(text, dst):
     return data.astype(np.float32)
 
 
-def music(work, secs, word):
-    """A piano bed as float samples, or None on a machine without Apple Loops."""
-    out = work / "music.m4a"
-    family = PIANOS[int(hashlib.sha1(word.encode()).hexdigest(), 16) % len(PIANOS)]
-    cmd = [sys.executable, str(LOOPS), "make", str(out), "--family", family, "--secs", str(int(secs) + 2)]
-    if subprocess.run(cmd).returncode:
-        print("music: Apple Loops not available, voice only")
-        return None
+def music(work):
+    """The music track as float samples, from its first note."""
+    if not MUSIC.exists():
+        sys.exit(f"no music: {MUSIC} (YouTube Studio > Audio library, or set STROKE_MUSIC)")
     wav = work / "music.wav"
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(out), "-ar", str(SR), "-ac", "1", str(wav)], check=True)
+    cmd = ["ffmpeg", "-v", "error", "-y", "-i", str(MUSIC), "-af", "silenceremove=start_periods=1:start_threshold=-50dB"]
+    subprocess.run([*cmd, "-ar", str(SR), "-ac", "1", str(wav)], check=True)
     return sf.read(wav)[0].astype(np.float32)
 
 
@@ -599,16 +596,14 @@ def main():
         put(v["ex"], t_ex + 0.35)
         put(v["ex"], t_ex + 0.35 + dur("ex") + 0.8)
     mix = mix[: int(total * SR)]
-    bed = music(work, total, word)
-    if bed is not None:
-        bed = np.resize(bed, len(mix))
-        fade = np.ones(len(bed), dtype=np.float32)
-        fade[-SR // 2 :] = np.linspace(1, 0, SR // 2)
+    bed = np.resize(music(work), len(mix))
+    fade = np.ones(len(bed), dtype=np.float32)
+    fade[-SR // 2 :] = np.linspace(1, 0, SR // 2)
 
-        def rms(x):
-            return float(np.sqrt(np.mean(x**2)) + 1e-9)
+    def rms(x):
+        return float(np.sqrt(np.mean(x**2)) + 1e-9)
 
-        mix += bed * fade * (rms(v["word"]) / rms(bed) * 0.6)  # about 4 dB under the voice, as in the reference
+    mix += bed * fade * (rms(v["word"]) / rms(bed) * 0.5)  # under the voice
     mix /= max(1.0, float(np.abs(mix).max()) / 0.95)
     sf.write(work / "mix.wav", mix, SR)
     # one fixed gain: loudnorm in one pass lifts the music in the gaps to the level of the voice

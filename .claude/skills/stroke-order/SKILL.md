@@ -56,7 +56,8 @@ Times were measured on the reference's frames and sound (很, with 我, 谢谢 a
   0.46 s + 1.76 x its length (of the box), 0.2 s apart. The word is read twice, at 0.95 s and 2.15 s.
 - Example (4.3 s or more): straight after the last stroke; yellow page, speech bubble with the sentence,
   picture, Vietnamese, `/pinyin/`; the sentence is read twice.
-- Sound: piano under everything (Apple Loops, royalty-free, never the old videos' own track), female voice
+- Sound: "Hovering Thoughts" by Spence under everything (the reference's own track, YouTube Audio Library; keep the
+  mp3 at `~/dev/museai-renders/music/` or set `STROKE_MUSIC`, never commit it), female voice
   zh-CN-XiaoxiaoNeural.
 - No counter, tone colours, ticks or call-to-action card. The reference fills the frame (box down to y 1710),
   so the usual Shorts safe zones do not apply here.
