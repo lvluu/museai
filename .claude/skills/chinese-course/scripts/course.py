@@ -63,6 +63,22 @@ def pinyin(zh, given=None):
     return [x[0] for x in pp("".join(re.findall(r"[\u3400-\u9fff，。！？、]", zh)), style=Style.TONE) if x[0][0] not in "，。！？、"]
 
 
+def number(n):
+    """47 -> ('四十七', ['sì', 'shí', 'qī']), for 1 to 100"""
+    zh, py = "零一二三四五六七八九", "líng yī èr sān sì wǔ liù qī bā jiǔ".split()
+    if n == 100:
+        return "一百", ["yì", "bǎi"]
+    tens, ones = divmod(n, 10)
+    parts = [(zh[tens], py[tens])] * (tens > 1) + [("十", "shí")] * (tens > 0) + [(zh[ones], py[ones])] * (ones > 0)
+    return "".join(x for x, _ in parts), [x for _, x in parts]
+
+
+def heard(x):
+    """'三块五|sān kuài wǔ|ba tệ rưỡi|3,5' -> a number to write down: Chinese, pinyin, meaning, in digits"""
+    zh, py, vi, no = x.split("|")
+    return {"zh": zh, "py": py.split(), "vi": vi, "no": no}
+
+
 def word(x):
     """'老师|lǎo shī|thầy cô giáo|lão sư|👩' -> a word of a group: Chinese, pinyin, meaning, Hán Việt, picture"""
     zh, py, vi, hv, pic = x.split("|")
@@ -133,9 +149,11 @@ class Voice:
 
         mp3s = WORK / "cache" / "voice"
         mp3s.mkdir(parents=True, exist_ok=True)
-        ask, trim, lost = asyncio.Semaphore(3), asyncio.Semaphore(4), []
+        ask, trim, lost = asyncio.Semaphore(1), asyncio.Semaphore(4), []
+        failed = 0  # requests in a row
 
         async def one(key, rid):
+            nonlocal failed
             who, text, rate = key
             if who == "clip":
                 async with trim:
@@ -146,13 +164,15 @@ class Voice:
                 if f.exists():
                     break
                 part = f.with_suffix(".part")
-                try:  # the free voice service answers within 13 seconds or closes; ask again
-                    async with ask:
+                async with ask:  # the free voice service answers within 13 seconds or closes; more requests at once only make it refuse longer
+                    try:
                         await asyncio.wait_for(edge_tts.Communicate(text.replace("!", "."), VOICES[who], rate=f"{rate:+d}%").save(str(part)), 15)
-                    part.replace(f)
-                except Exception as e:
-                    why = str(e) or type(e).__name__
-                    await asyncio.sleep(2)
+                        part.replace(f)
+                        failed = 0
+                    except Exception as e:
+                        why, failed = str(e) or type(e).__name__, failed + 1
+                        part.unlink(missing_ok=True)
+                        await asyncio.sleep(min(2**failed, 30))
             else:
                 lost.append(f"{text}: {why[:160]}")
                 return
@@ -338,7 +358,7 @@ class Build:
             self.right(c1)
             _, _, zh2 = self.line(g["why"], rid + "w", at=c1 + 0.75, after=0.7)
             self.scene("pick", a, q=g["q"], qs=g.get("qs", ""), hear=bool(g.get("hear")), opts=g["opts"], ans=g["ans"],
-                       note=g["note"], to=to, c0=c0, c1=c1, ta=c1, talk=zh + zh2, no_p=n)
+                       pic=g.get("pic", ""), note=g["note"], to=to, c0=c0, c1=c1, ta=c1, talk=zh + zh2, no_p=n)
         else:
             for k in range(n_opt):
                 self.sound(c1 + 0.22 * k, "whoosh")
@@ -389,6 +409,48 @@ class Build:
             self.t = grid(e + 0.75)
             asks.append({"i": k - 1, "t": t, "talk": [[t + 0.25, z], [c1 + 0.55, e]], "c0": c0, "c1": c1, "ta": c1, "z": self.t})
         self.scene("drill", a, mode=d["kind"], items=ws, asks=asks, no_p=n)
+
+    def board(self, i, c):
+        """All numbers from 1 to 100 in a square, counted aloud row by row, one voice for each row. At the numbers in `you` the
+        voice stops and the viewer says them."""
+        k, a, cells, asks = c["board"], self.t, [], []
+        self.sound(a, "whoosh")
+        self.t += 0.35
+        self.line(k["say"], f"c{i + 1}-board", after=0.5)
+        for n in range(1, 101):
+            (zh, py), who, t = number(n), "ab"[(n - 1) // 10 % 2], grid(self.t)
+            if n in k["you"]:
+                self.sound(t, "pop", 640)
+                self.t = t + 0.25
+                c0, v = self.count(FIND)
+                self.right(v)
+                self.t = self.put(who, zh, v + 0.5) + 0.6
+                asks.append({"n": n, "t": t, "c0": c0, "c1": v, "ta": v})
+            else:
+                v = t
+                self.t = self.put(who, zh, t) + (0.22 if n % 10 else 0.6)
+            cells.append({"zh": zh, "py": py, "t": t, "v": v})
+        self.t = grid(self.t + 0.6)
+        self.scene("board", a, cells=cells, asks=asks)
+
+    def digits(self, i, c):
+        """Numbers or prices by ear: heard from two voices, written down by the viewer, then shown."""
+        k, a, asks = c["digits"], self.t, []
+        self.sound(a, "whoosh")
+        self.t += 0.35
+        self.line(k["say"], f"c{i + 1}-digits", after=0.4)
+        for x in map(heard, k["items"]):
+            t = grid(self.t)
+            self.sound(t, "pop", 520)
+            z1 = self.put("a", x["zh"], t + 0.25)
+            b = grid(z1 + 0.6)
+            self.t = self.put("b", x["zh"], b, -15) + 0.15
+            c0, c1 = self.count(THINK)
+            self.right(c1)
+            z2 = self.put("a", x["zh"], c1 + 0.6)
+            self.t = grid(z2 + 0.9)
+            asks.append({**x, "t": t, "talk": [[t + 0.25, z1], [b, c0 - 0.15]], "c0": c0, "c1": c1, "ta": c1, "z": self.t})
+        self.scene("digits", a, title=k.get("title", "Nghe rồi viết số"), q=k.get("q", "Bạn nghe được số mấy?"), asks=asks)
 
     @staticmethod
     def field(top, hide=None, bottom=1114):
@@ -602,6 +664,8 @@ class Build:
                 self.words(n, ws)
                 n += len(ws)
                 self.drill(n, ws, x["drill"], f"c{i + 1}-d{g + 1}")
+            if "board" in c:
+                self.board(i, c)
             for x in c.get("situations", []):
                 n += 1
                 self.situation(n, x)
@@ -621,6 +685,8 @@ class Build:
                     f(n, p)
                 self.write(n, p, strokes)
                 self.say(n, p)
+            if "digits" in c:
+                self.digits(i, c)
             if "talk" in c:
                 self.talk(i, c)
         self.quick()
@@ -766,7 +832,7 @@ def page(b, spec, glyphs, dst):
     theme = spec.get("theme", "bac-ha")
     css, hanzi = looks(tl, theme)
     html = (HERE / "page.html").read_text()
-    for k, x in (("%%PICS%%", links((p.get("pic", "") for p in b.phrases), theme)), ("%%HANZI%%", hanzi), ("%%FONTS%%", css), ("%%TL%%", tl), ("%%STROKES%%", json.dumps(glyphs))):
+    for k, x in (("%%PICS%%", links([x.get("pic", "") for x in [*b.phrases, *b.scenes]], theme)), ("%%HANZI%%", hanzi), ("%%FONTS%%", css), ("%%TL%%", tl), ("%%STROKES%%", json.dumps(glyphs))):
         html = html.replace(k, x)
     dst.write_text(html)
 
@@ -781,7 +847,7 @@ def cover(path):
     theme = spec.get("theme", "bac-ha")
     css, hanzi = looks(c.get("zh", "") + "".join(w[0] for w in cards), theme)
     if cards:
-        art = '<div class="grid">' + "".join(f"<p><em>{pic}</em><i>{py}</i><b>{zh}</b></p>" for zh, py, pic in cards) + "</div>"
+        art = '<div class="grid">' + "".join(f'<p><em>{pic}</em><i style="font-size:{min(60, 640 // len(py))}px">{py}</i><b style="font-size:{min(158, 390 // len(zh))}px">{zh}</b></p>' for zh, py, pic in cards) + "</div>"
     else:
         who = '<div class="pa pd"></div>'
         if "photo" in c:

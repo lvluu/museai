@@ -47,6 +47,12 @@ Shorts in the Shorts feed does not count. A lesson must therefore hold the viewe
     Noto Color Emoji, so the Mac and Colab draw the same.
   - `games`: one `pick` about something Vietnamese learners get wrong, one `order` that makes a sentence of words learned so far.
   - Sentences and dialogues use only words that came before. `unit` ("Từ") and `quick.q` change the wording of the counters.
+- A lesson of numbers (`lessons/so-dem.json`) has `groups`, `phrases` and `games` in one lesson, and two more keys for a chapter:
+  - `board`: `{"say": ..., "you": [24, 40, ...]}`: 1 to 100 in a square, counted aloud; at the numbers in `you` the voice stops and
+    the viewer says them. About 2.5 minutes.
+  - `digits`: `{"say": ..., "items": ["三块五|sān kuài wǔ|ba tệ rưỡi|3,5", ... five]}`, with `title` and `q` where it is about prices:
+    heard from two voices, written on paper by the viewer, then shown. Each number in `you` and each item is one point.
+  - A `pick` with `pic` ("🤙") shows a picture beside its question.
 - A listening video (`lessons/nghe-ngu-200.json`: 200 sentences, 60 minutes, to fall asleep with) has `"kind": "listen"`, `minutes`, and
   `lines` in a chapter: `"我饿了。|wǒ è le|Tôi đói rồi.|I'm hungry."` (Chinese, pinyin as spoken, Vietnamese, English). Each sentence is
   heard slowly, its meaning, slowly again, then at normal speed by the man. No games, no clicks, one low bell at a chapter and a

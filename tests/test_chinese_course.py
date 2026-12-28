@@ -50,7 +50,7 @@ def test_lesson(path):
     assert all(y - x >= 10 for x, y in zip(marks, marks[1:], strict=False))
     games = sum(1 for s in b.scenes if s["k"] in ("pick", "order", "reply"))
     assert games == sum(len(c.get("phrases", [])) + len(c.get("games", [])) for c in lesson["chapters"])
-    games += sum(len(s["asks"]) for s in b.scenes if s["k"] == "drill")
+    games += sum(len(s["asks"]) for s in b.scenes if s["k"] in ("drill", "board", "digits"))
     games += sum(1 for s in b.scenes if s["k"] == "watch")  # one question for each situation
     # the points that the last scene speaks of are the points one can get
     top = max(int(n) for row in lesson["score"] for n in course.re.findall(r"\d+", row[0]))
@@ -74,6 +74,24 @@ def test_hundred_words():
         for g in c["games"]:
             assert g["kind"] != "order" or sorted(g["ans"]) == list(range(len(g["tiles"])))
     assert 15 * 60 < b.t < 30 * 60
+
+
+def test_numbers():
+    assert course.number(4) == ("四", ["sì"]) and course.number(10) == ("十", ["shí"]) and course.number(100) == ("一百", ["yì", "bǎi"])
+    assert course.number(16) == ("十六", ["shí", "liù"]) and course.number(20) == ("二十", ["èr", "shí"])
+    assert course.number(47) == ("四十七", ["sì", "shí", "qī"])
+    assert len({course.number(n)[0] for n in range(1, 101)}) == 100
+    lesson, b = built(SKILL / "lessons/so-dem.json")
+    (board,) = [s for s in b.scenes if s["k"] == "board"]
+    assert len(board["cells"]) == 100 and [q["n"] for q in board["asks"]] == lesson["chapters"][1]["board"]["you"]
+    said = {k[1]: a for a, _, k in b.clips if board["a"] <= a < board["z"]}
+    assert all(said[course.number(q["n"])[0]] > q["c1"] for q in board["asks"])  # the viewer first, then the voice
+    written = [x for s in b.scenes if s["k"] == "digits" for x in s["asks"]]
+    assert len(written) == 15 and all(len(x["py"]) == len(x["zh"]) for x in written)
+    for x in written:  # the digits on the screen are the number that the voice says
+        whole, _, rest = x["zh"].partition("块")
+        n = 120 if whole == "一百二" else next(n for n in range(1, 101) if course.number(n)[0] == whole)
+        assert x["no"] == str(n) + ("," + str("零一二三四五六七八九".index(rest)) if rest else "")
 
 
 @pytest.mark.parametrize("path", LISTEN, ids=lambda p: p.stem)
