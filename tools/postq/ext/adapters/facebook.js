@@ -65,30 +65,40 @@
       // The window hangs on its button: while that is scrolled out of view, the window is there but hidden.
       const click = async (b) => { b.scrollIntoView({ block: 'center' }); await sleep(700); b.click(); };
       const right = (d) => fold(text(d)).includes(want) && fold(text(d)).includes(fold(page));
+      // A single post's window has no Back or Close and stays open beside the next one (seen 2026-12-28: every later
+      // card was then judged by the first window). Only a window that was not there before the click counts, hidden
+      // ones included, and a second click on its card closes it.
+      const windows = () => [...document.querySelectorAll('[role=dialog]')]
+        .filter((d) => [...d.querySelectorAll('[role=button]')].some((b) => (b.getAttribute('aria-label') || text(b)) === 'Edit'));
+      const list = () => all('[role=dialog]').find((d) => cards().some((c) => d.contains(c)));
       const tryCards = async (root) => {
-        const n = cards().filter((c) => root.contains(c)).length;
+        const inRoot = () => cards().filter((c) => root()?.contains(c));
+        const n = inRoot().length;
         for (let i = 0; i < n; i++) {
-          const card = cards().filter((c) => root.contains(c))[i];
+          const card = inRoot()[i];
           if (!card) break;
+          const before = new Set(windows());
           await click(card);
-          const dialog = await until(() => all('[role=dialog]').find((d) => labelled('Edit', d)), 'post window', 8000).catch(() => null);
+          const dialog = await until(() => windows().find((d) => visible(d) && !before.has(d)), 'post window', 8000).catch(() => null);
           if (dialog) {
             await sleep(800);
             if (right(dialog)) { const edit = labelled('Edit', dialog); setTimeout(() => edit.click(), 50); return true; }
-            (labelled('Back', dialog) || labelled('Close', dialog))?.click();
-            await sleep(1000);
           }
+          // A post that is out already may have no Edit: its window is left the same way.
+          const back = (dialog ? [dialog] : all('[role=dialog]')).map((d) => labelled('Back', d) || labelled('Close', d)).find(Boolean);
+          if (back) back.click();
+          else if (card.isConnected && (dialog ? visible(dialog) : card.getAttribute('aria-expanded') === 'true')) card.click();
+          await sleep(1000);
         }
         return false;
       };
-      if (await tryCards(document.body)) return true;
+      if (await tryCards(() => document.body)) return true;
       for (let i = 0; i < more().length; i++) {
-        await click(more()[i]);
-        const d = await until(() => all('[role=dialog]').find((x) => cards().some((c) => x.contains(c))), 'list of the day', 8000).catch(() => null);
-        if (d && await tryCards(document.body)) return true;
-        const close = labelled('Close');
-        if (close) close.click();
-        else document.activeElement?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', keyCode: 27, bubbles: true }));
+        const button = more()[i];
+        await click(button);
+        // Only the list's own cards: a click on one outside it closes the list.
+        if (await until(list, 'list of the day', 8000).catch(() => null) && await tryCards(list)) return true;
+        if (list()) button.click();
         await sleep(1000);
       }
       return false;

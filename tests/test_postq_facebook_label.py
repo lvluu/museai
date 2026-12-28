@@ -22,11 +22,18 @@ const ctx = { chrome, console, URL, Intl, Date, fetch: async () => ({ ok: true, 
 ctx.globalThis = ctx; ctx.self = ctx;
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(ext, 'background.js'), 'utf8')
-  + ";metaPost = async (i) => ({ status: 'scheduled', log: 'posted once' });globalThis.metaFlow = metaFlow;globalThis.weeksAhead = weeksAhead;", ctx);
+  + ";metaPost = async (i) => ({ status: 'scheduled', log: 'posted once' });globalThis.metaFlow = metaFlow;globalThis.weeksAhead = weeksAhead;globalThis.leftovers = labelLeftovers;globalThis.busy = laneBusy;labelAgain = async (i) => { globalThis.again = i.id; };", ctx);
 if (mode === 'weeks') {
   const t = (d) => new Date(`${d}T20:00:00`).getTime();
   console.log(JSON.stringify([['2026-12-28', '2027-01-02'], ['2026-12-28', '2027-01-03'], ['2026-12-28', '2027-01-25'], ['2027-01-03', '2027-01-26']]
     .map(([a, b]) => ctx.weeksAhead(t(b), t(a)))));
+} else if (mode.startsWith('left')) {
+  const at = (h) => new Date(Date.now() + h * 3600000).toISOString();
+  kept.unlabelled = { 'left': [{ id: 'later', schedule_at: at(50) }, { id: 'soon', schedule_at: at(20) }],
+    'left-busy': [{ id: 'a', schedule_at: at(20) }], 'left-out': [{ id: 'a', schedule_at: at(-1) }],
+    'left-tried': [{ id: 'a', schedule_at: at(20), tries: 3 }], 'left-just': [{ id: 'a', schedule_at: at(20), tries: 1, tried: Date.now() }] }[mode];
+  if (mode === 'left-busy') ctx.busy.youtube = 1;
+  ctx.leftovers().then(() => console.log(JSON.stringify({ again: ctx.again || null, tries: kept.unlabelled.map((u) => u.tries || 0) })));
 } else {
   let me = 'Owner', steps = [], looked = 0, on = mode === 'already';
   const people = ['Owner', 'Panda English', 'Other Page'];
@@ -113,6 +120,15 @@ def test_a_healing_reel_goes_without_the_label():
     assert res["steps"] == [] and res["log"] == "posted once" and res["kept"] == []
 
 
+def test_a_failed_label_is_tried_again_by_itself_soonest_first():
+    assert run("left") == {"again": "soon", "tries": [0, 1]}
+
+
+@pytest.mark.parametrize("mode", ["left-busy", "left-out", "left-tried", "left-just"])
+def test_no_retry_beside_a_post_too_late_or_too_often(mode):
+    assert run(mode)["again"] is None
+
+
 def test_planner_week():
     assert run("weeks") == [0, 1, 4, 3]
 
@@ -183,3 +199,45 @@ def test_a_label_that_is_on_is_read_without_saving(mode):
 def test_nothing_is_saved_when_something_is_off(mode, why):
     res = label_on(mode)
     assert res["error"] == why and "Save" not in res["clicks"]
+
+
+# The Planner: two single posts, then an hour with a list. A single post's window has no Back and stays open beside
+# the next one until its card is clicked again; a card outside the list closes the list (live site, 2026-12-28).
+PLANNER = r"""
+const fs = require('fs'), vm = require('vm'), path = require('path');
+const [, ext, want] = process.argv;
+let now = 0, edited = null, listOpen = false, inList = null;
+const open = new Set();
+const setTimeout = (f, ms = 0) => { now += ms; setImmediate(f); };
+const base = (o) => ({ innerText: '', isConnected: true, getClientRects: () => [1], getAttribute: () => null, querySelector: () => null,
+  querySelectorAll: () => [], contains: () => false, scrollIntoView: () => {}, ...o });
+const btn = (name, click, extra) => base({ innerText: name, getAttribute: (k) => (k === 'aria-label' ? name : null), click, ...extra });
+const fb = { querySelector: (s) => (s.includes('Posted to Facebook') ? {} : null) };
+const PAGE = 'Chinese Everyday For Everyone';
+const dialog = (body, buttons) => base({ innerText: body, querySelectorAll: () => buttons, contains: (b) => buttons.includes(b) });
+const edit = (t) => btn('Edit', () => { edited = t; });
+const singles = ['First reel', 'Second reel'].map((t) => {
+  const win = dialog(`${PAGE} ${t}`, [edit(t)]);
+  return { win, card: btn('12:00', () => { listOpen = false; open.has(win) ? open.delete(win) : open.add(win); }, fb) };
+});
+const listCards = ['Third reel', 'Fourth reel'].map((t) => btn('19:30', () => { inList = t; }, fb));
+const listWin = dialog('Jan 5, 2027 7pm-8pm', listCards);
+const posts = Object.fromEntries(['Third reel', 'Fourth reel'].map((t) => [t, dialog(`${PAGE} ${t}`, [btn('Back', () => { inList = null; }), edit(t)])]));
+const more = btn('+1 more', () => { listOpen = !listOpen; inList = null; });
+const dialogs = () => [...open, ...(listOpen ? [inList ? posts[inList] : listWin] : [])];
+const body = base({ contains: () => true });
+const document = { body, querySelectorAll: (s) => (s === '[role=dialog]' ? dialogs()
+  : [...singles.map((x) => x.card), more, ...dialogs().flatMap((d) => d.querySelectorAll())]) };
+const ctx = { console, document, setTimeout, Date: { now: () => now } };
+ctx.globalThis = ctx;
+ctx.postqAdapters = {};
+vm.createContext(ctx);
+for (const f of ['lib.js', 'facebook.js']) vm.runInContext(fs.readFileSync(path.join(ext, 'adapters', f), 'utf8'), ctx);
+ctx.postqAdapters.facebook.openEdit(want, PAGE).then((found) => setImmediate(() => setImmediate(() => console.log(JSON.stringify({ found, edited })))));
+"""
+
+
+@pytest.mark.parametrize("want", ["First reel", "Second reel", "Third reel", "Fourth reel", "No such reel"])
+def test_every_post_of_the_week_is_looked_at(want):
+    out = subprocess.run(["node", "-e", PLANNER, str(EXT), want], capture_output=True, text=True, check=True, timeout=20).stdout
+    assert json.loads(out) == ({"found": True, "edited": want} if want != "No such reel" else {"found": False, "edited": None})
