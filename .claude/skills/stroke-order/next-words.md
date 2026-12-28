@@ -1,25 +1,27 @@
 # Next words (not in ledger.json on 2026-12-28)
 
-Order = likely search interest, a judgment from two signals, not search volumes (YouTube publishes none):
+Order = likely search interest, a judgment, not search volumes (YouTube publishes none):
 - **S**: YouTube's search suggestions (Vietnam, Vietnamese interface) for "cách viết từ …", by the word shown.
-- **V**: views of the channel's own videos: everyday basics lead (我 96k, 不客气 53k, 越南 32k, 好 27k), formal
-  single characters stay under 1k. Older videos had longer to collect views, so this is only a direction.
+- "basic HSK1": no suggestion seen, listed as an everyday word.
+
+The channel's own view counts do not rank words: every video above 10k views is from Nov-Dec 2022, and everyday
+words posted later stay near or under 1k (爱 579, 喝 908, 也 881, 妈妈 1.3k). They mostly show upload date.
 
 | # | Word | Pinyin | Hán Việt | Nghĩa | English | Strokes | Signal |
 |---|---|---|---|---|---|---|---|
 | 1 | 再见 | zàijiàn | tái kiến | tạm biệt | goodbye | 10 (6+4) | S "tạm biệt", "zaijian" |
-| 2 | 你好 | nǐ hǎo | nhĩ hảo | xin chào | hello | 13 (7+6) | S "xin chào", "ní hảo"; V 你 20k, 好 27k |
-| 3 | 中国 | Zhōngguó | Trung Quốc | Trung Quốc | China | 12 (4+8) | S "trung quốc", "zhongguo"; V 越南 32k |
+| 2 | 你好 | nǐ hǎo | nhĩ hảo | xin chào | hello | 13 (7+6) | S "xin chào", "ní hảo" |
+| 3 | 中国 | Zhōngguó | Trung Quốc | Trung Quốc | China | 12 (4+8) | S "trung quốc", "zhongguo" |
 | 4 | 喜欢 | xǐhuan | hỉ hoan | thích | to like | 18 (12+6) | S "thích", "xihuan" |
-| 5 | 对不起 | duìbuqǐ | đối bất khởi | xin lỗi | sorry | 19 (5+4+10) | S "xin lỗi", "duibuqi"; V 不客气 53k |
-| 6 | 没关系 | méi guānxi | một quan hệ | không sao | it's okay | 20 (7+6+7) | S "meiguanxi"; V 不客气 53k |
+| 5 | 对不起 | duìbuqǐ | đối bất khởi | xin lỗi | sorry | 19 (5+4+10) | S "xin lỗi", "duibuqi" |
+| 6 | 没关系 | méi guānxi | một quan hệ | không sao | it's okay | 20 (7+6+7) | S "meiguanxi" |
 | 7 | 有 | yǒu | hữu | có | to have | 6 | S "có", "you" |
 | 8 | 吗 | ma | ma | …không? | question word | 6 | S "ma" |
 | 9 | 汉语 | Hànyǔ | Hán ngữ | tiếng Trung | Chinese language | 14 (5+9) | S "hanyu", "tiếng trung" |
 | 10 | 不 | bù | bất | không | not, no | 4 | S "bu" |
 | 11 | 在 | zài | tại | ở, đang | at, in | 6 | S "zai" |
-| 12 | 叫 | jiào | khiếu | gọi, tên là | to be called | 5 | S "jiao"; V 名字 18k |
-| 13 | 朋友 | péngyou | bằng hữu | bạn bè | friend | 12 (8+4) | basic HSK1; V 学生 17k |
+| 12 | 叫 | jiào | khiếu | gọi, tên là | to be called | 5 | S "jiao" |
+| 13 | 朋友 | péngyou | bằng hữu | bạn bè | friend | 12 (8+4) | basic HSK1 |
 | 14 | 知道 | zhīdào | tri đạo | biết | to know | 20 (8+12) | S "biết", "zhidao" |
 | 15 | 今天 | jīntiān | kim thiên | hôm nay | today | 8 (4+4) | S "hôm nay" |
 | 16 | 什么 | shénme | thập ma | cái gì | what | 7 (4+3) | S "cái gì" |

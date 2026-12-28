@@ -53,6 +53,8 @@ MUSE_SKILL_DEV=1 DEST=<folder> uv run --no-project --python 3.12 --with pillow -
 - Practice page: word (orange), `/Pinyin/`, "Vi - En", one large box with dotted guides; strokes grey, the one
   being drawn blue, then black; one character at a time, a repeated character (谢谢) once. ~1.2 s per stroke.
 - Example (~4.6 s): yellow page, speech bubble with the sentence, picture, Vietnamese, `/pinyin/`; read aloud.
+- Sound: the word on the title card and after the last stroke, then the example sentence; silent while writing.
+  Not checked against the reference's audio (nobody has listened to it), so this is the first thing to compare.
 - No counter, tone colours, ticks or call-to-action card. The reference fills the frame (box down to y 1710),
   so the usual Shorts safe zones do not apply here.
 - Length: about 7 s + 1.2 s per stroke.
