@@ -72,6 +72,9 @@ DEFAULT_PLATFORMS = ["youtube", "meta", "x", "tiktok"]  # `episode` default; x/t
 # video, "<title> - thumbnail 9x16.jpg" and captions.txt. The folder name's first word picks the series.
 # "x_account" (the @handle) opts a series in to X; without it `episode` skips X (Chinese, English drama).
 # "tiktok_account" (the @handle logged in to TikTok Studio) opts a series in to TikTok the same way.
+# "only": the series has accounts for file names with this start alone; other videos are not queued.
+# "own_brand": TikTok's "Disclose post content > Your brand" is on. meta "story": False keeps the reel out of the
+# Facebook story (without it the composer's own setting stays).
 SERIES = {
     "Chinese": {"tiktok_account": "chinese_for_everyone", "account": "Chinese Everyday For Everyone",
                 "meta": {"account": "Chinese Everyday For Everyone", "business_id": "1310575373049632",
@@ -98,6 +101,12 @@ SERIES = {
                 "related": "latest:",  # newest public video of the channel
                 # captions.txt name -> the playlist's name on the channel, where they differ
                 "playlists": {"Slow Living Kitchen & Home": "Slow Kitchen", "Rain, Snow & Misty Days": "Rain & Snow Days"}},
+    # Panda English lesson films (panda-<slug>.mp4). The dashboard's English section also holds the English
+    # drama (me-NNNN), which has no accounts here: it must never go out as Panda English.
+    "English": {"only": "panda-", "tiktok_account": "panda_english_304", "account": "Panda English", "own_brand": True,
+                "meta": {"account": "Panda English", "business_id": "1697407931764185", "asset_id": "425724337288852",
+                         "story": False},
+                "tz": "Asia/Ho_Chi_Minh", "channel": "english"},
     # Channel UCQJLZDgkpRwA4undRLbO_Qw; its name really is spelled "Mechanim".
     "Curious": {"account": "Curious Mechanim", "tz": "Asia/Ho_Chi_Minh", "related": "latest:",
                 # No "style": muse draws the whole cover, title included; no thumbnail-skill layout.
@@ -112,7 +121,7 @@ SERIES = {
 }
 # museai dashboard slots (posting.py CHANNELS): "HH:MM" -> n in the "YYYY-MM-DD/n" slot key.
 SLOTS = {"chinese": ["12:00", "18:30", "20:30"], "travel": ["07:00", "19:00"], "dream": ["07:00", "19:00"],
-         "healing": ["07:00", "19:00"]}
+         "healing": ["07:00", "19:00"], "english": ["07:00", "19:00", "20:00"]}
 MUSEAI = Path(os.environ.get("MUSEAI_HOME", Path.home() / "Work" / "museai"))
 MUSEAI_BASE = os.environ.get("MUSEAI_BASE", "http://127.0.0.1:18610")
 # Skills run from the fresh origin/main checkout (the working checkout may be on an old branch).
@@ -445,6 +454,7 @@ def _enqueue_one(a, caption, tags, when, source, skip_same=False):
         "caption": caption,
         "caption_ig": getattr(a, "caption_ig", None),  # meta: own Instagram caption ("Customise post")
         "asset": getattr(a, "asset", None),  # meta: Business Suite {business_id, asset_id} of the account
+        "own_brand": getattr(a, "own_brand", False),  # tiktok: "Your brand" disclosure on
         "tags": tags,
         "playlist": getattr(a, "playlist", None),
         "related": getattr(a, "related", None),
@@ -813,6 +823,8 @@ def cmd_episode(a):
     videos = [p for p in d.iterdir() if p.suffix.lower() in VIDEO_SUFFIXES]
     if len(videos) != 1:
         sys.exit(f"{d}: expected one video, found {len(videos)}")
+    if not videos[0].name.lower().startswith(series.get("only", "")):
+        sys.exit(f"{videos[0].name}: only {series['only']}… videos have accounts in {d.name.split()[0]}")
     covers = [p for p in d.iterdir() if p.suffix.lower() in IMAGE_SUFFIXES and "thumbnail" in p.name.lower()]
     wide = len(covers) > 1 and is_wide(videos[0])  # a horizontal film has both sizes
     cap_text = cap_file.read_text()
@@ -884,7 +896,8 @@ def cmd_episode(a):
         ns = argparse.Namespace(
             platform=platform, targets=p["targets"], file=str(videos[0]), caption_ig=p.get("caption_ig"),
             account=series.get(f"{platform}_account") or meta.get("account", series["account"]),
-            asset={k: meta[k] for k in ("business_id", "asset_id") if k in meta} or None,
+            asset={k: meta[k] for k in ("business_id", "asset_id", "story") if k in meta} or None,
+            own_brand=bool(series.get("own_brand")) if platform == "tiktok" else False,
             cover=str(cover_for(covers, platform, wide)) if covers and platform in ("meta", "youtube", "tiktok") else None, title=p.get("title"),  # Meta, YouTube and TikTok (Edit cover -> Upload cover) get the cover; X keeps its own thumbnail
             caption=p["caption"], tags=None, at=p["at"], tz=series["tz"], visibility="public",
             made_for_kids=False, dry_run=a.dry_run, auto=a.auto, now=getattr(a, "now", False),

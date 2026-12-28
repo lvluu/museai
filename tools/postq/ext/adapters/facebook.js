@@ -1,0 +1,107 @@
+// The real "Add AI label" switch of a scheduled reel. Business Suite has none; facebook.com has it on the
+// post's edit page, reached from the Planner while acting as the Page. Nothing here posts or boosts.
+// Names checked against the live site (English) 2026-12-28.
+(() => {
+  const { sleep, visible, waitFor } = globalThis.postqLib;
+  const text = (el) => (el?.innerText || '').replace(/\s+/g, ' ').trim();
+  const fold = (s) => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+  const all = (sel, root = document) => [...root.querySelectorAll(sel)].filter(visible);
+  const labelled = (name, root) => all('[role=button]', root).find((b) => (b.getAttribute('aria-label') || text(b)) === name);
+  const switchIn = (name) => [...document.querySelectorAll('input[role=switch]')]
+    .find((s) => (s.getAttribute('aria-labelledby') || '').split(' ').some((id) => text(document.getElementById(id)) === name));
+  async function until(get, what, timeout = 20000) {
+    for (const end = Date.now() + timeout; Date.now() < end; await sleep(300)) {
+      const got = get();
+      if (got) return got;
+    }
+    throw new Error(`${what} not found`);
+  }
+
+  // Account menu → "See all profiles": every profile and Page of this login, the one in use marked
+  // "Dream Jobs, 5 notifications, currently selected". The quick list before it holds only two of them.
+  const ACCOUNT = '[role=button][aria-label="Your profile"], [role=button][aria-label^="Account"]';
+  async function profiles() {
+    const read = () => {
+      const now = all('[role=dialog] [role=button]').find((b) => /, currently /i.test(b.getAttribute('aria-label') || ''));
+      return now && all('[role=button][aria-label]', now.closest('[role=list]')).map((b) => {
+        const label = b.getAttribute('aria-label');
+        return { b, name: label.replace(/, currently .*$/i, '').replace(/, \d[\d.,]*\+? notifications?$/i, ''), current: b === now };
+      });
+    };
+    if (!read()) {
+      const more = () => all('[role=button]').find((b) => (b.getAttribute('aria-label') || text(b)) === 'See all profiles');
+      if (!more()) (await waitFor(ACCOUNT, { what: 'Facebook account menu (logged in? language English?)' })).click();
+      (await until(more, '"See all profiles" in the account menu')).click();
+    }
+    await until(read, 'list of profiles');
+    await sleep(700);
+    return read();
+  }
+
+  globalThis.postqAdapters.facebook = {
+    async accounts() {
+      const list = await profiles();
+      return { names: list.map((x) => x.name), current: list.find((x) => x.current).name };
+    },
+    async switchTo(name) {
+      const to = (await profiles()).find((x) => fold(x.name) === fold(name));
+      if (!to) throw new Error(`this Facebook login has no Page "${name}"`);
+      if (!to.current) setTimeout(() => to.b.click(), 50); // the page reloads: answer first
+      return true;
+    },
+    // Opens this reel's edit page from the Planner week on screen. False: the week does not show it.
+    async openEdit(caption, page) {
+      const want = fold(caption).slice(0, 40);
+      // A post alone in its hour is a card of its own; several share one card with a "+1 more" button that lists them.
+      const cards = () => all('[role=button]').filter((b) => b.querySelector('svg[aria-label="Posted to Facebook"]')
+        || (b.getAttribute('aria-haspopup') === 'dialog' && /^\d{1,2}:\d\d( ?[ap]m)?$/i.test(text(b))));
+      const more = () => all('[role=button]').filter((b) => /^\+?\d+ more$/i.test(text(b)));
+      await until(() => cards().length || more().length, 'post in the Planner', 25000).catch(() => {});
+      await sleep(1500);
+      // The window hangs on its button: while that is scrolled out of view, the window is there but hidden.
+      const click = async (b) => { b.scrollIntoView({ block: 'center' }); await sleep(700); b.click(); };
+      const right = (d) => fold(text(d)).includes(want) && fold(text(d)).includes(fold(page));
+      const tryCards = async (root) => {
+        const n = cards().filter((c) => root.contains(c)).length;
+        for (let i = 0; i < n; i++) {
+          const card = cards().filter((c) => root.contains(c))[i];
+          if (!card) break;
+          await click(card);
+          const dialog = await until(() => all('[role=dialog]').find((d) => labelled('Edit', d)), 'post window', 8000).catch(() => null);
+          if (dialog) {
+            await sleep(800);
+            if (right(dialog)) { const edit = labelled('Edit', dialog); setTimeout(() => edit.click(), 50); return true; }
+            (labelled('Back', dialog) || labelled('Close', dialog))?.click();
+            await sleep(1000);
+          }
+        }
+        return false;
+      };
+      if (await tryCards(document.body)) return true;
+      for (let i = 0; i < more().length; i++) {
+        await click(more()[i]);
+        const d = await until(() => all('[role=dialog]').find((x) => cards().some((c) => x.contains(c))), 'list of the day', 8000).catch(() => null);
+        if (d && await tryCards(document.body)) return true;
+        const close = labelled('Close');
+        if (close) close.click();
+        else document.activeElement?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', keyCode: 27, bubbles: true }));
+        await sleep(1000);
+      }
+      return false;
+    },
+    // On the edit page: label on, Boost off, saved. The answer says whether it was on already.
+    async label(caption) {
+      const ai = await until(() => switchIn('Add AI label'), '"Add AI label" switch', 30000);
+      const box = await until(() => all('[role=textbox][contenteditable=true]')[0], 'caption box');
+      if (!fold(text(box)).startsWith(fold(caption).slice(0, 40))) throw new Error('the edit page shows another post');
+      if (ai.checked) return 'already on';
+      ai.click();
+      await until(() => switchIn('Add AI label')?.checked, 'AI label (did not switch on)', 5000);
+      if (switchIn('Boost post')?.checked) throw new Error('Boost post is on: not saving');
+      const save = await until(() => { const b = labelled('Save'); return b && b.getAttribute('aria-disabled') !== 'true' && b; }, 'Save button');
+      save.click();
+      await until(() => location.pathname !== '/post/edit/', 'Planner after Save', 60000);
+      return 'saved';
+    },
+  };
+})();

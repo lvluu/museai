@@ -502,3 +502,32 @@ chrome.storage.onChanged.addListener((ch, area) => area === 'session' && ch.dups
 renderEmpty('Loading the queue…');
 filterLoaded.then(poll);
 setInterval(poll, 5000);
+
+// Facebook's real AI label is set on facebook.com, which needs the owner's permission once (a click here).
+// Below it: reels that are scheduled but still without the label.
+const FB_ORIGIN = { origins: ['https://www.facebook.com/*'] };
+async function renderFbLabel() {
+  const box = $id('fblabel');
+  const allowed = await chrome.permissions.contains(FB_ORIGIN);
+  const { unlabelled = [], fbActing = '' } = await chrome.storage.local.get(['unlabelled', 'fbActing']);
+  const line = (text, name, act) => {
+    const row = document.createElement('div');
+    const b = document.createElement('button');
+    b.textContent = name;
+    b.onclick = () => act(b);
+    row.append(text, ' ', b);
+    return row;
+  };
+  box.replaceChildren(
+    ...(allowed ? [] : [line('Facebook AI label is off: facebook.com is not allowed yet.', 'Allow', () => chrome.permissions.request(FB_ORIGIN).then(renderFbLabel))]),
+    ...(fbActing ? [line(`⚠ Facebook still acts as "${fbActing}" in all your tabs: switch back to your own profile on facebook.com.`, 'Done', () => chrome.storage.local.set({ fbActing: '' }))] : []),
+    ...unlabelled.map((u) => line(`⚠ No AI label on Facebook: ${u.title || u.caption.split('\n')[0]} (${u.why})`, 'Set AI label', async (b) => {
+      b.disabled = true;
+      const res = await chrome.runtime.sendMessage({ type: 'label', item: u });
+      if (res?.error) { b.disabled = false; b.title = res.error; b.textContent = 'Failed, try again'; }
+    })),
+  );
+  box.hidden = !box.children.length;
+}
+renderFbLabel();
+chrome.storage.onChanged.addListener((ch, area) => area === 'local' && (ch.unlabelled || ch.fbActing) && renderFbLabel());

@@ -406,8 +406,17 @@
     },
 
     // Toggles on the Share step worth logging (story share defaults ON for the Facebook Page).
-    async extras() {
-      return { story: $(SEL.storySwitch, { hidden: true })?.checked ?? null };
+    // `want` false: the reel stays out of the Facebook story (switching it off asks to confirm).
+    async extras(want) {
+      const sw = () => $(SEL.storySwitch, { hidden: true });
+      if (want === false && sw()?.checked) {
+        sw().click();
+        await sleep(800);
+        if (sw()?.checked) (await waitButton('Confirm', { last: true, timeout: 10000 })).click();
+        await sleep(800);
+        if (sw()?.checked) throw new Error('"Share to Facebook story" did not switch off');
+      }
+      return { story: sw()?.checked ?? null };
     },
 
     // The footer button: "Schedule" or "Share". Waits until the composer leaves (or says it is done).

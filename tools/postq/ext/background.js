@@ -2,7 +2,7 @@ importScripts('follow.js'); // followDashboard: the badge counts the popup's lis
 // The version of this file, same as manifest.json (tests/test_postq_ext_version.py). Not getManifest():
 // after an update while Chrome was closed, Chrome starts with the new manifest but the old cached
 // service worker (2026-12-27: 0.61 code ran as "0.62", so it neither reloaded nor was refused).
-const CODE = '0.64';
+const CODE = '0.67';
 const QUEUE = 'http://127.0.0.1:8766';
 const DASH = 'http://127.0.0.1:18610/dashboard/posts';
 const CHUNK = 4 * 1024 * 1024; // bytes per executeScript call while moving a video into the tab
@@ -247,7 +247,7 @@ function page(tabId, platform, adapter) {
     const [{ result: text }] = await chrome.scripting.executeScript({
       target: { tabId: id() }, func: () => (document.body?.innerText || '').slice(0, 3000),
     });
-    if (platform === 'meta' && BLOCKED.test(text)) throw new Blocked(`${adapter.host} says: ${text.trim().split('\n').slice(0, 2).join(' ').slice(0, 160)}`);
+    if (/^(meta|facebook)$/.test(platform) && BLOCKED.test(text)) throw new Blocked(`${adapter.host} says: ${text.trim().split('\n').slice(0, 2).join(' ').slice(0, 160)}`);
     if (platform === 'youtube') await main(framesWhileCovered);
     await chrome.scripting.executeScript({ target: { tabId: id() }, files: adapter.files });
   }
@@ -268,7 +268,7 @@ function page(tabId, platform, adapter) {
         lost = e;
       }
       if (!lost) break;
-      if (name === 'submit' || attempt >= 3) throw lost;
+      if (name === 'submit' || name === 'label' || attempt >= 3) throw lost;
       await new Promise((r) => setTimeout(r, 2000));
       await inject();
     }
@@ -347,7 +347,9 @@ function page(tabId, platform, adapter) {
   async function main(func, ...args) {
     await chrome.scripting.executeScript({ target: { tabId: id() }, world: 'MAIN', func, args });
   }
-  return { inject, step, send, go, reopen, main, visible };
+  // Same tab, another site's adapter.
+  const other = (name, ad) => page(id(), name, ad);
+  return { inject, step, send, go, reopen, main, visible, other };
 }
 
 const mimeOf = (file) => ({ mp4: 'video/mp4', mov: 'video/quicktime', webm: 'video/webm', jpg: 'image/jpeg',
@@ -599,7 +601,7 @@ function titled(title, caption) {
 const META_MIN_MS = 25 * 60000;
 const META_MAX_MS = 29 * 86400000 - 30 * 60000;
 // Business Suite has no AI label switch (composers and Edit reel checked 2026-12-25), so Facebook and
-// Instagram captions say it. "AI" only in capitals: "ai" is Vietnamese for "who".
+// Instagram captions say it, and labelFacebook sets Facebook's real label afterwards. "AI" only in capitals: "ai" is Vietnamese for "who".
 const SAYS_AI = /(?:with|by|bằng|bởi|do) AI(?![\p{L}\p{N}])|(?<![\p{L}\p{N}])AI[- ]?(?:generated|made)|#(?:AI|ai)(?:generated|video|art)?(?![\p{L}\p{N}])/u;
 function aiCaption(caption) {
   return !caption || SAYS_AI.test(caption) ? caption : `${caption.trimEnd()}\n\n✨ Made with AI`;
@@ -615,7 +617,121 @@ function metaWhen(when) {
   return when;
 }
 
+// The reel first, then its real AI label on Facebook. The reel is scheduled by then, so a label that does
+// not turn on never fails the item (a retry must not post twice): the log and the popup say so, and the popup
+// has a button that tries the label again.
 async function metaFlow(stored, pg) {
+  const result = await metaPost(stored, pg);
+  if (result.status === 'dry-run' || !stored.targets.includes('facebook')) return result;
+  const note = await label(stored, pg);
+  return { ...result, log: [result.log, note].filter(Boolean).join(' · ') };
+}
+
+// Runs the label step and keeps what is still without one in storage, for the popup.
+async function label(item, pg) {
+  const { id, title, caption, account, schedule_at } = item;
+  let note, why = '';
+  const out = {};
+  try { note = `Facebook AI label ${await labelFacebook(item, pg, out)}`; } catch (e) {
+    why = e.message;
+    note = `⚠ Facebook AI label NOT set: ${why}`;
+    if (e instanceof Blocked) await holdLane('meta', PAUSE_MS);
+  }
+  // Every Facebook tab of the owner would go on as the Page: said in the log, and in the popup until it is put right.
+  if (out.stuck) note += ` · ⚠ Facebook still acts as "${account}"`;
+  if (out.stuck || out.back) await chrome.storage.local.set({ fbActing: out.stuck ? account : '' });
+  const { unlabelled = [] } = await chrome.storage.local.get('unlabelled');
+  const rest = unlabelled.filter((u) => u.id !== id);
+  await chrome.storage.local.set({ unlabelled: why ? [...rest, { id, title, caption, account, schedule_at, why }] : rest });
+  await progress(id, note);
+  return note;
+}
+
+// The popup's "Set AI label": only the label, in a window of its own, never beside a Meta post.
+async function labelAgain(item) {
+  if (laneBusy.meta) throw new Error('a Meta post is running: try again when it is done');
+  laneBusy.meta = 1;
+  running.add(item.id);
+  let tabId;
+  try {
+    const win = await chrome.windows.create({ url: FB, focused: false, type: 'normal', left: 40, top: 40, width: 1280, height: 900 });
+    tabId = win.tabs[0].id;
+    const pg = page(tabId, 'facebook', FB_ADAPTER);
+    return await label(item, { ...pg, other: () => pg });
+  } finally {
+    laneBusy.meta -= 1;
+    running.delete(item.id);
+    if (tabId) chrome.tabs.remove(liveTab(tabId)).catch(() => {});
+  }
+}
+
+const FB = 'https://www.facebook.com/';
+const LOST = /no answer from the page|frame with id|was removed|cannot access contents|context invalidated|no tab with id/i;
+const FB_ADAPTER = { host: 'www.facebook.com', files: ['adapters/lib.js', 'adapters/facebook.js'] };
+const PLANNER = `${FB}professional_dashboard/content_calendar/`;
+// Weeks from this one to the week of `at`. The Planner's weeks start on Sunday (seen 2026-12-28).
+function weeksAhead(at, now = Date.now()) {
+  const sunday = (ms) => { const d = new Date(ms); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate() - d.getDay()); };
+  return Math.round((sunday(at) - sunday(now)) / (7 * 86400000));
+}
+
+// Acts as the Page for the label (that switch is login-wide, like YouTube's), then back as it was.
+async function labelFacebook(stored, pg, out = {}) {
+  // Optional permission: a new required host would switch the extension off until accepted.
+  if (!await chrome.permissions.contains({ origins: [`${FB}*`] })) throw new Error('allow facebook.com in the popup first');
+  const say = (line) => progress(stored.id, line);
+  const caption = titled(stored.title, stored.caption);
+  const fb = pg.other('facebook', FB_ADAPTER);
+  await say('Opening Facebook for the AI label…');
+  await fb.go(FB);
+  const before = await fb.step('accounts');
+  const same = (a, b) => fold(a) === fold(b);
+  if (!before.names.some((n) => same(n, stored.account))) throw new Error(`this Facebook login has no Page "${stored.account}"`);
+  const other = !same(before.current, stored.account);
+  const actAs = async (name) => {
+    await fb.step('switchTo', name);
+    await new Promise((r) => setTimeout(r, 8000));
+    await fb.go(FB);
+    const { current } = await fb.step('accounts');
+    if (!same(current, name)) throw new Error(`could not switch to "${name}" (still "${current}")`);
+  };
+  try {
+    if (other) await actAs(stored.account);
+    const week = weeksAhead(Math.max(Date.parse(stored.schedule_at) || 0, Date.now()));
+    const openPost = async () => {
+      for (const w of [week, week + 1, week - 1]) {
+        await say(`Looking for the reel in the Facebook Planner (week ${w})…`);
+        await fb.go(`${PLANNER}?time_offset=${w}`);
+        if (!await fb.step('openEdit', caption, stored.account)) continue;
+        await new Promise((r) => setTimeout(r, 6000));
+        await fb.inject();
+        return;
+      }
+      throw new Error('the reel is not in the Facebook Planner');
+    };
+    await openPost();
+    try {
+      if (await fb.step('label', caption) === 'already on') return 'was on already';
+    } catch (e) {
+      if (!LOST.test(e.message)) throw e; // Save loaded a new page before the answer came: the check below decides
+    }
+    // Only the saved post counts: open it again and read the switch.
+    await say('Checking that the label was saved…');
+    await openPost();
+    if (await fb.step('label', caption) !== 'already on') throw new Error('it did not stay on after Save');
+    return 'on, read back from the saved post';
+  } finally {
+    if (other) {
+      try {
+        await fb.go(FB);
+        await actAs(before.current);
+        out.back = true;
+      } catch (e) { out.stuck = e.message; }
+    }
+  }
+}
+
+async function metaPost(stored, pg) {
   // Steps see the titled captions; `stored` (persisted) keeps them apart so an edit or retry never doubles the title.
   const item = { ...stored, caption: titled(stored.title, stored.caption), caption_ig: titled(stored.title, stored.caption_ig) };
   const say = (line) => progress(item.id, line);
@@ -718,10 +834,10 @@ async function metaFlow(stored, pg) {
   await pg.step('toShare');
   const at = metaWhen(when);
   const sch = await pg.step('schedule', at, item.tz);
-  const { story } = await pg.step('extras');
+  const { story } = await pg.step('extras', a.story);
   const note = [
     sch.mode === 'scheduled' ? sch.rows.map((r) => `${r.platform} ${r.date} ${r.time}`).join(', ') + ` (${sch.zone})` : 'share now',
-    captions, 'AI line in caption', item.cover ? 'cover uploaded' : 'no cover', up.check, story ? 'Facebook story share on' : null,
+    captions, 'AI line in caption', item.cover ? 'cover uploaded' : 'no cover', up.check, story ? 'Facebook story share on' : a.story === false ? 'Facebook story share off' : null,
   ].filter(Boolean).join(' · ');
   await say(note);
   if (item.dry_run) return { status: 'dry-run', url: `${BS}/reels_composer/?${q}`, log: `${note} · form filled, not submitted (tab left open)` };
@@ -816,9 +932,10 @@ async function tiktokFlow(stored, pg) {
     await pg.step('setCover', item.cover.name, mimeOf(item.cover.file));
   }
   const ai = await pg.step('aiLabel');
+  const brand = item.own_brand ? await pg.step('ownBrand') : null;
   const sch = when ? await pg.step('schedule', when) : null;
-  const note = [sch ? `scheduled ${sch.date} ${sch.time} ${sch.zone}` : 'post now', `caption ${chars}`, ai,
-    item.cover ? 'cover uploaded' : 'no cover'].join(' · ');
+  const note = [sch ? `scheduled ${sch.date} ${sch.time} ${sch.zone}` : 'post now', `caption ${chars}`, ai, brand,
+    item.cover ? 'cover uploaded' : 'no cover'].filter(Boolean).join(' · ');
   await say(note);
   if (item.dry_run) return { status: 'dry-run', url: ADAPTERS.tiktok.url, log: `${note} · form filled, not submitted (tab left open)` };
   // Marked before the press: a retry finds video_id and only checks the list, never posts twice.
@@ -990,6 +1107,7 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
     approve: () => approve(msg.item, msg.edits || {}, true),
     discard: () => api(`/${msg.item.id}`, { status: 'discarded' }).then(refreshBadge),
     kick: () => refreshBadge(),
+    label: () => labelAgain(msg.item),
   }[msg.type];
   if (!run || sender.tab) return false;
   run().then((data) => reply({ data }), (e) => reply({ error: e.message }));
