@@ -97,7 +97,7 @@ line "✨ Made with AI" unless they already say it. A switch that does not turn 
 
 Facebook's own "Add AI label" switch exists only on facebook.com. After a reel is scheduled the extension opens
 Facebook, switches to the Page (the whole browser acts as the Page for about a minute), finds the reel in the
-Planner, turns the label on, saves, and switches back. It never touches "Boost post". Allow facebook.com once:
+Planner, turns the label on, saves, opens the post again to read the switch, and switches back. It never touches "Boost post". Allow facebook.com once:
 popup → **Allow**. When the label cannot be set the reel stays scheduled, the log says "⚠ Facebook AI label NOT
 set", and the popup lists it with a **Set AI label** button. Facebook must be in English. Instagram offers its label
 only on a reel that is already public, so there the caption line is all the extension can do.

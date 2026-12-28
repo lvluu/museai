@@ -509,7 +509,7 @@ const FB_ORIGIN = { origins: ['https://www.facebook.com/*'] };
 async function renderFbLabel() {
   const box = $id('fblabel');
   const allowed = await chrome.permissions.contains(FB_ORIGIN);
-  const { unlabelled = [] } = await chrome.storage.local.get('unlabelled');
+  const { unlabelled = [], fbActing = '' } = await chrome.storage.local.get(['unlabelled', 'fbActing']);
   const line = (text, name, act) => {
     const row = document.createElement('div');
     const b = document.createElement('button');
@@ -520,6 +520,7 @@ async function renderFbLabel() {
   };
   box.replaceChildren(
     ...(allowed ? [] : [line('Facebook AI label is off: facebook.com is not allowed yet.', 'Allow', () => chrome.permissions.request(FB_ORIGIN).then(renderFbLabel))]),
+    ...(fbActing ? [line(`⚠ Facebook still acts as "${fbActing}" in all your tabs: switch back to your own profile on facebook.com.`, 'Done', () => chrome.storage.local.set({ fbActing: '' }))] : []),
     ...unlabelled.map((u) => line(`⚠ No AI label on Facebook: ${u.title || u.caption.split('\n')[0]} (${u.why})`, 'Set AI label', async (b) => {
       b.disabled = true;
       const res = await chrome.runtime.sendMessage({ type: 'label', item: u });
@@ -529,4 +530,4 @@ async function renderFbLabel() {
   box.hidden = !box.children.length;
 }
 renderFbLabel();
-chrome.storage.onChanged.addListener((ch, area) => area === 'local' && ch.unlabelled && renderFbLabel());
+chrome.storage.onChanged.addListener((ch, area) => area === 'local' && (ch.unlabelled || ch.fbActing) && renderFbLabel());

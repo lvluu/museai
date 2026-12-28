@@ -2,7 +2,7 @@ importScripts('follow.js'); // followDashboard: the badge counts the popup's lis
 // The version of this file, same as manifest.json (tests/test_postq_ext_version.py). Not getManifest():
 // after an update while Chrome was closed, Chrome starts with the new manifest but the old cached
 // service worker (2026-12-27: 0.61 code ran as "0.62", so it neither reloaded nor was refused).
-const CODE = '0.66';
+const CODE = '0.67';
 const QUEUE = 'http://127.0.0.1:8766';
 const DASH = 'http://127.0.0.1:18610/dashboard/posts';
 const CHUNK = 4 * 1024 * 1024; // bytes per executeScript call while moving a video into the tab
@@ -631,11 +631,15 @@ async function metaFlow(stored, pg) {
 async function label(item, pg) {
   const { id, title, caption, account, schedule_at } = item;
   let note, why = '';
-  try { note = `Facebook AI label ${await labelFacebook(item, pg)}`; } catch (e) {
+  const out = {};
+  try { note = `Facebook AI label ${await labelFacebook(item, pg, out)}`; } catch (e) {
     why = e.message;
     note = `⚠ Facebook AI label NOT set: ${why}`;
     if (e instanceof Blocked) await holdLane('meta', PAUSE_MS);
   }
+  // Every Facebook tab of the owner would go on as the Page: said in the log, and in the popup until it is put right.
+  if (out.stuck) note += ` · ⚠ Facebook still acts as "${account}"`;
+  if (out.stuck || out.back) await chrome.storage.local.set({ fbActing: out.stuck ? account : '' });
   const { unlabelled = [] } = await chrome.storage.local.get('unlabelled');
   const rest = unlabelled.filter((u) => u.id !== id);
   await chrome.storage.local.set({ unlabelled: why ? [...rest, { id, title, caption, account, schedule_at, why }] : rest });
@@ -662,6 +666,7 @@ async function labelAgain(item) {
 }
 
 const FB = 'https://www.facebook.com/';
+const LOST = /no answer from the page|frame with id|was removed|cannot access contents|context invalidated|no tab with id/i;
 const FB_ADAPTER = { host: 'www.facebook.com', files: ['adapters/lib.js', 'adapters/facebook.js'] };
 const PLANNER = `${FB}professional_dashboard/content_calendar/`;
 // Weeks from this one to the week of `at`. The Planner's weeks start on Sunday (seen 2026-12-28).
@@ -671,7 +676,7 @@ function weeksAhead(at, now = Date.now()) {
 }
 
 // Acts as the Page for the label (that switch is login-wide, like YouTube's), then back as it was.
-async function labelFacebook(stored, pg) {
+async function labelFacebook(stored, pg, out = {}) {
   // Optional permission: a new required host would switch the extension off until accepted.
   if (!await chrome.permissions.contains({ origins: [`${FB}*`] })) throw new Error('allow facebook.com in the popup first');
   const say = (line) => progress(stored.id, line);
@@ -680,37 +685,48 @@ async function labelFacebook(stored, pg) {
   await say('Opening Facebook for the AI label…');
   await fb.go(FB);
   const before = await fb.step('accounts');
-  const same = (n) => fold(n) === fold(stored.account);
-  const other = before.names.some(same);
-  if (!other && !before.asPage) throw new Error(`Facebook does not offer the Page "${stored.account}"`);
+  const same = (a, b) => fold(a) === fold(b);
+  if (!before.names.some((n) => same(n, stored.account))) throw new Error(`this Facebook login has no Page "${stored.account}"`);
+  const other = !same(before.current, stored.account);
+  const actAs = async (name) => {
+    await fb.step('switchTo', name);
+    await new Promise((r) => setTimeout(r, 8000));
+    await fb.go(FB);
+    const { current } = await fb.step('accounts');
+    if (!same(current, name)) throw new Error(`could not switch to "${name}" (still "${current}")`);
+  };
   try {
-    if (other) {
-      await fb.step('switchTo', stored.account);
-      await new Promise((r) => setTimeout(r, 8000));
-      await fb.go(FB);
-      const now = await fb.step('accounts');
-      if (!now.asPage || now.names.some(same)) throw new Error(`could not switch to the Page "${stored.account}"`);
-    }
+    if (other) await actAs(stored.account);
     const week = weeksAhead(Math.max(Date.parse(stored.schedule_at) || 0, Date.now()));
-    for (const w of [week, week + 1, week - 1]) {
-      await say(`Looking for the reel in the Facebook Planner (week ${w})…`);
-      await fb.go(`${PLANNER}?time_offset=${w}`, PLANNER);
-      if (!await fb.step('openEdit', caption, stored.account)) continue;
-      await new Promise((r) => setTimeout(r, 6000));
-      await fb.inject();
-      return await fb.step('label', caption);
+    const openPost = async () => {
+      for (const w of [week, week + 1, week - 1]) {
+        await say(`Looking for the reel in the Facebook Planner (week ${w})…`);
+        await fb.go(`${PLANNER}?time_offset=${w}`);
+        if (!await fb.step('openEdit', caption, stored.account)) continue;
+        await new Promise((r) => setTimeout(r, 6000));
+        await fb.inject();
+        return;
+      }
+      throw new Error('the reel is not in the Facebook Planner');
+    };
+    await openPost();
+    try {
+      if (await fb.step('label', caption) === 'already on') return 'was on already';
+    } catch (e) {
+      if (!LOST.test(e.message)) throw e; // Save loaded a new page before the answer came: the check below decides
     }
-    throw new Error('the reel is not in the Facebook Planner');
+    // Only the saved post counts: open it again and read the switch.
+    await say('Checking that the label was saved…');
+    await openPost();
+    if (await fb.step('label', caption) !== 'already on') throw new Error('it did not stay on after Save');
+    return 'on, read back from the saved post';
   } finally {
     if (other) {
-      // Whoever was in use before: the one offered now that was not offered then.
       try {
         await fb.go(FB);
-        const back = (await fb.step('accounts')).names.find((n) => !before.names.some((b) => fold(b) === fold(n)));
-        if (!back) throw new Error('previous profile not offered');
-        await fb.step('switchTo', back);
-        await new Promise((r) => setTimeout(r, 6000));
-      } catch (e) { await say(`⚠ Facebook still acts as "${stored.account}": ${e.message}`); }
+        await actAs(before.current);
+        out.back = true;
+      } catch (e) { out.stuck = e.message; }
     }
   }
 }

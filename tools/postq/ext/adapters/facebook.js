@@ -17,25 +17,36 @@
     throw new Error(`${what} not found`);
   }
 
-  // Accounts the menu offers to switch to; the one in use is not among them.
+  // Account menu → "See all profiles": every profile and Page of this login, the one in use marked
+  // "Dream Jobs, 5 notifications, currently selected". The quick list before it holds only two of them.
   const ACCOUNT = '[role=button][aria-label="Your profile"], [role=button][aria-label^="Account"]';
-  async function menu() {
-    const offers = () => all('[role=button][aria-label^="Switch to "]');
-    if (!offers().length) (await waitFor(ACCOUNT, { what: 'Facebook account menu (logged in? language English?)' })).click();
-    await until(() => offers().length, 'account to switch to');
+  async function profiles() {
+    const read = () => {
+      const now = all('[role=dialog] [role=button]').find((b) => /, currently /i.test(b.getAttribute('aria-label') || ''));
+      return now && all('[role=button][aria-label]', now.closest('[role=list]')).map((b) => {
+        const label = b.getAttribute('aria-label');
+        return { b, name: label.replace(/, currently .*$/i, '').replace(/, \d[\d.,]*\+? notifications?$/i, ''), current: b === now };
+      });
+    };
+    if (!read()) {
+      const more = () => all('[role=button]').find((b) => (b.getAttribute('aria-label') || text(b)) === 'See all profiles');
+      if (!more()) (await waitFor(ACCOUNT, { what: 'Facebook account menu (logged in? language English?)' })).click();
+      (await until(more, '"See all profiles" in the account menu')).click();
+    }
+    await until(read, 'list of profiles');
     await sleep(700);
-    return offers();
+    return read();
   }
-  const nameOf = (b) => b.getAttribute('aria-label').slice('Switch to '.length);
 
   globalThis.postqAdapters.facebook = {
     async accounts() {
-      return { names: (await menu()).map(nameOf), asPage: /(?:^|; )i_user=/.test(document.cookie) };
+      const list = await profiles();
+      return { names: list.map((x) => x.name), current: list.find((x) => x.current).name };
     },
     async switchTo(name) {
-      const b = (await menu()).find((x) => fold(nameOf(x)) === fold(name));
-      if (!b) throw new Error(`no "Switch to ${name}" in the account menu`);
-      setTimeout(() => b.click(), 50); // the page reloads: answer first
+      const to = (await profiles()).find((x) => fold(x.name) === fold(name));
+      if (!to) throw new Error(`this Facebook login has no Page "${name}"`);
+      if (!to.current) setTimeout(() => to.b.click(), 50); // the page reloads: answer first
       return true;
     },
     // Opens this reel's edit page from the Planner week on screen. False: the week does not show it.
