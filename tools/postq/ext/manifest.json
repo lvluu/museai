@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "post-approve",
-  "version": "0.65",
+  "version": "0.66",
   "description": "Approve queued social posts (postq) and publish them with your own logged-in session: YouTube, Meta (Facebook + Instagram), TikTok, X.",
   "permissions": [
     "alarms",
@@ -17,6 +17,9 @@
     "https://www.tiktok.com/*",
     "https://x.com/*",
     "http://127.0.0.1/*"
+  ],
+  "optional_host_permissions": [
+    "https://www.facebook.com/*"
   ],
   "background": {
     "service_worker": "background.js"

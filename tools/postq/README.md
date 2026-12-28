@@ -95,6 +95,13 @@ Every video is marked as made with AI: YouTube "AI use" → Yes (set on the edit
 content", X "Made with AI". Business Suite has no such switch, so Facebook and Instagram captions get a last
 line "✨ Made with AI" unless they already say it. A switch that does not turn on fails the item.
 
+Facebook's own "Add AI label" switch exists only on facebook.com. After a reel is scheduled the extension opens
+Facebook, switches to the Page (the whole browser acts as the Page for about a minute), finds the reel in the
+Planner, turns the label on, saves, and switches back. It never touches "Boost post". Allow facebook.com once:
+popup → **Allow**. When the label cannot be set the reel stays scheduled, the log says "⚠ Facebook AI label NOT
+set", and the popup lists it with a **Set AI label** button. Facebook must be in English. Instagram offers its label
+only on a reel that is already public, so there the caption line is all the extension can do.
+
 A post that ends scheduled/posted also ticks its platform on the museai dashboard's card
 (`POST /dashboard/posts/<video>`; the dashboard trashes the video once every box is ticked).
 
