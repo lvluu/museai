@@ -31,7 +31,7 @@ const pg = {
     if (name === 'whoami') return { id: 'a', name: 'A' };
     if (name === 'setTargets') return ['instagram'];
     if (name === 'progress') return { pct: 100, uploading: false };
-    if (name === 'setCover' && fails-- > 0) throw new Error('no "Change Image" button');
+    if (name === 'setCover' && fails-- > 0) throw new Error(process.argv[3] === 'nosection' ? 'step setCover: no thumbnail button (window visible)' : 'no "Change Image" button');
     if (name === 'fill') throw new Error('FILL');
     return {};
   },
@@ -59,6 +59,16 @@ def test_cover_is_sent_again_after_a_failed_try():
 def test_nothing_is_posted_without_the_cover():
     res = run(9)
     assert res["error"].startswith("cover not set after 3 tries, nothing posted") and "fill" not in res["steps"], res
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node not installed")
+def test_a_composer_without_a_thumbnail_section_is_loaded_again():
+    res = run(1, "nosection")
+    assert res["error"] == "FILL", res
+    assert [res["steps"].count(s) for s in ("composer", "send video", "setCover")] == [2, 2, 2], res
+    res = run(99, "nosection")
+    assert res["error"].startswith("cover not set after 3 tries, nothing posted") and "fill" not in res["steps"], res
+    assert res["steps"].count("composer") == 3, res
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="node not installed")

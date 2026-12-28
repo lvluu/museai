@@ -2,7 +2,7 @@ importScripts('follow.js'); // followDashboard: the badge counts the popup's lis
 // The version of this file, same as manifest.json (tests/test_postq_ext_version.py). Not getManifest():
 // after an update while Chrome was closed, Chrome starts with the new manifest but the old cached
 // service worker (2026-12-27: 0.61 code ran as "0.62", so it neither reloaded nor was refused).
-const CODE = '0.71';
+const CODE = '0.72';
 const QUEUE = 'http://127.0.0.1:8766';
 const DASH = 'http://127.0.0.1:18610/dashboard/posts';
 const CHUNK = 4 * 1024 * 1024; // bytes per executeScript call while moving a video into the tab
@@ -814,61 +814,73 @@ async function metaPost(stored, pg) {
     }
   }
   await say('Opening the Reel composer…');
-  for (let n = 1; ; n++) {
-    if (item.cover) await pg.visible();
-    await pg.go(`${BS}/reels_composer/?${q}`, `${BS}/reels_composer/`);
-    await pg.main(hookFileInputs);
-    await pg.step('ready');
-    // Covered while it loaded: load it again now that the window has moved.
-    if (!item.cover || n === 3 || await pg.visible()) break;
-  }
-  const who = await pg.step('whoami');
-  if (who.id !== a.asset_id || !accountMatches(item.account, who)) {
-    throw new Error(`composer is on "${who.name}" (${who.id}), item wants "${item.account}" (${a.asset_id})`);
-  }
-  const targets = await pg.step('setTargets', item.targets);
-  await say(`${who.name}${who.ig ? ` + ${who.ig}` : ''} ✓ · ${targets.join('+')} · moving video into the tab…`);
-  await pg.send('video', item.video, (p) => say(`Moving video into the tab ${p}%`));
-  await pg.step('setVideo', item.video.name, mimeOf(item.video.file));
-  const end = Date.now() + UPLOAD_TIMEOUT_MS;
-  let up = await pg.step('progress', item.video.name);
-  let lastPct = -1, lastMove = Date.now(), retries = 0;
-  for (; up.uploading; up = await pg.step('progress', item.video.name)) {
-    if (up.pct !== lastPct) { lastPct = up.pct; lastMove = Date.now(); }
-    // Still 0% after 90 s: the composer never took the file (it still shows the "Upload video" prompt). Send it again.
-    if (up.pct === 0 && retries < 2 && Date.now() - lastMove > 90000) {
-      retries++;
-      await say(`No upload progress after 90 s, sending the video again (${retries}/2)…`);
-      try {
-        await pg.send('video', item.video, (p) => say(`Moving video into the tab ${p}%`));
-        await pg.step('setVideo', item.video.name, mimeOf(item.video.file));
-      } catch (e) { await say(`retry failed: ${e.message}`); }
-      lastMove = Date.now();
-    }
-    if (Date.now() - lastMove > 5 * 60000) throw new Error(`upload stalled at ${up.pct}% for 5 min (progress bar: ${up.hasBar}; page: "${up.snap}")`);
-    if (Date.now() > end) throw new Error(`upload did not finish within 60 min (${up.pct}%)`);
-    await say(`Uploading ${up.pct}%`);
-    await new Promise((r) => setTimeout(r, 2000));
-  }
-  if (up.failed) throw new Error(up.failed);
-  // Thumbnail first: switching the thumbnail tab re-renders "Reel details" and drops typed captions.
-  if (item.cover) {
-    // Never without it: a skipped cover went out as the film's first frame, a black square, and the log
-    // still said "thumbnail ✓" (2026-12-24). Retried, then the item stops here with nothing posted.
+  let up;
+  // Loads the composer, uploads the video and sets the cover. False: this composer has no place for a cover.
+  const compose = async (load) => {
     for (let n = 1; ; n++) {
-      await pg.visible();
-      await say('Moving thumbnail into the tab…');
-      await pg.send('cover', item.cover, (p) => say(`Moving thumbnail into the tab ${p}%`));
-      try {
-        await pg.step('setCover', item.cover.name, mimeOf(item.cover.file));
-        break;
-      } catch (e) {
-        if (n === 3) throw new Error(`cover not set after 3 tries, nothing posted: ${e.message}`);
-        await say(`Thumbnail try ${n} failed: ${e.message}`.slice(0, 300));
-        await new Promise((r) => setTimeout(r, 5000));
+      if (item.cover) await pg.visible();
+      await pg.go(`${BS}/reels_composer/?${q}`, `${BS}/reels_composer/`);
+      await pg.main(hookFileInputs);
+      await pg.step('ready');
+      // Covered while it loaded: load it again now that the window has moved.
+      if (!item.cover || n === 3 || await pg.visible()) break;
+    }
+    const who = await pg.step('whoami');
+    if (who.id !== a.asset_id || !accountMatches(item.account, who)) {
+      throw new Error(`composer is on "${who.name}" (${who.id}), item wants "${item.account}" (${a.asset_id})`);
+    }
+    const targets = await pg.step('setTargets', item.targets);
+    await say(`${who.name}${who.ig ? ` + ${who.ig}` : ''} ✓ · ${targets.join('+')} · moving video into the tab…`);
+    await pg.send('video', item.video, (p) => say(`Moving video into the tab ${p}%`));
+    await pg.step('setVideo', item.video.name, mimeOf(item.video.file));
+    const end = Date.now() + UPLOAD_TIMEOUT_MS;
+    up = await pg.step('progress', item.video.name);
+    let lastPct = -1, lastMove = Date.now(), retries = 0;
+    for (; up.uploading; up = await pg.step('progress', item.video.name)) {
+      if (up.pct !== lastPct) { lastPct = up.pct; lastMove = Date.now(); }
+      // Still 0% after 90 s: the composer never took the file (it still shows the "Upload video" prompt). Send it again.
+      if (up.pct === 0 && retries < 2 && Date.now() - lastMove > 90000) {
+        retries++;
+        await say(`No upload progress after 90 s, sending the video again (${retries}/2)…`);
+        try {
+          await pg.send('video', item.video, (p) => say(`Moving video into the tab ${p}%`));
+          await pg.step('setVideo', item.video.name, mimeOf(item.video.file));
+        } catch (e) { await say(`retry failed: ${e.message}`); }
+        lastMove = Date.now();
+      }
+      if (Date.now() - lastMove > 5 * 60000) throw new Error(`upload stalled at ${up.pct}% for 5 min (progress bar: ${up.hasBar}; page: "${up.snap}")`);
+      if (Date.now() > end) throw new Error(`upload did not finish within 60 min (${up.pct}%)`);
+      await say(`Uploading ${up.pct}%`);
+      await new Promise((r) => setTimeout(r, 2000));
+    }
+    if (up.failed) throw new Error(up.failed);
+    // Thumbnail first: switching the thumbnail tab re-renders "Reel details" and drops typed captions.
+    if (item.cover) {
+      // Never without it: a skipped cover went out as the film's first frame, a black square, and the log
+      // still said "thumbnail ✓" (2026-12-24). Retried, then the item stops here with nothing posted.
+      for (let n = 1; ; n++) {
+        await pg.visible();
+        await say('Moving thumbnail into the tab…');
+        await pg.send('cover', item.cover, (p) => say(`Moving thumbnail into the tab ${p}%`));
+        try {
+          await pg.step('setCover', item.cover.name, mimeOf(item.cover.file));
+          break;
+        } catch (e) {
+          // Business Suite can leave its Thumbnail section out for good (2026-12-28, most likely another window
+          // covered this one during the upload): the same page never takes the cover, one loaded again can.
+          if (/no thumbnail button/.test(e.message) && load < 3) {
+            await say(`No thumbnail section in the composer: opening it again (${load}/2)…`);
+            return false;
+          }
+          if (n === 3) throw new Error(`cover not set after 3 tries, nothing posted: ${e.message}`);
+          await say(`Thumbnail try ${n} failed: ${e.message}`.slice(0, 300));
+          await new Promise((r) => setTimeout(r, 5000));
+        }
       }
     }
-  }
+    return true;
+  };
+  for (let load = 1; !await compose(load); load++);
   // Only typed, never searched for: the lists match on how a caption starts.
   const labelled = { ...item, caption: aiCaption(item.caption), caption_ig: aiCaption(item.caption_ig) };
   const captions = await pg.step('fill', labelled);
