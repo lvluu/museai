@@ -50,7 +50,7 @@ def test_lesson(path):
     assert all(y - x >= 10 for x, y in zip(marks, marks[1:], strict=False))
     games = sum(1 for s in b.scenes if s["k"] in ("pick", "order", "reply"))
     assert games == sum(len(c.get("phrases", [])) + len(c.get("games", [])) for c in lesson["chapters"])
-    games += sum(len(s["asks"]) for s in b.scenes if s["k"] in ("drill", "board", "digits", "deal"))
+    games += sum(len(s["asks"]) for s in b.scenes if s["k"] in ("drill", "board", "digits", "deal", "menu"))
     games += sum(1 for s in b.scenes if s["k"] == "watch")  # one question for each situation
     # the points that the last scene speaks of are the points one can get
     top = max(int(n) for row in lesson["score"] for n in course.re.findall(r"\d+", row[0]))
@@ -110,6 +110,33 @@ def test_bargaining():
         for x in map(course.heard, c.get("digits", {}).get("items", [])):  # 打八五折 = pay 85 %, so 15 % less
             pay = "".join(str("零一二三四五六七八九".index(z)) for z in x["zh"][1:-1]).ljust(2, "0")
             assert x["no"] == f"−{100 - int(pay)}%"
+
+
+def test_ordering():
+    lesson, b = built(SKILL / "lessons/goi-mon.json")
+    guests, own = [s for s in b.scenes if s["k"] == "menu"]
+    dishes, count = guests["dishes"], {"一": 1, "两": 2}
+    assert own["dishes"] == dishes and all(len(d["py"]) == len(d["zh"]) for d in dishes)
+    cost = lambda rows: sum(dishes[d]["price"] * n for d, n in rows)  # noqa: E731
+    for x in guests["asks"]:  # the dishes that light up are the ones that the guest names, as many as the guest says
+        assert len(x["py"]) == len(course.HANZI.findall(x["zh"]))
+        if x["sum"]:
+            assert x["sum"] == cost(x["find"]) and course.number(x["sum"])[0] in x["zh"]
+            continue
+        named = {d["zh"]: re.search(r"([一两]?)[份碗]?" + d["zh"], x["zh"]) for d in dishes}
+        named = {zh: count.get(m[1], 1) for zh, m in named.items() if m}
+        assert named == {dishes[d]["zh"]: n for d, n in x["find"]}
+    ordered = [r for x in own["asks"] for r in x["add"]]
+    done = lesson["chapters"][-1]["menu"]
+    assert cost(ordered) == done["sum"] and course.number(done["sum"])[0] in done["done"] and str(done["sum"]) in done["won"]
+    assert not any("🌶" in dishes[d]["pic"] for d, _ in ordered)  # the promise of the opening: nothing hot
+    learned = "".join(d["zh"] for d in dishes) + "".join(p["zh"] + "".join(x["say"] for x in p.get("teach", [])) for p in course.entries(lesson))
+    for x in own["asks"]:
+        right = x["opts"][x["ans"]]["t"]
+        assert all(dishes[d]["zh"] in right or "碗" in right for d, _ in x["add"])
+        assert set(course.HANZI.findall(right)) <= set(learned)  # nothing that the lesson did not teach
+        assert min(a for a, _, k in b.clips if k[1] == right and x["t"] <= a < x["z"]) > x["c1"]  # the viewer first, then the voice
+    assert len({x["ans"] for x in own["asks"]}) == 2  # not always the same letter
 
 
 @pytest.mark.parametrize("path", LISTEN, ids=lambda p: p.stem)

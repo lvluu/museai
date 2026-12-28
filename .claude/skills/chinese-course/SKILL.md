@@ -56,6 +56,12 @@ Shorts in the Shorts feed does not count. A lesson must therefore hold the viewe
 - `deal` (`lessons/tra-gia.json`), a chapter of its own: a thing (`item`: emoji, `name`) with its price on a tag and what the viewer has
   (`purse`). In each of the `rounds` the seller says `b`, the viewer picks one of two answers in Chinese (`opts`: `t`, pinyin in `s`), and
   the tag drops when the seller names a new `price`. `done` and `won` close it. The right answers use only phrases of the lesson. One point each.
+- `menu` (`lessons/goi-mon.json`): `title` (the restaurant), `name` (what it is, in Vietnamese) and eight `dishes`
+  (`"米饭|mǐ fàn|cơm trắng|🍚|2"`: Chinese, pinyin, meaning up to 17 letters, picture, price; 🌶️ in the picture of everything hot; `svg:tofu` exists).
+  - `asks`: a guest (`who`) orders (`zh`, `py`, `vi`), twice, and the viewer finds the dishes (`find`: dish and how many). An ask
+    with `say`, `q` and `sum` is a bill to add up from the prices.
+  - `rounds` in a later chapter, without `dishes`: the same menu, and the viewer orders. The waiter says `b`, the viewer picks one
+    of two answers as in `deal`, and `add` puts the dishes on their own bill. `done`, `won` and `sum` close it. One point for each.
 - A listening video (`lessons/nghe-ngu-200.json`: 200 sentences, 60 minutes, to fall asleep with) has `"kind": "listen"`, `minutes`, and
   `lines` in a chapter: `"我饿了。|wǒ è le|Tôi đói rồi.|I'm hungry."` (Chinese, pinyin as spoken, Vietnamese, English). Each sentence is
   heard slowly, its meaning, slowly again, then at normal speed by the man. No games, no clicks, one low bell at a chapter and a

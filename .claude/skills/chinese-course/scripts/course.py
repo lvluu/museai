@@ -33,6 +33,7 @@ HANZI = re.compile(r"[\u3400-\u9fff]")
 THINK = 3.0  # seconds to answer a question
 FIND = 2.5  # seconds to find a word among five
 DEAL = 4.0  # seconds to choose between two answers in Chinese
+BILL = 8.0  # to add up the prices of a bill
 # a listening video: the silence before a sentence, before its meaning, before the second and the third reading, and after it
 REST = (0.5, 1.2, 1.4, 2.2, 3.0)
 SLOW, EASY = -45, -20  # its slow readings (about 3 syllables a second) and the last one, in % of the normal speed
@@ -78,6 +79,12 @@ def heard(x):
     """'三块五|sān kuài wǔ|ba tệ rưỡi|3,5' -> a number to write down: Chinese, pinyin, meaning, in digits"""
     zh, py, vi, no = x.split("|")
     return {"zh": zh, "py": py.split(), "vi": vi, "no": no}
+
+
+def dish(x):
+    """'米饭|mǐ fàn|cơm trắng|🍚|2' -> a line of a menu: Chinese, pinyin, meaning, picture, price"""
+    zh, py, vi, pic, price = x.split("|")
+    return {"zh": zh, "py": py.split(), "vi": vi, "pic": pic, "price": int(price)}
 
 
 def word(x):
@@ -482,6 +489,54 @@ class Build:
         self.line(k["done"], f"c{i + 1}-done", at=d + 0.4, after=0.9)
         self.scene("deal", a, item=k["item"], name=k["name"], purse=k["purse"], won=k["won"], asks=asks, td=d)
 
+    def menu(self, i, c):
+        """A menu with prices. `asks`: a guest orders and the viewer finds the dishes, or adds up the bill (`sum`). `rounds`: the
+        waiter speaks, the viewer picks what to answer, and what they order (`add`) goes on their own bill. A later menu
+        without `dishes` is the first one again."""
+        k, a, asks = c["menu"], self.t, []
+        m = next(x["menu"] for x in self.spec["chapters"] if "menu" in x)
+        dishes = [dish(x) for x in m["dishes"]]
+        rows = {x["zh"]: n for n, x in enumerate(dishes)}
+        self.sound(a, "whoosh")
+        self.t += 0.35
+        self.line(k["say"], f"c{i + 1}-menu", after=0.5)
+        for r, x in enumerate(k.get("asks", [])):
+            t, sub = grid(self.t), f"{x['zh']}\n{x['vi']}"
+            self.sound(t, "pop", 520)
+            if "sum" in x:
+                self.line(x["say"], f"c{i + 1}-m{r + 1}", at=t + 0.25, after=0.15)
+                talk = []
+            else:
+                z1 = self.put(x["who"], x["zh"], t + 0.25)
+                b = grid(z1 + 0.6)
+                z2 = self.put(x["who"], x["zh"], b, -15)
+                self.t, talk = z2 + 0.15, [[t + 0.25, z1], [b, z2]]
+            c0, c1 = self.count(BILL if "sum" in x else THINK)
+            self.right(c1)
+            self.t = grid(self.put(x["who"], x["zh"], c1 + 0.6, sub=sub) + 1.5)
+            asks.append({"zh": x["zh"], "py": pinyin(x["zh"], x["py"]), "vi": x["vi"], "q": x.get("q", "Khách gọi món nào?"), "sum": x.get("sum", 0),
+                         "find": [[rows[d], n] for d, n in x["find"].items()], "t": t, "talk": talk, "c0": c0, "c1": c1, "ta": c1, "z": self.t})
+        for r, x in enumerate(k.get("rounds", [])):
+            t, b = grid(self.t), x["b"]
+            self.sound(t, "pop", 640)
+            s1 = self.put("b", b["zh"], t + 0.25, sub=f"{b['zh']}\n{b['vi']}")
+            to = [grid(s1 + 0.4 + 0.35 * j) for j in range(2)]
+            for j, y in enumerate(to):
+                self.sound(y, "pop", 460 + 90 * j)
+            self.t = to[-1] + 0.5
+            c0, c1 = self.count(DEAL)
+            self.right(c1)
+            self.t = self.put("a", x["opts"][x["ans"]]["t"], c1 + 0.75) + 0.4
+            self.line(x["why"], f"c{i + 1}-r{r + 1}", after=0.6)
+            asks.append({"b": {**b, "py": pinyin(b["zh"], b["py"])}, "opts": x["opts"], "ans": x["ans"], "note": x["note"], "add": [[rows[d], n] for d, n in x.get("add", {}).items()],
+                         "t": t, "talk": [[t + 0.25, s1]], "to": to, "c0": c0, "c1": c1, "ta": c1, "z": self.t})
+        end = {}
+        if "done" in k:
+            end = {"td": grid(self.t), "won": k["won"]}
+            self.sound(end["td"], "bells")
+            self.line(k["done"], f"c{i + 1}-done", at=end["td"] + 0.4, after=0.9)
+        self.scene("menu", a, title=m["title"], name=m["name"], dishes=dishes, asks=asks, **end)
+
     @staticmethod
     def field(top, hide=None, bottom=1114):
         """The part of a 1080x1920 clip that the page shows in 860x740: from `top` down to the burned-in subtitles (`bottom`), not
@@ -721,6 +776,8 @@ class Build:
                 self.talk(i, c)
             if "deal" in c:
                 self.deal(i, c)
+            if "menu" in c:
+                self.menu(i, c)
         self.quick()
         self.end()
         self.t = grid(self.t)
@@ -864,7 +921,7 @@ def page(b, spec, glyphs, dst):
     theme = spec.get("theme", "bac-ha")
     css, hanzi = looks(tl, theme)
     html = (HERE / "page.html").read_text()
-    for k, x in (("%%PICS%%", links([x.get("pic", "") + x.get("item", "") for x in [*b.phrases, *b.scenes]], theme)), ("%%HANZI%%", hanzi), ("%%FONTS%%", css), ("%%TL%%", tl), ("%%STROKES%%", json.dumps(glyphs))):
+    for k, x in (("%%PICS%%", links([x.get("pic", "") + x.get("item", "") for x in [*b.phrases, *b.scenes, *(d for s in b.scenes for d in s.get("dishes", []))]], theme)), ("%%HANZI%%", hanzi), ("%%FONTS%%", css), ("%%TL%%", tl), ("%%STROKES%%", json.dumps(glyphs))):
         html = html.replace(k, x)
     dst.write_text(html)
 
