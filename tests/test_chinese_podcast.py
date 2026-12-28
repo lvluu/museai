@@ -1,5 +1,6 @@
 """chinese-podcast in 16:9 and 9:16 (no network, no fonts, no ffmpeg)."""
 
+import argparse
 import importlib.util
 import json
 from pathlib import Path
@@ -67,3 +68,35 @@ def test_a_clip_can_start_after_its_first_frame_snap():
     assert podcast.clip_input("s.mp4", 5.0, 6.0, 0.5) == (["-ss", "0.50", "-t", "5.000", "-i", "s.mp4"], 1.0)
     inp, slow = podcast.clip_input("s.mp4", 6.0, 6.5, 0.5 + 1.0)  # what is left is shorter than the shot
     assert inp == ["-ss", "1.50", "-i", "s.mp4"] and slow == pytest.approx(1.2)
+
+
+PLAN = [{"i": 0, "start": 0.0, "off": 3.2, "vo": 2.0, "end": 6.0}, {"i": 1, "start": 5.1, "off": 0.9, "vo": 2.0, "end": 12.0}]
+
+
+def test_the_music_is_set_against_the_measured_voice(tmp_path, monkeypatch):
+    music = tmp_path / "music.m4a"
+    music.write_bytes(b"")
+    monkeypatch.setattr(podcast, "lufs", lambda files, af="anull": -14.0 if files == [music] else -23.0)
+    inp, fc = podcast.sound(tmp_path, PLAN, music, 5)
+    assert inp.count("-i") == 3 and any(f.startswith("[7:a]") and "volume=-21.00dB" in f for f in fc)
+    assert "adelay=6000|6000" in fc[1] and fc[1].startswith("[6:a]")
+    assert "volume=7.00dB,alimiter" in fc[-1]
+    assert "loudnorm" not in ";".join(fc)  # it raised the music alone to the voice's level
+
+
+def test_a_film_without_music_keeps_its_voice(tmp_path, monkeypatch):
+    monkeypatch.setattr(podcast, "lufs", lambda files, af="anull": -23.0)
+    inp, fc = podcast.sound(tmp_path, PLAN, tmp_path / "none.m4a", 0)
+    assert inp.count("-i") == 2 and fc[-1].startswith("[vs]volume=7.00dB")
+
+
+def test_new_sound_needs_the_music_and_a_film_of_the_same_length(tmp_path, monkeypatch):
+    (tmp_path / "episode.json").write_text(json.dumps({"lines": []}))
+    monkeypatch.setattr(podcast, "plan", lambda d, ep: PLAN)
+    monkeypatch.setattr(podcast, "dur", lambda p: 13.0)
+    args = argparse.Namespace(dir=str(tmp_path), video="film.mp4", out=str(tmp_path / "n.mp4"), music=None)
+    with pytest.raises(SystemExit, match="lose its music"):
+        podcast.cmd_sound(args)
+    (tmp_path / "music.m4a").write_bytes(b"")
+    with pytest.raises(SystemExit, match="miss their captions"):
+        podcast.cmd_sound(args)

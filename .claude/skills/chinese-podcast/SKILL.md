@@ -80,5 +80,9 @@ or `"bottom": 820` (free px under the caption, default 440) when the caption cov
 ## Film grammar (encoded in `compose`)
 16:9 1920x1080 30 fps. Date card alone for 3.2 s, then one muse video clip per line,
 0.9 s dissolves, warm muted grade, grain, vignette. Caption fades in with the voice and out after it; gap 0.8 s
-(1.3 s after 。？！). Word recap card 7 s at the end, 2.5 s fade to black. Music -6 dB, side-chain ducked under the
-voice, mix loudnorm -16 LUFS, then a limiter at -1.5 dBFS peak.
+(1.3 s after 。？！). Word recap card 7 s at the end, 2.5 s fade to black. The music is set against the
+measured voice: 12 LU (about 15 dB) under it between lines, side-chain ducked to about 21 dB under while she speaks (user,
+2026-12-28: the old fixed -6 dB was too loud). One constant gain brings the voice to -16 LUFS, then a limiter at
+-1.5 dBFS peak; no loudnorm on the mix, it raises the music alone (date card, recap) to the voice's level.
+Film already rendered, sound wrong: `podcast.py sound DIR FILM.mp4 --out NEW.mp4` (seconds, picture copied; DIR needs
+`episode.json`, `vo/`, `music.m4a`).

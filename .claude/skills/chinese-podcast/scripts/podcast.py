@@ -13,6 +13,7 @@ when episode.json says "aspect": "9:16".
   podcast.py clips DIR [-j 3]           one muse video clip per line -> DIR/stills/sNN.mp4 (wins over the png)
   podcast.py music DIR                  ACE music bed from the episode's music id -> DIR/music.m4a (Colab)
   podcast.py compose DIR [--out F]      film -> DIR/<slug>.mp4 on the Colab render queue (PODCAST_REMOTE=0 here)
+  podcast.py sound DIR FILM --out F     new voice / music mix on a finished film (picture copied, runs here)
   podcast.py deliver DIR [--time 18h30] thumbnails + Desktop folder "Chinese NN · Day DD-MM HHhMM · slug" of the
                                         posting day (mp4, thumbnails, captions.txt, .museai-post), work folder to
                                         the Trash, this episode's render-queue folders deleted: run it at once
@@ -677,6 +678,74 @@ def seg_video(d, p, ln, build, enc):
     return out
 
 
+MUSIC_UNDER = 12  # LU the bed sits under the voice between lines (15 dB); the side-chain takes about 6 dB more in speech
+LOUDNESS = -16  # LUFS of the finished film
+
+
+def lufs(files, af="anull"):
+    """Integrated loudness of one sound, or of several played one after the other."""
+    inp = [x for f in files for x in ("-i", str(f))]
+    fc = "".join(f"[{i}:a]aresample=48000[s{i}];" for i in range(len(files)))
+    fc += "".join(f"[s{i}]" for i in range(len(files))) + f"concat=n={len(files)}:v=0:a=1,{af},ebur128"
+    err = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", *inp, "-filter_complex", fc, "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    found = re.findall(r"^\s+I:\s+(-?[\d.]+) LUFS", err, re.M)
+    if not found:
+        sys.exit(f"loudness of {files[0]} not measured: {err[-300:]}")
+    return float(found[-1])
+
+
+def sound(d, pl, music, first):
+    """ffmpeg inputs and filters of the film's sound ([aout]); its inputs are numbered from ``first``.
+
+    Both levels are measured. A fixed -6 dB on the bed left it 5 dB under the voice between lines, and a closing
+    loudnorm raised the music alone (date card, word recap) to the voice's level: "nhạc quá to so với giọng đọc"
+    (user, 2026-12-28). So the bed is set against this voice, and the film gets one constant gain."""
+    total = pl[-1]["end"]
+    lines = [d / "vo" / f"l{p['i']:02d}.wav" for p in pl]
+    voice = lufs(lines)
+    inp, fc, labels = [], [], []
+    for k, p in enumerate(pl):  # each line at its shot's start + offset
+        inp += ["-i", str(lines[k])]
+        ms = int((p["start"] + p["off"]) * 1000)
+        fc.append(f"[{first + k}:a]aresample=48000,adelay={ms}|{ms},apad[a{k}]")
+        labels.append(f"[a{k}]")
+    fc.append(f"{''.join(labels)}amix=inputs={len(labels)}:normalize=0:duration=longest,"
+              f"atrim=0:{total:.3f},asplit=2[voice][key]")
+    fc.append("[voice]pan=stereo|c0=c0|c1=c0[vs]")
+    end = f"volume={LOUDNESS - voice:.2f}dB,alimiter=limit=0.84:level=false[aout]"
+    if not music.exists():
+        return inp, [*fc, "[key]anullsink", f"[vs]{end}"]
+    inp += ["-stream_loop", "-1", "-i", str(music)]
+    gain = voice - MUSIC_UNDER - lufs([music], "lowpass=f=5500")
+    fc.append(f"[{first + len(pl)}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{total:.3f},"
+              f"lowpass=f=5500,volume={gain:.2f}dB,afade=t=in:st=0:d=2,afade=t=out:st={total - 4:.2f}:d=4[mus]")
+    fc.append("[mus][key]sidechaincompress=threshold=0.03:ratio=6:attack=40:release=600[duck]")
+    fc.append(f"[vs][duck]amix=inputs=2:normalize=0,{end}")
+    return inp, fc
+
+
+def cmd_sound(a):
+    """New sound on a finished film: the picture is copied, not rendered again."""
+    d = Path(a.dir).resolve()
+    video = Path(a.video).resolve()
+    out = Path(a.out).resolve()
+    music = Path(a.music).resolve() if a.music else d / "music.m4a"
+    pl = plan(d, ep_load(d))
+    if not music.is_file():
+        sys.exit(f"sound: {music} missing: the film would lose its music")
+    if out == video:
+        sys.exit("sound: --out must be another file than the video")
+    if abs(dur(video) - pl[-1]["end"]) > 0.1:
+        sys.exit(f"sound: {video.name} runs {dur(video):.2f} s, this folder's voice needs {pl[-1]['end']:.2f} s: "
+                 "the lines would miss their captions")
+    inp, fc = sound(d, pl, music, 1)
+    run(["ffmpeg", "-v", "error", "-y", "-i", str(video), *inp, "-filter_complex", ";".join(fc), "-map", "0:v",
+         "-map", "[aout]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
+         "-t", f"{pl[-1]['end']:.3f}", "-movflags", "+faststart", str(out)])
+    print(f"wrote {out} ({dur(out):.1f} s)")
+
+
 def cmd_compose(a):
     d = Path(a.dir).resolve()
     ep = ep_load(d)
@@ -712,26 +781,9 @@ def cmd_compose(a):
         fc.append(f"[{last}][{k}:v]xfade=transition=fade:duration={XF}:offset={pl[k]['start']:.3f}[x{k}]")
         last = f"x{k}"
     fc.append(f"[{last}]fade=t=in:st=0:d=1.2,fade=t=out:st={total - 2.5:.2f}:d=2.5,format=yuv420p[v]")
-    # voice: each line at its shot's start + offset
-    nvid = len(segs)
-    vo_labels = []
-    for p in pl:
-        inp += ["-i", str(d / "vo" / f"l{p['i']:02d}.wav")]
-        ms = int((p["start"] + p["off"]) * 1000)
-        fc.append(f"[{nvid + p['i']}:a]aresample=48000,adelay={ms}|{ms},apad[a{p['i']}]")
-        vo_labels.append(f"[a{p['i']}]")
-    fc.append(f"{''.join(vo_labels)}amix=inputs={len(vo_labels)}:normalize=0:duration=longest,"
-              f"atrim=0:{total:.3f},asplit=2[voice][key]")
-    if music.exists():
-        inp += ["-stream_loop", "-1", "-i", str(music)]
-        mi = nvid + len(pl)
-        fc.append(f"[{mi}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=0:{total:.3f},lowpass=f=5500,volume=-6dB,"
-                  f"afade=t=in:st=0:d=2,afade=t=out:st={total - 4:.2f}:d=4[mus]")
-        fc.append("[mus][key]sidechaincompress=threshold=0.03:ratio=6:attack=40:release=600[duck]")
-        fc.append("[voice]pan=stereo|c0=c0|c1=c0[vs];[vs][duck]amix=inputs=2:normalize=0,"
-                  "loudnorm=I=-16:TP=-1.5:LRA=9,aresample=48000,alimiter=limit=0.84:level=false[aout]")
-    else:
-        fc.append("[key]anullsink;[voice]pan=stereo|c0=c0|c1=c0,loudnorm=I=-16:TP=-1.5:LRA=9,aresample=48000,alimiter=limit=0.84:level=false[aout]")
+    ainp, afc = sound(d, pl, music, len(segs))
+    inp += ainp
+    fc += afc
     run(["ffmpeg", "-v", "error", "-y", *inp, "-filter_complex", ";".join(fc), "-map", "[v]", "-map", "[aout]",
          *enc, "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", f"{total:.3f}", "-movflags", "+faststart",
          str(out)])
@@ -865,6 +917,11 @@ def main():
     p = sp.add_parser("compose")
     p.add_argument("dir")
     p.add_argument("--out")
+    p.add_argument("--music")
+    p = sp.add_parser("sound", help="new sound on a finished film, picture copied")
+    p.add_argument("dir")
+    p.add_argument("video")
+    p.add_argument("--out", required=True)
     p.add_argument("--music")
     p = sp.add_parser("record")
     p.add_argument("dir")
