@@ -141,7 +141,6 @@
 {"key": "lskBdO_Y104", "id": "lskBdO_Y104", "url": "https://www.youtube.com/watch?v=lskBdO_Y104", "title": "21 NGÀY CHINH PHỤC TIẾNG TRUNG - BÀI 4: VẬN MẪU KÉP - PHẦN 2", "views": 721, "tab": "videos", "source": "youtube", "state": "posted"},
 {"key": "ltejWQq6UdQ", "id": "ltejWQq6UdQ", "url": "https://www.youtube.com/shorts/ltejWQq6UdQ", "title": "Episode 60 | Shoes too tight? Say this to exchange for a different size 👟", "tab": "shorts", "source": "youtube", "state": "posted"},
 {"key": "made:xiexie", "word": "谢谢", "pinyin": "xièxie", "meaning": "Cảm ơn - thank you", "source": "words", "state": "made"},
-{"key": "made:zaijian", "word": "再见", "pinyin": "zàijiàn", "meaning": "Tạm biệt - goodbye", "source": "words", "state": "made"},
 {"key": "mzy4nrIol4s", "id": "mzy4nrIol4s", "url": "https://www.youtube.com/shorts/mzy4nrIol4s", "title": "🐝 TỪ CON SỐ 0 ĐẾN HSK 4 TRONG 6 THÁNG – BẠN ĐÃ CÓ LỘ TRÌNH CHƯA? 🇨🇳✨ #studychinese", "tab": "shorts", "source": "youtube", "state": "posted"},
 {"key": "nG9_xZQkXUU", "id": "nG9_xZQkXUU", "url": "https://www.youtube.com/shorts/nG9_xZQkXUU", "title": "Có ai đặt chân đến đây chưa. 你们去过这个地方了没 #travel", "tab": "shorts", "source": "youtube", "state": "posted"},
 {"key": "nRiitdA7ffw", "id": "nRiitdA7ffw", "url": "https://www.youtube.com/watch?v=nRiitdA7ffw", "title": "Sự kì vọng đẹp nhất ( 最美的期待 ) - Châu Bút Sướng (周笔畅)", "views": 960, "tab": "videos", "source": "youtube", "state": "posted"},
@@ -409,5 +408,6 @@
 {"key": "3tG_xrmJfWY", "id": "3tG_xrmJfWY", "url": "https://youtu.be/3tG_xrmJfWY", "title": "Một người lạ pha cho tôi tách trà, và tôi nhớ hơi ấm ấy nhiều năm 🍵", "views": 2, "tab": "videos", "source": "youtube", "state": "posted", "date": "2026-12-24"},
 {"key": "d7YiiMjvXSs", "id": "d7YiiMjvXSs", "url": "https://youtu.be/d7YiiMjvXSs", "title": "Tôi tưởng mình chăm con mèo dưới lầu, hóa ra nó đang ở bên tôi 🐈", "views": 2, "tab": "videos", "source": "youtube", "state": "posted", "date": "2026-12-25"},
 {"key": "xbCdOIvhJlM", "id": "xbCdOIvhJlM", "url": "https://youtu.be/xbCdOIvhJlM", "title": "Lỡ chuyến xe cuối, tôi đi bộ về và thấy lại bầu trời sao 🌙", "views": 14, "tab": "videos", "source": "youtube", "state": "posted", "date": "2026-12-26"},
-{"key": "bewopSZg1EQ", "id": "bewopSZg1EQ", "url": "https://youtube.com/shorts/bewopSZg1EQ", "title": "Lá thư viết cho bố, cất trong ngăn kéo suốt mười năm chưa từng gửi ✉️", "views": 2, "tab": "videos", "source": "youtube", "state": "posted", "date": "2026-12-27"}
+{"key": "bewopSZg1EQ", "id": "bewopSZg1EQ", "url": "https://youtube.com/shorts/bewopSZg1EQ", "title": "Lá thư viết cho bố, cất trong ngăn kéo suốt mười năm chưa từng gửi ✉️", "views": 2, "tab": "videos", "source": "youtube", "state": "posted", "date": "2026-12-27"},
+{"key": "made:zaijian", "word": "再见", "pinyin": "zàijiàn", "meaning": "Tạm biệt - goodbye", "source": "stroke.py", "state": "made", "title": "How to write 再见 /Zàijiàn/ - Goodbye | Cách viết từ 再见 /Zàijiàn/ - Tạm biệt |", "date": "2026-12-28"}
 ]
