@@ -1,5 +1,7 @@
-// The real "Add AI label" switch of a scheduled reel. Business Suite has none; facebook.com has it on the
-// post's edit page, reached from the Planner while acting as the Page. Nothing here posts or boosts.
+// The real "Add AI label" switch of a scheduled reel. Business Suite has none; facebook.com has it in the
+// post's editor, reached from the Planner while acting as the Page. Nothing here posts or boosts.
+// Edit opens one of two editors, and which one differs per Page: the page /post/edit/ with the switch on it, or an
+// "Edit post" dialog over the Planner with a button "AI label on" / "AI label off", where Next leads to the switch.
 // Names checked against the live site (English) 2026-12-28.
 (() => {
   const { sleep, visible, waitFor } = globalThis.postqLib;
@@ -9,6 +11,8 @@
   const labelled = (name, root) => all('[role=button]', root).find((b) => (b.getAttribute('aria-label') || text(b)) === name);
   const switchIn = (name) => [...document.querySelectorAll('input[role=switch]')]
     .find((s) => (s.getAttribute('aria-labelledby') || '').split(' ').some((id) => text(document.getElementById(id)) === name));
+  const aiButton = () => all('[role=dialog] [role=button]').find((b) => /^AI label (on|off)$/.test(b.getAttribute('aria-label') || ''));
+  const ready = (name) => { const b = labelled(name); return b && b.getAttribute('aria-disabled') !== 'true' && b; };
   async function until(get, what, timeout = 20000) {
     for (const end = Date.now() + timeout; Date.now() < end; await sleep(300)) {
       const got = get();
@@ -89,18 +93,26 @@
       }
       return false;
     },
-    // On the edit page: label on, Boost off, saved. The answer says whether it was on already.
+    // In the editor: label on, Boost off, saved. The answer says whether it was on already.
     async label(caption) {
+      await until(() => switchIn('Add AI label') || aiButton(), 'editor', 45000).catch(() => {
+        throw new Error(`no AI label in the editor (${location.pathname}, window ${document.visibilityState})`);
+      });
+      // The dialog keeps its other screens in the page, hidden, with an empty caption box of their own.
+      const box = await until(() => all('[role=textbox][contenteditable=true]').find((b) => !b.closest('[aria-hidden=true], [inert]')), 'caption box');
+      if (!fold(text(box)).startsWith(fold(caption).slice(0, 40))) throw new Error('the editor shows another post');
+      if (!switchIn('Add AI label')) {
+        if (aiButton().getAttribute('aria-label') === 'AI label on') return 'already on';
+        (await until(() => ready('Next'), 'Next button')).click();
+      }
       const ai = await until(() => switchIn('Add AI label'), '"Add AI label" switch', 30000);
-      const box = await until(() => all('[role=textbox][contenteditable=true]')[0], 'caption box');
-      if (!fold(text(box)).startsWith(fold(caption).slice(0, 40))) throw new Error('the edit page shows another post');
       if (ai.checked) return 'already on';
       ai.click();
       await until(() => switchIn('Add AI label')?.checked, 'AI label (did not switch on)', 5000);
       if (switchIn('Boost post')?.checked) throw new Error('Boost post is on: not saving');
-      const save = await until(() => { const b = labelled('Save'); return b && b.getAttribute('aria-disabled') !== 'true' && b; }, 'Save button');
-      save.click();
-      await until(() => location.pathname !== '/post/edit/', 'Planner after Save', 60000);
+      (await until(() => ready('Save'), 'Save button')).click();
+      // The dialog stays open, on the Planner's own address, until Facebook has saved (over 12 s, seen 2026-12-28).
+      await until(() => location.pathname !== '/post/edit/' && !labelled('Save'), 'end of saving', 60000);
       return 'saved';
     },
   };

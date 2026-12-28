@@ -522,7 +522,7 @@ async function renderFbLabel() {
   box.replaceChildren(
     ...(allowed ? [] : [line('Facebook AI label is off: facebook.com is not allowed yet.', 'Allow', () => chrome.permissions.request(FB_ORIGIN).then(renderFbLabel))]),
     ...(fbActing ? [line(`⚠ Facebook still acts as "${fbActing}" in all your tabs: switch back to your own profile on facebook.com.`, 'Done', () => chrome.storage.local.set({ fbActing: '' }))] : []),
-    ...unlabelled.map((u) => line(`⚠ No AI label on Facebook: ${u.title || u.caption.split('\n')[0]} (${u.why})`, 'Set AI label', async (b) => {
+    ...unlabelled.map((u) => line(`⚠ ${u.saved ? 'AI label on Facebook not checked' : 'No AI label on Facebook'}: ${u.title || u.caption.split('\n')[0]} (${u.why})`, 'Set AI label', async (b) => {
       b.disabled = true;
       const res = await chrome.runtime.sendMessage({ type: 'label', item: u });
       if (res?.error) { b.disabled = false; b.title = res.error; b.textContent = 'Failed, try again'; }

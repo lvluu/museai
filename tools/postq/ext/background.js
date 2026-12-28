@@ -2,7 +2,7 @@ importScripts('follow.js'); // followDashboard: the badge counts the popup's lis
 // The version of this file, same as manifest.json (tests/test_postq_ext_version.py). Not getManifest():
 // after an update while Chrome was closed, Chrome starts with the new manifest but the old cached
 // service worker (2026-12-27: 0.61 code ran as "0.62", so it neither reloaded nor was refused).
-const CODE = '0.68';
+const CODE = '0.69';
 const QUEUE = 'http://127.0.0.1:8766';
 const DASH = 'http://127.0.0.1:18610/dashboard/posts';
 const CHUNK = 4 * 1024 * 1024; // bytes per executeScript call while moving a video into the tab
@@ -248,7 +248,7 @@ function page(tabId, platform, adapter) {
       target: { tabId: id() }, func: () => (document.body?.innerText || '').slice(0, 3000),
     });
     if (/^(meta|facebook)$/.test(platform) && BLOCKED.test(text)) throw new Blocked(`${adapter.host} says: ${text.trim().split('\n').slice(0, 2).join(' ').slice(0, 160)}`);
-    if (platform === 'youtube') await main(framesWhileCovered);
+    if (/^(youtube|facebook)$/.test(platform)) await main(framesWhileCovered);
     await chrome.scripting.executeScript({ target: { tabId: id() }, files: adapter.files });
   }
   async function step(name, ...args) {
@@ -548,7 +548,8 @@ async function xFlow(item, pg) {
 }
 
 // MAIN world: Studio opens its dialogs and popovers in requestAnimationFrame, which Chrome pauses while other
-// windows cover this one, so they never showed (2026-12-26). Every callback also gets a timer: the first runs it.
+// windows cover this one, so they never showed (2026-12-26). Facebook's list of profiles does the same (2026-12-28).
+// Every callback also gets a timer: the first runs it.
 function framesWhileCovered() {
   if (window.__postqFrames) return;
   window.__postqFrames = true;
@@ -630,11 +631,12 @@ async function metaFlow(stored, pg) {
 // Runs the label step and keeps what is still without one in storage, for the popup.
 async function label(item, pg) {
   const { id, title, caption, account, schedule_at } = item;
-  let note, why = '';
+  let note, why = '', saved = false;
   const out = {};
   try { note = `Facebook AI label ${await labelFacebook(item, pg, out)}`; } catch (e) {
     why = e.message;
-    note = `⚠ Facebook AI label NOT set: ${why}`;
+    note = `⚠ Facebook AI label ${e.saved ? 'saved but not checked' : 'NOT set'}: ${why}`;
+    saved = !!e.saved;
     if (e instanceof Blocked) await holdLane('meta', PAUSE_MS);
   }
   // Every Facebook tab of the owner would go on as the Page: said in the log, and in the popup until it is put right.
@@ -642,7 +644,7 @@ async function label(item, pg) {
   if (out.stuck || out.back) await chrome.storage.local.set({ fbActing: out.stuck ? account : '' });
   const { unlabelled = [] } = await chrome.storage.local.get('unlabelled');
   const rest = unlabelled.filter((u) => u.id !== id);
-  await chrome.storage.local.set({ unlabelled: why ? [...rest, { id, title, caption, account, schedule_at, why }] : rest });
+  await chrome.storage.local.set({ unlabelled: why ? [...rest, { id, title, caption, account, schedule_at, why, saved }] : rest });
   await progress(id, note);
   return note;
 }
@@ -667,6 +669,7 @@ async function labelAgain(item) {
 
 const FB = 'https://www.facebook.com/';
 const LOST = /no answer from the page|frame with id|was removed|cannot access contents|context invalidated|no tab with id/i;
+const NO_EDITOR = /no AI label in the editor/;
 const FB_ADAPTER = { host: 'www.facebook.com', files: ['adapters/lib.js', 'adapters/facebook.js'] };
 const PLANNER = `${FB}professional_dashboard/content_calendar/`;
 // Weeks from this one to the week of `at`. The Planner's weeks start on Sunday (seen 2026-12-28).
@@ -709,17 +712,36 @@ async function labelFacebook(stored, pg, out = {}) {
       }
       throw new Error('the reel is not in the Facebook Planner');
     };
-    await openPost();
-    try {
-      if (await fb.step('label', caption) === 'already on') return 'was on already';
-    } catch (e) {
-      if (!LOST.test(e.message)) throw e; // Save loaded a new page before the answer came: the check below decides
+    // Edit often loads the editor as a new page after a while (2026-12-28), which ends the step: it runs again
+    // there. It is safe to repeat: a label that is on is only read.
+    const setLabel = async () => {
+      for (let i = 1; ; i++) {
+        try { return await fb.step('label', caption); } catch (e) {
+          if (!LOST.test(e.message)) throw e;
+          touched = true; // it may also have been Save that loaded the page
+          if (i >= 3) throw e;
+          await fb.inject();
+        }
+      }
+    };
+    // Only the saved post counts: after Save it is opened again and the switch read.
+    let saved = false, touched = false, why;
+    for (let look = 1; look <= 4; look++) {
+      if (saved) await say('Checking that the label was saved…');
+      let got;
+      try {
+        await openPost();
+        got = await setLabel();
+      } catch (e) {
+        why = Object.assign(e, { saved });
+        if (NO_EDITOR.test(e.message) || LOST.test(e.message)) continue;
+        throw why;
+      }
+      if (got === 'already on') return touched ? 'on, read back from the saved post' : 'was on already';
+      if (saved) throw new Error('it did not stay on after Save');
+      saved = touched = true;
     }
-    // Only the saved post counts: open it again and read the switch.
-    await say('Checking that the label was saved…');
-    await openPost();
-    if (await fb.step('label', caption) !== 'already on') throw new Error('it did not stay on after Save');
-    return 'on, read back from the saved post';
+    throw why;
   } finally {
     if (other) {
       try {
