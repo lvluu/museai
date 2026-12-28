@@ -1,0 +1,1016 @@
+{
+ "slug": "100-chu",
+ "title": "100 chữ Hán|cơ bản",
+ "sub": "Viết từng nét, nhớ bằng hình",
+ "unit": "Chữ",
+ "next": "Xem tiếp: 20 câu giới thiệu bản thân",
+ "cover": {
+  "big": [
+   "100 chữ Hán",
+   "cơ bản"
+  ],
+  "sub": "Viết từng nét",
+  "words": [
+   "明|míng|☀️ 🌙",
+   "家|jiā|🏠",
+   "看|kàn|👀"
+  ]
+ },
+ "open": [
+  {
+   "say": "Bạn chưa học chữ Hán bao giờ? Thử nhìn ba chữ này."
+  },
+  {
+   "say": "{山。} {火。} {雨。}",
+   "flash": true
+  },
+  {
+   "say": "Ngọn núi, đống lửa và cơn mưa. Nhìn kỹ là thấy hình vẽ nằm trong chữ."
+  },
+  {
+   "say": "Bài này có một trăm chữ cơ bản. Chữ nào cũng được viết từng nét, kèm một mẹo để nhớ."
+  },
+  {
+   "say": "Lấy giấy bút ra viết theo nhé. Mỗi câu đúng bạn tự cộng một điểm, cả bài có một trăm điểm."
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Trời và đất",
+   "intro": "Phần một. Những chữ đầu tiên là những bức vẽ: mặt trời, ngọn núi, giọt mưa.",
+   "merge": {
+    "say": "Khoan học vội. Đoán thử hai chữ này.",
+    "items": [
+     {
+      "a": "日|mặt trời",
+      "b": "月|mặt trăng",
+      "ask": "Mặt trời đứng cạnh mặt trăng. Chữ mới nghĩa là gì?",
+      "opts": [
+       "Tối",
+       "Sáng"
+      ],
+      "ans": 1,
+      "zh": "明",
+      "py": "míng",
+      "vi": "sáng",
+      "why": "Trời có cả hai thì sáng nhất."
+     },
+     {
+      "a": "一|nét ngang",
+      "b": "大|người dang tay",
+      "ask": "Một nét ngang ở trên đầu người. Đó là gì?",
+      "opts": [
+       "Trời",
+       "Đất"
+      ],
+      "ans": 0,
+      "zh": "天",
+      "py": "tiān",
+      "vi": "trời",
+      "why": "Ngẩng đầu lên là thấy trời."
+     }
+    ]
+   },
+   "groups": [
+    {
+     "words": [
+      "日|rì|mặt trời, ngày|nhật|☀️|Người xưa vẽ mặt trời, chấm một nét ở giữa.",
+      "月|yuè|mặt trăng, tháng|nguyệt|🌙|Trăng khuyết, có hai vệt mây vắt ngang.",
+      "山|shān|núi|sơn|⛰️|Ba ngọn núi, ngọn giữa cao nhất.",
+      "水|shuǐ|nước|thủy|💧|Dòng nước ở giữa, hai bên bắn tung tóe.",
+      "火|huǒ|lửa|hỏa|🔥|Một đống lửa, hai bên có hai tàn lửa."
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Nghe rồi tìm hình đúng.",
+      "ask": [
+       2,
+       5,
+       4
+      ]
+     }
+    },
+    {
+     "words": [
+      "天|tiān|trời|thiên|🌤️|Người dang tay, phía trên đầu là trời.",
+      "地|dì|đất|địa|🌍|Bên trái là chữ thổ, nghĩa là đất.",
+      "雨|yǔ|mưa|vũ|🌧️|Dưới bầu trời có bốn giọt mưa.",
+      "风|fēng|gió|phong|🌬️|Giống cánh buồm, gió thổi ở bên trong.",
+      "星|xīng|ngôi sao|tinh|⭐|Phía trên có mặt trời, vì sao cũng phát sáng."
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Chỉ nhìn chữ thôi. Chữ này nghĩa là gì?",
+      "ask": [
+       3,
+       1,
+       5
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Hai chữ này khác nhau đúng một nét. Chữ nào là mặt trời?",
+     "q": "Chữ nào là mặt trời?",
+     "opts": [
+      {
+       "t": "日"
+      },
+      {
+       "t": "目"
+      }
+     ],
+     "ans": 0,
+     "why": "{日} có một nét ở giữa. Chữ kia có hai nét, nghĩa là con mắt.",
+     "note": "日 mặt trời · 目 con mắt"
+    }
+   ]
+  },
+  {
+   "title": "Con người",
+   "intro": "Phần hai. Vẽ trời đất xong, người xưa quay lại vẽ chính mình.",
+   "merge": {
+    "say": "Đoán hai chữ có con người trong đó.",
+    "items": [
+     {
+      "a": "女|người nữ",
+      "b": "子|đứa con",
+      "ask": "Người phụ nữ ở bên đứa con. Chữ mới nghĩa là gì?",
+      "opts": [
+       "Tốt",
+       "Mệt"
+      ],
+      "ans": 0,
+      "zh": "好",
+      "py": "hǎo",
+      "vi": "tốt",
+      "why": "Mẹ có con bên cạnh thì tốt. Chữ này nằm trong câu xin chào."
+     },
+     {
+      "a": "田|ruộng",
+      "b": "力|sức",
+      "ask": "Dùng sức ngoài đồng ruộng. Người xưa nghĩ tới ai?",
+      "opts": [
+       "Phụ nữ",
+       "Đàn ông"
+      ],
+      "ans": 1,
+      "zh": "男",
+      "py": "nán",
+      "vi": "đàn ông",
+      "why": "Hồi đó việc đồng áng nặng là việc của đàn ông."
+     }
+    ]
+   },
+   "groups": [
+    {
+     "words": [
+      "人|rén|người|nhân|🧍|Một người đứng, hai chân dang ra.",
+      "女|nǚ|người nữ|nữ|👩|Một cô gái ngồi, hai tay bắt chéo.",
+      "子|zǐ|đứa con|tử|👶|Em bé quấn tã, hai tay giơ ra.",
+      "口|kǒu|cái miệng|khẩu|👄|Cái miệng đang mở to.",
+      "手|shǒu|bàn tay|thủ|✋|Cổ tay ở dưới, các ngón tay xòe ra."
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Nghe rồi tìm hình đúng.",
+      "ask": [
+       4,
+       1,
+       5
+      ]
+     }
+    },
+    {
+     "words": [
+      "男|nán|đàn ông|nam|👨|Ruộng ở trên, sức ở dưới.",
+      "孩|hái|trẻ em|hài|🧒|Bên trái là chữ tử, nghĩa là con.",
+      "身|shēn|thân người|thân|🤰|Một người mang bầu, nhìn từ bên hông.",
+      "朋|péng|bạn bè|bằng|👭|Hai chữ nguyệt đứng sát nhau như đôi bạn.",
+      "名|míng|cái tên|danh|📛|Trời tối không thấy mặt nhau, phải gọi tên."
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Chỉ nhìn chữ thôi. Chữ này nghĩa là gì?",
+      "ask": [
+       5,
+       1,
+       3
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Hai chữ này rất dễ nhầm. Chữ nào là người?",
+     "q": "Chữ nào là người?",
+     "opts": [
+      {
+       "t": "入"
+      },
+      {
+       "t": "人"
+      }
+     ],
+     "ans": 1,
+     "why": "Ở chữ {人}, nét bên trái cao hơn. Chữ kia nghĩa là đi vào.",
+     "note": "人 người · 入 đi vào"
+    }
+   ]
+  },
+  {
+   "title": "Gia đình",
+   "intro": "Phần ba. Trong nhà có ai, nhìn chữ là đoán được một nửa.",
+   "merge": {
+    "say": "Đoán hai chữ trong nhà.",
+    "items": [
+     {
+      "a": "宀|mái nhà",
+      "b": "豕|con heo",
+      "ask": "Dưới mái nhà có một con heo. Đây là đâu?",
+      "opts": [
+       "Cái chợ",
+       "Nhà mình"
+      ],
+      "ans": 1,
+      "zh": "家",
+      "py": "jiā",
+      "vi": "nhà",
+      "why": "Ngày xưa nuôi được con heo là có một mái nhà đàng hoàng."
+     },
+     {
+      "a": "女|người nữ",
+      "b": "马|con ngựa",
+      "ask": "Người nữ đứng cạnh con ngựa. Đó là ai?",
+      "opts": [
+       "Mẹ",
+       "Chị"
+      ],
+      "ans": 0,
+      "zh": "妈",
+      "py": "mā",
+      "vi": "mẹ",
+      "why": "Con ngựa chỉ cho âm đọc thôi, mẹ không cưỡi ngựa."
+     }
+    ]
+   },
+   "groups": [
+    {
+     "words": [
+      "爸|bà|bố||👨‍🦱|Phía trên là chữ phụ, nghĩa là cha.",
+      "妈|mā|mẹ||👩‍🦱|Bên trái là người nữ, bên phải là con ngựa.",
+      "哥|gē|anh trai|ca|👦|Hai chữ khả chồng lên nhau, một lớn một nhỏ.",
+      "姐|jiě|chị gái||👧|Có chữ nữ, bên phải trông như cái thang cao.",
+      "弟|dì|em trai|đệ|🧒|Trên đầu có hai chỏm tóc của cậu bé."
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Chỉ nhìn chữ thôi. Chữ này nghĩa là gì?",
+      "ask": [
+       4,
+       1,
+       5
+      ]
+     }
+    },
+    {
+     "words": [
+      "妹|mèi|em gái|muội|👧*.8|Có chữ nữ và chữ vị, nghĩa là chưa: chưa lớn.",
+      "奶|nǎi|bà nội, sữa|nãi|👵|Có chữ nữ, vì sữa là từ người mẹ.",
+      "爷|yé|ông nội|gia|👴|Phía trên cũng là chữ phụ, y như chữ bố.",
+      "家|jiā|nhà|gia|🏠|Dưới mái nhà có nuôi con heo.",
+      "您|nín|bạn (kính trọng)||🙇|Trái tim ở dưới: gọi người ta bằng cả tấm lòng."
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Vẫn chỉ nhìn chữ. Người này là ai, hay là nơi nào?",
+      "ask": [
+       5,
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Trong hai chữ này, chữ nào gọi người nam?",
+     "q": "Chữ nào gọi người nam?",
+     "opts": [
+      {
+       "t": "姐"
+      },
+      {
+       "t": "哥"
+      }
+     ],
+     "ans": 1,
+     "why": "{哥} là anh trai. Chữ kia có chữ nữ bên trái, là chị gái.",
+     "note": "哥 anh trai · 姐 chị gái"
+    }
+   ]
+  },
+  {
+   "title": "Phương hướng",
+   "intro": "Phần bốn. Trên dưới, trái phải. Đi đường, tìm đồ, chỗ nào cũng gặp.",
+   "merge": {
+    "say": "Hai chữ sau có cửa và có người.",
+    "items": [
+     {
+      "a": "门|cái cửa",
+      "b": "口|cái miệng",
+      "ask": "Một cái miệng đứng ở cửa. Người đó làm gì?",
+      "opts": [
+       "Hỏi",
+       "Ngủ"
+      ],
+      "ans": 0,
+      "zh": "问",
+      "py": "wèn",
+      "vi": "hỏi",
+      "why": "Đứng ở cửa mở miệng là để hỏi thăm."
+     },
+     {
+      "a": "人|người",
+      "b": "人|người",
+      "ask": "Một người đi trước, một người đi sau. Chữ này nghĩa là gì?",
+      "opts": [
+       "Cãi nhau",
+       "Đi theo, từ"
+      ],
+      "ans": 1,
+      "zh": "从",
+      "py": "cóng",
+      "vi": "từ, theo",
+      "why": "Người sau đi theo người trước. Chữ này còn nghĩa là từ, như từ đây tới đó."
+     }
+    ]
+   },
+   "groups": [
+    {
+     "words": [
+      "上|shàng|ở trên|thượng|⬆️|Nét ngang là mặt đất, phần còn lại ở trên.",
+      "下|xià|ở dưới|hạ|⬇️|Lần này phần còn lại nằm dưới mặt đất.",
+      "左|zuǒ|bên trái|tả|⬅️|Bàn tay trái cầm cây thước của người thợ.",
+      "右|yòu|bên phải|hữu|➡️|Bàn tay phải đưa đồ ăn lên miệng.",
+      "中|zhōng|ở giữa|trung|🎯|Một nét sổ xuyên qua chính giữa."
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Nghe rồi tìm hướng đúng.",
+      "ask": [
+       3,
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "words": [
+      "里|lǐ|bên trong|lý|📥|Ruộng ở trên, đất ở dưới, làng nằm bên trong.",
+      "外|wài|bên ngoài|ngoại|📤|Bên trái là chữ tịch, nghĩa là buổi tối.",
+      "前|qián|phía trước|tiền|🔜|Trên đầu có hai nét chấm như cặp sừng dê.",
+      "后|hòu|phía sau|hậu|🔙|Có cái miệng nấp dưới mái hiên phía sau.",
+      "旁|páng|bên cạnh|bàng|🧍 🪑|Phía dưới là chữ phương, nghĩa là phía."
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Bây giờ chỉ nhìn chữ. Chỗ này là ở đâu?",
+      "ask": [
+       2,
+       4,
+       1
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Bảng chỉ đường ghi hai chữ này. Muốn rẽ phải thì theo chữ nào?",
+     "q": "Rẽ phải theo chữ nào?",
+     "opts": [
+      {
+       "t": "右"
+      },
+      {
+       "t": "左"
+      }
+     ],
+     "ans": 0,
+     "why": "{右} có cái miệng. Chữ kia có cây thước thợ, là bên trái.",
+     "note": "右 phải, có 口 · 左 trái, có 工"
+    }
+   ]
+  },
+  {
+   "title": "Hành động",
+   "intro": "Phần năm. Nhìn, nghe, nói, đi. Chữ nào cũng có một phần cơ thể giấu bên trong.",
+   "merge": {
+    "say": "Tìm phần cơ thể giấu trong hai chữ này.",
+    "items": [
+     {
+      "a": "手|bàn tay",
+      "b": "目|con mắt",
+      "ask": "Bàn tay che ở trên con mắt. Người đó làm gì?",
+      "opts": [
+       "Nhìn",
+       "Khóc"
+      ],
+      "ans": 0,
+      "zh": "看",
+      "py": "kàn",
+      "vi": "nhìn, xem",
+      "why": "Che nắng để nhìn cho xa."
+     },
+     {
+      "a": "人人|hai người",
+      "b": "土|đất",
+      "ask": "Hai người ở trên mặt đất. Họ làm gì?",
+      "opts": [
+       "Đánh nhau",
+       "Ngồi"
+      ],
+      "ans": 1,
+      "zh": "坐",
+      "py": "zuò",
+      "vi": "ngồi",
+      "why": "Hai người ngồi đối diện, ở giữa là nền đất."
+     }
+    ]
+   },
+   "groups": [
+    {
+     "words": [
+      "看|kàn|nhìn, xem|khán|👀|Bàn tay che trên mắt để nhìn xa.",
+      "听|tīng|nghe|thính|👂|Nghe bằng tai, mà chữ lại có cái miệng.",
+      "说|shuō|nói|thuyết|🗣️|Bên trái là bộ ngôn, nghĩa là lời nói.",
+      "读|dú|đọc|độc|📖|Cũng có bộ ngôn, vì đọc là đọc thành lời.",
+      "写|xiě|viết|tả|✍️|Dưới cái nắp, ngòi bút đang chạy ngang."
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Chỉ nhìn chữ thôi. Chữ này nghĩa là gì?",
+      "ask": [
+       2,
+       5,
+       3
+      ]
+     }
+    },
+    {
+     "words": [
+      "坐|zuò|ngồi|tọa|🧘|Hai người ngồi trên đất.",
+      "站|zhàn|đứng, trạm|trạm|🚏|Bên trái là chữ lập, nghĩa là đứng.",
+      "走|zǒu|đi bộ|tẩu|🚶|Phần dưới là bàn chân đang bước.",
+      "跑|pǎo|chạy|bào|🏃|Bên trái là chữ túc, nghĩa là bàn chân.",
+      "飞|fēi|bay|phi|🕊️|Một cánh chim, bên cạnh có hai chiếc lông."
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Nghe rồi tìm hình đúng.",
+      "ask": [
+       4,
+       1,
+       5
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Bạn mỏi chân và muốn ngồi. Chọn chữ nào?",
+     "q": "Muốn ngồi, chọn chữ nào?",
+     "opts": [
+      {
+       "t": "站"
+      },
+      {
+       "t": "坐"
+      }
+     ],
+     "ans": 1,
+     "why": "{坐} có hai người trên đất. Chữ kia là đứng, cũng là trạm xe.",
+     "note": "坐 ngồi · 站 đứng, trạm"
+    }
+   ]
+  },
+  {
+   "title": "Ăn uống",
+   "intro": "Phần sáu. Mười chữ này giúp bạn đọc được cả một thực đơn.",
+   "merge": {
+    "say": "Đoán hai chữ trên bàn ăn.",
+    "items": [
+     {
+      "a": "木|gỗ",
+      "b": "不|chữ bất",
+      "ask": "Bên trái là gỗ, bên phải là chữ bất cho âm đọc. Đây là món đồ nào?",
+      "opts": [
+       "Cái cốc",
+       "Cái nồi"
+      ],
+      "ans": 0,
+      "zh": "杯",
+      "py": "bēi",
+      "vi": "cái cốc",
+      "why": "Cốc ngày xưa làm bằng gỗ."
+     },
+     {
+      "a": "口|cái miệng",
+      "b": "乞|xin",
+      "ask": "Cái miệng đi xin. Nó muốn làm gì?",
+      "opts": [
+       "Hát",
+       "Ăn"
+      ],
+      "ans": 1,
+      "zh": "吃",
+      "py": "chī",
+      "vi": "ăn",
+      "why": "Miệng đòi thì cho nó ăn. Bạn ăn gì chưa?"
+     }
+    ]
+   },
+   "groups": [
+    {
+     "words": [
+      "吃|chī|ăn||😋|Ăn bằng miệng, nên có cái miệng bên trái.",
+      "喝|hē|uống||🥤|Uống cũng bằng miệng, miệng cũng ở bên trái.",
+      "米|mǐ|gạo|mễ|🌾|Những hạt gạo bắn ra bốn phía.",
+      "饭|fàn|cơm|phạn|🍚|Bên trái là bộ thực, nghĩa là đồ ăn.",
+      "菜|cài|rau, món ăn|thái|🥬|Trên có cỏ, dưới có cây, ở giữa là bàn tay hái."
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Nghe rồi tìm hình đúng.",
+      "ask": [
+       2,
+       3,
+       5
+      ]
+     }
+    },
+    {
+     "words": [
+      "茶|chá|trà|trà|🍵|Có cỏ, có người, có cây: người trong vườn trà.",
+      "肉|ròu|thịt|nhục|🥩|Miếng thịt, bên trong có hai thớ.",
+      "鸡|jī|con gà|kê|🐔|Bên phải là chữ điểu, nghĩa là con chim.",
+      "蛋|dàn|quả trứng|đản|🥚|Phía dưới là chữ trùng, nghĩa là sâu bọ.",
+      "杯|bēi|cái cốc|bôi|🥛|Bên trái là gỗ, cốc xưa làm bằng gỗ."
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Chỉ nhìn chữ thôi. Chữ này nghĩa là gì?",
+      "ask": [
+       1,
+       4,
+       2
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "order",
+     "ask": "Xếp thành câu nhé. Tôi ăn thịt gà.",
+     "goal": "Tôi ăn thịt gà",
+     "tiles": [
+      "鸡肉",
+      "我",
+      "吃"
+     ],
+     "ans": [
+      1,
+      2,
+      0
+     ],
+     "why": "{我吃鸡肉}. Gà ghép với thịt là thịt gà.",
+     "note": "鸡 gà + 肉 thịt = 鸡肉"
+    }
+   ]
+  },
+  {
+   "title": "Đồ vật, nơi chốn",
+   "intro": "Phần bảy. Nhìn quanh phòng, rồi bước ra đường.",
+   "merge": {
+    "say": "Đoán hai chữ, một trong nhà, một ngoài phố.",
+    "items": [
+     {
+      "a": "广|mái nhà",
+      "b": "木|gỗ",
+      "ask": "Dưới mái nhà có một món đồ gỗ. Đó là gì?",
+      "opts": [
+       "Khu rừng",
+       "Cái giường"
+      ],
+      "ans": 1,
+      "zh": "床",
+      "py": "chuáng",
+      "vi": "cái giường",
+      "why": "Món đồ gỗ lớn nhất trong phòng ngủ."
+     },
+     {
+      "a": "足|bàn chân",
+      "b": "各|mỗi người",
+      "ask": "Bàn chân của mỗi người đi qua. Đây là gì?",
+      "opts": [
+       "Con đường",
+       "Đôi giày"
+      ],
+      "ans": 0,
+      "zh": "路",
+      "py": "lù",
+      "vi": "con đường",
+      "why": "Ai cũng đặt chân lên thì thành đường."
+     }
+    ]
+   },
+   "groups": [
+    {
+     "words": [
+      "门|mén|cái cửa|môn|🚪|Khung cửa, có một nét chấm ở góc trái.",
+      "书|shū|quyển sách|thư|📕|Chỉ bốn nét, nét chấm viết sau cùng.",
+      "桌|zhuō|cái bàn|trác|svg:table|Phía dưới là chữ mộc, bàn làm bằng gỗ.",
+      "床|chuáng|cái giường|sàng|🛏️|Đồ gỗ nằm dưới mái nhà.",
+      "衣|yī|quần áo|y|👕|Cổ áo ở trên, hai vạt áo ở dưới."
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Nghe rồi tìm hình đúng.",
+      "ask": [
+       2,
+       1,
+       5
+      ]
+     }
+    },
+    {
+     "words": [
+      "车|chē|xe|xa|🚗|Chiếc xe nhìn từ trên xuống, nét sổ là trục xe.",
+      "路|lù|con đường|lộ|🛣️|Có bàn chân, vì đường là để đi.",
+      "楼|lóu|nhà lầu, tầng|lâu|🏢|Bên trái là gỗ, lầu xưa dựng bằng gỗ.",
+      "店|diàn|cửa tiệm|điếm|🏪|Mái hiên chìa ra, bên dưới bày hàng.",
+      "校|xiào|trường học|hiệu|🏫|Có chữ mộc, bên phải là chữ giao."
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Chỉ nhìn chữ thôi. Chữ này nghĩa là gì?",
+      "ask": [
+       3,
+       5,
+       1
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Ghép chữ sách với chữ tiệm. Bạn được nơi nào?",
+     "q": "书店 là nơi nào?",
+     "opts": [
+      {
+       "t": "Hiệu sách"
+      },
+      {
+       "t": "Thư viện"
+      }
+     ],
+     "ans": 0,
+     "why": "{书店} là hiệu sách. Ghép hai chữ đã biết là đọc được chữ mới.",
+     "note": "书 sách + 店 tiệm = 书店"
+    }
+   ]
+  },
+  {
+   "title": "Thời gian",
+   "intro": "Phần tám. Muốn nói tới giờ giấc, người xưa nhìn mặt trời.",
+   "merge": {
+    "say": "Hai chữ này đều có mặt trời.",
+    "items": [
+     {
+      "a": "日|mặt trời",
+      "b": "十|chữ thập",
+      "ask": "Mặt trời vừa ló lên khỏi ngọn cỏ. Lúc đó là lúc nào?",
+      "opts": [
+       "Sớm",
+       "Trưa"
+      ],
+      "ans": 0,
+      "zh": "早",
+      "py": "zǎo",
+      "vi": "sớm",
+      "why": "Gặp nhau buổi sáng, chỉ cần nói một chữ này là đủ chào."
+     },
+     {
+      "a": "日|mặt trời",
+      "b": "寸|một tấc",
+      "ask": "Đo mặt trời từng tấc một. Để biết cái gì?",
+      "opts": [
+       "Đường đi",
+       "Giờ giấc"
+      ],
+      "ans": 1,
+      "zh": "时",
+      "py": "shí",
+      "vi": "giờ, thời gian",
+      "why": "Chưa có đồng hồ thì nhìn bóng nắng."
+     }
+    ]
+   },
+   "groups": [
+    {
+     "words": [
+      "年|nián|năm|niên|📅|Nét sổ dài viết sau cùng, như hết một năm.",
+      "早|zǎo|sớm|tảo|🌅|Mặt trời vừa lên khỏi ngọn cỏ.",
+      "午|wǔ|buổi trưa|ngọ|🕛|Giống con bò, nhưng đầu không nhô lên.",
+      "晚|wǎn|tối, muộn|vãn|🌃|Mặt trời bên trái, chữ miễn bên phải.",
+      "今|jīn|hiện nay|kim|📍|Một mái nhà, bên dưới chỉ có hai nét."
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Chỉ nhìn chữ thôi. Chữ này nghĩa là gì?",
+      "ask": [
+       4,
+       2,
+       1
+      ]
+     }
+    },
+    {
+     "words": [
+      "明|míng|sáng, ngày mai|minh|💡|Mặt trời và mặt trăng cùng chiếu.",
+      "昨|zuó|hôm qua|tạc|⏪|Bên trái là mặt trời của ngày hôm trước.",
+      "时|shí|giờ, thời gian|thời|⏰|Nhìn mặt trời để biết giờ.",
+      "分|fēn|phút, chia ra|phân|✂️|Con dao ở dưới, chẻ đồ ra hai phần.",
+      "半|bàn|một nửa|bán|🌓|Nét sổ ở giữa chẻ mọi thứ làm đôi."
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Năm chữ nữa. Chữ này nghĩa là gì?",
+      "ask": [
+       5,
+       1,
+       4
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Một chữ là buổi trưa, một chữ là con bò. Chữ nào là buổi trưa?",
+     "q": "Chữ nào là buổi trưa?",
+     "opts": [
+      {
+       "t": "牛"
+      },
+      {
+       "t": "午"
+      }
+     ],
+     "ans": 1,
+     "why": "{午} không nhô đầu. Chữ kia nhô đầu lên, là con bò.",
+     "note": "午 trưa · 牛 con bò"
+    }
+   ]
+  },
+  {
+   "title": "Tả và khen",
+   "intro": "Phần chín. To nhỏ, nóng lạnh. Có mấy chữ này là khen chê được rồi.",
+   "merge": {
+    "say": "Đoán hai chữ nói về cảm giác.",
+    "items": [
+     {
+      "a": "冫|băng",
+      "b": "令|chữ lệnh",
+      "ask": "Hai giọt băng, và chữ lệnh cho âm đọc. Bạn thấy thế nào?",
+      "opts": [
+       "Lạnh",
+       "Nóng"
+      ],
+      "ans": 0,
+      "zh": "冷",
+      "py": "lěng",
+      "vi": "lạnh",
+      "why": "Thấy hai giọt băng bên trái là thấy lạnh."
+     },
+     {
+      "a": "忄|trái tim",
+      "b": "亡|mất",
+      "ask": "Trái tim bị mất. Người đó đang làm sao?",
+      "opts": [
+       "Đang vui",
+       "Đang bận"
+      ],
+      "ans": 1,
+      "zh": "忙",
+      "py": "máng",
+      "vi": "bận",
+      "why": "Bận quá thì quên cả lòng mình."
+     }
+    ]
+   },
+   "groups": [
+    {
+     "words": [
+      "大|dà|lớn|đại|🐘|Một người dang rộng hai tay.",
+      "小|xiǎo|nhỏ|tiểu|🐜|Một nét ở giữa, hai bên bé xíu.",
+      "多|duō|nhiều|đa|🍎 🍎 🍎|Hai chữ tịch chồng lên nhau, vậy là nhiều.",
+      "少|shǎo|ít|thiểu|🍎*.45|Chữ tiểu, thêm một nét phẩy ở dưới.",
+      "高|gāo|cao|cao|🦒|Tòa lầu cao, có mái và có cửa."
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Nghe rồi tìm hình đúng.",
+      "ask": [
+       1,
+       5,
+       2
+      ]
+     }
+    },
+    {
+     "words": [
+      "好|hǎo|tốt, hay|hảo|👍|Người phụ nữ ở bên đứa con.",
+      "新|xīn|mới|tân|✨|Bên phải là cái rìu vừa chặt cây.",
+      "冷|lěng|lạnh|lãnh|🥶|Bên trái là hai giọt băng.",
+      "热|rè|nóng|nhiệt|🥵|Phía dưới là bốn đốm lửa.",
+      "忙|máng|bận|mang|😵‍💫|Bên trái là trái tim, bên phải là mất."
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Chỉ nhìn chữ thôi. Chữ này nghĩa là gì?",
+      "ask": [
+       2,
+       4,
+       5
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Chữ lớn, thêm một dấu chấm ở dưới, thì thành chữ nào?",
+     "q": "大 thêm một dấu chấm",
+     "opts": [
+      {
+       "t": "太",
+       "s": "tài"
+      },
+      {
+       "t": "天",
+       "s": "tiān"
+      }
+     ],
+     "ans": 0,
+     "why": "{太} nghĩa là quá, lắm. Thêm nét ngang ở trên thì mới thành chữ trời.",
+     "note": "太 quá · 天 trời"
+    }
+   ]
+  },
+  {
+   "title": "Ghép thành câu",
+   "intro": "Phần mười. Mười chữ cuối nối tất cả những chữ kia thành câu.",
+   "merge": {
+    "say": "Hai chữ ghép cuối cùng.",
+    "items": [
+     {
+      "a": "亻|người",
+      "b": "也|cũng",
+      "ask": "Bên trái là một người đứng. Chữ này chỉ ai?",
+      "opts": [
+       "Cô ấy",
+       "Anh ấy"
+      ],
+      "ans": 1,
+      "zh": "他",
+      "py": "tā",
+      "vi": "anh ấy",
+      "why": "Thay người đứng bằng chữ nữ thì thành cô ấy, đọc y hệt."
+     },
+     {
+      "a": "相|nhìn nhau",
+      "b": "心|trái tim",
+      "ask": "Hình bóng ai đó ở trên trái tim. Chữ này là gì?",
+      "opts": [
+       "Nhớ, nghĩ",
+       "Ghét"
+      ],
+      "ans": 0,
+      "zh": "想",
+      "py": "xiǎng",
+      "vi": "nhớ, nghĩ",
+      "why": "Nhớ ai là để người đó trong tim."
+     }
+    ]
+   },
+   "groups": [
+    {
+     "words": [
+      "我|wǒ|tôi|ngã|🙋|Một bàn tay cầm cây giáo dài.",
+      "他|tā|anh ấy|tha|👨|Bên trái là một người đứng.",
+      "她|tā|cô ấy|tha|👩|Bên trái là chữ nữ.",
+      "爱|ài|yêu|ái|❤️|Phía dưới là chữ hữu, nghĩa là bạn.",
+      "想|xiǎng|nhớ, nghĩ|tưởng|💭|Trái tim nằm ở dưới."
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Chỉ nhìn chữ thôi. Chữ này nghĩa là gì?",
+      "ask": [
+       4,
+       5,
+       2
+      ]
+     }
+    },
+    {
+     "words": [
+      "是|shì|là|thị|=|Phía trên là mặt trời, rõ như ban ngày.",
+      "有|yǒu|có|hữu|👐|Bàn tay đang cầm miếng thịt.",
+      "不|bù|không|bất|🚫|Một nét ngang chặn ở trên đầu.",
+      "在|zài|ở|tại|🏡|Có chữ thổ: đất là nơi mình ở.",
+      "的|de|của|đích|👜|Bên trái là chữ bạch, nghĩa là trắng."
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Năm chữ cuối rồi. Chữ này nghĩa là gì?",
+      "ask": [
+       2,
+       3,
+       1
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "order",
+     "ask": "Câu cuối cùng. Anh ấy đang ở nhà.",
+     "goal": "Anh ấy đang ở nhà",
+     "tiles": [
+      "家",
+      "在",
+      "他"
+     ],
+     "ans": [
+      2,
+      1,
+      0
+     ],
+     "why": "{他在家}. Ba chữ, một câu trọn vẹn.",
+     "note": "他 + 在 + 家"
+    }
+   ]
+  }
+ ],
+ "quick": {
+  "title": "Thử thách cuối",
+  "say": "Mười câu cuối, mười điểm. Chỉ nghe thôi, rồi nói nghĩa trước khi hết giờ.",
+  "q": "Chữ này nghĩa là gì?",
+  "ids": [
+   3,
+   24,
+   47,
+   58,
+   62,
+   71,
+   86,
+   90,
+   15,
+   94
+  ]
+ },
+ "score": [
+  [
+   "80–100",
+   "Giỏi quá, học tiếp nhé"
+  ],
+  [
+   "50–79",
+   "Viết lại các phần còn quên"
+  ],
+  [
+   "0–49",
+   "Mỗi ngày xem lại hai phần"
+  ]
+ ],
+ "end": [
+  {
+   "say": "Bạn vừa đi qua một trăm chữ. Bạn được bao nhiêu điểm? Viết vào bình luận nhé."
+  },
+  {
+   "say": "Chọn ba chữ bạn thích nhất, viết ra giấy, dán lên tủ lạnh. Mai nhìn lại, xem còn nhớ không."
+  },
+  {
+   "say": "Lần sau thấy một chữ lạ, thử tìm xem trong đó có mặt trời, cái miệng hay trái tim nào không. {再见！}"
+  }
+ ],
+ "youtube": "Trọn bộ 100 chữ Hán cơ bản HSK1 cho người mới (kèm cách viết)\n\n日 là mặt trời, 月 là mặt trăng, ghép lại thành 明 là sáng. Bài học này có 100 chữ Hán cơ bản, chữ nào cũng được viết từng nét, kèm pinyin, nghĩa tiếng Việt và một mẹo nhớ ngắn. Bạn lấy giấy bút ra viết theo nhé.\n\nĐây là bài học tương tác: bạn ghép hai phần rồi đoán nghĩa, nghe rồi tìm hình, nhìn chữ rồi nói nghĩa. Mỗi câu đúng được 1 điểm, cả bài có 100 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- 100 chữ nằm trong danh sách chữ Hán HSK cấp 1, chuẩn mới\n- Thứ tự từng nét của cả 100 chữ\n- 20 lần ghép chữ: hai phần đơn giản thành một chữ mới\n- Những cặp dễ nhầm: 日 và 目, 人 và 入, 午 và 牛, 太 và 天\n\nMẹo nhớ giúp bạn dễ thuộc, không phải lúc nào cũng là nguồn gốc thật của chữ. Giọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #chuhan #hsk1"
+}

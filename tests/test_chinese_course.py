@@ -55,7 +55,7 @@ def test_lesson(path):
     assert all(y - x >= 10 for x, y in zip(marks, marks[1:], strict=False))
     games = sum(1 for s in b.scenes if s["k"] in ("pick", "order", "reply"))
     assert games == sum(len(c.get("phrases", [])) + len(c.get("games", [])) for c in lesson["chapters"])
-    games += sum(len(s["asks"]) for s in b.scenes if s["k"] in ("drill", "board", "digits", "deal", "menu", "profile"))
+    games += sum(len(s["asks"]) for s in b.scenes if s["k"] in ("drill", "board", "digits", "deal", "menu", "profile", "merge"))
     games += sum(1 for s in b.scenes if s["k"] == "watch")  # one question for each situation
     # the points that the last scene speaks of are the points one can get
     top = max(int(n) for row in lesson["score"] for n in course.re.findall(r"\d+", row[0]))
@@ -248,3 +248,23 @@ def test_introducing_oneself():
     run = own["run"]
     assert run["secs"] / len(own["asks"]) >= 4  # time to say each line
     assert not [k for a, z, k in b.clips if a < run["g1"] and z > run["g0"]]  # and nobody else speaks
+
+
+def test_hundred_characters():
+    lesson, b = built(SKILL / "lessons/100-chu.json")
+    chars = course.entries(lesson)
+    assert len(chars) == len({w["zh"] for w in chars}) == 100
+    assert all(len(w["zh"]) == len(w["py"]) == 1 and w["tip"] and w["pic"] for w in chars)
+    assert set(course.writes(lesson)) == {w["zh"] for w in chars}  # each one is written stroke by stroke
+    for s in (s for s in b.scenes if s["k"] == "chars"):
+        for x in s["items"]:
+            assert x["v"] < x["pen"][0] and x["pen"][-1] + s["dt"] <= x["r0"]  # the last stroke is done before the viewer writes
+    merges = [x for s in b.scenes if s["k"] == "merge" for x in s["asks"]]
+    assert len(merges) == 20 and [x["ans"] for x in merges].count(0) == 10
+    assert {x["zh"] for x in merges} <= {w["zh"] for w in chars} | set("问从")
+    for c in lesson["chapters"]:
+        guessed = [x["zh"] for x in c["merge"]["items"]]
+        for x in c["merge"]["items"]:
+            assert not any(z in x["ask"] or z in x["a"] + x["b"] for z in guessed)
+            assert x["opts"][x["ans"]].lower() not in x["ask"].lower()  # the question does not say the answer
+    assert 25 * 60 < b.t < 40 * 60

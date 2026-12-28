@@ -90,9 +90,10 @@ def dish(x):
 
 
 def word(x):
-    """'老师|lǎo shī|thầy cô giáo|lão sư|👩' -> a word of a group: Chinese, pinyin, meaning, Hán Việt, picture"""
-    zh, py, vi, hv, pic = x.split("|")
-    return {"zh": zh, "py": py.split(), "vi": vi, "hv": hv, "pic": pic}
+    """'老师|lǎo shī|thầy cô giáo|lão sư|👩' -> a word of a group: Chinese, pinyin, meaning, Hán Việt, picture. A sixth part is how to
+    remember one character ('火|huǒ|lửa|hỏa|🔥|Đống lửa, hai bên có hai tàn lửa.'): it is then written stroke by stroke."""
+    zh, py, vi, hv, pic, *tip = x.split("|")
+    return {"zh": zh, "py": py.split(), "vi": vi, "hv": hv, "pic": pic, **({"tip": tip[0]} if tip else {})}
 
 
 def sentence(x):
@@ -122,7 +123,8 @@ def entries(spec):
 
 def writes(spec):
     """The characters that the lesson writes stroke by stroke."""
-    return [x["write"]["ch"] for c in spec["chapters"] for x in [*c.get("phrases", []), c] if "write" in x]
+    own = [p["zh"] for p in entries(spec) if "tip" in p]
+    return own + [x["write"]["ch"] for c in spec["chapters"] for x in [*c.get("phrases", []), c] if "write" in x]
 
 
 def split(line):
@@ -404,6 +406,55 @@ class Build:
             self.t = r1 + 0.1
         self.t += 0.2
         self.scene("words", a, items=items, base=n, no_p=n + len(ws))
+
+    def chars(self, n, ws, strokes):
+        """Five characters: each slowly, then written stroke by stroke while the voice says its meaning and how to remember it, at
+        normal speed, and time to say and write it. `n` characters came before."""
+        a, items, dt = self.t, [], 0.42
+        self.sound(a, "whoosh")
+        self.t += 0.3
+        for i, w in enumerate(ws):
+            t = grid(self.t)
+            self.sound(t, "pop", 440 + 60 * i)
+            z1 = self.put("a", w["zh"], t + 0.2, -25)
+            v = grid(z1 + 0.35)
+            z2 = self.put("vi", f"{w['vi'][0].upper()}{w['vi'][1:]}. {w['tip']}", v, rid=f"w{n + i + 1:03d}-t")
+            pen = [grid(v + 0.1 + k * (dt + 0.1)) for k in range(strokes[w["zh"]])]
+            for x in pen:
+                self.sound(x, "pen")
+            s2 = grid(max(z2, pen[-1] + dt) + 0.35)
+            z3 = self.put("a", w["zh"], s2)
+            r0 = grid(z3 + 0.15)
+            r1 = grid(r0 + 1.6)
+            items.append({**w, "t": t, "v": v, "pen": pen, "r0": r0, "r1": r1})
+            self.t = r1 + 0.1
+        self.t += 0.2
+        self.scene("chars", a, items=items, base=n, dt=dt, no_p=n + len(ws))
+
+    def merge(self, i, c):
+        """Two parts with their meanings (`a`, `b`) become one character: the viewer guesses what it means."""
+        k, a, asks = c["merge"], self.t, []
+        self.sound(a, "whoosh")
+        self.t += 0.35
+        self.line(k["say"], f"c{i + 1}-merge", after=0.3)
+        for n, x in enumerate(k["items"]):
+            t = grid(self.t)
+            self.sound(t, "pop", 480)
+            self.sound(t + 0.3, "pop", 560)
+            _, e, _ = self.line(x["ask"], f"c{i + 1}-m{n + 1}", at=t + 0.3, after=0.1)
+            to = [grid(e + 0.1 + 0.3 * j) for j in range(2)]
+            for j, y in enumerate(to):
+                self.sound(y, "pop", 460 + 90 * j)
+            self.t = to[-1] + 0.45
+            c0, c1 = self.count(THINK)
+            self.sound(c1, "whoosh")
+            self.right(c1 + 0.25)
+            self.t = self.put("a", x["zh"], c1 + 0.8) + 0.35
+            self.line(x["why"], f"c{i + 1}-m{n + 1}w", after=0.8)
+            parts = [dict(zip(("zh", "vi"), x[p].split("|"), strict=True)) for p in "ab"]
+            asks.append({"parts": parts, "zh": x["zh"], "py": x["py"].split(), "vi": x["vi"], "opts": [{"t": o} for o in x["opts"]], "ans": x["ans"],
+                         "why": x["why"], "t": t, "to": to, "c0": c0, "c1": c1, "ta": c1, "z": self.t})
+        self.scene("merge", a, asks=asks)
 
     def drill(self, n, ws, d, rid):
         """A game with the five words just learned: `find` (hear it, find the picture), `read` (see the characters, say the
@@ -797,9 +848,14 @@ class Build:
         n = 0
         for i, c in enumerate(self.spec["chapters"]):
             self.chapter(i, c)
+            if "merge" in c:
+                self.merge(i, c)
             for g, x in enumerate(c.get("groups", [])):
                 ws = [word(w) for w in x["words"]]
-                self.words(n, ws)
+                if "tip" in ws[0]:
+                    self.chars(n, ws, strokes)
+                else:
+                    self.words(n, ws)
                 n += len(ws)
                 self.drill(n, ws, x["drill"], f"c{i + 1}-d{g + 1}")
             if "board" in c:

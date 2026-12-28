@@ -45,6 +45,11 @@ Shorts in the Shorts feed does not count. A lesson must therefore hold the viewe
     the same), `read` (see the characters, say the meaning) or `say` (see the picture, say it in Chinese).
   - A picture: one to four emoji with an optional size (`👦*.55 🙂`), short text (`T2–CN`) or `svg:table`, `svg:mug`. They come from Google's
     Noto Color Emoji, so the Mac and Colab draw the same.
+  - A lesson of characters (`lessons/100-chu.json`: 100 characters, 31 minutes): a sixth part of a word, `"火|huǒ|lửa|hỏa|🔥|Đống lửa, hai
+    bên có hai tàn lửa."`, is how to remember that one character, up to 12 spoken words, in Vietnamese only. It is then written stroke by
+    stroke while the voice says it, so a chapter needs no `write`. Tips are memory aids: the description says so.
+  - `merge` opens a chapter: `say` and two `items`. Two parts (`"a": "日|mặt trời"`, `"b": "月|mặt trăng"`) slide together into one character
+    (`zh`, `py`, `vi`); the viewer first picks its meaning from two `opts` (`ans`), then hears `why`. One point each.
   - `games`: one `pick` about something Vietnamese learners get wrong, one `order` that makes a sentence of words learned so far.
   - Sentences and dialogues use only words that came before. `unit` ("Từ") and `quick.q` change the wording of the counters.
 - A lesson of numbers (`lessons/so-dem.json`) has `groups`, `phrases` and `games` in one lesson, and two more keys for a chapter:
