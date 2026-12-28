@@ -28,6 +28,7 @@ sys.path[:0] = [str(HERE), str(SKILL.parent / "stroke-order" / "scripts"), str(S
 WORK = Path(os.environ.get("COURSE_WORK", Path.home() / "dev/museai-work/chinese-course"))
 ASSETS = Path(os.environ.get("PANDA_ASSETS", Path.home() / "dev/social-marketing/films/shared/assets"))
 VOICES = {"vi": "vi-VN-HoaiMyNeural", "a": "zh-CN-XiaoxiaoNeural", "b": "zh-CN-YunxiNeural"}
+SPEED = 1.28  # the Vietnamese voice says 4.2 syllables a second, the Chinese ones 5.4: this makes them equally fast
 SR, FPS = 48000, 25
 HANZI = re.compile(r"[\u3400-\u9fff]")
 THINK = 3.0  # seconds to answer a question
@@ -185,7 +186,7 @@ class Voice:
                 lost.append(f"{text}: {why[:160]}")
                 return
             async with trim:
-                self.got[key] = level(await asyncio.to_thread(decode, f))
+                self.got[key] = level(await asyncio.to_thread(decode, f, None, speed(who, rate, f.parent == mp3s)))
 
         await asyncio.gather(*(one(key, rid) for key, rid in self.want.items()))
         if lost:  # the others are kept: the next build asks only for these
@@ -198,13 +199,21 @@ class Voice:
         return len(self.got[key]) / SR
 
 
-def decode(f, part=None):
-    """The sound of a voice file, or of the seconds `part` of a clip."""
+def speed(who, rate, machine=True):
+    """How much faster a voice file plays: the Vietnamese machine voice of a lesson. Not a real person, not the slow narrator of a
+    listening video (`rate` below 0)."""
+    return SPEED if who == "vi" and rate == 0 and machine else 1
+
+
+def decode(f, part=None, tempo=1):
+    """The sound of a voice file, or of the seconds `part` of a clip. `tempo`: faster at the same pitch."""
     import numpy as np
 
     # without the silence at both ends; in memory, no file (Sophos takes many new files at once for an attack)
     trim = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
     cut = []
+    if tempo != 1:
+        trim += f",atempo={tempo}"
     if part:
         n = part[1] - part[0]
         cut, trim = ["-ss", str(part[0]), "-t", f"{n:.3f}"], f"afade=d=0.02,afade=t=out:st={n - 0.03:.3f}:d=0.03,apad=whole_dur={n:.3f}"

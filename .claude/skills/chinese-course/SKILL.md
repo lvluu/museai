@@ -99,6 +99,8 @@ Shorts in the Shorts feed does not count. A lesson must therefore hold the viewe
   honey), `bang-dem` (dark board), `do-vang` (red and gold). A new theme defines every variable that `panda.css` defines; its painting
   is `<theme>.webp` beside the css (`--hero`).
 - In a line, `{...}` is Chinese and the Mandarin voice reads it.
+- The Vietnamese voice is as fast as the Chinese voices (user, 28 December 2026): `SPEED` in `course.py`, for every lesson. A
+  listening video keeps its slow narrator.
 - A real voice is better than a machine voice: `rec/<slug>/<id>.wav|m4a|mp3` (ids from `script`) replaces a Vietnamese line.
 
 ## Rules

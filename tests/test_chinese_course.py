@@ -29,6 +29,11 @@ def built(path):
     return lesson, course.Build(lesson, FakeVoice(), False).run(strokes)
 
 
+def test_vietnamese_is_as_fast_as_chinese():
+    assert course.speed("vi", 0) == course.SPEED > 1.2
+    assert course.speed("a", 0) == course.speed("a", -25) == course.speed("vi", -10) == course.speed("vi", 0, machine=False) == 1
+
+
 def gives_away(x):
     """The words that only the right answer has and that the title shows while the viewer still has to guess."""
     words = lambda s: set(course.re.findall(r"\w+", s.lower()))  # noqa: E731
