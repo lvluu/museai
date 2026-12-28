@@ -50,7 +50,7 @@ def test_lesson(path):
     assert all(y - x >= 10 for x, y in zip(marks, marks[1:], strict=False))
     games = sum(1 for s in b.scenes if s["k"] in ("pick", "order", "reply"))
     assert games == sum(len(c.get("phrases", [])) + len(c.get("games", [])) for c in lesson["chapters"])
-    games += sum(len(s["asks"]) for s in b.scenes if s["k"] in ("drill", "board", "digits"))
+    games += sum(len(s["asks"]) for s in b.scenes if s["k"] in ("drill", "board", "digits", "deal"))
     games += sum(1 for s in b.scenes if s["k"] == "watch")  # one question for each situation
     # the points that the last scene speaks of are the points one can get
     top = max(int(n) for row in lesson["score"] for n in course.re.findall(r"\d+", row[0]))
@@ -92,6 +92,24 @@ def test_numbers():
         whole, _, rest = x["zh"].partition("块")
         n = 120 if whole == "一百二" else next(n for n in range(1, 101) if course.number(n)[0] == whole)
         assert x["no"] == str(n) + ("," + str("零一二三四五六七八九".index(rest)) if rest else "")
+
+
+def test_bargaining():
+    lesson, b = built(SKILL / "lessons/tra-gia.json")
+    (deal,) = [s for s in b.scenes if s["k"] == "deal"]
+    prices = [x["price"] for x in deal["asks"]]
+    assert prices == sorted(prices, reverse=True) and str(prices[-1]) in deal["purse"]  # in the end the viewer can pay
+    learned = "".join(p["zh"] for p in course.entries(lesson))
+    for x in deal["asks"]:
+        right = x["opts"][x["ans"]]["t"]
+        said = [(a, k[1]) for a, _, k in b.clips if x["t"] <= a < x["z"]]
+        assert said[0][1] == x["b"]["zh"] and next(a for a, zh in said if zh == right) > x["c1"]  # the viewer first, then the voice
+        assert set(course.HANZI.findall(right)) <= set(learned) | set("谢")  # nothing that the lesson did not teach
+    assert len({x["ans"] for x in deal["asks"]}) == 2  # not always the same letter
+    for c in lesson["chapters"]:
+        for x in map(course.heard, c.get("digits", {}).get("items", [])):  # 打八五折 = pay 85 %, so 15 % less
+            pay = "".join(str("零一二三四五六七八九".index(z)) for z in x["zh"][1:-1]).ljust(2, "0")
+            assert x["no"] == f"−{100 - int(pay)}%"
 
 
 @pytest.mark.parametrize("path", LISTEN, ids=lambda p: p.stem)

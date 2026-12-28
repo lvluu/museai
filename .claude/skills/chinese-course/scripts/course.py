@@ -32,6 +32,7 @@ SR, FPS = 48000, 25
 HANZI = re.compile(r"[\u3400-\u9fff]")
 THINK = 3.0  # seconds to answer a question
 FIND = 2.5  # seconds to find a word among five
+DEAL = 4.0  # seconds to choose between two answers in Chinese
 # a listening video: the silence before a sentence, before its meaning, before the second and the third reading, and after it
 REST = (0.5, 1.2, 1.4, 2.2, 3.0)
 SLOW, EASY = -45, -20  # its slow readings (about 3 syllables a second) and the last one, in % of the normal speed
@@ -452,6 +453,35 @@ class Build:
             asks.append({**x, "t": t, "talk": [[t + 0.25, z1], [b, c0 - 0.15]], "c0": c0, "c1": c1, "ta": c1, "z": self.t})
         self.scene("digits", a, title=k.get("title", "Nghe rồi viết số"), q=k.get("q", "Bạn nghe được số mấy?"), asks=asks)
 
+    def deal(self, i, c):
+        """Bargaining: a thing with its price tag. The seller speaks, the viewer picks what to answer, and the price on the tag
+        changes when the seller names a new one."""
+        k, a, asks = c["deal"], self.t, []
+        self.sound(a, "whoosh")
+        self.t += 0.35
+        self.line(k["say"], f"c{i + 1}-deal", after=0.5)
+        for r, x in enumerate(k["rounds"]):
+            t, b = grid(self.t), x["b"]
+            self.sound(t, "pop", 640)
+            s1 = self.put("b", b["zh"], t + 0.25, sub=f"{b['zh']}\n{b['vi']}")
+            if r and x["price"] != k["rounds"][r - 1]["price"]:
+                self.sound(s1, "click")
+            to = [grid(s1 + 0.4 + 0.35 * j) for j in range(2)]
+            for j, y in enumerate(to):
+                self.sound(y, "pop", 460 + 90 * j)
+            self.t = to[-1] + 0.5
+            c0, c1 = self.count(DEAL)
+            self.right(c1)
+            z = self.put("a", x["opts"][x["ans"]]["t"], c1 + 0.75)
+            self.t = z + 0.4
+            self.line(x["why"], f"c{i + 1}-r{r + 1}", after=0.6)
+            asks.append({"b": {**b, "py": pinyin(b["zh"], b.get("py"))}, "price": x["price"], "opts": x["opts"], "ans": x["ans"], "note": x["note"],
+                         "t": t, "talk": [[t + 0.25, s1]], "s1": s1, "to": to, "c0": c0, "c1": c1, "ta": c1, "z": self.t})
+        d = grid(self.t)
+        self.sound(d, "bells")
+        self.line(k["done"], f"c{i + 1}-done", at=d + 0.4, after=0.9)
+        self.scene("deal", a, item=k["item"], name=k["name"], purse=k["purse"], won=k["won"], asks=asks, td=d)
+
     @staticmethod
     def field(top, hide=None, bottom=1114):
         """The part of a 1080x1920 clip that the page shows in 860x740: from `top` down to the burned-in subtitles (`bottom`), not
@@ -689,6 +719,8 @@ class Build:
                 self.digits(i, c)
             if "talk" in c:
                 self.talk(i, c)
+            if "deal" in c:
+                self.deal(i, c)
         self.quick()
         self.end()
         self.t = grid(self.t)
@@ -832,7 +864,7 @@ def page(b, spec, glyphs, dst):
     theme = spec.get("theme", "bac-ha")
     css, hanzi = looks(tl, theme)
     html = (HERE / "page.html").read_text()
-    for k, x in (("%%PICS%%", links([x.get("pic", "") for x in [*b.phrases, *b.scenes]], theme)), ("%%HANZI%%", hanzi), ("%%FONTS%%", css), ("%%TL%%", tl), ("%%STROKES%%", json.dumps(glyphs))):
+    for k, x in (("%%PICS%%", links([x.get("pic", "") + x.get("item", "") for x in [*b.phrases, *b.scenes]], theme)), ("%%HANZI%%", hanzi), ("%%FONTS%%", css), ("%%TL%%", tl), ("%%STROKES%%", json.dumps(glyphs))):
         html = html.replace(k, x)
     dst.write_text(html)
 

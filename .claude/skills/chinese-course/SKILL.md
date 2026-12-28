@@ -53,6 +53,9 @@ Shorts in the Shorts feed does not count. A lesson must therefore hold the viewe
   - `digits`: `{"say": ..., "items": ["三块五|sān kuài wǔ|ba tệ rưỡi|3,5", ... five]}`, with `title` and `q` where it is about prices:
     heard from two voices, written on paper by the viewer, then shown. Each number in `you` and each item is one point.
   - A `pick` with `pic` ("🤙") shows a picture beside its question.
+- `deal` (`lessons/tra-gia.json`), a chapter of its own: a thing (`item`: emoji, `name`) with its price on a tag and what the viewer has
+  (`purse`). In each of the `rounds` the seller says `b`, the viewer picks one of two answers in Chinese (`opts`: `t`, pinyin in `s`), and
+  the tag drops when the seller names a new `price`. `done` and `won` close it. The right answers use only phrases of the lesson. One point each.
 - A listening video (`lessons/nghe-ngu-200.json`: 200 sentences, 60 minutes, to fall asleep with) has `"kind": "listen"`, `minutes`, and
   `lines` in a chapter: `"我饿了。|wǒ è le|Tôi đói rồi.|I'm hungry."` (Chinese, pinyin as spoken, Vietnamese, English). Each sentence is
   heard slowly, its meaning, slowly again, then at normal speed by the man. No games, no clicks, one low bell at a chapter and a
