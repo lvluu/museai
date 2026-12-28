@@ -36,6 +36,9 @@ if (mode === 'weeks') {
     if (name === 'switchTo') { if (mode !== 'stuck' && !(mode === 'noback' && a[0] === 'Owner')) me = a[0]; return true; }
     if (name === 'openEdit') return mode !== 'missing' && (mode !== 'nextweek' || ++looked % 2 === 0);
     if (name === 'label') { if (mode === 'broken') throw new Error('step label: did not switch on');
+      const looks = steps.filter((s) => s === 'label').length;
+      if ((mode === 'noeditor' && looks === 2) || (mode === 'unchecked' && looks > 1)) throw new Error('step label: no AI label in the editor (/x, window visible)');
+      if (mode === 'reloads' && looks % 2) throw new Error('step label: no answer from the page (navigated away?)');
       if (on) return 'already on';
       on = mode !== 'unsaved';
       if (mode === 'reloaded') throw new Error('step label: no answer from the page (navigated away?)');
@@ -72,6 +75,24 @@ def test_a_failed_label_keeps_the_post_and_is_listed(mode):
         assert "label" not in res["steps"]
 
 
+def test_an_editor_that_did_not_open_is_opened_once_more():
+    res = run("noeditor")
+    assert res["log"].endswith("Facebook AI label on, read back from the saved post") and res["kept"] == []
+    assert res["steps"].count("openEdit") == res["steps"].count("label") == 3
+
+
+def test_a_saved_label_that_could_not_be_checked_is_not_called_missing():
+    res = run("unchecked")
+    assert "AI label saved but not checked" in res["log"] and "NOT set" not in res["log"]
+    assert res["kept"][0]["saved"] is True and res["steps"].count("label") == 4
+
+
+def test_an_editor_that_loads_as_a_new_page_goes_on_there():
+    res = run("reloads")
+    assert res["log"].endswith("Facebook AI label on, read back from the saved post") and res["kept"] == []
+    assert res["steps"].count("openEdit") == 2 and res["steps"].count("label") == 4
+
+
 def test_a_label_that_is_on_is_left_alone():
     res = run("already")
     assert res["log"].endswith("was on already") and res["steps"].count("label") == 1
@@ -91,6 +112,69 @@ def test_planner_week():
     assert run("weeks") == [0, 1, 4, 3]
 
 
-def test_the_page_script_saves_only_with_boost_off():
-    js = (EXT / "adapters" / "facebook.js").read_text(encoding="utf-8")
-    assert js.index("'Boost post'") < js.index("save.click()")
+# The page script itself, on a page made of the elements Facebook shows (names from the live site, 2026-12-28).
+PAGE = r"""
+const fs = require('fs'), vm = require('vm'), path = require('path');
+const [, ext, mode] = process.argv;
+let now = 0;
+const clicks = [], els = [];
+const add = (attrs, text, { hidden = false, onclick, checked } = {}) => {
+  const el = { innerText: text, isConnected: true, checked, getClientRects: () => (el.isConnected ? [1] : []), getAttribute: (k) => attrs[k] ?? null,
+    closest: () => (hidden ? el : null), attrs, click: () => { clicks.push(attrs['aria-label'] || text || 'switch'); onclick?.(); } };
+  els.push(el);
+  return el;
+};
+const remove = (el) => { el.isConnected = false; els.splice(els.indexOf(el), 1); };
+const MATCH = { '[role=button]': (a) => a.role === 'button', '[role=dialog] [role=button]': (a) => a.role === 'button',
+  'input[role=switch]': (a) => a.role === 'switch', '[role=textbox][contenteditable=true]': (a) => a.role === 'textbox' };
+const location = { pathname: '/professional_dashboard/content_calendar/' };
+const document = { visibilityState: 'visible', getElementById: (id) => ({ innerText: id.replaceAll('_', ' ') }),
+  querySelectorAll: (sel) => els.filter((e) => MATCH[sel](e.attrs)) };
+const later = (ms, f) => { const at = now + ms; timers.push([at, f]); };
+const timers = [];
+const setTimeout = (f, ms = 0) => { now += ms; for (const t of timers.splice(0)) (t[0] <= now ? t[1]() : timers.push(t)); setImmediate(f); };
+const editor = (on) => {
+  const ai = add({ role: 'switch', 'aria-labelledby': 'x Add_AI_label' }, '', { checked: on, onclick: () => { ai.checked = !ai.checked; } });
+  add({ role: 'switch', 'aria-labelledby': 'Boost_post' }, '', { checked: mode === 'boost' });
+  const save = add({ role: 'button', 'aria-label': 'Save' }, 'Save', { onclick: () => later(12000, () => { remove(save); location.pathname = '/professional_dashboard/content_calendar/'; }) });
+};
+if (mode !== 'none') {
+  add({ role: 'textbox' }, '', { hidden: true });
+  add({ role: 'textbox' }, mode === 'other' ? 'Another reel' : 'The Italian town ⛰️ slowly falling off its cliff. A saint grew up here.');
+}
+if (mode.startsWith('page')) { location.pathname = '/post/edit/'; editor(mode === 'page-on'); } else if (mode !== 'none') {
+  add({ role: 'button', 'aria-label': `AI label ${mode === 'dialog-on' ? 'on' : 'off'}` }, 'AI label');
+  add({ role: 'button', 'aria-label': 'Next' }, 'Next', { onclick: () => later(4000, () => editor(false)) });
+}
+const ctx = { console, location, document, setTimeout, Date: { now: () => now } };
+ctx.globalThis = ctx;
+ctx.postqAdapters = {};
+vm.createContext(ctx);
+for (const f of ['lib.js', 'facebook.js']) vm.runInContext(fs.readFileSync(path.join(ext, 'adapters', f), 'utf8'), ctx);
+ctx.postqAdapters.facebook.label('The Italian town ⛰️ slowly falling off its cliff. A saint grew up here.')
+  .then((value) => ({ value }), (e) => ({ error: e.message }))
+  .then((r) => console.log(JSON.stringify({ ...r, clicks, open: els.some((e) => e.attrs['aria-label'] === 'Save') })));
+"""
+
+
+def label_on(mode):
+    out = subprocess.run(["node", "-e", PAGE, str(EXT), mode], capture_output=True, text=True, check=True, timeout=20).stdout
+    return json.loads(out.strip().splitlines()[-1])
+
+
+@pytest.mark.parametrize("mode, clicks", [("page-off", ["switch", "Save"]), ("dialog-off", ["Next", "switch", "Save"])])
+def test_both_editors_get_the_label_and_are_left_only_when_saved(mode, clicks):
+    assert label_on(mode) == {"value": "saved", "clicks": clicks, "open": False}
+
+
+@pytest.mark.parametrize("mode", ["page-on", "dialog-on"])
+def test_a_label_that_is_on_is_read_without_saving(mode):
+    res = label_on(mode)
+    assert res["value"] == "already on" and res["clicks"] == []
+
+
+@pytest.mark.parametrize("mode, why", [("none", "no AI label in the editor (/professional_dashboard/content_calendar/, window visible)"),
+                                       ("other", "the editor shows another post"), ("boost", "Boost post is on: not saving")])
+def test_nothing_is_saved_when_something_is_off(mode, why):
+    res = label_on(mode)
+    assert res["error"] == why and "Save" not in res["clicks"]

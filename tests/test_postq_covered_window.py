@@ -48,5 +48,5 @@ def test_a_cancelled_frame_never_runs(frame):
     assert ran(frame, cancel=True) == 0
 
 
-def test_only_studio_pages_get_the_timer():
-    assert "if (platform === 'youtube') await main(framesWhileCovered);" in BACKGROUND.read_text()
+def test_only_studio_and_facebook_pages_get_the_timer():
+    assert "if (/^(youtube|facebook)$/.test(platform)) await main(framesWhileCovered);" in BACKGROUND.read_text()
