@@ -241,3 +241,26 @@ ctx.postqAdapters.facebook.openEdit(want, PAGE).then((found) => setImmediate(() 
 def test_every_post_of_the_week_is_looked_at(want):
     out = subprocess.run(["node", "-e", PLANNER, str(EXT), want], capture_output=True, text=True, check=True, timeout=20).stdout
     assert json.loads(out) == ({"found": True, "edited": want} if want != "No such reel" else {"found": False, "edited": None})
+
+
+# "See all profiles" is open; the list is gone for a moment while Facebook draws it again.
+PROFILES = r"""
+const fs = require('fs'), vm = require('vm'), path = require('path');
+let now = 0;
+const setTimeout = (f, ms = 0) => { now += ms; setImmediate(f); };
+const el = (label) => ({ isConnected: true, innerText: '', getClientRects: () => [1], getAttribute: () => label, closest: () => list, querySelectorAll: () => buttons });
+const list = { querySelectorAll: () => buttons };
+const buttons = [el('Owner, currently selected'), el('Panda English, 5 notifications')];
+const document = { querySelectorAll: () => (now >= 700 && now < 1500 ? [] : buttons) };
+const ctx = { console, document, setTimeout, Date: { now: () => now } };
+ctx.globalThis = ctx;
+ctx.postqAdapters = {};
+vm.createContext(ctx);
+for (const f of ['lib.js', 'facebook.js']) vm.runInContext(fs.readFileSync(path.join(process.argv[1], 'adapters', f), 'utf8'), ctx);
+ctx.postqAdapters.facebook.accounts().then((r) => console.log(JSON.stringify(r)), (e) => console.log(JSON.stringify({ error: e.message })));
+"""
+
+
+def test_a_profile_list_that_is_drawn_again_is_waited_for():
+    out = subprocess.run(["node", "-e", PROFILES, str(EXT)], capture_output=True, text=True, check=True, timeout=20).stdout
+    assert json.loads(out) == {"names": ["Owner", "Panda English"], "current": "Owner"}

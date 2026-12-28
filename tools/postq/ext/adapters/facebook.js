@@ -39,7 +39,7 @@
     }
     await until(read, 'list of profiles');
     await sleep(700);
-    return read();
+    return until(read, 'list of profiles'); // it can be drawn again meanwhile, gone for a moment (2026-12-28)
   }
 
   globalThis.postqAdapters.facebook = {
