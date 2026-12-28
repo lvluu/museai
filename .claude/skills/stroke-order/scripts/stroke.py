@@ -1,18 +1,23 @@
-"""Usage: stroke.py words/<slug>.json out.mp4 [work_dir]
+"""Usage: stroke.py words/<slug>.json [--date=YYYY-MM-DD] [--preview=DIR] [--picture]
 Run: uv run --no-project --python 3.12 --with pillow --with numpy --with soundfile --with edge-tts python scripts/stroke.py ...
 
-One ~25 s vertical (9:16, 1080x1920) "Cách viết từ <hanzi>" Short, no muse clips: the hanzi + meaning on frame 0,
-then every stroke drawn in order (current stroke in the accent colour, a tick per stroke), a slow + natural
-Mandarin read, the Vietnamese meaning, an example sentence, a CTA to the full lesson; the last frame fades into
-the first so it loops. Stroke data: hanzi-writer-data (Make Me a Hanzi), downloaded once per character from
-cdn.jsdelivr.net and cached in scripts/.cache/hanzi/. Voices: edge-tts (zh-CN-XiaoxiaoNeural, vi-VN-HoaiMyNeural).
-Safe zones: nothing above y 200, below y 1480, right of x 960 between y 900-1480.
+One vertical (9:16, 1080x1920) "How to write <hanzi> | Cách viết từ <hanzi>" Short in the look of the channel's
+series (reference: youtube.com/shorts/7YV4U8QT8ro, 很): a cream title card, then one large practice box where
+every stroke is drawn in order (grey to blue to black), one character at a time, then an example sentence with
+a picture on a yellow page. No muse clips. The word is checked against ledger.json first: a word the series
+already has is refused. Stroke data: hanzi-writer-data (Make Me a Hanzi), downloaded once per character from
+cdn.jsdelivr.net and cached in scripts/.cache/hanzi/. Voice: edge-tts zh-CN-XiaoxiaoNeural.
+--preview=DIR  write stills of the parts only (no voice, no video, ledger untouched)
+--picture      draw the example picture from the word's "scene" text with the local museai server
 """
 
 import asyncio
+import base64
 import hashlib
+import io
 import json
 import os
+import random
 import re
 import subprocess
 import sys
@@ -20,13 +25,14 @@ import urllib.parse
 import urllib.request
 from pathlib import Path
 
+import ledger
 import numpy as np
 import soundfile as sf
-from PIL import Image, ImageChops, ImageDraw, ImageFont
+from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
 
 W, H, FPS, SR = 1080, 1920, 30, 48000
-STROKE, DRAW = 0.55, 0.42  # seconds per stroke, of which drawing
 HERE = Path(__file__).resolve().parent
+SKILL = HERE.parent
 CACHE = HERE / ".cache"
 DATA = "https://cdn.jsdelivr.net/npm/hanzi-writer-data@2.0.1/{}.json"
 PINGFANG = (
@@ -34,33 +40,44 @@ PINGFANG = (
     ".asset/AssetData/PingFang.ttc"
 )
 CJK = PINGFANG if Path(PINGFANG).exists() else "/System/Library/Fonts/Hiragino Sans GB.ttc"
-AVENIR = "/System/Library/Fonts/Avenir Next.ttc"
-BG, PANEL, WHITE, ACCENT, GREEN = (
-    (16, 16, 22),
-    (32, 32, 44),
-    (255, 255, 255),
-    (255, 176, 46),
-    (38, 196, 110),
-)
-TONES = {
-    1: (255, 86, 86),
-    2: (255, 170, 50),
-    3: (80, 210, 120),
-    4: (90, 160, 255),
-    0: (200, 200, 210),
+FONTS = {
+    "zh": (CJK, 7 if CJK == PINGFANG else 0),
+    "zh-serif": ("/System/Library/Fonts/Supplemental/Songti.ttc", 1),
+    "serif": ("/System/Library/Fonts/Supplemental/Times New Roman.ttf", 0),
+    "sans": ("/System/Library/Fonts/HelveticaNeue.ttc", 0),
+    "bold": ("/System/Library/Fonts/HelveticaNeue.ttc", 1),
 }
-VOICES = {"zh": "zh-CN-XiaoxiaoNeural", "vi": "vi-VN-HoaiMyNeural"}
+# colours and places measured on the reference
+CREAM, SAGE, COVER_ORANGE = (241, 237, 225), (117, 132, 106), (224, 140, 90)
+WHITE, ORANGE, GREY = (255, 255, 255), (226, 153, 80), (82, 82, 82)
+PAPER, BORDER, GUIDE = (252, 252, 252), (222, 158, 70), (208, 208, 208)
+GHOST, INK, BLUE, BLACK = (202, 202, 202), (0, 0, 0), (0, 0, 232), (10, 10, 10)
+YELLOW = (243, 229, 115)
+BOX = (60, 772, 1020, 1710)  # practice box
+GAP, BETWEEN, HOLD, SCENE = 0.35, 0.6, 0.8, 4.6  # seconds: after a stroke, a character, the last one; example
+VOICE, RATE = "zh-CN-XiaoxiaoNeural", -10
 
 
 def font(face, size):
-    if face == "zh":
-        return ImageFont.truetype(CJK, size, index=11 if CJK == PINGFANG else 0)
-    return ImageFont.truetype(AVENIR, size, index={"bold": 0, "demi": 2, "medium": 5}[face])
+    path, index = FONTS[face]
+    return ImageFont.truetype(path, size, index=index)
 
 
-def ease(x):
-    x = min(max(x, 0.0), 1.0)
-    return 1 - (1 - x) ** 3
+def fit(d, text, face, size, width):
+    """The largest font of this face, up to size, that fits the text in width."""
+    f = font(face, size)
+    while d.textlength(text, font=f) > width and f.size > 24:
+        f = font(face, f.size - 4)
+    return f
+
+
+def middle(d, text, cy, f, fill):
+    d.text((W / 2, cy), text, font=f, fill=fill, anchor="mm")
+
+
+def title_case(pinyin):
+    p = "".join(pinyin)
+    return p[:1].upper() + p[1:]
 
 
 # ---------- stroke data ----------
@@ -128,10 +145,17 @@ class Glyph:
             )
             self.masks.append(big.resize((S, S), Image.LANCZOS))
             self.medians.append([(x * k, (900 - y) * k) for x, y in m])
-        self.n = len(self.masks)
+
+    def draw_time(self, i):
+        """Seconds to draw stroke i: longer strokes take longer, as in the reference's animation."""
+        pts = self.medians[i]
+        length = sum(np.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:], strict=False))
+        return float(min(max(0.45 + 0.9 * length / self.S, 0.5), 1.1))
 
     def reveal(self, i, p):
         """Mask of stroke i drawn up to fraction p along its median."""
+        if p >= 1:
+            return self.masks[i]
         pts = self.medians[i]
         seg = [
             float(np.hypot(b[0] - a[0], b[1] - a[1])) for a, b in zip(pts, pts[1:], strict=False)
@@ -145,7 +169,7 @@ class Glyph:
             upto.append(b)
             run += L
         r = Image.new("L", (self.S, self.S), 0)
-        d, w = ImageDraw.Draw(r), int(self.S * 0.13)
+        d, w = ImageDraw.Draw(r), int(self.S * 0.16)
         d.line(upto, fill=255, width=w, joint="curve")
         for x, y in upto:
             d.ellipse([x - w / 2, y - w / 2, x + w / 2, y + w / 2], fill=255)
@@ -153,80 +177,257 @@ class Glyph:
 
 
 # ---------- voice ----------
-async def say(text, voice, rate, dst):
+async def say(text, dst):
     import edge_tts
 
-    key = hashlib.sha1(f"{text}|{voice}|{rate}".encode()).hexdigest()[:12]
+    key = hashlib.sha1(f"{text}|{VOICE}|{RATE}".encode()).hexdigest()[:12]
     mp3 = CACHE / "voice" / f"{key}.mp3"
     mp3.parent.mkdir(parents=True, exist_ok=True)
-    if not mp3.exists():
-        part = mp3.with_suffix(".part")  # a dropped request leaves an empty file; it must not count as cached
-        await edge_tts.Communicate(text.replace("!", "."), voice, rate=f"{rate:+d}%").save(str(part))
-        part.replace(mp3)
+    part = mp3.with_suffix(".part")  # a dropped request leaves an empty file; it must not count as cached
+    for attempt in range(1, 9):
+        if mp3.exists():
+            break
+        try:
+            talk = edge_tts.Communicate(text.replace("！", "。"), VOICE, rate=f"{RATE:+d}%")
+            await talk.save(str(part))
+            part.replace(mp3)
+        except Exception as e:  # the free service refuses often: one request at a time, wait, retry
+            if attempt == 8:
+                raise
+            print(f"voice refused ({type(e).__name__}), try {attempt + 1} in {30 * attempt}s")
+            await asyncio.sleep(30 * attempt)
     trim = "silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse"
-    await asyncio.to_thread(
-        subprocess.run,
-        [
-            "ffmpeg",
-            "-v",
-            "error",
-            "-y",
-            "-i",
-            str(mp3),
-            "-af",
-            trim,
-            "-ar",
-            str(SR),
-            "-ac",
-            "1",
-            str(dst),
-        ],
-        check=True,
-    )
+    cmd = ["ffmpeg", "-v", "error", "-y", "-i", str(mp3), "-af", trim, "-ar", str(SR), "-ac", "1"]
+    await asyncio.to_thread(subprocess.run, [*cmd, str(dst)], check=True)
     data, _ = sf.read(dst)
     return data.astype(np.float32)
 
 
-def tick(n=0.05):
-    t = np.arange(int(SR * n)) / SR
-    return (np.sin(2 * np.pi * 1500 * t) * np.exp(-t * 70) * 0.35).astype(np.float32)
+# ---------- title card ----------
+def leaf(layer, x, y, length, angle, colour):
+    big = Image.new("RGBA", (length * 2, length * 2), (0, 0, 0, 0))
+    along = np.linspace(-1, 1, 24)  # an almond: two arcs that meet in points
+    top = [(length + u * length / 2, length - (1 - u * u) * length * 0.2) for u in along]
+    bottom = [(length + u * length / 2, length + (1 - u * u) * length * 0.2) for u in along[::-1]]
+    ImageDraw.Draw(big).polygon(top + bottom, fill=colour)
+    big = big.rotate(angle, resample=Image.BICUBIC)
+    layer.alpha_composite(big, (x - length, y - length))
 
 
-def chime():
-    t = np.arange(int(SR * 0.5)) / SR
-    return (
-        (np.sin(2 * np.pi * 880 * t) + np.sin(2 * np.pi * 1320 * t)) * np.exp(-t * 6) * 0.22
-    ).astype(np.float32)
+def decorations():
+    """Watercolour patches and two leaf branches in the corners, the same on every title card."""
+    rng = random.Random(7)
+    img = Image.new("RGBA", (W, H), (*CREAM, 255))
+    blobs = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    d = ImageDraw.Draw(blobs)
+    for box, colour in (
+        ((180, -110, 920, 110), (196, 207, 172, 150)),
+        ((-190, 300, 120, 640), (196, 207, 172, 140)),
+        ((900, 1500, 1260, 1840), (196, 207, 172, 150)),
+        ((170, 1720, 830, 2040), (233, 182, 148, 185)),
+        ((600, 1800, 1150, 2000), (196, 207, 172, 120)),
+    ):
+        cx, cy = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
+        rx, ry = (box[2] - box[0]) / 2, (box[3] - box[1]) / 2
+        pts = []
+        for a in np.linspace(0, 2 * np.pi, 26):
+            r = rng.uniform(0.94, 1.04)
+            pts.append((cx + rx * r * np.cos(a), cy + ry * r * np.sin(a)))
+        d.polygon(pts, fill=colour)
+    img.alpha_composite(blobs.filter(ImageFilter.GaussianBlur(7)))
+    line = ImageDraw.Draw(img)
+    line.arc((-260, 280, 140, 640), -80, 80, fill=(*SAGE, 180), width=3)
+    line.arc((940, 1510, 1300, 1830), 110, 260, fill=(*SAGE, 180), width=3)
+    for stem, leaves in (
+        (
+            [(1100, 60), (960, 190), (900, 330)],
+            [
+                (960, 90, 150, 35, 235),
+                (890, 200, 160, 60, 220),
+                (1010, 235, 130, -65, 200),
+                (890, 340, 110, 80, 80),
+                (975, 380, 100, -60, 60),
+            ],
+        ),
+        (
+            [(-10, 1910), (110, 1760), (170, 1600)],
+            [
+                (90, 1800, 170, 25, 225),
+                (165, 1680, 150, 70, 210),
+                (40, 1690, 130, 115, 90),
+                (180, 1565, 110, 80, 60),
+                (170, 1850, 160, 8, 235),
+            ],
+        ),
+    ):
+        line.line(stem, fill=(*SAGE, 200), width=5, joint="curve")
+        for x, y, length, angle, alpha in leaves:
+            leaf(img, x, y, length, angle, (104, 128, 92, alpha))
+    return img.convert("RGB")
 
 
-# ---------- drawing ----------
-def centered(d, text, y, f, fill, W_=W):
-    w = d.textlength(text, font=f)
-    d.text(((W_ - w) / 2, y), text, font=f, fill=fill)
-
-
-def pinyin_row(d, syl, tones, y, size):
-    f = font("demi", size)
-    gap = size * 0.4
-    total = sum(d.textlength(s, font=f) for s in syl) + gap * (len(syl) - 1)
-    x = (W - total) / 2
-    for s, t in zip(syl, tones, strict=False):
-        d.text((x, y), s, font=f, fill=TONES[t])
-        x += d.textlength(s, font=f) + gap
-
-
-def hook_frame(w, flash=0.0):
-    img = Image.new("RGB", (W, H), BG)
+def cover(spec):
+    img = decorations()
     d = ImageDraw.Draw(img)
-    centered(d, "Cách viết từ", 310, font("demi", 56), (200, 200, 210))
-    word = w["word"]
-    size = 360 if len(word) <= 2 else 260
-    centered(d, word, 480, font("zh", size), WHITE)
-    pinyin_row(d, w["pinyin"], w["tones"], 480 + size + 60, 96)
-    centered(d, w["vi"], 480 + size + 200, font("bold", 84), ACCENT)
-    if flash:
-        img = Image.blend(img, Image.new("RGB", (W, H), WHITE), flash)
+    word = spec["word"]
+    middle(d, "HOW TO WRITE", 520, font("serif", 108), SAGE)
+    middle(d, word, 872, fit(d, word, "zh", 320, 880), COVER_ORANGE)
+    meaning = spec["en"].upper()
+    middle(d, meaning, 1248, fit(d, meaning, "serif", 108, 900), SAGE)
     return img
+
+
+# ---------- practice page ----------
+def dashed(d, a, b):
+    length = np.hypot(b[0] - a[0], b[1] - a[1])
+    for s in np.arange(0, length, 14):
+        p, q = s / length, min(s + 7, length) / length
+        d.line(
+            [(a[0] + (b[0] - a[0]) * v, a[1] + (b[1] - a[1]) * v) for v in (p, q)],
+            fill=GUIDE,
+            width=2,
+        )
+
+
+def page(spec):
+    """White page with the word, its pinyin, its meaning and the empty practice box."""
+    img = Image.new("RGB", (W, H), WHITE)
+    d = ImageDraw.Draw(img)
+    word = spec["word"]
+    middle(d, word, 285, fit(d, word, "zh-serif", 250, 900), ORANGE)
+    first = title_case(spec["pinyin"]) if len(word) == 1 else "".join(spec["pinyin"])
+    middle(d, f"/{first}/", 478, fit(d, f"/{first}/", "sans", 100, 960), GREY)
+    meaning = f"{spec['vi']} - {spec['en']}"
+    f = font("sans", 100)
+    if d.textlength(meaning, font=f) <= 980:
+        middle(d, meaning, 634, f, GREY)
+    else:
+        for text, y in ((spec["vi"], 604), (spec["en"], 694)):
+            middle(d, text, y, fit(d, text, "sans", 76, 980), GREY)
+    x0, y0, x1, y1 = BOX
+    d.rectangle(BOX, fill=PAPER, outline=BORDER, width=3)
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    for a, b in (((x0, y0), (x1, y1)), ((x1, y0), (x0, y1))):
+        dashed(d, a, b)
+    dashed(d, (cx, y0), (cx, y1))
+    dashed(d, (x0, cy), (x1, cy))
+    return img
+
+
+def paint(img, mask, colour):
+    x0, y0, x1, y1 = BOX
+    at = ((x0 + x1 - mask.width) // 2, (y0 + y1 - mask.height) // 2)
+    img.paste(Image.new("RGB", mask.size, colour), at, mask)
+
+
+# ---------- example page ----------
+def wrap(d, text, f, width):
+    """Chinese has no spaces: break at the comma, else lines of nearly equal length, no leading punctuation."""
+    if d.textlength(text, font=f) <= width:
+        return [text]
+    head, comma, tail = text.partition("，")
+    if tail and max(d.textlength(head + comma, font=f), d.textlength(tail, font=f)) <= width:
+        return [head + comma, tail]
+    n = max(1, int(np.ceil(d.textlength(text, font=f) / width)))
+    size = int(np.ceil(len(text) / n))
+    lines = [text[i : i + size] for i in range(0, len(text), size)]
+    for i in range(1, len(lines)):
+        while lines[i] and lines[i][0] in "。，！？、…":
+            lines[i - 1] += lines[i][0]
+            lines[i] = lines[i][1:]
+    return [x for x in lines if x]
+
+
+def example_page(spec):
+    ex = spec["example"]
+    picture = spec.get("picture")
+    art = None
+    background = YELLOW
+    if picture:
+        art = Image.open(SKILL / picture).convert("RGB")
+        background = art.getpixel((6, 6))
+    img = Image.new("RGB", (W, H), background)
+    if art:
+        flat = Image.new("RGB", art.size, background)
+        drawn = ImageChops.difference(art, flat).convert("L").point(lambda v: 255 if v > 24 else 0)
+        art = art.crop(drawn.filter(ImageFilter.MedianFilter(5)).getbbox() or (0, 0, *art.size))
+        k = min(1010 / art.width, 940 / art.height)
+        art = art.resize((round(art.width * k), round(art.height * k)), Image.LANCZOS)
+        img.paste(art, ((W - art.width) // 2, 500 + (940 - art.height) // 2))
+    d = ImageDraw.Draw(img)
+    f = font("zh", 128)
+    lines = wrap(d, ex["zh"], f, 640)
+    wide = max(d.textlength(x, font=f) for x in lines) + 110
+    left, top = (W - wide) / 2 + 120, 50
+    left = min(left, W - 40 - wide)
+    bottom = top + 70 + 160 * len(lines)
+    tail = [(left + 90, bottom - 8), (left - 20, bottom + 110), (left + 220, bottom - 8)]
+    for off, colour in ((12, (130, 122, 60)), (0, BLACK)):
+        d.rounded_rectangle((left + off, top + off, left + wide + off, bottom + off), 56, colour)
+        d.polygon([(x + off, y + off) for x, y in tail], fill=colour)
+    d.rounded_rectangle((left + 7, top + 7, left + wide - 7, bottom - 7), 50, WHITE)
+    d.polygon([(left + 106, bottom - 9), (left + 14, bottom + 80), (left + 196, bottom - 9)], fill=WHITE)
+    for i, text in enumerate(lines):
+        d.text((left + 55, top + 45 + 160 * i), text, font=f, fill=BLACK)
+    middle(d, ex["vi"], 1672, fit(d, ex["vi"], "bold", 74, 1010), BLACK)
+    py = f"/{ex['py'].strip('/').rstrip('.!')}/"
+    middle(d, py, 1772, fit(d, py, "sans", 72, 1010), BLACK)
+    return img
+
+
+def picture(path, spec):
+    """Ask the local museai server for the example picture and remember it in the word's json."""
+    key = next(
+        (
+            (Path(h) / "data/api_key").read_text().strip()
+            for h in [os.environ.get("MUSEAI_HOME"), SKILL.parents[2], Path.home() / "dev/museai-work", Path.home() / "dev/museai"]
+            if h and (Path(h) / "data/api_key").exists()
+        ),
+        None,
+    )
+    if not key:
+        sys.exit("no data/api_key; start museai once (python -m museai) or set MUSEAI_HOME")
+    prompt = (
+        f"Flat vector illustration for a language lesson: {spec['scene']}. Simple friendly cartoon style, clean shapes, "
+        "no outlines, the whole scene small in the middle of a completely plain solid warm yellow background (#F3E573) "
+        "that reaches every edge. Absolutely no text, letters, numbers, speech bubbles, logos or watermarks."
+    )
+    body = {"prompt": prompt, "n": 1, "size": "1080x1080", "response_format": "b64_json"}
+    req = urllib.request.Request(
+        os.environ.get("MUSEAI_BASE", "http://127.0.0.1:18610") + "/v1/images/generations",
+        data=json.dumps(body).encode(),
+        headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+    )
+    data = json.load(urllib.request.urlopen(req, timeout=600))["data"][0]["b64_json"]
+    out = SKILL / "pictures" / f"{path.stem}.jpg"
+    out.parent.mkdir(exist_ok=True)
+    art = Image.open(io.BytesIO(base64.b64decode(data))).convert("RGB")
+    art.thumbnail((1080, 1080))
+    art.save(out, quality=90)
+    spec["picture"] = f"pictures/{out.name}"
+    path.write_text(json.dumps(spec, ensure_ascii=False, indent=1) + "\n")
+    print(f"picture: {out}")
+
+
+# ---------- captions and delivery ----------
+def captions(spec):
+    """The series' title; descriptions by the social-captions rules. spec["captions"] overrides."""
+    word, vi, en = spec["word"], spec["vi"], spec["en"]
+    p = title_case(spec["pinyin"])
+    title = f"How to write {word} /{p}/ - {en} | Cách viết từ {word} /{p}/ - {vi} |"
+    if len(title) > 100:
+        title = f"How to write {word} /{p}/ - {en} | Cách viết từ {word} - {vi} |"[:100]
+    body = f"Viết từ {word} ({vi}) đúng thứ tự từng nét. Learn to write {word} ({en}) stroke by stroke."
+    tags = "#LearnChinese #WriteChinese #HocTiengTrung #Mandarin"
+    out = {
+        "youtube": f"{title}\n\n{body}\nLưu lại để tập viết nhé.\n\n{tags} #Shorts",
+        "tiktok": f"Bạn viết {word} đúng thứ tự nét chưa? ✍️\n{word} /{p}/ = {vi} - {en}. Lưu lại để tập viết.\n#hoctiengtrung #cachvietchuhan #learnchinese",
+        "facebook": f"{word} /{p}/ ({vi}) viết thế nào cho đúng? ✍️\n{body} Lưu lại để tập viết nhé.\n#HocTiengTrung",
+        "instagram": f"{word} = {vi} ✍️\n/{p}/ - {en}. Lưu lại để tập viết.\n#hoctiengtrung #learnchinese #writechinese",
+        "x": f"{word} /{p}/ = {vi}. Bạn viết đúng thứ tự nét chưa? ✍️ #hoctiengtrung",
+        "threads": f"Bạn hay viết sai nét nào của {word} ({vi})?\n#hoctiengtrung",
+    }
+    return {**out, **spec.get("captions", {})}
 
 
 def deliver(spec, video, slug, date=None):
@@ -237,16 +438,17 @@ def deliver(spec, video, slug, date=None):
 
     day = dt.date.fromisoformat(date) if date else dt.date.today()
     dest = Path(os.environ.get("DEST", Path.home() / "Desktop"))
+    name = f"stroke-{slug}"
     nums = [
         int(m.group(1))
         for p in dest.glob("Chinese [0-9]* · *")
         if (m := re.match(r"Chinese (\d+) ·", p.name))
     ]
-    name = f"stroke-{slug}"
-    folder = dest / f"Chinese {max(nums, default=0) + 1:02d} · {day:%a %d-%m} 12h00 · {name}"
-    folder.mkdir(parents=True)
+    old = [p for p in dest.glob(f"Chinese * · {name}") if p.is_dir()]
+    folder = old[0] if old else dest / f"Chinese {max(nums, default=0) + 1:02d} · {day:%a %d-%m} 12h00 · {name}"
+    folder.mkdir(parents=True, exist_ok=True)
     shutil.copy(video, folder / f"{name}.mp4")
-    hook_frame(spec).convert("RGB").save(folder / f"{name} - thumbnail 9x16.jpg", quality=92)
+    cover(spec).save(folder / f"{name} - thumbnail 9x16.jpg", quality=92)
     heads = {
         "youtube": "YouTube Shorts",
         "tiktok": "TikTok",
@@ -256,193 +458,147 @@ def deliver(spec, video, slug, date=None):
         "threads": "Threads",
     }
     when = f"{day:%a %d-%m} 12:00"
+    caps = captions(spec)
     text = "\n\n".join(
-        f"=== {heads[k]}{'  ' + when if k not in ('x', 'threads') else ''} ===\n{spec['captions'][k]}"
-        for k in heads
-        if k in spec["captions"]
+        f"=== {heads[k]}{'  ' + when if k not in ('x', 'threads') else ''} ===\n{caps[k]}" for k in heads
     )
     (folder / "captions.txt").write_text(text + "\n")
-    checker = HERE.parent.parent / "social-captions" / "scripts" / "captions.py"
+    checker = SKILL.parent / "social-captions" / "scripts" / "captions.py"
     res = subprocess.run(
         [sys.executable, str(checker), "check", "/dev/stdin"],
-        input=json.dumps(spec["captions"]),
+        input=json.dumps(caps),
         text=True,
     )
     print(f"delivered: {folder} (captions check exit {res.returncode})")
 
 
+# ---------- the video ----------
+def schedule(glyphs, start):
+    """[(glyph, stroke, begins, draw seconds)] for every stroke, then the time the last one is finished."""
+    out, t = [], start
+    for g, glyph in enumerate(glyphs):
+        if g:
+            t += BETWEEN
+        for i in range(len(glyph.masks)):
+            d = glyph.draw_time(i)
+            out.append((g, i, t, d))
+            t += d + GAP
+    return out, t
+
+
+def writing_frame(blank, glyphs, sched, t):
+    """The practice page at time t: finished strokes black, the one being drawn blue, the rest grey."""
+    g = next((s[0] for s in reversed(sched) if s[2] - (BETWEEN if s[1] == 0 else 0) / 2 <= t), 0)
+    img = blank.copy()
+    for mask in glyphs[g].masks:
+        paint(img, mask, GHOST)
+    for gi, i, at, d in sched:
+        if gi != g or t < at:
+            continue
+        if t < at + d:
+            paint(img, glyphs[g].reveal(i, (t - at) / d), BLUE)
+        else:
+            fade = min((t - at - d) / 0.2, 1.0)
+            colour = tuple(round(b + (k - b) * fade) for b, k in zip(BLUE, INK, strict=True))
+            paint(img, glyphs[g].masks[i], colour)
+    return img
+
+
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     opts = dict(a[2:].split("=", 1) for a in sys.argv[1:] if a.startswith("--") and "=" in a)
-    src = Path(args[0])
+    src = Path(args[0]).resolve()
     spec = json.loads(src.read_text())
-    work = HERE.parent / "work" / f"stroke-{src.stem}"
-    work.mkdir(parents=True, exist_ok=True)
-    out = work / f"stroke-{src.stem}.mp4"
-    word, n = spec["word"], len(spec["word"])
-    S = min(480, (W - 120 - 40 * (n - 1)) // n)
-    glyphs = [Glyph(c, S) for c in word]
-    ex = spec.get("example")
+    word, slug = spec["word"], src.stem
+    taken = ledger.duplicates(word, slug)
+    if taken:
+        sys.exit(f"REFUSED: {word} is already in the series: {ledger.describe(taken[-1])}")
+    close = ledger.similar(word)
+    if close:
+        print(f"note: the series also has {' '.join(close)}")
+    if "--picture" in sys.argv:
+        picture(src, spec)
 
-    # voice
-    v = {}
+    side = min(BOX[2] - BOX[0], BOX[3] - BOX[1]) - 16
+    glyphs = [Glyph(c, side) for c in dict.fromkeys(word)]  # 谢谢 is written once, as in the series
+    blank, first = page(spec), cover(spec)
+    ex = spec.get("example")
+    last = example_page(spec) if ex else None
+
+    if "preview" in opts:
+        out = Path(opts["preview"])
+        out.mkdir(parents=True, exist_ok=True)
+        sched, end = schedule(glyphs, 0)
+        mid = sched[len(sched) // 2]
+        stills = {
+            "1-cover": first,
+            "2-writing": writing_frame(blank, glyphs, sched, mid[2] + mid[3] / 2),
+            "3-done": writing_frame(blank, glyphs, sched, end),
+        }
+        if last:
+            stills["4-example"] = last
+        for name, img in stills.items():
+            img.save(out / f"{name}.jpg", quality=90)
+        print(f"stills in {out}")
+        return
+
+    work = SKILL / "work" / f"stroke-{slug}"
+    work.mkdir(parents=True, exist_ok=True)
+    out = work / f"stroke-{slug}.mp4"
 
     async def voices():
-        v["hook"] = await say(word, VOICES["zh"], 0, work / "hook.wav")
-        v["slow"] = await say(word, VOICES["zh"], -20, work / "slow.wav")
-        v["mean"] = await say(f"Nghĩa là: {spec['vi']}", VOICES["vi"], 0, work / "mean.wav")
+        v = {"word": await say(word, work / "word.wav")}
         if ex:
-            v["ex"] = await say(ex["zh"], VOICES["zh"], 0, work / "ex.wav")
+            v["ex"] = await say(ex["zh"], work / "ex.wav")
+        return v
 
-    asyncio.run(voices())
+    v = asyncio.run(voices())
 
     def dur(k):
         return len(v[k]) / SR
 
-    # timeline
-    t_hook = max(2.2, 0.25 + dur("hook") + 0.6)
-    t_write = t_hook + 0.3
-    sched, t = [], t_write  # (char, stroke, start)
-    for ci, g in enumerate(glyphs):
-        for si in range(g.n):
-            sched.append((ci, si, t))
-            t += STROKE
-    t_rev = t + 0.4
-    t_mean = t_rev + dur("slow") + 0.35
-    t_ex = t_mean + dur("mean") + 0.35
-    t_end_voice = t_ex + (dur("ex") if ex else 0)
-    t_outro = t_end_voice + 0.9
-    total = t_outro + 2.0
+    # timeline: title card, strokes, hold on the finished character, example
+    t_cover = max(1.1, dur("word") + 0.35)
+    sched, t_end = schedule(glyphs, t_cover + 0.4)
+    t_ex = t_end + max(HOLD, dur("word") + 0.4)
+    total = t_ex + (max(SCENE, dur("ex") + 1.4) if ex else 0.8)
 
-    # audio
     mix = np.zeros(int(total * SR) + SR, dtype=np.float32)
 
     def put(a, at):
         i = int(at * SR)
         mix[i : i + len(a)] += a
 
-    put(v["hook"], 0.25)
-    for _, _, s in sched:
-        put(tick(), s)
-    put(chime(), t - 0.05)
-    put(v["slow"], t_rev)
-    put(v["mean"], t_mean)
+    put(v["word"], 0.15)
+    put(v["word"], t_end + 0.15)
     if ex:
-        put(v["ex"], t_ex)
-    mix = np.clip(mix[: int(total * SR)], -1, 1)
+        put(v["ex"], t_ex + 0.4)
+    mix = mix[: int(total * SR)]
+    mix /= max(1.0, float(np.abs(mix).max()) / 0.95)
     sf.write(work / "mix.wav", mix, SR)
 
-    hook0 = hook_frame(spec)
-    cy = 380
-    xs = [(W - (n * S + 40 * (n - 1))) // 2 + i * (S + 40) for i in range(n)]
-
-    def box(img, d, g, x, done, active):
-        d.rounded_rectangle([x - 14, cy - 14, x + S + 14, cy + S + 14], 28, fill=PANEL)
-        for k in (0.5,):  # 田字格 guide lines
-            d.line([(x, cy + S * k), (x + S, cy + S * k)], fill=(70, 70, 88), width=2)
-            d.line([(x + S * k, cy), (x + S * k, cy + S)], fill=(70, 70, 88), width=2)
-        faint = Image.new("L", (S, S), 0)
-        for m in g.masks:
-            faint = ImageChops.lighter(faint, m)
-        img.paste(Image.new("RGB", (S, S), (62, 62, 80)), (x, cy), faint)
-        for i in done:
-            img.paste(Image.new("RGB", (S, S), WHITE), (x, cy), g.masks[i])
-        if active:
-            i, p = active
-            img.paste(Image.new("RGB", (S, S), ACCENT), (x, cy), g.reveal(i, ease(p)))
-
-    def frame(t):
-        if t < t_hook:
-            return hook_frame(spec, flash=max(0.0, 0.5 - t * 4))
-        img = Image.new("RGB", (W, H), BG)
-        d = ImageDraw.Draw(img)
-        writing = t < t_rev
-        centered(d, "Cách viết từ", 250, font("demi", 56), (200, 200, 210))
-        cur = next((s for s in sched if s[2] <= t < s[2] + STROKE), None)
-        for ci, g in enumerate(glyphs):
-            done = [si for c, si, s in sched if c == ci and s + DRAW <= t]
-            act = None
-            if cur and cur[0] == ci and t - cur[2] < DRAW:
-                act = (cur[1], (t - cur[2]) / DRAW)
-            box(img, d, g, xs[ci], done, act)
-        if writing:
-            idx = sum(1 for c, si, s in sched if s <= t)
-            lab = f"Nét {idx}/{len(sched)}"
-            centered(d, lab, cy + S + 50, font("bold", 64), ACCENT)
-        else:
-            pinyin_row(d, spec["pinyin"], spec["tones"], cy + S + 50, 88)
-            centered(d, spec["vi"], cy + S + 160, font("bold", 76), ACCENT)
-            if ex and t >= t_ex:
-                a = ease((t - t_ex) / 0.3)
-                card = Image.new("RGB", (W - 160, 250), PANEL)
-                cd = ImageDraw.Draw(card)
-                centered(cd, ex["zh"], 14, font("zh", 78), WHITE, W - 160)
-                centered(cd, ex["py"], 118, font("medium", 44), (200, 200, 210), W - 160)
-                centered(cd, ex["vi"], 178, font("demi", 48), GREEN, W - 160)
-                img.paste(Image.blend(Image.new("RGB", card.size, BG), card, a), (80, cy + S + 300))
-        if t >= t_outro:
-            a = ease((t - t_outro) / 0.3)
-            ov = Image.new("RGB", (W, H), BG)
-            od = ImageDraw.Draw(ov)
-            centered(
-                od,
-                spec.get("cta", "Học trọn bộ ở video dài trên kênh"),
-                780,
-                font("bold", 62),
-                WHITE,
-            )
-            centered(od, "Xem bình luận ghim", 880, font("demi", 48), ACCENT)
-            img = Image.blend(img, ov, a * 0.92)
-            lt = t - (total - 0.35)
-            if lt > 0:
-                img = Image.blend(img, hook0, min(1.0, lt / 0.35))
-        return img
-
     ff = subprocess.Popen(
-        [
-            "ffmpeg",
-            "-v",
-            "error",
-            "-y",
-            "-f",
-            "rawvideo",
-            "-pix_fmt",
-            "rgb24",
-            "-s",
-            f"{W}x{H}",
-            "-r",
-            str(FPS),
-            "-i",
-            "-",
-            "-i",
-            str(work / "mix.wav"),
-            "-c:v",
-            "libx264",
-            "-preset",
-            "veryfast",
-            "-crf",
-            "20",
-            "-pix_fmt",
-            "yuv420p",
-            "-c:a",
-            "aac",
-            "-b:a",
-            "160k",
-            "-af",
-            "loudnorm=I=-14:TP=-1.5:LRA=11",
-            "-shortest",
-            str(out),
-        ],
+        ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
+         "-i", "-", "-i", str(work / "mix.wav"), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+         "-threads", "4", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
+         "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-shortest", str(out)],
         stdin=subprocess.PIPE,
-    )
+    )  # fmt: skip
+    stills = {id(first): first.tobytes(), id(last): last.tobytes() if last else b""}
     for k in range(int(total * FPS)):
-        ff.stdin.write(frame(k / FPS).tobytes())
+        t = k / FPS
+        if t < t_cover:
+            ff.stdin.write(stills[id(first)])
+        elif last and t >= t_ex:
+            ff.stdin.write(stills[id(last)])
+        else:
+            ff.stdin.write(writing_frame(blank, glyphs, sched, t).tobytes())
     ff.stdin.close()
     if ff.wait():
         sys.exit("ffmpeg failed")
     print(f"{out} {total:.1f}s {len(sched)} strokes")
-    if spec.get("captions"):
-        deliver(spec, out, src.stem, opts.get("date"))
+    deliver(spec, out, slug, opts.get("date"))
+    ledger.record({**spec, "captions": captions(spec)}, slug)
 
 
 if __name__ == "__main__":
