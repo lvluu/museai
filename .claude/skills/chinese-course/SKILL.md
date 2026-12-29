@@ -73,6 +73,14 @@ Shorts in the Shorts feed does not count. A lesson must therefore hold the viewe
   - The viewer's own card: each row has the question `b`, a `hint` in Vietnamese, a `frame` with its gap ("我来自＿＿。", pinyin of the
     characters in `fpy`) and a `model` that fills it. `run` (`say`, `text`, `secs`, `done`, `won`) shows all the frames once more, one
     after another: the viewer says them without a stop, at least 4 seconds a line.
+- `map` (`lessons/hoi-duong.json`): a town of eight blocks (`places`, `"医院|bệnh viện|🏥"`, four above and four below) with streets between and
+  around them. `who`: what the arrow is.
+  - `asks`: somebody (`who`) tells the way (`zh`, `py`, `vi`), twice; the viewer finds the place (`to`), then the arrow walks there. `from`: `[x, y,
+    "N"]`, in blocks from the top left corner, in the middle of a street, with the heading. `go`: `"0.5 L 1.5"` = half a block ahead, turn left
+    as the walker sees it, one and a half blocks. `side`: `L` or `R`, where the place is then. `build` stops when the walk ends somewhere
+    else. The same words with another heading lead to another place: say `why` there.
+  - `rounds` in a later chapter, without `places`: a stranger asks (`b`) for the way to `goal`, the viewer picks one of two answers (up to 10
+    characters) as in `deal`, and the arrow goes on (`go`). `done`, `won` close it. One point for each.
 - A listening video (`lessons/nghe-ngu-200.json`: 200 sentences, 60 minutes, to fall asleep with) has `"kind": "listen"`, `minutes`, and
   `lines` in a chapter: `"我饿了。|wǒ è le|Tôi đói rồi.|I'm hungry."` (Chinese, pinyin as spoken, Vietnamese, English). Each sentence is
   heard slowly, its meaning, slowly again, then at normal speed by the man. No games, no clicks, one low bell at a chapter and a

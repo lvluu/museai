@@ -89,6 +89,29 @@ def dish(x):
     return {"zh": zh, "py": py.split(), "vi": vi, "pic": pic, "price": int(price)}
 
 
+def walk(at, go):
+    """The corners of a walk on the map of a town and the heading at its end. `at`: [x, y, "N"] in blocks from the top left corner;
+    `go`: "0.5 L 1.5" = half a block ahead, turn left as the walker sees it, one block and a half."""
+    x, y, h = at
+    pts = [[x, y]]
+    for w in go.split():
+        if w in "LR":
+            h = "NESW"[("NESW".index(h) + (1 if w == "R" else 3)) % 4]
+        else:
+            dx, dy = {"N": (0, -1), "E": (1, 0), "S": (0, 1), "W": (-1, 0)}[h]
+            x, y = x + dx * float(w), y + dy * float(w)
+            pts.append([x, y])
+    return pts, h
+
+
+def beside(at, side):
+    """The block (column, row) on the left or right hand of a walker who stands in the middle of a street."""
+    x, y, h = at
+    dx, dy = {"N": (1, 0), "E": (0, 1), "S": (-1, 0), "W": (0, -1)}[h]  # the right hand
+    k = 0.5 if side == "R" else -0.5
+    return int(x + dx * k), int(y + dy * k)
+
+
 def word(x):
     """'老师|lǎo shī|thầy cô giáo|lão sư|👩' -> a word of a group: Chinese, pinyin, meaning, Hán Việt, picture. A sixth part is how to
     remember one character ('火|huǒ|lửa|hỏa|🔥|Đống lửa, hai bên có hai tàn lửa.'): it is then written stroke by stroke."""
@@ -550,6 +573,66 @@ class Build:
         self.line(k["done"], f"c{i + 1}-done", at=d + 0.4, after=0.9)
         self.scene("deal", a, item=k["item"], name=k["name"], purse=k["purse"], won=k["won"], asks=asks, td=d)
 
+    def map(self, i, c):
+        """A town seen from above. `asks`: somebody tells the way, twice; the viewer finds the place, then the arrow walks there.
+        `rounds`: a stranger asks and the viewer picks how to tell the way to `goal`; the arrow goes on from where it stands. A later
+        map without `places` is the first one again. The end of every walk is worked out here and must be the place it names."""
+        k, a, asks = c["map"], self.t, []
+        places = [p.split("|") for p in next(x["map"] for x in self.spec["chapters"] if "map" in x)["places"]]
+        names = [p[0] for p in places]
+        self.sound(a, "whoosh")
+        self.t += 0.35
+        self.line(k["say"], f"c{i + 1}-map", after=0.5)
+        at = k.get("from")
+        for r, x in enumerate(k.get("asks", []) + k.get("rounds", [])):
+            t, own = grid(self.t), "b" in x
+            at = x.get("from", at)
+            pts, h = walk(at, x.get("go", ""))
+            end, place = [*pts[-1], h], -1
+            if "side" in x:
+                col, row = beside(end, x["side"])
+                place = row * 4 + col
+                if names[place] != x["to"]:
+                    raise SystemExit(f"map: {x.get('zh') or x['b']['zh']} ends at {names[place]}, not at {x['to']}")
+            self.sound(t, "pop", 640 if own else 520)
+            if own:
+                b = x["b"]
+                s1 = self.put("b", b["zh"], t + 0.25, sub=f"{b['zh']}\n{b['vi']}")
+                to, talk = [grid(s1 + 0.4 + 0.35 * j) for j in range(2)], [[t + 0.25, s1]]
+                for j, y in enumerate(to):
+                    self.sound(y, "pop", 460 + 90 * j)
+                self.t = to[-1] + 0.5
+            else:
+                z1 = self.put(x["who"], x["zh"], t + 0.25)
+                b = grid(z1 + 0.6)
+                z2 = self.put(x["who"], x["zh"], b, -15)
+                self.t, talk = z2 + 0.15, [[t + 0.25, z1], [b, z2]]
+            c0, c1 = self.count(DEAL)
+            self.right(c1)
+            far = sum(abs(p[0] - q[0]) + abs(p[1] - q[1]) for p, q in zip(pts, pts[1:], strict=False))
+            w0 = grid(c1 + 0.7)
+            w1 = grid(w0 + far * 0.9)
+            if far:
+                self.sound(w0 - 0.1, "whoosh")
+            z = self.put("a", x["opts"][x["ans"]]["t"], c1 + 0.75) if own else self.put(x["who"], x["zh"], c1 + 0.75, sub=f"{x['zh']}\n{x['vi']}")
+            if place >= 0:
+                self.sound(max(w1, c1 + 0.4), "pop", 700)
+            self.t = max(z, w1) + 0.4
+            if "why" in x:
+                self.line(x["why"], f"c{i + 1}-w{r + 1}", after=0.6)
+            else:
+                self.t = grid(self.t + 0.9)
+            q = {"b": {**x["b"], "py": pinyin(x["b"]["zh"], x["b"].get("py"))}, "opts": x["opts"], "ans": x["ans"], "note": x["note"], "to": to} if own else {
+                "zh": x["zh"], "py": pinyin(x["zh"], x["py"]), "vi": x["vi"]}
+            asks.append({**q, "pts": pts, "h": at[2], "place": place, "w0": w0, "w1": w1, "t": t, "talk": talk, "c0": c0, "c1": c1, "ta": c1, "z": self.t})
+            at = end
+        d = grid(self.t)
+        if "done" in k:
+            self.sound(d, "bells")
+            self.line(k["done"], f"c{i + 1}-done", at=d + 0.4, after=0.9)
+        self.scene("map", a, places=[dict(zip(("zh", "vi", "pic"), p, strict=True)) for p in places], who=k["who"], goal=names.index(k["goal"]) if "goal" in k else -1,
+                   asks=asks, td=d, won=k.get("won", ""))
+
     def menu(self, i, c):
         """A menu with prices. `asks`: a guest orders and the viewer finds the dishes, or adds up the bill (`sum`). `rounds`: the
         waiter speaks, the viewer picks what to answer, and what they order (`add`) goes on their own bill. A later menu
@@ -887,6 +970,8 @@ class Build:
                 self.deal(i, c)
             if "menu" in c:
                 self.menu(i, c)
+            if "map" in c:
+                self.map(i, c)
             if "profile" in c:
                 self.profile(i, c)
         self.quick()

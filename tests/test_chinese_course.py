@@ -55,7 +55,7 @@ def test_lesson(path):
     assert all(y - x >= 10 for x, y in zip(marks, marks[1:], strict=False))
     games = sum(1 for s in b.scenes if s["k"] in ("pick", "order", "reply"))
     assert games == sum(len(c.get("phrases", [])) + len(c.get("games", [])) for c in lesson["chapters"])
-    games += sum(len(s["asks"]) for s in b.scenes if s["k"] in ("drill", "board", "digits", "deal", "menu", "profile", "merge"))
+    games += sum(len(s["asks"]) for s in b.scenes if s["k"] in ("drill", "board", "digits", "deal", "menu", "profile", "merge", "map"))
     games += sum(1 for s in b.scenes if s["k"] == "watch")  # one question for each situation
     # the points that the last scene speaks of are the points one can get
     top = max(int(n) for row in lesson["score"] for n in course.re.findall(r"\d+", row[0]))
@@ -268,3 +268,25 @@ def test_hundred_characters():
             assert not any(z in x["ask"] or z in x["a"] + x["b"] for z in guessed)
             assert x["opts"][x["ans"]].lower() not in x["ask"].lower()  # the question does not say the answer
     assert 25 * 60 < b.t < 40 * 60
+
+
+def test_map():
+    """The words of every direction and the walk of the arrow say the same thing."""
+    assert course.walk([3, 0.5, "S"], "0.5 L 0.5") == ([[3, 0.5], [3, 1], [3.5, 1]], "E")  # left of somebody who walks down
+    assert course.beside([3.5, 1, "E"], "R") == (3, 1) and course.beside([3.5, 1, "E"], "L") == (3, 0)
+    lesson, b = built(SKILL / "lessons/hoi-duong.json")
+    listen, tell = [c["map"] for c in lesson["chapters"] if "map" in c]
+    count = {"第二个路口": 2, "到路口": 1}
+    for x in listen["asks"]:
+        turn = [w for w in x["go"].split() if w in "LR"]
+        assert turn == [{"左": "L", "右": "R"}[t] for t in course.re.findall("往(.)拐", x["zh"])]
+        assert {"L": "左边", "R": "右边"}[x["side"]] in x["zh"]
+        pts, _ = course.walk(x["from"], x["go"])
+        crossed = [int(abs(p[0] - q[0]) + abs(p[1] - q[1]) + 0.5) for p, q in zip(pts, pts[1:], strict=False)]
+        assert crossed[-1] - len(turn) == ("过一个路口" in x["zh"])  # after a turn the first half block starts at the crossing
+        assert not turn or crossed[0] == next(n for w, n in count.items() if w in x["zh"])
+    assert len({x["to"] for x in listen["asks"]}) == 5
+    assert tell["rounds"][2]["to"] == tell["goal"]
+    assert len({x["ans"] for x in tell["rounds"]}) == 2
+    for s in (s for s in b.scenes if s["k"] == "map"):
+        assert all(x["w0"] >= x["c1"] and x["w1"] <= x["z"] for x in s["asks"])  # the arrow stands still while one thinks
