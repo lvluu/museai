@@ -55,7 +55,7 @@ def test_lesson(path):
     assert all(y - x >= 10 for x, y in zip(marks, marks[1:], strict=False))
     games = sum(1 for s in b.scenes if s["k"] in ("pick", "order", "reply"))
     assert games == sum(len(c.get("phrases", [])) + len(c.get("games", [])) for c in lesson["chapters"])
-    games += sum(len(s["asks"]) for s in b.scenes if s["k"] in ("drill", "board", "digits", "deal", "menu", "profile", "merge", "map"))
+    games += sum(len(s["asks"]) for s in b.scenes if s["k"] in ("drill", "board", "digits", "deal", "menu", "profile", "merge", "map", "clock", "calendar"))
     games += sum(1 for s in b.scenes if s["k"] == "watch")  # one question for each situation
     # the points that the last scene speaks of are the points one can get
     top = max(int(n) for row in lesson["score"] for n in course.re.findall(r"\d+", row[0]))
@@ -290,3 +290,24 @@ def test_map():
     assert len({x["ans"] for x in tell["rounds"]}) == 2
     for s in (s for s in b.scenes if s["k"] == "map"):
         assert all(x["w0"] >= x["c1"] and x["w1"] <= x["z"] for x in s["asks"])  # the arrow stands still while one thinks
+
+
+def test_clock_and_calendar():
+    """The clock and the day that count as right are the ones that the sentence says."""
+    lesson, _ = built(SKILL / "lessons/ngay-gio.json")
+    n = {**{x: i for i, x in enumerate("零一二三四五六七八九十")}, "两": 2, "十一": 11, "十二": 12, "二十": 20, "二十四": 24}
+    num, m = "([一二两三四五六七八九十]+)", {"半": 30, "一刻": 15}
+    (clock,), (page,) = ([c[k] for c in lesson["chapters"] if k in c] for k in ("clock", "calendar"))
+    for x in clock["asks"]:
+        assert len(set(x["clocks"])) == 4
+        if less := course.re.search(f"差(一刻|{num}分){num}点", x["zh"]):
+            t = n[less[3]] * 60 - (m.get(less[1]) or n[less[2]])
+        else:
+            h, rest = course.re.search(f"{num}点(半|一刻|{num})", x["zh"]).group(1, 2)
+            t = n[h] * 60 + (m.get(rest) or n[rest])
+        assert x["clocks"][x["ans"]] == f"{t // 60}:{t % 60:02d}"
+    today = course.date.fromisoformat(page["today"])
+    assert today.weekday() == 2 and "thứ tư" in page["say"]
+    says = {"后天": today.day + 2, "一个星期以后": today.day + 7, "下个星期一": today.day + 7 - today.weekday(), "二月二十四号": 24, "星期六是春节": 6}
+    assert [x["ans"] for x in page["asks"]] == [next(d for w, d in says.items() if w in x["zh"]) for x in page["asks"]]
+    assert course.date(2027, 2, 6).weekday() == 5  # the first day of the year of the goat is a Saturday

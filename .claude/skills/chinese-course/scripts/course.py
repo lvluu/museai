@@ -20,6 +20,8 @@ import os
 import re
 import subprocess
 import sys
+from calendar import monthrange
+from datetime import date
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -633,6 +635,36 @@ class Build:
         self.scene("map", a, places=[dict(zip(("zh", "vi", "pic"), p, strict=True)) for p in places], who=k["who"], goal=names.index(k["goal"]) if "goal" in k else -1,
                    asks=asks, td=d, won=k.get("won", ""))
 
+    def find(self, i, c, kind):
+        """`clock`: a time is said twice and the viewer finds its clock among four. `calendar`: something is said about a day and the
+        viewer finds it on the page of a month."""
+        k, a, asks = c[kind], self.t, []
+        self.sound(a, "whoosh")
+        self.t += 0.35
+        self.line(k["say"], f"c{i + 1}-{kind}", after=0.5)
+        for x in k["asks"]:
+            t = grid(self.t)
+            self.sound(t, "pop", 520)
+            z1 = self.put(x["who"], x["zh"], t + 0.25)
+            b = grid(z1 + 0.6)
+            z2 = self.put(x["who"], x["zh"], b, -15)
+            self.t = z2 + 0.15
+            c0, c1 = self.count(DEAL)
+            self.right(c1)
+            self.t = grid(self.put(x["who"], x["zh"], c1 + 0.75, sub=f"{x['zh']}\n{x['vi']}") + 0.4)
+            if "why" in x:
+                self.line(x["why"], f"c{i + 1}-w{len(asks) + 1}", after=0.6)
+            else:
+                self.t = grid(self.t + 0.9)
+            asks.append({"zh": x["zh"], "py": pinyin(x["zh"], x["py"]), "vi": x["vi"], "ans": x["ans"], "clocks": x.get("clocks", []), "rows": x.get("rows"), "t": t,
+                         "talk": [[t + 0.25, z1], [b, z2]], "c0": c0, "c1": c1, "ta": c1, "z": self.t})
+        month = {}
+        if kind == "calendar":
+            d = date.fromisoformat(k["today"])
+            month = {"title": k["title"], "today": d.day, "skip": d.replace(day=1).weekday(), "days": monthrange(d.year, d.month)[1],
+                     "pics": {int(n): p for n, p in k.get("pics", {}).items()}}
+        self.scene(kind, a, asks=asks, **month)
+
     def menu(self, i, c):
         """A menu with prices. `asks`: a guest orders and the viewer finds the dishes, or adds up the bill (`sum`). `rounds`: the
         waiter speaks, the viewer picks what to answer, and what they order (`add`) goes on their own bill. A later menu
@@ -972,6 +1004,9 @@ class Build:
                 self.menu(i, c)
             if "map" in c:
                 self.map(i, c)
+            for x in ("clock", "calendar"):
+                if x in c:
+                    self.find(i, c, x)
             if "profile" in c:
                 self.profile(i, c)
         self.quick()

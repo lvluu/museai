@@ -81,6 +81,9 @@ Shorts in the Shorts feed does not count. A lesson must therefore hold the viewe
     else. The same words with another heading lead to another place: say `why` there.
   - `rounds` in a later chapter, without `places`: a stranger asks (`b`) for the way to `goal`, the viewer picks one of two answers (up to 10
     characters) as in `deal`, and the arrow goes on (`go`). `done`, `won` close it. One point for each.
+- `clock` and `calendar` (`lessons/ngay-gio.json`): `say` and `asks`, each heard twice (`who`, `zh`, `py`, `vi`), one point each; `why` is a line after it.
+  - `clock`: the viewer finds the time among four `clocks` (`"3:30"`); `ans` counts from 0. The wrong ones are the mistakes one makes.
+  - `calendar`: the page of the month of `today` (`"2027-02-03"`, marked on it) with `title` and `pics` (`{"6": "🧧"}`); `ans` is the day. A long sentence without a comma: `rows`, its two halves.
 - A listening video (`lessons/nghe-ngu-200.json`: 200 sentences, 60 minutes, to fall asleep with) has `"kind": "listen"`, `minutes`, and
   `lines` in a chapter: `"我饿了。|wǒ è le|Tôi đói rồi.|I'm hungry."` (Chinese, pinyin as spoken, Vietnamese, English). Each sentence is
   heard slowly, its meaning, slowly again, then at normal speed by the man. No games, no clicks, one low bell at a chapter and a

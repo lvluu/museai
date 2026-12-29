@@ -1,0 +1,1518 @@
+{
+ "slug": "ngay-gio",
+ "title": "Ngày giờ|và hẹn gặp",
+ "sub": "20 câu: giờ, thứ, ngày tháng, hẹn nhau",
+ "next": "Xem tiếp: Số đếm 1–100 và hỏi giá",
+ "cover": {
+  "big": [
+   "Ngày",
+   "giờ"
+  ],
+  "sub": "20 câu, kèm hẹn gặp",
+  "words": [
+   "七点半|qī diǎn bàn|🕢",
+   "星期五|xīng qī wǔ|📅",
+   "迟到了|chí dào le|🏃"
+  ]
+ },
+ "open": [
+  {
+   "say": "Bạn được hẹn đi ăn tối. Người ta nhắn đúng một câu."
+  },
+  {
+   "say": "{差一刻七点见！}",
+   "flash": true
+  },
+  {
+   "say": "Bạn tới lúc bảy giờ mười lăm, còn người ta đã đợi nửa tiếng. Nhầm ở đâu vậy?"
+  },
+  {
+   "say": "Bài này có hai mươi câu về giờ, thứ, ngày tháng và hẹn gặp. Bạn sẽ nghe giờ rồi tìm đồng hồ, nghe hẹn rồi tìm ngày trên tờ lịch."
+  },
+  {
+   "say": "Mỗi câu đúng bạn tự cộng một điểm. Cả bài có bốn mươi điểm."
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Hỏi giờ",
+   "intro": "Phần một. Bốn câu để hỏi giờ và nói giờ, kể cả giờ rưỡi, giờ kém.",
+   "phrases": [
+    {
+     "zh": "现在几点？",
+     "py": [
+      "xiàn",
+      "zài",
+      "jǐ",
+      "diǎn"
+     ],
+     "vi": "Bây giờ mấy giờ?",
+     "en": "What time is it now?",
+     "teach": [
+      {
+       "say": "{现在几点？} Bây giờ mấy giờ?"
+      },
+      {
+       "say": "{现在} là bây giờ. {点} là giờ, số đứng trước nó. {三点} là ba giờ.",
+       "note": "số + 点: … giờ"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Người ta đáp {现在两点}. Vậy là mấy giờ?",
+      "q": "现在两点",
+      "opts": [
+       {
+        "t": "Hai giờ"
+       },
+       {
+        "t": "Mười hai giờ"
+       }
+      ],
+      "ans": 0,
+      "why": "Hai giờ là {两点}. Mười hai giờ là {十二点}.",
+      "note": "两点 2 giờ · 十二点 12 giờ"
+     },
+     "write": {
+      "ch": "现",
+      "hv": "hiện",
+      "say": "Bên phải chữ {现} là chữ kiến, nghĩa là thấy. Đang thấy trước mắt, tức là hiện tại.",
+      "tip": "王 + 见 thấy, 8 nét"
+     }
+    },
+    {
+     "zh": "七点半",
+     "py": [
+      "qī",
+      "diǎn",
+      "bàn"
+     ],
+     "vi": "Bảy giờ rưỡi",
+     "en": "Half past seven",
+     "teach": [
+      {
+       "say": "{七点半}. Bảy giờ rưỡi."
+      },
+      {
+       "say": "{半} là một nửa. Đặt sau giờ thì thành rưỡi.",
+       "note": "giờ + 半: … rưỡi"
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Ghép thêm buổi vào nhé. Buổi tối là {晚上}, đứng trước giờ. Xếp thành câu.",
+      "goal": "Tám giờ rưỡi tối",
+      "tiles": [
+       "半",
+       "晚上",
+       "八点"
+      ],
+      "ans": [
+       1,
+       2,
+       0
+      ],
+      "why": "{晚上八点半}. Tiếng Trung nói cái lớn trước, buổi rồi mới tới giờ.",
+      "note": "buổi + giờ + phút"
+     },
+     "write": {
+      "ch": "半",
+      "hv": "bán",
+      "say": "Nét dọc của chữ {半} đi thẳng xuống giữa, chia chữ ra hai nửa bằng nhau.",
+      "tip": "半 một nửa, 5 nét"
+     }
+    },
+    {
+     "zh": "差五分八点",
+     "py": [
+      "chà",
+      "wǔ",
+      "fēn",
+      "bā",
+      "diǎn"
+     ],
+     "vi": "Tám giờ kém năm",
+     "en": "Five to eight",
+     "teach": [
+      {
+       "say": "{差五分八点}. Tám giờ kém năm."
+      },
+      {
+       "say": "{差} là thiếu. Thiếu năm phút nữa thì tám giờ.",
+       "note": "差 + phút + giờ"
+      },
+      {
+       "say": "{分} là phút. {八点五分} thì lại là tám giờ năm phút.",
+       "note": "八点五分: 8:05"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Xem kỹ nhé. {差十分九点} là mấy giờ?",
+      "q": "差十分九点",
+      "opts": [
+       {
+        "t": "9:10"
+       },
+       {
+        "t": "8:50"
+       }
+      ],
+      "ans": 1,
+      "why": "Còn thiếu mười phút mới tới chín giờ. Vậy là tám giờ năm mươi.",
+      "note": "差: thiếu, kém"
+     },
+     "write": {
+      "ch": "差",
+      "hv": "sai",
+      "say": "Chữ {差} có chín nét. Đọc giọng rơi là thiếu, đọc giọng ngang là đi công tác.",
+      "tip": "9 nét, phần dưới là 工"
+     }
+    },
+    {
+     "zh": "八点一刻",
+     "py": [
+      "bā",
+      "diǎn",
+      "yí",
+      "kè"
+     ],
+     "vi": "Tám giờ mười lăm",
+     "en": "A quarter past eight",
+     "teach": [
+      {
+       "say": "{八点一刻}. Tám giờ mười lăm."
+      },
+      {
+       "say": "{一刻} là mười lăm phút. Bốn khắc là một tiếng.",
+       "note": "一刻: 15 phút"
+      },
+      {
+       "say": "Kém mười lăm thì {差一刻}. {差一刻八点} là tám giờ kém mười lăm.",
+       "note": "差一刻八点: 7:45"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "{一刻} là mười lăm phút. Vậy {三刻} là bao nhiêu phút?",
+      "q": "三刻 là bao nhiêu?",
+      "opts": [
+       {
+        "t": "30 phút"
+       },
+       {
+        "t": "45 phút"
+       }
+      ],
+      "ans": 1,
+      "why": "Ba lần mười lăm là bốn mươi lăm. {八点三刻} là tám giờ bốn mươi lăm.",
+      "note": "三刻: 45 phút"
+     },
+     "write": {
+      "ch": "刻",
+      "hv": "khắc",
+      "say": "Bên phải chữ {刻} là con dao. Ngày xưa người ta khắc vạch lên bình nước để đo giờ.",
+      "tip": "刂 dao, 8 nét"
+     }
+    }
+   ],
+   "talk": {
+    "place": "Ở nhà, buổi sáng",
+    "say": "Buổi sáng, một người còn ngủ, một người sốt ruột.",
+    "again": "nosub",
+    "lines": [
+     {
+      "who": "a",
+      "zh": "快起床！现在几点了？",
+      "py": [
+       "kuài",
+       "qǐ",
+       "chuáng",
+       "xiàn",
+       "zài",
+       "jǐ",
+       "diǎn",
+       "le"
+      ],
+      "vi": "Dậy mau! Mấy giờ rồi hả?"
+     },
+     {
+      "who": "b",
+      "zh": "七点半。还早呢！",
+      "py": [
+       "qī",
+       "diǎn",
+       "bàn",
+       "hái",
+       "zǎo",
+       "ne"
+      ],
+      "vi": "Bảy giờ rưỡi. Còn sớm mà!"
+     },
+     {
+      "who": "a",
+      "zh": "你看错了，差五分八点！",
+      "py": [
+       "nǐ",
+       "kàn",
+       "cuò",
+       "le",
+       "chà",
+       "wǔ",
+       "fēn",
+       "bā",
+       "diǎn"
+      ],
+      "vi": "Nhìn nhầm rồi, tám giờ kém năm!"
+     },
+     {
+      "who": "b",
+      "zh": "什么？我八点一刻有课！",
+      "py": [
+       "shén",
+       "me",
+       "wǒ",
+       "bā",
+       "diǎn",
+       "yí",
+       "kè",
+       "yǒu",
+       "kè"
+      ],
+      "vi": "Cái gì? 8 giờ 15 tôi có tiết!"
+     }
+    ]
+   }
+  },
+  {
+   "title": "Nghe giờ, tìm đồng hồ",
+   "intro": "Phần hai. Giờ thì chỉ nghe thôi. Bạn tìm cái đồng hồ chỉ đúng giờ đó.",
+   "clock": {
+    "say": "Mỗi câu nghe hai lần, có bốn đồng hồ. Kim ngắn chỉ giờ, kim dài chỉ phút.",
+    "asks": [
+     {
+      "who": "a",
+      "zh": "现在三点半。",
+      "py": [
+       "xiàn",
+       "zài",
+       "sān",
+       "diǎn",
+       "bàn"
+      ],
+      "vi": "Bây giờ là ba giờ rưỡi.",
+      "clocks": [
+       "2:30",
+       "3:15",
+       "3:30",
+       "4:30"
+      ],
+      "ans": 2
+     },
+     {
+      "who": "b",
+      "zh": "早上七点一刻。",
+      "py": [
+       "zǎo",
+       "shang",
+       "qī",
+       "diǎn",
+       "yí",
+       "kè"
+      ],
+      "vi": "Bảy giờ mười lăm sáng.",
+      "clocks": [
+       "7:15",
+       "7:45",
+       "8:15",
+       "7:30"
+      ],
+      "ans": 0
+     },
+     {
+      "who": "a",
+      "zh": "差十分九点。",
+      "py": [
+       "chà",
+       "shí",
+       "fēn",
+       "jiǔ",
+       "diǎn"
+      ],
+      "vi": "Chín giờ kém mười.",
+      "clocks": [
+       "9:10",
+       "9:50",
+       "8:10",
+       "8:50"
+      ],
+      "ans": 3,
+      "why": "Chưa tới chín giờ đâu. Kim ngắn còn đứng trước số chín một chút."
+     },
+     {
+      "who": "b",
+      "zh": "下午两点二十。",
+      "py": [
+       "xià",
+       "wǔ",
+       "liǎng",
+       "diǎn",
+       "èr",
+       "shí"
+      ],
+      "vi": "Hai giờ hai mươi chiều.",
+      "clocks": [
+       "4:10",
+       "2:20",
+       "12:20",
+       "2:40"
+      ],
+      "ans": 1
+     },
+     {
+      "who": "a",
+      "zh": "差一刻十二点。",
+      "py": [
+       "chà",
+       "yí",
+       "kè",
+       "shí",
+       "èr",
+       "diǎn"
+      ],
+      "vi": "Mười hai giờ kém mười lăm.",
+      "clocks": [
+       "12:15",
+       "12:45",
+       "11:45",
+       "11:15"
+      ],
+      "ans": 2,
+      "why": "Thiếu mười lăm phút nữa mới tới mười hai giờ, nên còn là mười một giờ bốn mươi lăm."
+     }
+    ]
+   }
+  },
+  {
+   "title": "Thứ, ngày, tháng",
+   "intro": "Phần ba. Biết giờ rồi, giờ tới thứ, ngày và tháng.",
+   "phrases": [
+    {
+     "zh": "今天星期几？",
+     "py": [
+      "jīn",
+      "tiān",
+      "xīng",
+      "qī",
+      "jǐ"
+     ],
+     "vi": "Hôm nay thứ mấy?",
+     "en": "What day is it today?",
+     "teach": [
+      {
+       "say": "{今天星期几？} Hôm nay thứ mấy?"
+      },
+      {
+       "say": "{星期} là tuần. Thứ hai là {星期一}, thứ ba là {星期二}.",
+       "note": "星期一 = thứ hai"
+      },
+      {
+       "say": "Số của họ luôn nhỏ hơn số của mình một. Nhớ trừ đi một là được.",
+       "note": "thứ của mình − 1"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Trừ đi một nhé. {星期五} là thứ mấy?",
+      "q": "星期五",
+      "opts": [
+       {
+        "t": "Thứ năm"
+       },
+       {
+        "t": "Thứ sáu"
+       }
+      ],
+      "ans": 1,
+      "why": "Số năm của họ là thứ sáu của mình. Mai được nghỉ rồi!",
+      "note": "星期五 = thứ sáu"
+     },
+     "write": {
+      "ch": "星",
+      "hv": "tinh",
+      "say": "Chữ {星} có mặt trời ở trên, chữ sinh ở dưới. Nghĩa gốc là ngôi sao.",
+      "tip": "日 + 生, 9 nét"
+     }
+    },
+    {
+     "zh": "今天几月几号？",
+     "py": [
+      "jīn",
+      "tiān",
+      "jǐ",
+      "yuè",
+      "jǐ",
+      "hào"
+     ],
+     "vi": "Hôm nay ngày mấy tháng mấy?",
+     "en": "What's the date today?",
+     "teach": [
+      {
+       "say": "{今天几月几号？} Hôm nay ngày mấy tháng mấy?"
+      },
+      {
+       "say": "{月} là tháng, {号} là ngày. Tháng luôn đứng trước ngày.",
+       "note": "tháng trước, ngày sau"
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Tết năm nay rơi vào mùng sáu tháng hai dương lịch. Xếp ngày đó nhé.",
+      "goal": "Ngày 6 tháng 2",
+      "tiles": [
+       "六号",
+       "二月"
+      ],
+      "ans": [
+       1,
+       0
+      ],
+      "why": "{二月六号}. Tháng trước, ngày sau, ngược với mình.",
+      "note": "二月六号: 6/2"
+     },
+     "write": {
+      "ch": "月",
+      "hv": "nguyệt",
+      "say": "Chữ {月} vẽ trăng khuyết. Trăng tròn rồi khuyết là hết một tháng.",
+      "tip": "月 trăng, tháng, 4 nét"
+     }
+    },
+    {
+     "zh": "明天是星期天",
+     "py": [
+      "míng",
+      "tiān",
+      "shì",
+      "xīng",
+      "qī",
+      "tiān"
+     ],
+     "vi": "Ngày mai là chủ nhật",
+     "en": "Tomorrow is Sunday",
+     "teach": [
+      {
+       "say": "{明天是星期天}. Ngày mai là chủ nhật."
+      },
+      {
+       "say": "Chủ nhật không có số, mà gọi là {星期天}. Khi viết thì hay ghi là {星期日}.",
+       "note": "星期天 = 星期日: chủ nhật"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "{今天} hôm nay, {明天} ngày mai. Theo bạn, {后天} là ngày nào?",
+      "q": "后天 là ngày nào?",
+      "opts": [
+       {
+        "t": "Ngày kia"
+       },
+       {
+        "t": "Hôm qua"
+       }
+      ],
+      "ans": 0,
+      "why": "{后} là sau. Sau ngày mai là ngày kia. Hôm qua là {昨天}.",
+      "note": "昨天 · 今天 · 明天 · 后天"
+     },
+     "write": {
+      "ch": "天",
+      "hv": "thiên",
+      "say": "Chữ {天} có chữ đại, thêm một nét trên đầu. Trên đầu người là trời.",
+      "tip": "一 + 大, 4 nét"
+     }
+    },
+    {
+     "zh": "你的生日是几号？",
+     "py": [
+      "nǐ",
+      "de",
+      "shēng",
+      "rì",
+      "shì",
+      "jǐ",
+      "hào"
+     ],
+     "vi": "Sinh nhật bạn ngày mấy?",
+     "en": "When is your birthday?",
+     "teach": [
+      {
+       "say": "{你的生日是几号？} Sinh nhật bạn ngày mấy?"
+      },
+      {
+       "say": "{生日} là ngày sinh. Tới hôm đó thì chúc {生日快乐}!",
+       "note": "生日快乐！ Chúc mừng sinh nhật!"
+      }
+     ],
+     "game": {
+      "kind": "reply",
+      "ask": "Đến lượt bạn. Một người bạn mới quen khoe với bạn.",
+      "a": {
+       "zh": "下个月是我的生日！",
+       "vi": "Tháng sau là sinh nhật tôi!"
+      },
+      "hint": "Sinh nhật bạn ngày mấy?",
+      "help": "sinh nhật = 生日",
+      "b": {
+       "zh": "你的生日是几号？",
+       "vi": "Sinh nhật bạn ngày mấy?"
+      }
+     },
+     "write": {
+      "ch": "生",
+      "hv": "sinh",
+      "say": "Chữ {生} vẽ một mầm cây vừa nhú lên khỏi mặt đất.",
+      "tip": "生 sinh ra, 5 nét"
+     }
+    }
+   ],
+   "talk": {
+    "place": "Trong giờ nghỉ trưa",
+    "say": "Hai đồng nghiệp đang nói về một ngày quan trọng.",
+    "again": "role",
+    "role": "a",
+    "turn": "Giờ bạn là người hỏi. Nói bằng tiếng Trung nhé.",
+    "lines": [
+     {
+      "who": "a",
+      "zh": "今天几月几号？",
+      "py": [
+       "jīn",
+       "tiān",
+       "jǐ",
+       "yuè",
+       "jǐ",
+       "hào"
+      ],
+      "vi": "Hôm nay ngày mấy tháng mấy?",
+      "you": "Hôm nay ngày mấy tháng mấy?"
+     },
+     {
+      "who": "b",
+      "zh": "一月二十八号，星期四。",
+      "py": [
+       "yī",
+       "yuè",
+       "èr",
+       "shí",
+       "bā",
+       "hào",
+       "xīng",
+       "qī",
+       "sì"
+      ],
+      "vi": "28 tháng 1, thứ năm."
+     },
+     {
+      "who": "a",
+      "zh": "你的生日是几号？",
+      "py": [
+       "nǐ",
+       "de",
+       "shēng",
+       "rì",
+       "shì",
+       "jǐ",
+       "hào"
+      ],
+      "vi": "Sinh nhật bạn ngày mấy?",
+      "you": "Sinh nhật bạn ngày mấy?"
+     },
+     {
+      "who": "b",
+      "zh": "就是今天！",
+      "py": [
+       "jiù",
+       "shì",
+       "jīn",
+       "tiān"
+      ],
+      "vi": "Chính là hôm nay!"
+     },
+     {
+      "who": "a",
+      "zh": "生日快乐！",
+      "py": [
+       "shēng",
+       "rì",
+       "kuài",
+       "lè"
+      ],
+      "vi": "Chúc mừng sinh nhật!",
+      "you": "Chúc mừng sinh nhật!"
+     }
+    ]
+   }
+  },
+  {
+   "title": "Tìm trên tờ lịch",
+   "intro": "Phần bốn. Trước mặt bạn là tờ lịch tháng hai. Mỗi câu nói tới một ngày, bạn tìm ngày đó nhé.",
+   "calendar": {
+    "say": "Trên lịch, hôm nay là mùng ba, thứ tư. Mỗi câu nghe hai lần.",
+    "today": "2027-02-03",
+    "title": "二月 · Tháng 2/2027",
+    "pics": {
+     "6": "🧧",
+     "14": "💝"
+    },
+    "asks": [
+     {
+      "who": "a",
+      "zh": "我的生日是二月二十四号。",
+      "rows": [
+       "我的生日是",
+       "二月二十四号。"
+      ],
+      "py": [
+       "wǒ",
+       "de",
+       "shēng",
+       "rì",
+       "shì",
+       "èr",
+       "yuè",
+       "èr",
+       "shí",
+       "sì",
+       "hào"
+      ],
+      "vi": "Sinh nhật tôi là 24 tháng 2.",
+      "ans": 24
+     },
+     {
+      "who": "b",
+      "zh": "后天我们去看电影吧。",
+      "rows": [
+       "后天我们去",
+       "看电影吧。"
+      ],
+      "py": [
+       "hòu",
+       "tiān",
+       "wǒ",
+       "men",
+       "qù",
+       "kàn",
+       "diàn",
+       "yǐng",
+       "ba"
+      ],
+      "vi": "Ngày kia mình đi xem phim nhé.",
+      "ans": 5,
+      "why": "Hôm nay mùng ba, ngày mai mùng bốn, ngày kia là mùng năm."
+     },
+     {
+      "who": "a",
+      "zh": "星期六是春节。",
+      "py": [
+       "xīng",
+       "qī",
+       "liù",
+       "shì",
+       "chūn",
+       "jié"
+      ],
+      "vi": "Thứ bảy là Tết.",
+      "ans": 6,
+      "why": "{星期六} là thứ bảy. Tết năm nay rơi đúng ngày nghỉ, hơi tiếc một chút."
+     },
+     {
+      "who": "b",
+      "zh": "我们下个星期一上班。",
+      "rows": [
+       "我们",
+       "下个星期一上班。"
+      ],
+      "py": [
+       "wǒ",
+       "men",
+       "xià",
+       "ge",
+       "xīng",
+       "qī",
+       "yī",
+       "shàng",
+       "bān"
+      ],
+      "vi": "Thứ hai tuần sau mình đi làm.",
+      "ans": 8,
+      "why": "{下个星期} là tuần sau. {星期一} là thứ hai."
+     },
+     {
+      "who": "a",
+      "zh": "一个星期以后见！",
+      "py": [
+       "yí",
+       "ge",
+       "xīng",
+       "qī",
+       "yǐ",
+       "hòu",
+       "jiàn"
+      ],
+      "vi": "Một tuần nữa gặp nhé!",
+      "ans": 10,
+      "why": "Từ mùng ba, đếm thêm bảy ngày. Nhìn thẳng xuống một hàng là thấy."
+     }
+    ]
+   }
+  },
+  {
+   "title": "Hẹn nhau",
+   "intro": "Phần năm. Có ngày có giờ rồi thì mình hẹn nhau thôi.",
+   "phrases": [
+    {
+     "zh": "你什么时候有空？",
+     "py": [
+      "nǐ",
+      "shén",
+      "me",
+      "shí",
+      "hou",
+      "yǒu",
+      "kòng"
+     ],
+     "vi": "Khi nào bạn rảnh?",
+     "en": "When are you free?",
+     "teach": [
+      {
+       "say": "{你什么时候有空？} Khi nào bạn rảnh?"
+      },
+      {
+       "say": "{什么时候} là khi nào. {有空} là có thời gian trống, tức là rảnh.",
+       "note": "有空 rảnh · 没空 bận"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn rủ đi chơi, người ta đáp {我今天没空}. Vậy là sao?",
+      "q": "我今天没空",
+      "opts": [
+       {
+        "t": "Hôm nay bận"
+       },
+       {
+        "t": "Hôm nay rảnh"
+       }
+      ],
+      "ans": 0,
+      "why": "{没} là không có. {没空} là không rảnh.",
+      "note": "没空: không rảnh"
+     },
+     "write": {
+      "ch": "时",
+      "hv": "thời",
+      "say": "Bên trái chữ {时} là mặt trời. Người xưa nhìn mặt trời mà đoán giờ.",
+      "tip": "日 + 寸, 7 nét"
+     }
+    },
+    {
+     "zh": "周末一起吃饭吧",
+     "py": [
+      "zhōu",
+      "mò",
+      "yì",
+      "qǐ",
+      "chī",
+      "fàn",
+      "ba"
+     ],
+     "vi": "Cuối tuần đi ăn với nhau nhé",
+     "en": "Let's eat together this weekend",
+     "teach": [
+      {
+       "say": "{周末一起吃饭吧}. Cuối tuần đi ăn với nhau nhé."
+      },
+      {
+       "say": "{周末} là cuối tuần. {周} cũng là tuần, nên {周一} là thứ hai.",
+       "note": "周一 = 星期一"
+      },
+      {
+       "say": "{一起} là cùng nhau, {吧} ở cuối để rủ.",
+       "note": "一起…吧: cùng … nhé"
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Giờ rủ đi xem phim. Xem phim là {看电影}. Xếp thành câu nhé.",
+      "goal": "Cuối tuần đi xem phim với nhau nhé",
+      "tiles": [
+       "看电影吧",
+       "周末",
+       "一起"
+      ],
+      "ans": [
+       1,
+       2,
+       0
+      ],
+      "why": "{周末一起看电影吧}. Rủ làm gì thì đặt việc đó sau {一起}.",
+      "note": "周末 + 一起 + việc + 吧"
+     },
+     "write": {
+      "ch": "周",
+      "hv": "chu",
+      "say": "{周} còn có nghĩa là một vòng. Hết một vòng bảy ngày thì được một tuần.",
+      "tip": "周 tuần, vòng, 8 nét"
+     }
+    },
+    {
+     "zh": "几点见面？",
+     "py": [
+      "jǐ",
+      "diǎn",
+      "jiàn",
+      "miàn"
+     ],
+     "vi": "Mấy giờ gặp?",
+     "en": "What time shall we meet?",
+     "teach": [
+      {
+       "say": "{几点见面？} Mấy giờ gặp?"
+      },
+      {
+       "say": "{见面} là gặp mặt. Chốt giờ xong thì nói gọn, {七点见}!",
+       "note": "giờ + 见: … gặp nhé"
+      }
+     ],
+     "game": {
+      "kind": "reply",
+      "ask": "Đến lượt bạn. Bạn của bạn vừa nhắn tin.",
+      "a": {
+       "zh": "明天在咖啡馆见！",
+       "vi": "Mai gặp ở quán cà phê nhé!"
+      },
+      "hint": "Mấy giờ gặp?",
+      "help": "gặp mặt = 见面",
+      "b": {
+       "zh": "几点见面？",
+       "vi": "Mấy giờ gặp?"
+      }
+     },
+     "write": {
+      "ch": "面",
+      "hv": "diện",
+      "say": "Chữ {面} vẽ một khuôn mặt, ở giữa là con mắt.",
+      "tip": "面 mặt, 9 nét"
+     }
+    },
+    {
+     "zh": "不见不散",
+     "py": [
+      "bú",
+      "jiàn",
+      "bú",
+      "sàn"
+     ],
+     "vi": "Không gặp không về",
+     "en": "Be there or be square",
+     "first": true,
+     "teach": [
+      {
+       "say": "{不见不散}. Không gặp không về."
+      },
+      {
+       "say": "Câu này nói sau khi đã hẹn xong, ý là ai tới trước thì đợi, không bỏ về."
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn hẹn xong, nhắn thêm {不见不散}. Ý của câu này là gì?",
+      "q": "不见不散",
+      "opts": [
+       {
+        "t": "Không tới thì thôi"
+       },
+       {
+        "t": "Nhất định phải gặp"
+       }
+      ],
+      "ans": 1,
+      "why": "Chưa gặp thì chưa về. Vậy là hẹn chắc rồi đó.",
+      "note": "不见不散: hẹn chắc nhé"
+     },
+     "write": {
+      "ch": "散",
+      "hv": "tán",
+      "say": "{散} là tan, như tan họp, tan chợ. Chữ này có mười hai nét.",
+      "tip": "散 tan, rời ra, 12 nét"
+     }
+    }
+   ],
+   "talk": {
+    "place": "Gọi điện rủ đi ăn",
+    "say": "Nghe một cuộc gọi, từ lúc hỏi rảnh không tới lúc chốt giờ.",
+    "again": "nosub",
+    "lines": [
+     {
+      "who": "b",
+      "zh": "你什么时候有空？周末一起吃饭吧！",
+      "py": [
+       "nǐ",
+       "shén",
+       "me",
+       "shí",
+       "hou",
+       "yǒu",
+       "kòng",
+       "zhōu",
+       "mò",
+       "yì",
+       "qǐ",
+       "chī",
+       "fàn",
+       "ba"
+      ],
+      "vi": "Khi nào bạn rảnh? Cuối tuần đi ăn nhé!"
+     },
+     {
+      "who": "a",
+      "zh": "星期六没空，星期天可以。",
+      "py": [
+       "xīng",
+       "qī",
+       "liù",
+       "méi",
+       "kòng",
+       "xīng",
+       "qī",
+       "tiān",
+       "kě",
+       "yǐ"
+      ],
+      "vi": "Thứ bảy bận, chủ nhật thì được."
+     },
+     {
+      "who": "b",
+      "zh": "好！几点见面？",
+      "py": [
+       "hǎo",
+       "jǐ",
+       "diǎn",
+       "jiàn",
+       "miàn"
+      ],
+      "vi": "Được! Mấy giờ gặp?"
+     },
+     {
+      "who": "a",
+      "zh": "晚上六点半，不见不散！",
+      "py": [
+       "wǎn",
+       "shang",
+       "liù",
+       "diǎn",
+       "bàn",
+       "bú",
+       "jiàn",
+       "bú",
+       "sàn"
+      ],
+      "vi": "Sáu rưỡi tối, không gặp không về!"
+     }
+    ]
+   }
+  },
+  {
+   "title": "Một ngày của tôi",
+   "intro": "Phần sáu. Ghép giờ với việc, bạn kể được trọn một ngày của mình.",
+   "phrases": [
+    {
+     "zh": "我每天六点起床",
+     "py": [
+      "wǒ",
+      "měi",
+      "tiān",
+      "liù",
+      "diǎn",
+      "qǐ",
+      "chuáng"
+     ],
+     "vi": "Mỗi ngày tôi dậy lúc sáu giờ",
+     "en": "I get up at six every day",
+     "teach": [
+      {
+       "say": "{我每天六点起床}. Mỗi ngày tôi dậy lúc sáu giờ."
+      },
+      {
+       "say": "{每天} là mỗi ngày. {起床} là ra khỏi giường.",
+       "note": "每天 mỗi ngày"
+      },
+      {
+       "say": "Giờ đứng trước, việc đứng sau. Nói ngược lại là sai.",
+       "note": "giờ trước, việc sau"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Câu nào nói đúng?",
+      "q": "Tôi ăn cơm lúc bảy giờ",
+      "opts": [
+       {
+        "t": "我吃饭七点"
+       },
+       {
+        "t": "我七点吃饭"
+       }
+      ],
+      "ans": 1,
+      "why": "{我七点吃饭}. Giờ phải đứng trước việc.",
+      "note": "người + giờ + việc"
+     },
+     "write": {
+      "ch": "起",
+      "hv": "khởi",
+      "say": "Trong chữ {起} có chữ tẩu, nghĩa là đi. Muốn đi thì phải đứng dậy đã.",
+      "tip": "走 đi + 己, 10 nét"
+     }
+    },
+    {
+     "zh": "我八点上班",
+     "py": [
+      "wǒ",
+      "bā",
+      "diǎn",
+      "shàng",
+      "bān"
+     ],
+     "vi": "Tám giờ tôi vào làm",
+     "en": "I start work at eight",
+     "teach": [
+      {
+       "say": "{我八点上班}. Tám giờ tôi vào làm."
+      },
+      {
+       "say": "{上班} là đi làm. Học sinh thì nói {上课}, vào học.",
+       "note": "上班 đi làm · 上课 vào học"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "{上班} là vào làm. Vậy câu nào là tan làm?",
+      "q": "Tan làm",
+      "opts": [
+       {
+        "t": "下班"
+       },
+       {
+        "t": "起班"
+       }
+      ],
+      "ans": 0,
+      "why": "{上} là lên, {下} là xuống. {下班} là câu ai cũng mong.",
+      "note": "上班 vào làm · 下班 tan làm"
+     },
+     "write": {
+      "ch": "上",
+      "hv": "thượng",
+      "say": "Chữ {上} có ba nét. Nét ngang dưới cùng là mặt đất, mọi thứ nằm ở trên.",
+      "tip": "上 trên, lên, 3 nét"
+     }
+    },
+    {
+     "zh": "中午休息一个小时",
+     "py": [
+      "zhōng",
+      "wǔ",
+      "xiū",
+      "xi",
+      "yí",
+      "ge",
+      "xiǎo",
+      "shí"
+     ],
+     "vi": "Trưa nghỉ một tiếng",
+     "en": "We take an hour off at noon",
+     "teach": [
+      {
+       "say": "{中午休息一个小时}. Trưa nghỉ một tiếng."
+      },
+      {
+       "say": "{小时} là tiếng đồng hồ, còn {点} là giờ trên mặt đồng hồ.",
+       "note": "一个小时 một tiếng · 一点 một giờ"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn học hai tiếng. Hai tiếng nói thế nào?",
+      "q": "Hai tiếng đồng hồ",
+      "opts": [
+       {
+        "t": "两点"
+       },
+       {
+        "t": "两个小时"
+       }
+      ],
+      "ans": 1,
+      "why": "{两点} là hai giờ. {两个小时} mới là hai tiếng.",
+      "note": "点: lúc mấy giờ · 小时: mấy tiếng"
+     },
+     "write": {
+      "ch": "午",
+      "hv": "ngọ",
+      "say": "Chữ {午} đọc Hán Việt là ngọ. Giờ ngọ là lúc giữa trưa.",
+      "tip": "午 trưa, 4 nét"
+     }
+    },
+    {
+     "zh": "我晚上十一点睡觉",
+     "py": [
+      "wǒ",
+      "wǎn",
+      "shang",
+      "shí",
+      "yī",
+      "diǎn",
+      "shuì",
+      "jiào"
+     ],
+     "vi": "Mười một giờ đêm tôi đi ngủ",
+     "en": "I go to bed at eleven",
+     "teach": [
+      {
+       "say": "{我晚上十一点睡觉}. Mười một giờ đêm tôi đi ngủ."
+      },
+      {
+       "say": "{晚上} dùng cho cả buổi tối lẫn đêm. Nửa đêm thì có {半夜}.",
+       "note": "半夜: nửa đêm"
+      }
+     ],
+     "game": {
+      "kind": "reply",
+      "ask": "Đến lượt bạn. Bác sĩ hỏi, và bạn thì thật thà.",
+      "a": {
+       "zh": "你晚上几点睡觉？",
+       "vi": "Buổi tối bạn mấy giờ ngủ?"
+      },
+      "hint": "Mười một giờ đêm tôi đi ngủ",
+      "help": "buổi tối = 晚上",
+      "b": {
+       "zh": "我晚上十一点睡觉。",
+       "vi": "Mười một giờ đêm tôi đi ngủ"
+      }
+     },
+     "write": {
+      "ch": "睡",
+      "hv": "thụy",
+      "say": "Bên trái chữ {睡} là con mắt. Bên phải là rủ xuống. Mí mắt rủ xuống là buồn ngủ rồi.",
+      "tip": "目 mắt + 垂 rủ, 13 nét"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Trễ giờ, đổi hẹn",
+   "intro": "Phần bảy. Hẹn thì hẹn vậy, chứ ai mà chẳng có lúc trễ.",
+   "phrases": [
+    {
+     "zh": "我迟到了",
+     "py": [
+      "wǒ",
+      "chí",
+      "dào",
+      "le"
+     ],
+     "vi": "Tôi tới trễ rồi",
+     "en": "I'm late",
+     "teach": [
+      {
+       "say": "{我迟到了}. Tôi tới trễ rồi."
+      },
+      {
+       "say": "{迟} là muộn, {到} là tới. Tới muộn thì nên nói thêm {对不起}.",
+       "note": "迟到: tới trễ"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Hẹn bảy giờ, bảy giờ rưỡi mới thấy anh ấy chạy tới. Anh ấy sẽ nói gì?",
+      "q": "Tới trễ rồi",
+      "opts": [
+       {
+        "t": "我迟到了"
+       },
+       {
+        "t": "我起床了"
+       }
+      ],
+      "ans": 0,
+      "why": "{迟到} là tới trễ. Câu kia là tôi dậy rồi, nghe còn đáng giận hơn.",
+      "note": "迟到: tới trễ"
+     },
+     "write": {
+      "ch": "迟",
+      "hv": "trì",
+      "say": "Trong chữ {迟} có chữ xích, là cây thước. Đi từng thước một thì trễ là phải.",
+      "tip": "辶 đi + 尺 thước, 7 nét"
+     }
+    },
+    {
+     "zh": "来得及吗？",
+     "py": [
+      "lái",
+      "de",
+      "jí",
+      "ma"
+     ],
+     "vi": "Có kịp không?",
+     "en": "Will we make it?",
+     "teach": [
+      {
+       "say": "{来得及吗？} Có kịp không?"
+      },
+      {
+       "say": "Kịp thì {来得及}, không kịp thì {来不及}.",
+       "note": "来得及 kịp · 来不及 không kịp"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn hỏi có kịp giờ tàu không. Người kia lắc đầu, {来不及了}. Vậy là sao?",
+      "q": "来不及了",
+      "opts": [
+       {
+        "t": "Còn kịp"
+       },
+       {
+        "t": "Không kịp nữa"
+       }
+      ],
+      "ans": 1,
+      "why": "Có chữ {不} ở giữa là không kịp. Thôi, đợi chuyến sau.",
+      "note": "来不及了: không kịp nữa"
+     },
+     "write": {
+      "ch": "及",
+      "hv": "cập",
+      "say": "Chữ xưa {及} vẽ một bàn tay với tới người phía trước. Với tới là kịp.",
+      "tip": "及 kịp, tới, 3 nét"
+     }
+    },
+    {
+     "zh": "时间过得真快",
+     "py": [
+      "shí",
+      "jiān",
+      "guò",
+      "de",
+      "zhēn",
+      "kuài"
+     ],
+     "vi": "Thời gian trôi nhanh thật",
+     "en": "Time flies",
+     "first": true,
+     "teach": [
+      {
+       "say": "{时间过得真快}. Thời gian trôi nhanh thật."
+      },
+      {
+       "say": "{过} ở đây là trôi qua. {真快} là nhanh thật.",
+       "note": "过得真快: trôi nhanh thật"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn nghe câu này trong một buổi họp lớp. {时间过得真快}. Người đó thấy sao?",
+      "q": "时间过得真快",
+      "opts": [
+       {
+        "t": "Mới đó mà đã lâu"
+       },
+       {
+        "t": "Ngồi mãi chưa hết giờ"
+       }
+      ],
+      "ans": 0,
+      "why": "{快} là nhanh. Mới hôm nào còn đi học đây mà.",
+      "note": "快 nhanh · 慢 chậm"
+     },
+     "write": {
+      "ch": "间",
+      "hv": "gian",
+      "say": "Chữ {间} vẽ nắng lọt qua khe cửa. Khe hở đó là khoảng ở giữa.",
+      "tip": "门 cửa + 日 nắng, 7 nét"
+     }
+    },
+    {
+     "zh": "改天再说吧",
+     "py": [
+      "gǎi",
+      "tiān",
+      "zài",
+      "shuō",
+      "ba"
+     ],
+     "vi": "Để hôm khác nhé",
+     "en": "Let's do it another day",
+     "teach": [
+      {
+       "say": "{改天再说吧}. Để hôm khác nhé."
+      },
+      {
+       "say": "{改} là đổi, {改天} là đổi sang ngày khác. {再说} là hẵng tính.",
+       "note": "改天: hôm khác"
+      },
+      {
+       "say": "Đôi khi đây chỉ là cách từ chối cho khéo. Nghe vậy thì đừng hỏi dồn."
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Nói rõ hơn nhé. Bạn muốn hẹn hôm khác gặp. Xếp thành câu.",
+      "goal": "Để hôm khác gặp nhé",
+      "tiles": [
+       "见面",
+       "吧",
+       "改天"
+      ],
+      "ans": [
+       2,
+       0,
+       1
+      ],
+      "why": "{改天见面吧}. Hẹn việc gì thì đặt việc đó sau {改天}.",
+      "note": "改天 + việc + 吧"
+     },
+     "write": {
+      "ch": "改",
+      "hv": "cải",
+      "say": "Bên trái chữ {改} là chữ kỷ, nghĩa là mình. Sửa đổi thì bắt đầu từ mình.",
+      "tip": "己 mình + 攵, 7 nét"
+     }
+    }
+   ],
+   "talk": {
+    "place": "Hẹn xem phim",
+    "say": "Phim sắp chiếu, mà một người vẫn chưa tới.",
+    "again": "role",
+    "role": "a",
+    "turn": "Giờ bạn là người tới trễ. Nói bằng tiếng Trung nhé.",
+    "lines": [
+     {
+      "who": "b",
+      "zh": "电影七点开始，你在哪里？",
+      "py": [
+       "diàn",
+       "yǐng",
+       "qī",
+       "diǎn",
+       "kāi",
+       "shǐ",
+       "nǐ",
+       "zài",
+       "nǎ",
+       "lǐ"
+      ],
+      "vi": "Phim chiếu lúc 7 giờ, bạn đâu rồi?"
+     },
+     {
+      "who": "a",
+      "zh": "对不起，我迟到了！来得及吗？",
+      "py": [
+       "duì",
+       "bu",
+       "qǐ",
+       "wǒ",
+       "chí",
+       "dào",
+       "le",
+       "lái",
+       "de",
+       "jí",
+       "ma"
+      ],
+      "vi": "Xin lỗi, tôi trễ rồi! Có kịp không?",
+      "you": "Xin lỗi, tôi trễ rồi! Có kịp không?"
+     },
+     {
+      "who": "b",
+      "zh": "来不及了，现在七点半。",
+      "py": [
+       "lái",
+       "bu",
+       "jí",
+       "le",
+       "xiàn",
+       "zài",
+       "qī",
+       "diǎn",
+       "bàn"
+      ],
+      "vi": "Không kịp nữa, 7 giờ rưỡi rồi."
+     },
+     {
+      "who": "a",
+      "zh": "那改天再看吧。我请你吃饭！",
+      "py": [
+       "nà",
+       "gǎi",
+       "tiān",
+       "zài",
+       "kàn",
+       "ba",
+       "wǒ",
+       "qǐng",
+       "nǐ",
+       "chī",
+       "fàn"
+      ],
+      "vi": "Vậy hôm khác xem nhé. Tôi mời bạn ăn!",
+      "you": "Vậy hôm khác xem nhé. Tôi mời bạn ăn!"
+     }
+    ]
+   }
+  }
+ ],
+ "quick": {
+  "title": "Thử thách cuối",
+  "say": "Mười câu cuối. Không nhìn chữ, chỉ nghe, và nói nghĩa trước khi hết giờ.",
+  "ids": [
+   3,
+   11,
+   6,
+   18,
+   4,
+   9,
+   17,
+   15,
+   12,
+   20
+  ]
+ },
+ "score": [
+  [
+   "33–40",
+   "Hẹn là tới đúng giờ!"
+  ],
+  [
+   "20–32",
+   "Nghe lại phần đồng hồ nhé"
+  ],
+  [
+   "Dưới 20",
+   "Xem lại từng phần nhé"
+  ]
+ ],
+ "end": [
+  {
+   "say": "Bạn được bao nhiêu điểm trên bốn mươi? Viết vào bình luận nhé."
+  },
+  {
+   "say": "Viết luôn ngày sinh nhật của bạn bằng tiếng Trung, tháng trước, ngày sau."
+  },
+  {
+   "say": "À, {差一刻七点} là sáu giờ bốn mươi lăm. Lần sau đừng để người ta đợi nhé. {不见不散！}"
+  }
+ ],
+ "youtube": "Trọn bộ 20 câu nói ngày giờ, hẹn gặp bằng tiếng Trung (kèm cách viết)\n\nNgười ta nhắn 差一刻七点见, bạn tới lúc 7 giờ 15 và trễ nửa tiếng. Bài học này có 20 câu tiếng Trung để hỏi giờ, nói thứ, ngày, tháng, rủ nhau đi ăn, kể một ngày của mình và xin lỗi khi tới trễ.\n\nĐây là bài học tương tác: bạn nghe giờ rồi tìm đúng đồng hồ, nghe hẹn rồi tìm ngày trên tờ lịch tháng 2/2027, đoán nghĩa, viết theo từng nét và đóng vai trong hội thoại. Mỗi câu trả lời đúng được 1 điểm, tổng cộng 40 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- 20 câu với chữ Hán, pinyin có màu theo thanh điệu và nghĩa tiếng Việt\n- Giờ rưỡi 半, giờ kém 差, mười lăm phút 一刻\n- Vì sao 星期一 là thứ hai, và mẹo trừ đi một\n- 两点 và 两个小时 khác nhau thế nào\n- 4 đoạn hội thoại: buổi sáng, giờ nghỉ trưa, rủ đi ăn, trễ giờ xem phim\n- Cách viết 20 chữ Hán theo từng nét, kèm mẹo nhớ\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #tiengtrunggiaotiep #ngaythangtiengtrung"
+}
