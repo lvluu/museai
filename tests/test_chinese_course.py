@@ -352,3 +352,4 @@ def test_yi_in_a_time_of_day():
     pytest.importorskip("pypinyin")
     assert real_pinyin("差一刻七点见！") == ["chà", "yí", "kè", "qī", "diǎn", "jiàn"]
     assert real_pinyin("我晚上十一点睡觉。")[3:6] == ["shí", "yī", "diǎn"]
+    assert real_pinyin("他是谁？") == ["tā", "shì", "shéi"]
