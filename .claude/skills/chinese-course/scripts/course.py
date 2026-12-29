@@ -62,7 +62,7 @@ def pinyin(zh, given=None):
                        "不客气": [["bú"], ["kè"], ["qi"]], "关系": [["guān"], ["xi"]], "认识": [["rèn"], ["shi"]],
                        "没关系": [["méi"], ["guān"], ["xi"]], "对不起": [["duì"], ["bu"], ["qǐ"]],
                        "谢谢": [["xiè"], ["xie"]], "名字": [["míng"], ["zi"]], "什么": [["shén"], ["me"]],
-                       "不见": [["bú"], ["jiàn"]], "好久不见": [["hǎo"], ["jiǔ"], ["bú"], ["jiàn"]],
+                       "不见": [["bú"], ["jiàn"]], "不大": [["bú"], ["dà"]], "好久不见": [["hǎo"], ["jiǔ"], ["bú"], ["jiàn"]],
                        "吃了": [["chī"], ["le"]], "来晚了": [["lái"], ["wǎn"], ["le"]],
                        "喜欢": [["xǐ"], ["huan"]], "漂亮": [["piào"], ["liang"]], "衣服": [["yī"], ["fu"]],
                        "朋友": [["péng"], ["you"]], "哥哥": [["gē"], ["ge"]], "学生": [["xué"], ["sheng"]],
@@ -1141,6 +1141,8 @@ def looks(text, theme):
     if theme != "panda":
         if (HERE / "themes" / f"{theme}.webp").exists():  # its painting
             css += f":root{{--hero:url({uri(theme + '.webp', 'image/webp', HERE / 'themes')})}}\n"
+        if (HERE / "themes" / f"{theme}-badge.webp").exists():  # the round picture of its title scenes
+            css += f":root{{--badge:url({uri(theme + '-badge.webp', 'image/webp', HERE / 'themes')})}}\n"
         return css, hanzi
     faces = {"BG": "bricolage-grotesque-latin", "BGV": "bricolage-grotesque-vietnamese", "IN": "inter-latin", "INV": "inter-vietnamese"}
     css += "".join(f"@font-face{{font-family:{k};font-weight:100 900;src:url({uri(v + '-wght-normal.woff2', 'font/woff2')})}}\n" for k, v in faces.items())

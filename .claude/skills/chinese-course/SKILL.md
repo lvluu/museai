@@ -125,7 +125,7 @@ Shorts in the Shorts feed does not count. A lesson must therefore hold the viewe
   apricot (owner, 26 December 2026: light, warm and calm, a painting, not dark and not like Panda English). The first two lessons
   (`chao-hoi`, `100-tu`) keep `panda`. The other files in `scripts/themes/` are for when the owner asks: `mat-ong` (autumn village,
   honey), `bang-dem` (dark board), `do-vang` (red and gold). A new theme defines every variable that `panda.css` defines; its painting
-  is `<theme>.webp` beside the css (`--hero`).
+  is `<theme>.webp` beside the css (`--hero`), the round picture of its title scenes `<theme>-badge.webp` (`--badge`): the channel's bee.
 - In a line, `{...}` is Chinese and the Mandarin voice reads it.
 - The Vietnamese voice is as fast as the Chinese voices (user, 28 December 2026): `SPEED` in `course.py`, for every lesson. A
   listening video keeps its slow narrator.
