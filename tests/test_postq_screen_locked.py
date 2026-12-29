@@ -35,13 +35,22 @@ ctx.globalThis = ctx; ctx.self = ctx;
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(ext, 'background.js'), 'utf8')
   + ';globalThis.autoPost = autoPost;globalThis.approve = approve;globalThis.stub = (f) => { start = f; };'
+  + 'globalThis.youtubeFlow = youtubeFlow;youtubeChannel = async () => ({ id: "UC", name: "A" });'
+  + 'checkOnEditPage = async (i, pg, id) => ({ status: "resumed " + id });'
+  + `ADAPTERS.youtube.flow = async () => { throw new Error("${mode === 'youtube' ? 'not found after 60s: form (window covered by others)' : 'wrong channel'}"); };`
   + 'ADAPTERS.meta.flow = async (i, pg) => { await pg.visible(); };', ctx);
 if (mode === 'queue') {
   ctx.stub((i, p) => { started.push(i.id); vm.runInContext(`laneBusy['${p}'] = 9`, ctx); });
   const item = (platform, more) => ({ id: platform, platform, account: 'A', auto: true, ...more });
   ctx.autoPost([item('meta', { rush: true }), item('tiktok'), item('youtube')]).then(() => console.log(JSON.stringify(started)));
+} else if (mode === 'copies') {
+  let tab = '';
+  const pg = { go: async (u) => { tab = u.split('/').pop(); }, send: async () => { throw new Error('uploads'); },
+    step: async (n) => (n === 'uploads' && tab === 'upload' ? JSON.parse(state).map((r) => ({ title: 'course goi mon', ...r })) : []) };
+  ctx.youtubeFlow({ id: 'i', title: 'T', video: { name: 'course-goi-mon.mp4', file: 'v.mp4' } }, pg)
+    .then((r) => r.status, (e) => e.message).then((r) => console.log(JSON.stringify(r)));
 } else {
-  ctx.approve({ id: 'i', platform: 'meta', account: 'A' }, { title: 'edited' }).catch((e) => console.log(JSON.stringify({ error: e.message,
+  ctx.approve({ id: 'i', platform: mode.startsWith('youtube') ? 'youtube' : 'meta', account: 'A' }, { title: 'edited' }).catch((e) => console.log(JSON.stringify({ error: e.message,
     release: calls.filter(([p]) => p === '/i/release').map(([, b]) => b), hits: calls.map(([p]) => p) })));
 }
 """
@@ -53,8 +62,8 @@ def run(mode, state):
 
 
 @pytest.mark.skipif(not shutil.which("node"), reason="node not installed")
-def test_a_locked_screen_starts_no_meta_or_tiktok_post_but_youtube_goes_on():
-    assert run("queue", "locked") == ["youtube"]
+def test_a_locked_screen_starts_no_post():
+    assert run("queue", "locked") == []
     assert run("queue", "idle")[0] == "meta"
 
 
@@ -65,6 +74,27 @@ def test_a_post_cut_off_by_the_lock_waits_and_a_covered_window_still_fails():
     assert res["release"][0]["wait"] is True and res["release"][0]["title"] == "edited", res
     res = run("cut", "active")
     assert "covered on every screen" in res["error"] and "wait" not in res["release"][0], res
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node not installed")
+def test_a_youtube_step_that_failed_behind_the_lock_waits():
+    res = run("youtube", "locked")
+    assert "covered by others" in res["error"] and res["release"][0]["wait"] is True, res
+    assert "wait" not in run("youtube", "active")["release"][0]
+    assert "wait" not in run("youtube-other", "locked")["release"][0]
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node not installed")
+@pytest.mark.parametrize("rows, end", [
+    ([{"id": "a", "vis": "Draft"}, {"id": "b", "vis": "", "broken": True}], "resumed a"),
+    ([{"id": "b", "vis": "", "broken": True}], "uploads"),
+    ([{"id": "c", "vis": "Scheduled"}], "scheduled"),
+    ([{"id": "d", "vis": ""}], "no visibility"),
+    ([{"id": "a", "vis": "Draft"}, {"id": "e", "vis": "Draft"}], "2 copies"),
+])
+def test_a_long_film_left_as_a_draft_is_finished_not_uploaded_again(rows, end):
+    """The copies are listed under Videos, none under Shorts, with the file name as their title."""
+    assert end in run("copies", json.dumps(rows))
 
 
 @pytest.mark.parametrize("wait", [True, False])

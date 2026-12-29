@@ -2,7 +2,7 @@ importScripts('follow.js'); // followDashboard: the badge counts the popup's lis
 // The version of this file, same as manifest.json (tests/test_postq_ext_version.py). Not getManifest():
 // after an update while Chrome was closed, Chrome starts with the new manifest but the old cached
 // service worker (2026-12-27: 0.61 code ran as "0.62", so it neither reloaded nor was refused).
-const CODE = '0.74';
+const CODE = '0.75';
 const QUEUE = 'http://127.0.0.1:8766';
 const DASH = 'http://127.0.0.1:18610/dashboard/posts';
 const CHUNK = 4 * 1024 * 1024; // bytes per executeScript call while moving a video into the tab
@@ -91,10 +91,11 @@ const GAP_MS = { meta: [8 * 60000, 12 * 60000] };
 const PAUSE_MS = 6 * 60 * 60000;
 const BLOCKED = /temporarily blocked|you can.t use this feature right now|going too fast|misusing this feature/i;
 class Blocked extends Error {}
-// Chrome draws no window while the screen is locked, so a cover cannot be set there. Meta and TikTok posts
-// wait, still approved, until it is unlocked (2026-12-28: a locked Mac failed one approved reel after another).
+// Chrome draws no window while the screen is locked: no cover can be set, and Studio's upload form never opens.
+// These posts wait, still approved, until it is unlocked (2026-12-28: a locked Mac failed one approved reel
+// after another; 2026-12-29: two YouTube videos).
 class Locked extends Error {}
-const NEEDS_SCREEN = new Set(['meta', 'tiktok']);
+const NEEDS_SCREEN = new Set(['meta', 'tiktok', 'youtube']);
 const screenLocked = async () => (await chrome.idle.queryState(15)) === 'locked';
 let laneNext = {}; // platform -> ms before which the lane starts nothing new
 let ytCurrent = ''; // YouTube channel Studio is on, as last confirmed: drained before any switch
@@ -207,7 +208,9 @@ async function approve(item, edits, manual = false) {
   } catch (e) {
     // An upload that got as far as a video id is kept, so the retry finishes that video, no second copy.
     // Locked is thrown only before anything is submitted: the item stays approved, with the card's edits.
-    const wait = e instanceof Locked;
+    // A YouTube step that failed in a window the lock hid waits too: its retry finds the copy already on the channel.
+    const wait = e instanceof Locked
+      || (item.platform === 'youtube' && /window covered by others/.test(e.message) && await screenLocked());
     await api(`/${item.id}/release`, { error: e.message, video_id: post.video_id, ...(wait && { ...edits, wait }) });
     if (e instanceof Blocked) {
       // Not the item's fault: pause the whole lane and keep the item approved for after the pause.
@@ -402,11 +405,16 @@ async function youtubeFlow(item, pg) {
   // channel: find it by title (or the filename title a fresh draft gets) and finish that one instead.
   if (!item.video_id) {
     await say(`Channel ${who.name} ✓ · checking it has no copy of this video yet…`);
-    await pg.go(`https://studio.youtube.com/channel/${who.id}/videos/short`);
     const want = new Set([item.title, item.video.name.replace(/\.[^.]+$/, '').replace(/[-_]+/g, ' ')].map(fold));
-    const copies = (await pg.step('uploads')).filter((u) => want.has(fold(u.title)));
+    const copies = [];
+    // A long film is listed under Videos, not under Shorts. An interrupted upload holds no video: not a copy.
+    for (const tab of ['short', 'upload']) {
+      await pg.go(`https://studio.youtube.com/channel/${who.id}/videos/${tab}`);
+      copies.push(...(await pg.step('uploads')).filter((u) => want.has(fold(u.title)) && !u.broken && !copies.some((c) => c.id === u.id)));
+    }
     if (copies.length > 1) throw new Error(`${copies.length} copies of "${item.title}" already on the channel (${copies.map((c) => `${c.id} ${c.vis}`).join(', ')}): delete the extras in Studio, then approve again`);
     const copy = copies[0];
+    if (copy && !copy.vis) throw new Error(`Studio shows no visibility for ${copy.id} "${copy.title}": check it there, then approve again`);
     if (copy && !/draft/i.test(copy.vis)) {
       // Already public / scheduled: this item is done; touching it again could only break it.
       return { status: /schedul/i.test(copy.vis) ? 'scheduled' : 'posted', url: `https://youtube.com/shorts/${copy.id}`,
