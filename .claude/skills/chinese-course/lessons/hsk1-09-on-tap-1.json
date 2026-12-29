@@ -1,0 +1,1089 @@
+{
+ "slug": "hsk1-09-on-tap-1",
+ "title": "30 giây|không nhìn giấy",
+ "sub": "Ôn bài 1–8: tự giới thiệu",
+ "unit": "Câu",
+ "next": "Bài 10: Mấy giờ rồi?",
+ "cover": {
+  "big": [
+   "30 giây",
+   "không giấy"
+  ],
+  "sub": "HSK 1 · 9/22 · Ôn bài 1–8",
+  "words": [
+   "我|wǒ|🙋",
+   "你|nǐ|🫵",
+   "家|jiā|🏠"
+  ]
+ },
+ "open": [
+  {
+   "say": "Cất giấy đi. Mười mấy phút nữa, bạn sẽ tự giới thiệu ba mươi giây bằng tiếng Trung."
+  },
+  {
+   "say": "{大家好！}",
+   "flash": true
+  },
+  {
+   "say": "Bài này không có từ mới. Mọi thứ bạn cần đã có trong tám bài trước rồi."
+  },
+  {
+   "say": "Mình đi theo một câu chuyện. Trên tàu, bạn ngồi cạnh một cô gái Trung Quốc tên là Tiểu Lan. Cô ấy quay sang chào bạn."
+  },
+  {
+   "say": "Cả bài có bốn mươi ba điểm."
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Khởi động",
+   "intro": "Phần một. Tàu chưa chạy. Ôn nhanh mười lăm từ cho nóng máy.",
+   "recall": [
+    {
+     "words": [
+      "学生|xué sheng|học sinh|học sinh|🎒",
+      "朋友|péng you|bạn bè|bằng hữu|🧑‍🤝‍🧑",
+      "茶|chá|trà|trà|🍵",
+      "书|shū|sách|thư|📖",
+      "狗|gǒu|con chó|cẩu|🐶"
+     ],
+     "kind": "say",
+     "say": "Nhìn hình, nói tiếng Trung.",
+     "ask": [
+      2,
+      4,
+      1
+     ]
+    },
+    {
+     "words": [
+      "爸爸|bà ba|bố|ba ba|👨",
+      "妈妈|mā ma|mẹ|ma ma|👩",
+      "哥哥|gē ge|anh trai|ca ca|👦",
+      "妹妹|mèi mei|em gái|muội muội|👧",
+      "弟弟|dì di|em trai|đệ đệ|👶"
+     ],
+     "kind": "find",
+     "say": "Nghe rồi tìm người nhà.",
+     "ask": [
+      4,
+      5,
+      3
+     ]
+    },
+    {
+     "words": [
+      "四|sì|số bốn|tứ|4",
+      "十|shí|số mười|thập|10",
+      "两|liǎng|hai cái|lưỡng|✌️",
+      "七|qī|số bảy|thất|7",
+      "九|jiǔ|số chín|cửu|9"
+     ],
+     "kind": "read",
+     "say": "Nhìn chữ, nói số.",
+     "ask": [
+      2,
+      3,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Cô gái ghế bên",
+   "intro": "Phần hai. Cô ấy cười với bạn. Bạn phải nói gì đi chứ.",
+   "phrases": [
+    {
+     "zh": "很高兴认识你",
+     "py": [
+      "hěn",
+      "gāo",
+      "xìng",
+      "rèn",
+      "shi",
+      "nǐ"
+     ],
+     "vi": "Rất vui được quen bạn",
+     "en": "Nice to meet you",
+     "teach": [
+      {
+       "say": "{很高兴认识你}. Rất vui được quen bạn."
+      },
+      {
+       "say": "{高兴} đọc Hán Việt là cao hứng. {认识} là quen biết.",
+       "note": "高兴 vui · 认识 quen biết"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Cô ấy hỏi {你叫什么名字？} Bạn đáp câu nào?",
+      "q": "你叫什么名字？",
+      "opts": [
+       {
+        "t": "我叫小明。",
+        "s": "wǒ jiào Xiǎo Míng"
+       },
+       {
+        "t": "我很好。",
+        "s": "wǒ hěn hǎo"
+       }
+      ],
+      "ans": 0,
+      "why": "Hỏi tên thì đáp {我叫} rồi tới tên.",
+      "note": "我叫 + tên"
+     },
+     "write": {
+      "ch": "高",
+      "hv": "cao",
+      "say": "Chữ {高} vẽ một cái lầu cao có mái, có cửa.",
+      "tip": "10 nét, 高 cao"
+     },
+     "first": true
+    },
+    {
+     "zh": "你是老师吗？",
+     "py": [
+      "nǐ",
+      "shì",
+      "lǎo",
+      "shī",
+      "ma"
+     ],
+     "vi": "Bạn là giáo viên à?",
+     "en": "Are you a teacher?",
+     "teach": [
+      {
+       "say": "{你是老师吗？} Bạn là giáo viên à?"
+      },
+      {
+       "say": "Câu thường, thêm {吗} ở cuối là thành câu hỏi. Không đảo chữ nào cả.",
+       "note": "câu thường + 吗 = câu hỏi"
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Hỏi lại cô ấy: bạn là người Trung Quốc à? Xếp nhé.",
+      "goal": "Bạn là người Trung Quốc à?",
+      "tiles": [
+       "吗",
+       "中国人",
+       "你是"
+      ],
+      "ans": [
+       2,
+       1,
+       0
+      ],
+      "why": "{你是中国人吗？}",
+      "note": "你是…吗？"
+     },
+     "write": {
+      "ch": "老",
+      "hv": "lão",
+      "say": "Chữ {老} vẽ một ông cụ chống gậy.",
+      "tip": "6 nét, 老 lão"
+     }
+    },
+    {
+     "zh": "我不是学生",
+     "py": [
+      "wǒ",
+      "bú",
+      "shì",
+      "xué",
+      "sheng"
+     ],
+     "vi": "Mình không phải học sinh",
+     "en": "I am not a student",
+     "teach": [
+      {
+       "say": "{我不是学生}. Mình không phải học sinh."
+      },
+      {
+       "say": "Nhớ luật của bài bốn không? {是} là thanh bốn, nên {不} đi lên.",
+       "note": "不是 bú shì"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Cô ấy đoán bạn là giáo viên, mà không phải. Nói sao?",
+      "q": "Không phải giáo viên",
+      "opts": [
+       {
+        "t": "我不是老师",
+        "s": "wǒ bú shì lǎoshī"
+       },
+       {
+        "t": "我没老师",
+        "s": "wǒ méi lǎoshī"
+       }
+      ],
+      "ans": 0,
+      "why": "{是} thì đi với {不}. {不是}.",
+      "note": "不是: không phải"
+     },
+     "write": {
+      "ch": "是",
+      "hv": "thị",
+      "say": "Phía trên chữ {是} là mặt trời.",
+      "tip": "日 mặt trời ở trên, 9 nét"
+     }
+    }
+   ],
+   "talk": {
+    "place": "Trên tàu",
+    "say": "Bạn và Tiểu Lan làm quen. Nghe hết câu chuyện một lượt.",
+    "again": "role",
+    "lines": [
+     {
+      "who": "a",
+      "zh": "你好！我叫小兰。",
+      "py": [
+       "nǐ",
+       "hǎo",
+       "wǒ",
+       "jiào",
+       "xiǎo",
+       "lán"
+      ],
+      "vi": "Chào bạn! Mình tên Tiểu Lan."
+     },
+     {
+      "who": "b",
+      "zh": "很高兴认识你！",
+      "py": [
+       "hěn",
+       "gāo",
+       "xìng",
+       "rèn",
+       "shi",
+       "nǐ"
+      ],
+      "vi": "Rất vui được quen bạn!"
+     },
+     {
+      "who": "a",
+      "zh": "你是学生吗？",
+      "py": [
+       "nǐ",
+       "shì",
+       "xué",
+       "sheng",
+       "ma"
+      ],
+      "vi": "Bạn là học sinh à?"
+     },
+     {
+      "who": "b",
+      "zh": "不是，我工作了。",
+      "py": [
+       "bú",
+       "shì",
+       "wǒ",
+       "gōng",
+       "zuò",
+       "le"
+      ],
+      "vi": "Không, mình đi làm rồi."
+     }
+    ],
+    "role": "b",
+    "turn": "Đến lượt bạn ngồi cạnh Tiểu Lan."
+   }
+  },
+  {
+   "title": "Xem ảnh gia đình",
+   "intro": "Phần ba. Tàu chạy rồi. Tiểu Lan mở điện thoại, cho bạn xem ảnh nhà cô ấy.",
+   "phrases": [
+    {
+     "zh": "这是我妈妈",
+     "py": [
+      "zhè",
+      "shì",
+      "wǒ",
+      "mā",
+      "ma"
+     ],
+     "vi": "Đây là mẹ mình",
+     "en": "This is my mom",
+     "teach": [
+      {
+       "say": "{这是我妈妈}. Đây là mẹ mình."
+      },
+      {
+       "say": "Người nhà thì bỏ chữ {的}. Đồ vật thì giữ: {我的书}, sách của mình.",
+       "note": "我妈妈 · 我的书"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Cô ấy chỉ con chó trong ảnh. Câu nào nghe thuận?",
+      "q": "Con chó của mình",
+      "opts": [
+       {
+        "t": "我的狗",
+        "s": "wǒ de gǒu"
+       },
+       {
+        "t": "我狗",
+        "s": "wǒ gǒu"
+       }
+      ],
+      "ans": 0,
+      "why": "{我的狗}. Chó tuy thân nhưng vẫn cần chữ {的}.",
+      "note": "我的 + đồ vật, con vật"
+     },
+     "write": {
+      "ch": "这",
+      "hv": "giá",
+      "say": "Chữ văn viết trước, bộ bước đi viết sau cùng.",
+      "tip": "文 + 辶, 7 nét"
+     }
+    },
+    {
+     "zh": "你家有几口人？",
+     "py": [
+      "nǐ",
+      "jiā",
+      "yǒu",
+      "jǐ",
+      "kǒu",
+      "rén"
+     ],
+     "vi": "Nhà bạn có mấy người?",
+     "en": "How many people in your family?",
+     "teach": [
+      {
+       "say": "{你家有几口人？} Nhà bạn có mấy người?"
+      },
+      {
+       "say": "{几} hỏi số ít, dưới mười. {多少} thì hỏi bao nhiêu cũng được.",
+       "note": "几 dưới 10 · 多少 bao nhiêu cũng được"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Nhà cô ấy: bố, mẹ, anh trai và cô ấy. Cô ấy đáp sao?",
+      "q": "Nhà có 4 người",
+      "opts": [
+       {
+        "t": "四口人",
+        "s": "sì kǒu rén"
+       },
+       {
+        "t": "十口人",
+        "s": "shí kǒu rén"
+       }
+      ],
+      "ans": 0,
+      "why": "{四口人}. Lưỡi thẳng, giọng rơi, là bốn.",
+      "note": "四 sì · 十 shí"
+     },
+     "write": {
+      "ch": "家",
+      "hv": "gia",
+      "say": "Phía trên chữ {家} là mái nhà, phía dưới là con lợn. Ngày xưa nhà nào cũng nuôi lợn.",
+      "tip": "宀 mái nhà + 豕 lợn, 10 nét"
+     },
+     "first": true
+    },
+    {
+     "zh": "我没有妹妹",
+     "py": [
+      "wǒ",
+      "méi",
+      "yǒu",
+      "mèi",
+      "mei"
+     ],
+     "vi": "Mình không có em gái",
+     "en": "I don't have a younger sister",
+     "teach": [
+      {
+       "say": "{我没有妹妹}. Mình không có em gái."
+      },
+      {
+       "say": "{有} là có. Không có thì phải nói {没有}, không bao giờ nói {不有}.",
+       "note": "有: phủ định là 没有"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn không có con mèo nào. Nói câu nào?",
+      "q": "Không có mèo",
+      "opts": [
+       {
+        "t": "我不有猫",
+        "s": "wǒ bù yǒu māo"
+       },
+       {
+        "t": "我没有猫",
+        "s": "wǒ méiyǒu māo"
+       }
+      ],
+      "ans": 1,
+      "why": "{我没有猫}.",
+      "note": "没有, không nói 不有"
+     },
+     "write": {
+      "ch": "有",
+      "hv": "hữu",
+      "say": "Trong chữ {有} có chữ nguyệt ở dưới.",
+      "tip": "6 nét, 有 hữu"
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Nghe cô ấy kể. {我有一个哥哥，没有弟弟。} Cô ấy có ai?",
+     "q": "Cô ấy có ai?",
+     "opts": [
+      {
+       "t": "Một anh trai"
+      },
+      {
+       "t": "Một em trai"
+      }
+     ],
+     "ans": 0,
+     "why": "{哥哥} là anh trai. {弟弟} thì {没有}.",
+     "note": "有哥哥 · 没有弟弟",
+     "hear": true
+    }
+   ],
+   "talk": {
+    "place": "Nhà ai đông hơn?",
+    "say": "Hai người so xem nhà ai đông hơn.",
+    "again": "nosub",
+    "lines": [
+     {
+      "who": "a",
+      "zh": "你家有几口人？",
+      "py": [
+       "nǐ",
+       "jiā",
+       "yǒu",
+       "jǐ",
+       "kǒu",
+       "rén"
+      ],
+      "vi": "Nhà bạn có mấy người?"
+     },
+     {
+      "who": "b",
+      "zh": "五口人。你家呢？",
+      "py": [
+       "wǔ",
+       "kǒu",
+       "rén",
+       "nǐ",
+       "jiā",
+       "ne"
+      ],
+      "vi": "Năm người. Nhà bạn thì sao?"
+     },
+     {
+      "who": "a",
+      "zh": "四口人。这是我哥哥。",
+      "py": [
+       "sì",
+       "kǒu",
+       "rén",
+       "zhè",
+       "shì",
+       "wǒ",
+       "gē",
+       "ge"
+      ],
+      "vi": "Bốn người. Đây là anh mình."
+     },
+     {
+      "who": "b",
+      "zh": "你哥哥很高！",
+      "py": [
+       "nǐ",
+       "gē",
+       "ge",
+       "hěn",
+       "gāo"
+      ],
+      "vi": "Anh bạn cao thế!"
+     }
+    ]
+   }
+  },
+  {
+   "title": "Bạn nghe được mấy số?",
+   "intro": "Phần bốn. Nhân viên tàu đi qua, đọc số ghế. Bạn viết ra giấy nhé.",
+   "digits": {
+    "title": "Nghe số, viết ra giấy",
+    "q": "Số mấy?",
+    "say": "Mỗi số nghe hai giọng. Viết xong mới nhìn đáp án.",
+    "items": [
+     "十四|shí sì|mười bốn|14",
+     "二十五|èr shí wǔ|hai mươi lăm|25",
+     "四十七|sì shí qī|bốn mươi bảy|47",
+     "六十九|liù shí jiǔ|sáu mươi chín|69",
+     "一百零八|yì bǎi líng bā|một trăm linh tám|108"
+    ]
+   }
+  },
+  {
+   "title": "Hỏi lại cô ấy",
+   "intro": "Phần năm. Hỏi một chiều mãi thì kỳ. Giờ tới lượt bạn hỏi.",
+   "phrases": [
+    {
+     "zh": "你做什么工作？",
+     "py": [
+      "nǐ",
+      "zuò",
+      "shén",
+      "me",
+      "gōng",
+      "zuò"
+     ],
+     "vi": "Bạn làm nghề gì?",
+     "en": "What do you do?",
+     "teach": [
+      {
+       "say": "{你做什么工作？} Bạn làm nghề gì?"
+      },
+      {
+       "say": "{什么} là gì. Nó đứng đúng chỗ của câu trả lời, không nhảy lên đầu.",
+       "note": "什么 đứng ở chỗ cần hỏi"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "{你叫什么？} {你看什么？} Câu nào hỏi tên?",
+      "q": "Câu nào hỏi tên?",
+      "opts": [
+       {
+        "t": "你叫什么？",
+        "s": "nǐ jiào shénme"
+       },
+       {
+        "t": "你看什么？",
+        "s": "nǐ kàn shénme"
+       }
+      ],
+      "ans": 0,
+      "why": "{叫} là tên gì. {看} là xem gì.",
+      "note": "叫 tên là · 看 xem, nhìn"
+     },
+     "write": {
+      "ch": "工",
+      "hv": "công",
+      "say": "Chữ {工} vẽ cái thước của người thợ.",
+      "tip": "3 nét, 工 công"
+     }
+    },
+    {
+     "zh": "你喜欢吃什么？",
+     "py": [
+      "nǐ",
+      "xǐ",
+      "huan",
+      "chī",
+      "shén",
+      "me"
+     ],
+     "vi": "Bạn thích ăn gì?",
+     "en": "What do you like to eat?",
+     "teach": [
+      {
+       "say": "{你喜欢吃什么？} Bạn thích ăn gì?"
+      },
+      {
+       "say": "Đổi {吃} thành {看} là thích xem gì.",
+       "note": "喜欢 + việc + 什么？"
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Mình thích ăn táo. Xếp nhé.",
+      "goal": "Mình thích ăn táo",
+      "tiles": [
+       "吃苹果",
+       "我",
+       "喜欢"
+      ],
+      "ans": [
+       1,
+       2,
+       0
+      ],
+      "why": "{我喜欢吃苹果}.",
+      "note": "我喜欢 + việc"
+     },
+     "write": {
+      "ch": "吃",
+      "hv": "ngật",
+      "say": "Bên trái chữ {吃} là cái miệng.",
+      "tip": "口 miệng + 乞, 6 nét"
+     }
+    },
+    {
+     "zh": "他是我哥哥",
+     "py": [
+      "tā",
+      "shì",
+      "wǒ",
+      "gē",
+      "ge"
+     ],
+     "vi": "Anh ấy là anh trai mình",
+     "en": "He is my older brother",
+     "teach": [
+      {
+       "say": "{他是我哥哥}. Anh ấy là anh trai mình."
+      },
+      {
+       "say": "Đổi {不是} là thành không phải.",
+       "note": "是 là · 不是 không phải"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "{她是我妹妹，不是我姐姐。} Cô ấy là ai?",
+      "q": "Cô ấy là ai?",
+      "opts": [
+       {
+        "t": "Chị gái"
+       },
+       {
+        "t": "Em gái"
+       }
+      ],
+      "ans": 1,
+      "why": "{妹妹} là em gái. {姐姐} là chị.",
+      "note": "妹妹 em gái · 姐姐 chị gái",
+      "hear": true
+     },
+     "write": {
+      "ch": "他",
+      "hv": "tha",
+      "say": "Bên trái chữ {他} là bộ người đứng.",
+      "tip": "亻 người + 也, 5 nét"
+     }
+    },
+    {
+     "zh": "再见！",
+     "py": [
+      "zài",
+      "jiàn"
+     ],
+     "vi": "Tạm biệt!",
+     "en": "Goodbye!",
+     "teach": [
+      {
+       "say": "{再见！} Tạm biệt!"
+      },
+      {
+       "say": "{再} là lại, {见} là gặp. Hẹn gặp lại.",
+       "note": "再 lại · 见 gặp"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Tiểu Lan nói {再见，朋友！} Bạn đáp sao?",
+      "q": "Đáp lời tạm biệt",
+      "opts": [
+       {
+        "t": "再见！",
+        "s": "zàijiàn"
+       },
+       {
+        "t": "你好！",
+        "s": "nǐ hǎo"
+       }
+      ],
+      "ans": 0,
+      "why": "{再见！} {你好} là lúc mới gặp.",
+      "note": "你好 gặp · 再见 chia tay"
+     },
+     "write": {
+      "ch": "见",
+      "hv": "kiến",
+      "say": "Chữ {见} ngày xưa vẽ con mắt trên đôi chân.",
+      "tip": "4 nét, 见 kiến"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Nghe Tiểu Lan kể",
+   "intro": "Phần sáu. Cô ấy kể liền một đoạn. Không cần hiểu hết, bắt được ý là giỏi rồi.",
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "{我叫小兰，是中国人。} Tiểu Lan là người nước nào?",
+     "q": "Tiểu Lan là người nước nào?",
+     "opts": [
+      {
+       "t": "Trung Quốc"
+      },
+      {
+       "t": "Việt Nam"
+      }
+     ],
+     "ans": 0,
+     "why": "{中国人}, người Trung Quốc.",
+     "note": "中国人",
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "{我家有四口人，爸爸、妈妈、哥哥和我。} Nhà cô ấy có ai?",
+     "q": "Nhà cô ấy có ai?",
+     "opts": [
+      {
+       "t": "Có một anh trai"
+      },
+      {
+       "t": "Có một em gái"
+      }
+     ],
+     "ans": 0,
+     "why": "{哥哥}, một anh trai.",
+     "note": "哥哥 anh trai",
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "{我爸爸是老师，妈妈不工作。} Ai đi dạy?",
+     "q": "Ai đi dạy?",
+     "opts": [
+      {
+       "t": "Mẹ"
+      },
+      {
+       "t": "Bố"
+      }
+     ],
+     "ans": 1,
+     "why": "{爸爸是老师}. Mẹ thì {不工作}, không đi làm.",
+     "note": "老师 giáo viên",
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "{我喜欢看书，不喜欢看电影。} Cô ấy không thích gì?",
+     "q": "Cô ấy không thích gì?",
+     "opts": [
+      {
+       "t": "Đọc sách"
+      },
+      {
+       "t": "Xem phim"
+      }
+     ],
+     "ans": 1,
+     "why": "{不喜欢看电影}.",
+     "note": "不喜欢: không thích",
+     "hear": true
+    }
+   ],
+   "talk": {
+    "place": "Câu chuyện trên tàu",
+    "say": "Giờ nghe cả đoạn. Bạn hiểu được mấy phần?",
+    "again": "nosub",
+    "lines": [
+     {
+      "who": "b",
+      "zh": "你家有几口人？",
+      "py": [
+       "nǐ",
+       "jiā",
+       "yǒu",
+       "jǐ",
+       "kǒu",
+       "rén"
+      ],
+      "vi": "Nhà bạn có mấy người?"
+     },
+     {
+      "who": "a",
+      "zh": "四口人。我爸爸是老师。",
+      "py": [
+       "sì",
+       "kǒu",
+       "rén",
+       "wǒ",
+       "bà",
+       "ba",
+       "shì",
+       "lǎo",
+       "shī"
+      ],
+      "vi": "Bốn người. Bố mình là giáo viên."
+     },
+     {
+      "who": "b",
+      "zh": "你喜欢做什么？",
+      "py": [
+       "nǐ",
+       "xǐ",
+       "huan",
+       "zuò",
+       "shén",
+       "me"
+      ],
+      "vi": "Bạn thích làm gì?"
+     },
+     {
+      "who": "a",
+      "zh": "我喜欢看书。你呢？",
+      "py": [
+       "wǒ",
+       "xǐ",
+       "huan",
+       "kàn",
+       "shū",
+       "nǐ",
+       "ne"
+      ],
+      "vi": "Mình thích đọc sách. Còn bạn?"
+     },
+     {
+      "who": "b",
+      "zh": "我喜欢学中文！",
+      "py": [
+       "wǒ",
+       "xǐ",
+       "huan",
+       "xué",
+       "zhōng",
+       "wén"
+      ],
+      "vi": "Mình thích học tiếng Trung!"
+     }
+    ]
+   }
+  },
+  {
+   "title": "30 giây của bạn",
+   "intro": "Phần bảy. Tàu sắp tới ga. Cả toa quay lại nhìn bạn. Đến lượt bạn rồi.",
+   "profile": {
+    "say": "Tiểu Lan hỏi từng câu. Bạn trả lời bằng chuyện thật của mình. Nói được câu nào, cộng điểm câu đó.",
+    "title": "Phiếu của bạn",
+    "rows": [
+     {
+      "pic": "📛",
+      "label": "Tên",
+      "b": {
+       "zh": "你叫什么名字？",
+       "py": [
+        "nǐ",
+        "jiào",
+        "shén",
+        "me",
+        "míng",
+        "zi"
+       ],
+       "vi": "Bạn tên là gì?"
+      },
+      "hint": "Nói tên bạn",
+      "frame": "我叫＿＿。",
+      "fpy": [
+       "wǒ",
+       "jiào"
+      ],
+      "model": {
+       "zh": "我叫小明。",
+       "py": [
+        "wǒ",
+        "jiào",
+        "xiǎo",
+        "míng"
+       ],
+       "vi": "Mình tên Tiểu Minh."
+      }
+     },
+     {
+      "pic": "📍",
+      "label": "Nước",
+      "b": {
+       "zh": "你是哪国人？",
+       "py": [
+        "nǐ",
+        "shì",
+        "nǎ",
+        "guó",
+        "rén"
+       ],
+       "vi": "Bạn là người nước nào?"
+      },
+      "hint": "Nói bạn là người nước nào",
+      "frame": "我是＿＿人。",
+      "fpy": [
+       "wǒ",
+       "shì",
+       "rén"
+      ],
+      "model": {
+       "zh": "我是越南人。",
+       "py": [
+        "wǒ",
+        "shì",
+        "yuè",
+        "nán",
+        "rén"
+       ],
+       "vi": "Mình là người Việt Nam."
+      }
+     },
+     {
+      "pic": "💼",
+      "label": "Nghề",
+      "b": {
+       "zh": "你是学生吗？",
+       "py": [
+        "nǐ",
+        "shì",
+        "xué",
+        "sheng",
+        "ma"
+       ],
+       "vi": "Bạn là học sinh à?"
+      },
+      "hint": "Nói bạn đi học hay đi làm",
+      "frame": "我是＿＿。",
+      "fpy": [
+       "wǒ",
+       "shì"
+      ],
+      "model": {
+       "zh": "我是老师。",
+       "py": [
+        "wǒ",
+        "shì",
+        "lǎo",
+        "shī"
+       ],
+       "vi": "Mình là giáo viên."
+      }
+     },
+     {
+      "pic": "🏠",
+      "label": "Nhà",
+      "b": {
+       "zh": "你家有几口人？",
+       "py": [
+        "nǐ",
+        "jiā",
+        "yǒu",
+        "jǐ",
+        "kǒu",
+        "rén"
+       ],
+       "vi": "Nhà bạn có mấy người?"
+      },
+      "hint": "Nói số người trong nhà",
+      "frame": "我家有＿＿口人。",
+      "fpy": [
+       "wǒ",
+       "jiā",
+       "yǒu",
+       "kǒu",
+       "rén"
+      ],
+      "model": {
+       "zh": "我家有四口人。",
+       "py": [
+        "wǒ",
+        "jiā",
+        "yǒu",
+        "sì",
+        "kǒu",
+        "rén"
+       ],
+       "vi": "Nhà mình có bốn người."
+      }
+     },
+     {
+      "pic": "🤝",
+      "label": "Câu kết",
+      "b": {
+       "zh": "很高兴认识你！",
+       "py": [
+        "hěn",
+        "gāo",
+        "xìng",
+        "rèn",
+        "shi",
+        "nǐ"
+       ],
+       "vi": "Rất vui được quen bạn!"
+      },
+      "hint": "Chào lại cô ấy",
+      "frame": "我也很＿＿！",
+      "fpy": [
+       "wǒ",
+       "yě",
+       "hěn"
+      ],
+      "model": {
+       "zh": "我也很高兴！",
+       "py": [
+        "wǒ",
+        "yě",
+        "hěn",
+        "gāo",
+        "xìng"
+       ],
+       "vi": "Mình cũng rất vui!"
+      }
+     }
+    ],
+    "run": {
+     "say": "Giờ nói liền một mạch, không dừng. Quên chữ nào thì nói lướt qua chữ đó.",
+     "text": "Nói liền một mạch",
+     "secs": 30,
+     "done": "Xong rồi! Bạn vừa nói tiếng Trung nửa phút liền.",
+     "won": "30 giây<br>tiếng Trung!"
+    }
+   }
+  }
+ ],
+ "quick": {
+  "title": "Thử thách cuối",
+  "say": "Chín câu cuối. Chỉ nghe, rồi nói nghĩa.",
+  "q": "Nghĩa là gì?",
+  "ids": [
+   3,
+   5,
+   1,
+   6,
+   2,
+   4,
+   7,
+   8,
+   10
+  ]
+ },
+ "score": [
+  [
+   "34–43",
+   "Lên tàu một mình được rồi!"
+  ],
+  [
+   "22–33",
+   "Nghe lại phần 2 và 3 nhé"
+  ],
+  [
+   "Dưới 22",
+   "Ôn lại bài 5 tới bài 8 nhé"
+  ]
+ ],
+ "end": [
+  {
+   "say": "Bạn được bao nhiêu điểm trên bốn mươi ba? Viết một câu tự giới thiệu bằng tiếng Trung vào bình luận nhé."
+  },
+  {
+   "say": "Xuống tàu, Tiểu Lan hẹn gặp lại lúc {三点半}. Là mấy giờ? Bài mười mình học xem giờ, kẻo lỡ hẹn."
+  }
+ ],
+ "youtube": "Ôn tiếng Trung bài 1–8: tự giới thiệu 30 giây không nhìn giấy | Trọn bộ HSK 1 · Bài 9\n\nBài ôn không có từ mới. Bạn ngồi tàu cạnh một cô gái Trung Quốc, chào hỏi, xem ảnh gia đình, nghe số ghế, rồi tự giới thiệu 30 giây liền bằng chuyện thật của mình.\n\nMỗi câu trả lời đúng được 1 điểm, tổng cộng 43 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- Ôn 吗, 是, 不是, 有, 没有, 的, 几 và số đếm\n- 2 đoạn hội thoại trên tàu, một đoạn bạn đóng vai\n- Nghe và viết số tới 108\n- Phiếu tự giới thiệu 5 câu\n- Cách viết 10 chữ Hán theo từng nét\n\nTừ mới của khóa lấy theo danh sách HSK 1 chuẩn mới (300 từ). Kết quả tùy thời gian bạn học và ôn. Trước khi đăng ký thi, hãy hỏi điểm thi đang dùng bản nào.\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #hsk1 #tiengtrungchonguoimoibatdau"
+}

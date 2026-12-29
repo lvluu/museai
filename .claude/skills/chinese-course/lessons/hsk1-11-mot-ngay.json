@@ -1,0 +1,1062 @@
+{
+ "slug": "hsk1-11-mot-ngay",
+ "title": "Một ngày|của bạn",
+ "sub": "Kể từ lúc dậy tới lúc ngủ",
+ "unit": "Từ",
+ "next": "Bài 12: Muốn hay cần?",
+ "cover": {
+  "big": [
+   "Một ngày",
+   "của bạn"
+  ],
+  "sub": "HSK 1 · 11/22 · Giờ nào việc nấy",
+  "words": [
+   "早饭|zǎofàn|🍳",
+   "上课|shàngkè|🧑‍🏫",
+   "晚饭|wǎnfàn|🍲"
+  ]
+ },
+ "open": [
+  {
+   "say": "Bạn dậy lúc mấy giờ? Nói sai chỗ của giờ là cả câu lộn xộn."
+  },
+  {
+   "say": "{我七点起床。}",
+   "flash": true
+  },
+  {
+   "say": "Tiếng Việt nói, mình dậy lúc bảy giờ. Tiếng Trung thì giờ phải đứng trước việc. Mình, bảy giờ, dậy."
+  },
+  {
+   "say": "Nhớ được đúng một luật này, bạn kể được cả ngày của mình. Bài này có hai mươi từ để bạn kể."
+  },
+  {
+   "say": "Cả bài có sáu mươi ba điểm."
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Gọi lại từ cũ",
+   "intro": "Phần một. Giờ giấc của bài mười, và vài từ của bài trước nữa.",
+   "recall": [
+    {
+     "words": [
+      "起床|qǐ chuáng|dậy|khởi sàng|⏰",
+      "睡觉|shuì jiào|đi ngủ|thụy giác|😴",
+      "上班|shàng bān|đi làm|thượng ban|💼",
+      "今天|jīn tiān|hôm nay|kim thiên|📅",
+      "学生|xué sheng|học sinh|học sinh|🎒"
+     ],
+     "kind": "read",
+     "say": "Nhìn chữ, nói nghĩa.",
+     "ask": [
+      3,
+      1,
+      2
+     ]
+    },
+    {
+     "words": [
+      "一点|yì diǎn|một giờ||🕐",
+      "三点|sān diǎn|ba giờ||🕒",
+      "六点半|liù diǎn bàn|sáu rưỡi||🕡",
+      "八点|bā diǎn|tám giờ||🕗",
+      "十点|shí diǎn|mười giờ||🕙"
+     ],
+     "kind": "find",
+     "say": "Nghe giờ, tìm đồng hồ.",
+     "ask": [
+      3,
+      5,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Sáng, trưa, chiều, tối",
+   "intro": "Phần hai. Chia ngày ra từng khúc. Ba bữa ăn chỉ cần nhớ một chữ {饭}.",
+   "groups": [
+    {
+     "words": [
+      "上午|shàng wǔ|buổi sáng|thượng ngọ|🌤️",
+      "下午|xià wǔ|buổi chiều|hạ ngọ|🌇",
+      "白天|bái tiān|ban ngày|bạch thiên|☀️",
+      "早饭|zǎo fàn|bữa sáng|tảo phạn|🍳",
+      "午饭|wǔ fàn|bữa trưa|ngọ phạn|🍱"
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Nghe rồi tìm hình.",
+      "ask": [
+       5,
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "words": [
+      "晚饭|wǎn fàn|bữa tối|vãn phạn|🍲",
+      "做饭|zuò fàn|nấu cơm|tố phạn|👩‍🍳",
+      "学校|xué xiào|trường học|học hiệu|🏫",
+      "上学|shàng xué|đi học|thượng học|🎒 🏫*.7",
+      "学习|xué xí|học tập|học tập|✍️"
+     ],
+     "drill": {
+      "kind": "say",
+      "say": "Nhìn hình, nói tiếng Trung.",
+      "ask": [
+       3,
+       1,
+       2
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "{上} là trên, {下} là dưới. {上午} là buổi sáng. Vậy {上课} là vào lớp, còn {下课} là gì?",
+     "q": "下课",
+     "opts": [
+      {
+       "t": "Tan học"
+      },
+      {
+       "t": "Xuống lớp dưới"
+      }
+     ],
+     "ans": 0,
+     "why": "{下课} là tan học. {下班} là tan làm.",
+     "note": "上课 vào lớp · 下课 tan học"
+    },
+    {
+     "kind": "pick",
+     "ask": "Bạn mới ăn {早饭}. Bây giờ là lúc nào?",
+     "q": "Vừa ăn 早饭 xong",
+     "opts": [
+      {
+       "t": "Buổi sáng"
+      },
+      {
+       "t": "Buổi tối"
+      }
+     ],
+     "ans": 0,
+     "why": "{早} là sớm. {早饭} là bữa sáng.",
+     "note": "早饭 · 午饭 · 晚饭"
+    }
+   ],
+   "write": {
+    "ch": "午",
+    "hv": "ngọ",
+    "say": "Chữ {午} là giờ ngọ, giữa trưa. Trước ngọ là {上午}, sau ngọ là {下午}.",
+    "tip": "4 nét, 午 ngọ"
+   }
+  },
+  {
+   "title": "Việc trong ngày",
+   "intro": "Phần ba. Mười từ nữa. Để ý cặp {上} và {下}, học một được hai.",
+   "groups": [
+    {
+     "words": [
+      "上课|shàng kè|vào lớp|thượng khóa|🧑‍🏫",
+      "下课|xià kè|tan học|hạ khóa|🔔",
+      "下班|xià bān|tan làm|hạ ban|🏢 🚶*.8",
+      "回|huí|về|hồi|↩️ 🏠",
+      "电视|diàn shì|ti vi|điện thị|📺"
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Nghe rồi tìm hình.",
+      "ask": [
+       3,
+       4,
+       1
+      ]
+     }
+    },
+    {
+     "words": [
+      "读书|dú shū|đọc sách|độc thư|📖",
+      "忙|máng|bận|mang|😵‍💫",
+      "和|hé|và|hòa|🤝",
+      "也|yě|cũng|dã|🙋 🙋‍♂️",
+      "都|dōu|đều|đô|👥"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Mấy từ này nhỏ mà hay dùng. Nhìn chữ, nói nghĩa.",
+      "ask": [
+       4,
+       5,
+       2
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Bạn bận. Bạn của bạn nói {我也很忙}. Nghĩa là sao?",
+     "q": "我也很忙",
+     "opts": [
+      {
+       "t": "Mình cũng bận"
+      },
+      {
+       "t": "Mình không bận"
+      }
+     ],
+     "ans": 0,
+     "why": "{也} là cũng. Nó đứng trước {很忙}.",
+     "note": "也 + việc: cũng",
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "Ba người đều là học sinh. Câu nào đúng?",
+     "q": "Họ đều là học sinh",
+     "opts": [
+      {
+       "t": "都他们是学生",
+       "s": "dōu tāmen shì xuésheng"
+      },
+      {
+       "t": "他们都是学生",
+       "s": "tāmen dōu shì xuésheng"
+      }
+     ],
+     "ans": 1,
+     "why": "{都} đứng sau người, trước việc. {他们都是学生}.",
+     "note": "người + 都 + việc"
+    }
+   ],
+   "write": {
+    "ch": "忙",
+    "hv": "mang",
+    "say": "Bên trái chữ {忙} là trái tim, bên phải là chữ vong, nghĩa là mất. Bận quá thì mất cả lòng dạ.",
+    "tip": "忄 tim + 亡 mất, 6 nét"
+   },
+   "recall": [
+    {
+     "words": [
+      "上午|shàng wǔ|buổi sáng|thượng ngọ|🌤️",
+      "下午|xià wǔ|buổi chiều|hạ ngọ|🌇",
+      "白天|bái tiān|ban ngày|bạch thiên|☀️",
+      "早饭|zǎo fàn|bữa sáng|tảo phạn|🍳",
+      "午饭|wǔ fàn|bữa trưa|ngọ phạn|🍱"
+     ],
+     "kind": "say",
+     "say": "Trước khi học tiếp, xem lại năm từ lúc nãy. Lần này bạn nói.",
+     "ask": [
+      1,
+      2,
+      5,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Giờ đứng trước việc",
+   "intro": "Phần bốn. Đây là luật của cả bài. Ai, lúc nào, làm gì.",
+   "phrases": [
+    {
+     "zh": "我七点吃早饭",
+     "py": [
+      "wǒ",
+      "qī",
+      "diǎn",
+      "chī",
+      "zǎo",
+      "fàn"
+     ],
+     "vi": "Mình ăn sáng lúc bảy giờ",
+     "en": "I eat breakfast at seven",
+     "teach": [
+      {
+       "say": "{我七点吃早饭}. Mình ăn sáng lúc bảy giờ."
+      },
+      {
+       "say": "Đúng thứ tự: ai, lúc nào, làm gì. Giờ không bao giờ đứng cuối câu.",
+       "note": "ai + lúc nào + làm gì"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Câu nào đúng thứ tự?",
+      "q": "Mình đi học lúc 8 giờ",
+      "opts": [
+       {
+        "t": "我八点上学",
+        "s": "wǒ bā diǎn shàngxué"
+       },
+       {
+        "t": "我上学八点",
+        "s": "wǒ shàngxué bā diǎn"
+       }
+      ],
+      "ans": 0,
+      "why": "{我八点上学}. Giờ đứng trước việc.",
+      "note": "8 点 đứng trước 上学"
+     },
+     "write": {
+      "ch": "早",
+      "hv": "tảo",
+      "say": "Mặt trời mới nhô lên trên ngọn cỏ, vậy là sớm.",
+      "tip": "日 mặt trời + 十, 6 nét"
+     }
+    },
+    {
+     "zh": "他每天都很忙",
+     "py": [
+      "tā",
+      "měi",
+      "tiān",
+      "dōu",
+      "hěn",
+      "máng"
+     ],
+     "vi": "Ngày nào anh ấy cũng bận",
+     "en": "He is busy every day",
+     "teach": [
+      {
+       "say": "{他每天都很忙}. Ngày nào anh ấy cũng bận."
+      },
+      {
+       "say": "{每天} là mỗi ngày. Đã có {每天} thì thường có {都} đi sau.",
+       "note": "每天…都: ngày nào cũng"
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Bạn ngày nào cũng đọc sách. Xếp giúp mình.",
+      "goal": "Ngày nào mình cũng đọc sách",
+      "tiles": [
+       "都读书",
+       "每天",
+       "我"
+      ],
+      "ans": [
+       2,
+       1,
+       0
+      ],
+      "why": "{我每天都读书}.",
+      "note": "我 + 每天 + 都 + việc"
+     },
+     "write": {
+      "ch": "每",
+      "hv": "mỗi",
+      "say": "Phần dưới chữ {每} là chữ mẫu, nghĩa là mẹ. Mỗi người có một mẹ.",
+      "tip": "母 mẹ ở dưới, 7 nét"
+     }
+    },
+    {
+     "zh": "下课后我回家",
+     "py": [
+      "xià",
+      "kè",
+      "hòu",
+      "wǒ",
+      "huí",
+      "jiā"
+     ],
+     "vi": "Tan học mình về nhà",
+     "en": "I go home after class",
+     "teach": [
+      {
+       "say": "{下课后我回家}. Tan học mình về nhà."
+      },
+      {
+       "say": "{后} là sau. Việc xảy ra trước nói trước.",
+       "note": "việc 1 + 后 + việc 2"
+      },
+      {
+       "say": "{回家} là về nhà. {回学校} là về trường.",
+       "note": "回 + nơi: về"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "{下班后他做饭}. Anh ấy nấu cơm lúc nào?",
+      "q": "下班后他做饭",
+      "opts": [
+       {
+        "t": "Trước khi đi làm"
+       },
+       {
+        "t": "Sau khi tan làm"
+       }
+      ],
+      "ans": 1,
+      "why": "{下班后}, sau khi tan làm.",
+      "note": "下班后: tan làm xong",
+      "hear": true
+     },
+     "write": {
+      "ch": "回",
+      "hv": "hồi",
+      "say": "Chữ {回} là cái khung nhỏ nằm trong khung lớn, như đi một vòng rồi quay về.",
+      "tip": "口 trong 囗, 6 nét"
+     }
+    }
+   ],
+   "talk": {
+    "place": "Bạn mấy giờ dậy?",
+    "say": "Hai người so lịch của nhau. Ai khổ hơn?",
+    "again": "role",
+    "lines": [
+     {
+      "who": "a",
+      "zh": "你几点起床？",
+      "py": [
+       "nǐ",
+       "jǐ",
+       "diǎn",
+       "qǐ",
+       "chuáng"
+      ],
+      "vi": "Bạn dậy lúc mấy giờ?"
+     },
+     {
+      "who": "b",
+      "zh": "我六点起床，做早饭。",
+      "py": [
+       "wǒ",
+       "liù",
+       "diǎn",
+       "qǐ",
+       "chuáng",
+       "zuò",
+       "zǎo",
+       "fàn"
+      ],
+      "vi": "Mình dậy lúc sáu giờ, nấu bữa sáng."
+     },
+     {
+      "who": "a",
+      "zh": "你下午忙吗？",
+      "py": [
+       "nǐ",
+       "xià",
+       "wǔ",
+       "máng",
+       "ma"
+      ],
+      "vi": "Buổi chiều bạn có bận không?"
+     },
+     {
+      "who": "b",
+      "zh": "我每天都很忙！",
+      "py": [
+       "wǒ",
+       "měi",
+       "tiān",
+       "dōu",
+       "hěn",
+       "máng"
+      ],
+      "vi": "Ngày nào mình cũng bận!"
+     }
+    ],
+    "role": "b",
+    "turn": "Giờ bạn là người bận rộn đó."
+   },
+   "recall": [
+    {
+     "words": [
+      "晚饭|wǎn fàn|bữa tối|vãn phạn|🍲",
+      "做饭|zuò fàn|nấu cơm|tố phạn|👩‍🍳",
+      "学校|xué xiào|trường học|học hiệu|🏫",
+      "上学|shàng xué|đi học|thượng học|🎒 🏫*.7",
+      "学习|xué xí|học tập|học tập|✍️"
+     ],
+     "kind": "read",
+     "say": "Mấy từ của phần hai. Chỉ nhìn chữ thôi nhé.",
+     "ask": [
+      2,
+      5,
+      3,
+      1
+     ]
+    },
+    {
+     "words": [
+      "上课|shàng kè|vào lớp|thượng khóa|🧑‍🏫",
+      "下课|xià kè|tan học|hạ khóa|🔔",
+      "下班|xià bān|tan làm|hạ ban|🏢 🚶*.8",
+      "回|huí|về|hồi|↩️ 🏠",
+      "电视|diàn shì|ti vi|điện thị|📺"
+     ],
+     "kind": "say",
+     "say": "Còn đây là phần ba.",
+     "ask": [
+      2,
+      3,
+      5,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Lịch của Tiểu Lan",
+   "intro": "Phần năm. Nghe Tiểu Lan kể một ngày, rồi đoán.",
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "{我上午上课，下午学习。} Buổi chiều Tiểu Lan làm gì?",
+     "q": "Buổi chiều làm gì?",
+     "opts": [
+      {
+       "t": "Lên lớp"
+      },
+      {
+       "t": "Tự học"
+      }
+     ],
+     "ans": 1,
+     "why": "{下午学习}. Lên lớp là buổi sáng.",
+     "note": "上午上课 · 下午学习",
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "{我和妈妈做晚饭。} Ai nấu bữa tối?",
+     "q": "Ai nấu bữa tối?",
+     "opts": [
+      {
+       "t": "Một mình mẹ"
+      },
+      {
+       "t": "Hai mẹ con"
+      }
+     ],
+     "ans": 1,
+     "why": "{我和妈妈}, mình và mẹ.",
+     "note": "A 和 B: A và B",
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "{晚饭后我们看电视，十点睡觉。} Mấy giờ họ đi ngủ?",
+     "q": "Mấy giờ đi ngủ?",
+     "opts": [
+      {
+       "t": "10 giờ"
+      },
+      {
+       "t": "4 giờ"
+      }
+     ],
+     "ans": 0,
+     "why": "{十点}. Lưỡi cong, giọng lên.",
+     "note": "十点 mười giờ",
+     "hear": true
+    },
+    {
+     "kind": "order",
+     "ask": "Kể giúp Tiểu Lan: tan học mình và bạn về nhà.",
+     "goal": "Tan học mình và bạn về nhà",
+     "tiles": [
+      "回家",
+      "下课后",
+      "我和朋友"
+     ],
+     "ans": [
+      1,
+      2,
+      0
+     ],
+     "why": "{下课后我和朋友回家}.",
+     "note": "lúc nào + ai + làm gì"
+    }
+   ],
+   "talk": {
+    "place": "Tối nay rảnh không?",
+    "say": "Một người rủ, một người bận. Nghe xem cuối cùng có gặp được không.",
+    "again": "nosub",
+    "lines": [
+     {
+      "who": "b",
+      "zh": "你今天下班后做什么？",
+      "py": [
+       "nǐ",
+       "jīn",
+       "tiān",
+       "xià",
+       "bān",
+       "hòu",
+       "zuò",
+       "shén",
+       "me"
+      ],
+      "vi": "Hôm nay tan làm bạn làm gì?"
+     },
+     {
+      "who": "a",
+      "zh": "我回家吃晚饭。你呢？",
+      "py": [
+       "wǒ",
+       "huí",
+       "jiā",
+       "chī",
+       "wǎn",
+       "fàn",
+       "nǐ",
+       "ne"
+      ],
+      "vi": "Mình về nhà ăn tối. Còn bạn?"
+     },
+     {
+      "who": "b",
+      "zh": "我也回家。",
+      "py": [
+       "wǒ",
+       "yě",
+       "huí",
+       "jiā"
+      ],
+      "vi": "Mình cũng về nhà."
+     },
+     {
+      "who": "a",
+      "zh": "来我家吃饭吧！",
+      "py": [
+       "lái",
+       "wǒ",
+       "jiā",
+       "chī",
+       "fàn",
+       "ba"
+      ],
+      "vi": "Tới nhà mình ăn đi!"
+     }
+    ]
+   },
+   "recall": [
+    {
+     "words": [
+      "读书|dú shū|đọc sách|độc thư|📖",
+      "忙|máng|bận|mang|😵‍💫",
+      "和|hé|và|hòa|🤝",
+      "也|yě|cũng|dã|🙋 🙋‍♂️",
+      "都|dōu|đều|đô|👥"
+     ],
+     "kind": "find",
+     "say": "Năm từ nhỏ mà quan trọng. Nghe rồi tìm.",
+     "ask": [
+      5,
+      1,
+      3,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kể cho trọn ngày",
+   "intro": "Phần sáu. Thêm năm câu nữa là đủ kể từ sáng tới tối.",
+   "phrases": [
+    {
+     "zh": "我上午去学校上课",
+     "py": [
+      "wǒ",
+      "shàng",
+      "wǔ",
+      "qù",
+      "xué",
+      "xiào",
+      "shàng",
+      "kè"
+     ],
+     "vi": "Buổi sáng mình tới trường học",
+     "en": "I go to school in the morning",
+     "teach": [
+      {
+       "say": "{我上午去学校上课}. Buổi sáng mình tới trường học."
+      },
+      {
+       "say": "Đi đâu nói trước, làm gì nói sau.",
+       "note": "去 + nơi + làm gì"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Anh ấy tới siêu thị làm gì? Nghe nhé. {他下午去买水果。}",
+      "q": "他下午去买水果",
+      "opts": [
+       {
+        "t": "Buổi chiều đi mua hoa quả"
+       },
+       {
+        "t": "Buổi sáng đi mua sách"
+       }
+      ],
+      "ans": 0,
+      "why": "{下午} là buổi chiều.",
+      "note": "下午去买…",
+      "hear": true
+     },
+     "write": {
+      "ch": "校",
+      "hv": "hiệu",
+      "say": "Bên trái chữ {校} là chữ mộc, gỗ. Trường xưa dựng bằng gỗ.",
+      "tip": "木 + 交, 10 nét"
+     }
+    },
+    {
+     "zh": "我和同学吃午饭",
+     "py": [
+      "wǒ",
+      "hé",
+      "tóng",
+      "xué",
+      "chī",
+      "wǔ",
+      "fàn"
+     ],
+     "vi": "Mình ăn trưa với bạn cùng lớp",
+     "en": "I have lunch with classmates",
+     "teach": [
+      {
+       "say": "{我和同学吃午饭}. Mình ăn trưa với bạn cùng lớp."
+      },
+      {
+       "say": "{同学} là bạn cùng lớp, đồng học. {A 和 B} đứng trước việc.",
+       "note": "A 和 B + làm gì"
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Mình và mẹ cùng xem ti vi. Xếp nhé.",
+      "goal": "Mình và mẹ xem ti vi",
+      "tiles": [
+       "看电视",
+       "和妈妈",
+       "我"
+      ],
+      "ans": [
+       2,
+       1,
+       0
+      ],
+      "why": "{我和妈妈看电视}.",
+      "note": "我和… + việc"
+     },
+     "write": {
+      "ch": "和",
+      "hv": "hòa",
+      "say": "Bên trái chữ {和} là cây lúa, bên phải là cái miệng. Có cơm ăn thì hòa thuận.",
+      "tip": "禾 lúa + 口 miệng, 8 nét"
+     }
+    },
+    {
+     "zh": "我不忙，你呢？",
+     "py": [
+      "wǒ",
+      "bù",
+      "máng",
+      "nǐ",
+      "ne"
+     ],
+     "vi": "Mình không bận, còn bạn?",
+     "en": "I am not busy, and you?",
+     "teach": [
+      {
+       "say": "{我不忙，你呢？} Mình không bận, còn bạn?"
+      },
+      {
+       "say": "{呢} hỏi lại đúng chuyện vừa nói, khỏi nhắc cả câu.",
+       "note": "…呢？ còn …thì sao?"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn kể mình dậy bảy giờ, rồi hỏi lại bạn mình. Nói sao cho gọn?",
+      "q": "Hỏi lại: còn bạn?",
+      "opts": [
+       {
+        "t": "你呢？",
+        "s": "nǐ ne"
+       },
+       {
+        "t": "你吗？",
+        "s": "nǐ ma"
+       }
+      ],
+      "ans": 0,
+      "why": "{你呢？}",
+      "note": "你呢？ còn bạn?"
+     },
+     "write": {
+      "ch": "呢",
+      "hv": "ni",
+      "say": "Chữ {呢} cũng có cái miệng bên trái, vì để hỏi.",
+      "tip": "口 miệng + 尼, 8 nét"
+     }
+    },
+    {
+     "zh": "晚上我在家学习",
+     "py": [
+      "wǎn",
+      "shang",
+      "wǒ",
+      "zài",
+      "jiā",
+      "xué",
+      "xí"
+     ],
+     "vi": "Buổi tối mình học ở nhà",
+     "en": "I study at home in the evening",
+     "teach": [
+      {
+       "say": "{晚上我在家学习}. Buổi tối mình học ở nhà."
+      },
+      {
+       "say": "Chỗ cũng đứng trước việc, y như giờ.",
+       "note": "lúc nào + ở đâu + làm gì"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Câu nào đúng?",
+      "q": "Mình ăn cơm ở nhà",
+      "opts": [
+       {
+        "t": "我在家吃饭",
+        "s": "wǒ zài jiā chī fàn"
+       },
+       {
+        "t": "我吃饭在家",
+        "s": "wǒ chī fàn zài jiā"
+       }
+      ],
+      "ans": 0,
+      "why": "{我在家吃饭}. Ở nhà trước, ăn cơm sau.",
+      "note": "在 + chỗ + việc"
+     },
+     "write": {
+      "ch": "习",
+      "hv": "tập",
+      "say": "Chữ {习} vẽ cánh chim đang tập bay.",
+      "tip": "3 nét, cánh chim"
+     }
+    },
+    {
+     "zh": "十点睡觉，不看手机",
+     "py": [
+      "shí",
+      "diǎn",
+      "shuì",
+      "jiào",
+      "bú",
+      "kàn",
+      "shǒu",
+      "jī"
+     ],
+     "vi": "Mười giờ ngủ, không xem điện thoại",
+     "en": "Bed at ten, no phone",
+     "teach": [
+      {
+       "say": "{十点睡觉，不看手机}. Mười giờ ngủ, không xem điện thoại."
+      },
+      {
+       "say": "Câu này nói thì dễ, làm mới khó.",
+       "note": "不 + việc: không làm"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "{他每天十二点睡觉。} Anh ấy ngủ lúc mấy giờ?",
+      "q": "他每天十二点睡觉",
+      "opts": [
+       {
+        "t": "10 giờ"
+       },
+       {
+        "t": "12 giờ"
+       }
+      ],
+      "ans": 1,
+      "why": "{十二点}, mười hai giờ. Hơi muộn đấy.",
+      "note": "十二点 12 giờ",
+      "hear": true
+     },
+     "write": {
+      "ch": "手",
+      "hv": "thủ",
+      "say": "Chữ {手} vẽ bàn tay có đủ các ngón.",
+      "tip": "4 nét, hình bàn tay"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Một ngày của thầy giáo",
+   "intro": "Phần bảy. Nghe chuyện một thầy giáo bận rộn. Nghe từng câu trước, cả đoạn sau.",
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "{老师每天五点半起床。} Thầy dậy lúc mấy giờ?",
+     "q": "Thầy dậy mấy giờ?",
+     "opts": [
+      {
+       "t": "5 rưỡi"
+      },
+      {
+       "t": "4 rưỡi"
+      }
+     ],
+     "ans": 0,
+     "why": "{五点半}, năm rưỡi.",
+     "note": "五点半 5:30",
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "{他不吃早饭，看书。} Buổi sáng thầy ăn gì?",
+     "q": "Buổi sáng thầy ăn gì?",
+     "opts": [
+      {
+       "t": "Ăn sáng ở trường"
+      },
+      {
+       "t": "Không ăn, chỉ đọc sách"
+      }
+     ],
+     "ans": 1,
+     "why": "{不吃早饭}. Đừng bắt chước thầy nhé.",
+     "note": "不吃早饭",
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "{下班后他去买水果，做晚饭。} Tan làm thầy làm gì trước?",
+     "q": "Tan làm làm gì trước?",
+     "opts": [
+      {
+       "t": "Đi mua hoa quả"
+      },
+      {
+       "t": "Nấu cơm"
+      }
+     ],
+     "ans": 0,
+     "why": "{买水果} trước, {做晚饭} sau.",
+     "note": "买水果 mua hoa quả",
+     "hear": true
+    }
+   ],
+   "talk": {
+    "place": "Thầy ơi, thầy mệt không?",
+    "say": "Học sinh hỏi chuyện thầy.",
+    "again": "nosub",
+    "lines": [
+     {
+      "who": "a",
+      "zh": "老师，您每天几点起床？",
+      "py": [
+       "lǎo",
+       "shī",
+       "nín",
+       "měi",
+       "tiān",
+       "jǐ",
+       "diǎn",
+       "qǐ",
+       "chuáng"
+      ],
+      "vi": "Thầy ơi, mỗi ngày thầy dậy lúc mấy giờ?"
+     },
+     {
+      "who": "b",
+      "zh": "五点半。上午、下午都上课。",
+      "py": [
+       "wǔ",
+       "diǎn",
+       "bàn",
+       "shàng",
+       "wǔ",
+       "xià",
+       "wǔ",
+       "dōu",
+       "shàng",
+       "kè"
+      ],
+      "vi": "Năm rưỡi. Sáng, chiều đều lên lớp."
+     },
+     {
+      "who": "a",
+      "zh": "晚上呢？",
+      "py": [
+       "wǎn",
+       "shang",
+       "ne"
+      ],
+      "vi": "Buổi tối thì sao ạ?"
+     },
+     {
+      "who": "b",
+      "zh": "晚上做饭、看书，也很忙！",
+      "py": [
+       "wǎn",
+       "shang",
+       "zuò",
+       "fàn",
+       "kàn",
+       "shū",
+       "yě",
+       "hěn",
+       "máng"
+      ],
+      "vi": "Buổi tối nấu cơm, đọc sách, cũng bận lắm!"
+     }
+    ]
+   }
+  }
+ ],
+ "quick": {
+  "title": "Thử thách cuối",
+  "say": "Mười câu cuối. Chỉ nghe, rồi nói nghĩa.",
+  "q": "Nghĩa là gì?",
+  "ids": [
+   2,
+   6,
+   13,
+   8,
+   17,
+   21,
+   19,
+   10,
+   15,
+   22
+  ]
+ },
+ "score": [
+  [
+   "50–63",
+   "Kể được cả ngày rồi đấy!"
+  ],
+  [
+   "32–49",
+   "Nghe lại phần 4 nhé"
+  ],
+  [
+   "Dưới 32",
+   "Xem lại từng nhóm từ nhé"
+  ]
+ ],
+ "end": [
+  {
+   "say": "Bạn được bao nhiêu điểm trên sáu mươi ba? Viết một câu vào bình luận: mấy giờ, bạn làm gì. Nhớ để giờ lên trước."
+  },
+  {
+   "say": "Bài sau bạn vào quán trà. Người ta hỏi {你想喝什么？} Muốn thì nói {想} hay {要}? Khác nhau đấy."
+  }
+ ],
+ "youtube": "Kể một ngày của bạn bằng tiếng Trung: từ lúc dậy tới lúc ngủ | Trọn bộ HSK 1 · Bài 11\n\nTiếng Việt nói \"mình dậy lúc bảy giờ\", tiếng Trung nói \"mình, bảy giờ, dậy\". Nắm được luật này là bạn kể được cả ngày của mình, từ bữa sáng tới lúc đi ngủ.\n\nMỗi câu trả lời đúng được 1 điểm, tổng cộng 63 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- 20 từ mới: 上午, 下午, 早饭, 午饭, 晚饭, 上课, 下课, 下班, 回…\n- Thời gian đứng trước việc; 也, 都, 和; 每天…都\n- 2 đoạn hội thoại, một đoạn bạn đóng vai\n- Ôn giờ và từ của các bài trước\n- Cách viết 10 chữ Hán theo từng nét\n\nTừ mới của khóa lấy theo danh sách HSK 1 chuẩn mới (300 từ). Kết quả tùy thời gian bạn học và ôn. Trước khi đăng ký thi, hãy hỏi điểm thi đang dùng bản nào.\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #hsk1 #tiengtrungchonguoimoibatdau"
+}

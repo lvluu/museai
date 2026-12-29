@@ -490,9 +490,9 @@ class Build:
                          "why": x["why"], "t": t, "to": to, "c0": c0, "c1": c1, "ta": c1, "z": self.t})
         self.scene("merge", a, asks=asks)
 
-    def drill(self, n, ws, d, rid):
+    def drill(self, n, ws, d, rid, learned=True):
         """A game with the five words just learned: `find` (hear it, find the picture), `read` (see the characters, say the
-        meaning) or `say` (see the picture, say it in Chinese)."""
+        meaning) or `say` (see the picture, say it in Chinese). `learned` False: words of earlier lessons (`recall`)."""
         a, asks = self.t, []
         self.sound(a, "whoosh")
         self.t += 0.35
@@ -508,7 +508,7 @@ class Build:
             self.right(c1)
             e = self.put("a", w["zh"], c1 + 0.55)
             if d["kind"] == "read":
-                e = self.put("vi", w["vi"], e + 0.25, rid=f"w{n - len(ws) + k:03d}")
+                e = self.put("vi", w["vi"], e + 0.25, rid=f"w{n - len(ws) + k:03d}" if learned else f"{rid}-{k}")
             self.t = grid(e + 0.75)
             asks.append({"i": k - 1, "t": t, "talk": [[t + 0.25, z], [c1 + 0.55, e]], "c0": c0, "c1": c1, "ta": c1, "z": self.t})
         self.scene("drill", a, mode=d["kind"], items=ws, asks=asks, no_p=n)
@@ -985,6 +985,8 @@ class Build:
         n = 0
         for i, c in enumerate(self.spec["chapters"]):
             self.chapter(i, c)
+            for g, x in enumerate(c.get("recall", [])):
+                self.drill(n, [word(w) for w in x["words"]], x, f"c{i + 1}-r{g + 1}", learned=False)
             if "merge" in c:
                 self.merge(i, c)
             for g, x in enumerate(c.get("groups", [])):
@@ -1176,7 +1178,7 @@ def page(b, spec, glyphs, dst):
     theme = spec.get("theme", "bac-ha")
     css, hanzi = looks(tl, theme)
     html = (HERE / "page.html").read_text()
-    for k, x in (("%%PICS%%", links([x.get("pic", "") + x.get("item", "") for x in [*b.phrases, *b.scenes, *(d for s in b.scenes for d in [*s.get("dishes", []), *s.get("asks", [])])]], theme)), ("%%HANZI%%", hanzi), ("%%FONTS%%", css), ("%%TL%%", tl), ("%%STROKES%%", json.dumps(glyphs))):
+    for k, x in (("%%PICS%%", links([x.get("pic", "") + x.get("item", "") for x in [*b.phrases, *b.scenes, *(d for s in b.scenes for d in [*s.get("dishes", []), *s.get("asks", []), *(s["items"] if s["k"] == "drill" else [])])]], theme)), ("%%HANZI%%", hanzi), ("%%FONTS%%", css), ("%%TL%%", tl), ("%%STROKES%%", json.dumps(glyphs))):
         html = html.replace(k, x)
     dst.write_text(html)
 

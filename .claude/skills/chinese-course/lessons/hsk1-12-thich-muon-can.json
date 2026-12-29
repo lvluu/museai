@@ -1,0 +1,1114 @@
+{
+ "slug": "hsk1-12-thich-muon-can",
+ "title": "想 hay 要?|Muốn hay cần?",
+ "sub": "Nói thích, muốn, cần",
+ "unit": "Từ",
+ "next": "Bài 13: Gọi món",
+ "cover": {
+  "big": [
+   "Muốn hay",
+   "cần?"
+  ],
+  "sub": "HSK 1 · 12/22 · 喜欢, 想, 要",
+  "words": [
+   "想|xiǎng|💭",
+   "要|yào|👉",
+   "喜欢|xǐhuan|❤️"
+  ]
+ },
+ "open": [
+  {
+   "say": "Bạn vào quán, nói {我要}. Bạn khác nói {我想要}. Người nào nghe nhẹ nhàng hơn?"
+  },
+  {
+   "say": "{我想喝茶。我要喝茶。}",
+   "flash": true
+  },
+  {
+   "say": "Cả hai đều là muốn uống trà. Nhưng một câu là đang nghĩ thôi, một câu là chốt luôn."
+  },
+  {
+   "say": "Bài này có hai mươi từ về ăn, uống và chơi, để bạn nói mình thích gì, muốn gì."
+  },
+  {
+   "say": "Cả bài có sáu mươi ba điểm."
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Gọi lại từ cũ",
+   "intro": "Phần một. Từ của bài mười một, và vài món quen.",
+   "recall": [
+    {
+     "words": [
+      "早饭|zǎo fàn|bữa sáng|tảo phạn|🍳",
+      "电视|diàn shì|ti vi|điện thị|📺",
+      "忙|máng|bận|mang|😵‍💫",
+      "回家|huí jiā|về nhà|hồi gia|🏠",
+      "学校|xué xiào|trường học|học hiệu|🏫"
+     ],
+     "kind": "say",
+     "say": "Nhìn hình, nói tiếng Trung.",
+     "ask": [
+      2,
+      4,
+      1
+     ]
+    },
+    {
+     "words": [
+      "苹果|píng guǒ|quả táo|bình quả|🍎",
+      "茶|chá|trà|trà|🍵",
+      "水|shuǐ|nước|thủy|💧",
+      "杯子|bēi zi|cái cốc|bôi tử|🥛",
+      "车|chē|xe|xa|🚗"
+     ],
+     "kind": "find",
+     "say": "Nghe rồi tìm hình.",
+     "ask": [
+      2,
+      1,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ăn gì, uống gì?",
+   "intro": "Phần hai. Bụng đói rồi. Mười từ để ăn và uống.",
+   "groups": [
+    {
+     "words": [
+      "喝|hē|uống|hát|🥤",
+      "牛奶|niú nǎi|sữa bò|ngưu nãi|🐮 🥛*.9",
+      "水果|shuǐ guǒ|hoa quả|thủy quả|🍇",
+      "面包|miàn bāo|bánh mì|miến bao|🍞",
+      "面条儿|miàn tiáo r|mì sợi|miến điều|🍜"
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Nghe rồi tìm hình.",
+      "ask": [
+       3,
+       2,
+       5
+      ]
+     }
+    },
+    {
+     "words": [
+      "饺子|jiǎo zi|sủi cảo|giảo tử|🥟",
+      "包子|bāo zi|bánh bao|bao tử|svg:bao",
+      "好吃|hǎo chī|ngon|hảo ngật|😋",
+      "一点儿|yì diǎn r|một chút|nhất điểm|🤏",
+      "只|zhǐ|chỉ|chỉ|☝️"
+     ],
+     "drill": {
+      "kind": "say",
+      "say": "Nhìn hình, nói tiếng Trung.",
+      "ask": [
+       1,
+       2,
+       3
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "{好} là tốt, {吃} là ăn. {好吃} là ngon. Vậy trà ngon thì nói sao?",
+     "q": "Trà này ngon",
+     "opts": [
+      {
+       "t": "好吃",
+       "s": "hǎochī"
+      },
+      {
+       "t": "好喝",
+       "s": "hǎohē"
+      }
+     ],
+     "ans": 1,
+     "why": "Trà để uống, nên là {好喝}.",
+     "note": "好吃 ăn ngon · 好喝 uống ngon"
+    },
+    {
+     "kind": "pick",
+     "ask": "{面包} có chữ {面} và chữ {包}. Đó là món nào?",
+     "q": "面包",
+     "opts": [
+      {
+       "t": "Bánh mì"
+      },
+      {
+       "t": "Bánh bao"
+      }
+     ],
+     "ans": 0,
+     "why": "{面包} là bánh mì. {包子} mới là bánh bao.",
+     "note": "面包 bánh mì · 包子 bánh bao"
+    }
+   ],
+   "write": {
+    "ch": "包",
+    "hv": "bao",
+    "say": "Chữ {包} như hai tay ôm một thứ vào lòng. Bánh bao cũng ôm nhân bên trong.",
+    "tip": "5 nét, 包 bao"
+   }
+  },
+  {
+   "title": "Chơi gì cho vui?",
+   "intro": "Phần ba. Ăn no rồi. Mười từ để đi chơi. Gặp chữ {好} đứng trước là khen đấy.",
+   "groups": [
+    {
+     "words": [
+      "玩|wán|chơi|ngoạn|🎮",
+      "歌|gē|bài hát|ca|🎵",
+      "唱|chàng|hát|xướng|🎤",
+      "电影院|diàn yǐng yuàn|rạp phim|điện ảnh viện|🎬 🏢*.8",
+      "好听|hǎo tīng|nghe hay|hảo thính|🎧"
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Nghe rồi tìm hình.",
+      "ask": [
+       4,
+       3,
+       1
+      ]
+     }
+    },
+    {
+     "words": [
+      "好看|hǎo kàn|đẹp, xem hay|hảo khán|🤩",
+      "好玩儿|hǎo wán r|vui, chơi thích|hảo ngoạn|🎡",
+      "非常|fēi cháng|rất, vô cùng|phi thường|💯",
+      "觉得|jué de|thấy, cho là|giác đắc|🤔",
+      "怎么样|zěn me yàng|thế nào, ra sao|chẩm ma dạng|❓"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Nhìn chữ, nói nghĩa.",
+      "ask": [
+       1,
+       4,
+       5
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Nghe nhé. {这个歌非常好听。} Người này khen gì?",
+     "q": "Người này khen gì?",
+     "opts": [
+      {
+       "t": "Bài hát hay"
+      },
+      {
+       "t": "Bộ phim hay"
+      }
+     ],
+     "ans": 0,
+     "why": "{歌} là bài hát, {好听} là nghe hay.",
+     "note": "好听 nghe hay · 好看 xem hay",
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "{非常} mạnh hơn {很}. Vậy câu nào khen nhiều hơn?",
+     "q": "Câu nào khen nhiều hơn?",
+     "opts": [
+      {
+       "t": "很好玩儿",
+       "s": "hěn hǎowánr"
+      },
+      {
+       "t": "非常好玩儿",
+       "s": "fēicháng hǎowánr"
+      }
+     ],
+     "ans": 1,
+     "why": "{非常好玩儿}, vui lắm luôn.",
+     "note": "很 < 非常"
+    }
+   ],
+   "write": {
+    "ch": "玩",
+    "hv": "ngoạn",
+    "say": "Bên trái chữ {玩} là chữ vương, tượng trưng cho viên ngọc. Cầm ngọc trong tay mà chơi.",
+    "tip": "王 + 元, 8 nét"
+   },
+   "recall": [
+    {
+     "words": [
+      "喝|hē|uống|hát|🥤",
+      "牛奶|niú nǎi|sữa bò|ngưu nãi|🐮 🥛*.9",
+      "水果|shuǐ guǒ|hoa quả|thủy quả|🍇",
+      "面包|miàn bāo|bánh mì|miến bao|🍞",
+      "面条儿|miàn tiáo r|mì sợi|miến điều|🍜"
+     ],
+     "kind": "say",
+     "say": "Xem lại năm từ lúc nãy. Lần này bạn nói.",
+     "ask": [
+      1,
+      2,
+      4,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "title": "喜欢, 想, 要",
+   "intro": "Phần bốn. Ba chữ của cả bài. Thích, muốn, và chốt.",
+   "phrases": [
+    {
+     "zh": "我喜欢唱歌",
+     "py": [
+      "wǒ",
+      "xǐ",
+      "huan",
+      "chàng",
+      "gē"
+     ],
+     "vi": "Mình thích hát",
+     "en": "I like singing",
+     "teach": [
+      {
+       "say": "{我喜欢唱歌}. Mình thích hát."
+      },
+      {
+       "say": "{喜欢} là thích, chuyện lúc nào cũng vậy, không phải chỉ hôm nay.",
+       "note": "喜欢: thích, nói chung"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn không thích sữa. Nói câu nào?",
+      "q": "Không thích sữa",
+      "opts": [
+       {
+        "t": "我不喜欢牛奶",
+        "s": "wǒ bù xǐhuan niúnǎi"
+       },
+       {
+        "t": "我喜欢不牛奶",
+        "s": "wǒ xǐhuan bù niúnǎi"
+       }
+      ],
+      "ans": 0,
+      "why": "{不} đứng trước {喜欢}.",
+      "note": "不喜欢 + thứ gì đó"
+     },
+     "write": {
+      "ch": "喜",
+      "hv": "hỉ",
+      "say": "Hai chữ {喜} đứng cạnh nhau là chữ song hỷ dán trong đám cưới đấy.",
+      "tip": "12 nét, 喜 hỉ"
+     }
+    },
+    {
+     "zh": "我想喝茶",
+     "py": [
+      "wǒ",
+      "xiǎng",
+      "hē",
+      "chá"
+     ],
+     "vi": "Mình muốn uống trà",
+     "en": "I'd like to drink tea",
+     "teach": [
+      {
+       "say": "{我想喝茶}. Mình muốn uống trà."
+      },
+      {
+       "say": "{想} vốn là nghĩ. Đang nghĩ tới, thấy thèm, nhưng chưa chốt. Nghe nhẹ nhàng.",
+       "note": "想 + việc: muốn, đang nghĩ tới"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn rủ bạn mình đi chơi, chưa chắc họ rảnh. Nói câu nào nhẹ nhàng hơn?",
+      "q": "Rủ nhẹ nhàng",
+      "opts": [
+       {
+        "t": "我想去玩儿",
+        "s": "wǒ xiǎng qù wánr"
+       },
+       {
+        "t": "我要去玩儿",
+        "s": "wǒ yào qù wánr"
+       }
+      ],
+      "ans": 0,
+      "why": "{我想去玩儿}. Dùng {要} thì nghe như đã quyết rồi.",
+      "note": "想 nhẹ · 要 đã quyết"
+     },
+     "write": {
+      "ch": "想",
+      "hv": "tưởng",
+      "say": "Phía dưới chữ {想} là trái tim. Người xưa tin rằng mình nghĩ bằng tim.",
+      "tip": "相 + 心 tim, 13 nét"
+     }
+    },
+    {
+     "zh": "我要一杯牛奶",
+     "py": [
+      "wǒ",
+      "yào",
+      "yì",
+      "bēi",
+      "niú",
+      "nǎi"
+     ],
+     "vi": "Cho mình một cốc sữa",
+     "en": "I'll have a glass of milk",
+     "teach": [
+      {
+       "say": "{我要一杯牛奶}. Cho mình một cốc sữa."
+      },
+      {
+       "say": "{要} là cần, là chốt. Gọi món, mua đồ thì dùng {要}.",
+       "note": "要 + thứ gì đó: lấy, cần"
+      },
+      {
+       "say": "Muốn mềm hơn thì nói {我想要}.",
+       "note": "我想要: nhẹ hơn 我要"
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Gọi hai cái bánh bao. Xếp nhé.",
+      "goal": "Cho mình hai cái bánh bao",
+      "tiles": [
+       "包子",
+       "我要",
+       "两个"
+      ],
+      "ans": [
+       1,
+       2,
+       0
+      ],
+      "why": "{我要两个包子}. Hai cái thì dùng {两}.",
+      "note": "我要 + số + 个 + món"
+     },
+     "write": {
+      "ch": "要",
+      "hv": "yếu",
+      "say": "Phần dưới chữ {要} là chữ nữ.",
+      "tip": "西 + 女, 9 nét"
+     }
+    },
+    {
+     "zh": "我不想吃面包",
+     "py": [
+      "wǒ",
+      "bù",
+      "xiǎng",
+      "chī",
+      "miàn",
+      "bāo"
+     ],
+     "vi": "Mình không muốn ăn bánh mì",
+     "en": "I don't want to eat bread",
+     "teach": [
+      {
+       "say": "{我不想吃面包}. Mình không muốn ăn bánh mì."
+      },
+      {
+       "say": "Cẩn thận. Không muốn là {不想}. Còn {不要} trước một việc là đừng.",
+       "note": "不想 không muốn · 不要 đừng"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Mẹ nói {不要喝！} Ý mẹ là gì?",
+      "q": "不要喝！",
+      "opts": [
+       {
+        "t": "Mẹ không muốn uống"
+       },
+       {
+        "t": "Đừng uống!"
+       }
+      ],
+      "ans": 1,
+      "why": "{不要喝！} Đừng uống! Đây là lời ngăn lại.",
+      "note": "不要 + việc: đừng",
+      "hear": true
+     },
+     "write": {
+      "ch": "吃",
+      "hv": "ngật",
+      "say": "Bên trái chữ {吃} là cái miệng. Ăn thì phải dùng miệng.",
+      "tip": "口 miệng + 乞, 6 nét"
+     }
+    }
+   ],
+   "talk": {
+    "place": "Quán trà",
+    "say": "Hai người bạn vào quán. Nghe xem ai gọi món gì.",
+    "again": "role",
+    "lines": [
+     {
+      "who": "a",
+      "zh": "你想喝什么？",
+      "py": [
+       "nǐ",
+       "xiǎng",
+       "hē",
+       "shén",
+       "me"
+      ],
+      "vi": "Bạn muốn uống gì?"
+     },
+     {
+      "who": "b",
+      "zh": "我想喝茶。你呢？",
+      "py": [
+       "wǒ",
+       "xiǎng",
+       "hē",
+       "chá",
+       "nǐ",
+       "ne"
+      ],
+      "vi": "Mình muốn uống trà. Còn bạn?"
+     },
+     {
+      "who": "a",
+      "zh": "我要牛奶和面包。",
+      "py": [
+       "wǒ",
+       "yào",
+       "niú",
+       "nǎi",
+       "hé",
+       "miàn",
+       "bāo"
+      ],
+      "vi": "Mình lấy sữa và bánh mì."
+     },
+     {
+      "who": "b",
+      "zh": "饺子也非常好吃！",
+      "py": [
+       "jiǎo",
+       "zi",
+       "yě",
+       "fēi",
+       "cháng",
+       "hǎo",
+       "chī"
+      ],
+      "vi": "Sủi cảo cũng ngon lắm!"
+     }
+    ],
+    "role": "b",
+    "turn": "Giờ bạn là người rủ ăn sủi cảo."
+   },
+   "recall": [
+    {
+     "words": [
+      "饺子|jiǎo zi|sủi cảo|giảo tử|🥟",
+      "包子|bāo zi|bánh bao|bao tử|svg:bao",
+      "好吃|hǎo chī|ngon|hảo ngật|😋",
+      "一点儿|yì diǎn r|một chút|nhất điểm|🤏",
+      "只|zhǐ|chỉ|chỉ|☝️"
+     ],
+     "kind": "find",
+     "say": "Phần hai còn năm từ nữa. Nghe rồi tìm.",
+     "ask": [
+      4,
+      2,
+      1,
+      5
+     ]
+    },
+    {
+     "words": [
+      "玩|wán|chơi|ngoạn|🎮",
+      "歌|gē|bài hát|ca|🎵",
+      "唱|chàng|hát|xướng|🎤",
+      "电影院|diàn yǐng yuàn|rạp phim|điện ảnh viện|🎬 🏢*.8",
+      "好听|hǎo tīng|nghe hay|hảo thính|🎧"
+     ],
+     "kind": "say",
+     "say": "Nhìn hình, nói việc bạn làm lúc đi chơi.",
+     "ask": [
+      1,
+      2,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Rủ đi chơi",
+   "intro": "Phần năm. Cuối tuần. Hỏi ý bạn mình bằng {怎么样}.",
+   "phrases": [
+    {
+     "zh": "你觉得怎么样？",
+     "py": [
+      "nǐ",
+      "jué",
+      "de",
+      "zěn",
+      "me",
+      "yàng"
+     ],
+     "vi": "Bạn thấy thế nào?",
+     "en": "What do you think?",
+     "teach": [
+      {
+       "say": "{你觉得怎么样？} Bạn thấy thế nào?"
+      },
+      {
+       "say": "Đáp thì nói {我觉得} rồi tới ý của mình. {我觉得很好玩儿}.",
+       "note": "我觉得 + ý kiến"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn vừa xem phim, thấy hay. Người ta hỏi {怎么样？} Bạn đáp sao?",
+      "q": "Phim thế nào?",
+      "opts": [
+       {
+        "t": "我觉得很好看",
+        "s": "wǒ juéde hěn hǎokàn"
+       },
+       {
+        "t": "我觉得很好吃",
+        "s": "wǒ juéde hěn hǎochī"
+       }
+      ],
+      "ans": 0,
+      "why": "Phim để xem, nên là {好看}.",
+      "note": "phim 好看 · món 好吃"
+     },
+     "write": {
+      "ch": "觉",
+      "hv": "giác",
+      "say": "Phần dưới chữ {觉} là chữ kiến, nghĩa là nhìn thấy. Thấy sao thì nói vậy.",
+      "tip": "见 nhìn thấy ở dưới, 9 nét"
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "{我只喝一点儿。} Người này uống nhiều hay ít?",
+     "q": "我只喝一点儿",
+     "opts": [
+      {
+       "t": "Nhiều"
+      },
+      {
+       "t": "Chỉ một chút"
+      }
+     ],
+     "ans": 1,
+     "why": "{只} là chỉ, {一点儿} là một chút.",
+     "note": "只…一点儿: chỉ một chút",
+     "hear": true
+    },
+    {
+     "kind": "order",
+     "ask": "Rủ bạn: chúng mình đi rạp phim, thế nào?",
+     "goal": "Mình đi rạp phim nhé?",
+     "tiles": [
+      "怎么样",
+      "我们",
+      "去电影院"
+     ],
+     "ans": [
+      1,
+      2,
+      0
+     ],
+     "why": "{我们去电影院，怎么样？}",
+     "note": "rủ + 怎么样？"
+    }
+   ],
+   "talk": {
+    "place": "Cuối tuần đi đâu?",
+    "say": "Một người rủ xem phim, một người chỉ nghĩ tới ăn.",
+    "again": "nosub",
+    "lines": [
+     {
+      "who": "b",
+      "zh": "我们去电影院，怎么样？",
+      "py": [
+       "wǒ",
+       "men",
+       "qù",
+       "diàn",
+       "yǐng",
+       "yuàn",
+       "zěn",
+       "me",
+       "yàng"
+      ],
+      "vi": "Mình đi xem phim nhé?"
+     },
+     {
+      "who": "a",
+      "zh": "我不想看电影。",
+      "py": [
+       "wǒ",
+       "bù",
+       "xiǎng",
+       "kàn",
+       "diàn",
+       "yǐng"
+      ],
+      "vi": "Mình không muốn xem phim."
+     },
+     {
+      "who": "b",
+      "zh": "你想做什么？",
+      "py": [
+       "nǐ",
+       "xiǎng",
+       "zuò",
+       "shén",
+       "me"
+      ],
+      "vi": "Bạn muốn làm gì?"
+     },
+     {
+      "who": "a",
+      "zh": "我想吃饺子和水果！",
+      "py": [
+       "wǒ",
+       "xiǎng",
+       "chī",
+       "jiǎo",
+       "zi",
+       "hé",
+       "shuǐ",
+       "guǒ"
+      ],
+      "vi": "Mình muốn ăn sủi cảo và hoa quả!"
+     }
+    ]
+   },
+   "recall": [
+    {
+     "words": [
+      "好看|hǎo kàn|đẹp, xem hay|hảo khán|🤩",
+      "好玩儿|hǎo wán r|vui, chơi thích|hảo ngoạn|🎡",
+      "非常|fēi cháng|rất, vô cùng|phi thường|💯",
+      "觉得|jué de|thấy, cho là|giác đắc|🤔",
+      "怎么样|zěn me yàng|thế nào, ra sao|chẩm ma dạng|❓"
+     ],
+     "kind": "find",
+     "say": "Năm từ để khen. Nghe rồi tìm.",
+     "ask": [
+      3,
+      1,
+      5,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Từ chối và chọn món",
+   "intro": "Phần sáu. Không phải lúc nào mình cũng muốn. Năm câu để nói cho khéo.",
+   "phrases": [
+    {
+     "zh": "你要不要喝水？",
+     "py": [
+      "nǐ",
+      "yào",
+      "bú",
+      "yào",
+      "hē",
+      "shuǐ"
+     ],
+     "vi": "Bạn có uống nước không?",
+     "en": "Do you want some water?",
+     "teach": [
+      {
+       "say": "{你要不要喝水？} Bạn có uống nước không?"
+      },
+      {
+       "say": "Ghép có với không là thành câu hỏi, khỏi cần {吗}.",
+       "note": "要不要 · 想不想 · 好不好"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Hỏi bạn mình có muốn đi chơi không. Câu nào đúng?",
+      "q": "Có muốn đi chơi không?",
+      "opts": [
+       {
+        "t": "你想不想去玩儿？",
+        "s": "nǐ xiǎng bù xiǎng qù wánr"
+       },
+       {
+        "t": "你想不想去玩儿吗？",
+        "s": "nǐ xiǎng bù xiǎng qù wánr ma"
+       }
+      ],
+      "ans": 0,
+      "why": "Đã có {想不想} thì bỏ {吗}.",
+      "note": "想不想…, không thêm 吗"
+     },
+     "write": {
+      "ch": "水",
+      "hv": "thủy",
+      "say": "Nét giữa chữ {水} là dòng nước, hai bên là nước bắn ra.",
+      "tip": "4 nét, 水 thủy"
+     }
+    },
+    {
+     "zh": "我不喝，谢谢",
+     "py": [
+      "wǒ",
+      "bù",
+      "hē",
+      "xiè",
+      "xie"
+     ],
+     "vi": "Mình không uống, cảm ơn",
+     "en": "No thanks",
+     "teach": [
+      {
+       "say": "{我不喝，谢谢}. Mình không uống, cảm ơn."
+      },
+      {
+       "say": "Từ chối mà thêm {谢谢} thì nghe dễ chịu hẳn.",
+       "note": "不 + việc + 谢谢"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn no rồi, người ta mời bánh bao. Đáp sao cho lịch sự?",
+      "q": "Từ chối bánh bao",
+      "opts": [
+       {
+        "t": "我不吃，谢谢",
+        "s": "wǒ bù chī, xièxie"
+       },
+       {
+        "t": "不要吃！",
+        "s": "búyào chī"
+       }
+      ],
+      "ans": 0,
+      "why": "{我不吃，谢谢}. Câu kia là đừng ăn, đang ngăn người khác.",
+      "note": "不吃 không ăn · 不要吃 đừng ăn"
+     },
+     "write": {
+      "ch": "谢",
+      "hv": "tạ",
+      "say": "Bên trái chữ {谢} là bộ ngôn, lời nói.",
+      "tip": "讠 + 身 + 寸, 12 nét"
+     }
+    },
+    {
+     "zh": "这个好吃吗？",
+     "py": [
+      "zhè",
+      "ge",
+      "hǎo",
+      "chī",
+      "ma"
+     ],
+     "vi": "Cái này ngon không?",
+     "en": "Is this tasty?",
+     "teach": [
+      {
+       "say": "{这个好吃吗？} Cái này ngon không?"
+      },
+      {
+       "say": "Không biết tên món thì cứ chỉ tay, nói {这个}.",
+       "note": "这个 cái này · 那个 cái kia"
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Cái này rất ngon. Xếp nhé.",
+      "goal": "Cái này rất ngon",
+      "tiles": [
+       "好吃",
+       "这个",
+       "非常"
+      ],
+      "ans": [
+       1,
+       2,
+       0
+      ],
+      "why": "{这个非常好吃}.",
+      "note": "这个 + 非常 + 好吃"
+     },
+     "write": {
+      "ch": "好",
+      "hv": "hảo",
+      "say": "Chữ {好} là chữ nữ đứng cạnh chữ tử.",
+      "tip": "女 nữ + 子 con, 6 nét"
+     }
+    },
+    {
+     "zh": "我只要一点儿",
+     "py": [
+      "wǒ",
+      "zhǐ",
+      "yào",
+      "yì",
+      "diǎn",
+      "r"
+     ],
+     "vi": "Mình chỉ lấy một chút",
+     "en": "Just a little for me",
+     "teach": [
+      {
+       "say": "{我只要一点儿}. Mình chỉ lấy một chút."
+      },
+      {
+       "say": "Người ta gắp cho đầy bát thì nói câu này.",
+       "note": "只要一点儿: chỉ một chút"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "{我只有十块钱。} Người này có bao nhiêu tiền?",
+      "q": "我只有十块钱",
+      "opts": [
+       {
+        "t": "Chỉ có 10 tệ"
+       },
+       {
+        "t": "Có hơn 10 tệ"
+       }
+      ],
+      "ans": 0,
+      "why": "{只有} là chỉ có.",
+      "note": "只有 chỉ có",
+      "hear": true
+     },
+     "write": {
+      "ch": "点",
+      "hv": "điểm",
+      "say": "Bốn chấm dưới chữ {点} là lửa.",
+      "tip": "灬 ở dưới, 9 nét"
+     }
+    },
+    {
+     "zh": "我们去唱歌吧！",
+     "py": [
+      "wǒ",
+      "men",
+      "qù",
+      "chàng",
+      "gē",
+      "ba"
+     ],
+     "vi": "Mình đi hát đi!",
+     "en": "Let's go sing!",
+     "teach": [
+      {
+       "say": "{我们去唱歌吧！} Mình đi hát đi!"
+      },
+      {
+       "say": "{吧} ở cuối câu là chữ đi, chữ nhé khi rủ rê.",
+       "note": "…吧: …đi, …nhé"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Rủ cả nhóm về nhà. Nói sao?",
+      "q": "Mình về nhà đi!",
+      "opts": [
+       {
+        "t": "我们回家吧！",
+        "s": "wǒmen huí jiā ba"
+       },
+       {
+        "t": "我们回家吗？",
+        "s": "wǒmen huí jiā ma"
+       }
+      ],
+      "ans": 0,
+      "why": "{吧} để rủ, {吗} để hỏi.",
+      "note": "吧 rủ · 吗 hỏi"
+     },
+     "write": {
+      "ch": "吧",
+      "hv": "ba",
+      "say": "Lại là cái miệng bên trái. {吗}, {呢}, {吧} đều vậy.",
+      "tip": "口 miệng + 巴, 7 nét"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Tiểu Minh đi ăn",
+   "intro": "Phần bảy. Tiểu Minh được bạn mời đi ăn, mà kén lắm. Nghe xem.",
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "{小明不喜欢牛奶，喜欢茶。} Mời Tiểu Minh uống gì?",
+     "q": "Mời Tiểu Minh uống gì?",
+     "opts": [
+      {
+       "t": "Sữa"
+      },
+      {
+       "t": "Trà"
+      }
+     ],
+     "ans": 1,
+     "why": "{喜欢茶}. Sữa thì {不喜欢}.",
+     "note": "喜欢茶 · 不喜欢牛奶",
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "{他想吃面条儿，不想吃包子。} Gọi món gì cho cậu ấy?",
+     "q": "Gọi món gì?",
+     "opts": [
+      {
+       "t": "Mì"
+      },
+      {
+       "t": "Bánh bao"
+      }
+     ],
+     "ans": 0,
+     "why": "{面条儿} là mì sợi.",
+     "note": "面条儿 mì · 包子 bánh bao",
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "{他觉得饺子非常好吃，要二十个！} Cậu ấy ăn mấy cái sủi cảo?",
+     "q": "Mấy cái sủi cảo?",
+     "opts": [
+      {
+       "t": "12 cái"
+      },
+      {
+       "t": "20 cái"
+      }
+     ],
+     "ans": 1,
+     "why": "{二十个}. Kén mà ăn khỏe.",
+     "note": "二十个 hai mươi cái",
+     "hear": true
+    }
+   ],
+   "talk": {
+    "place": "Người kén ăn",
+    "say": "Giờ nghe cả đoạn.",
+    "again": "nosub",
+    "lines": [
+     {
+      "who": "a",
+      "zh": "小明，你想吃什么？",
+      "py": [
+       "xiǎo",
+       "míng",
+       "nǐ",
+       "xiǎng",
+       "chī",
+       "shén",
+       "me"
+      ],
+      "vi": "Tiểu Minh, bạn muốn ăn gì?"
+     },
+     {
+      "who": "b",
+      "zh": "我不想吃包子。",
+      "py": [
+       "wǒ",
+       "bù",
+       "xiǎng",
+       "chī",
+       "bāo",
+       "zi"
+      ],
+      "vi": "Mình không muốn ăn bánh bao."
+     },
+     {
+      "who": "a",
+      "zh": "饺子怎么样？非常好吃。",
+      "py": [
+       "jiǎo",
+       "zi",
+       "zěn",
+       "me",
+       "yàng",
+       "fēi",
+       "cháng",
+       "hǎo",
+       "chī"
+      ],
+      "vi": "Sủi cảo thì sao? Ngon lắm."
+     },
+     {
+      "who": "b",
+      "zh": "好！我要二十个！",
+      "py": [
+       "hǎo",
+       "wǒ",
+       "yào",
+       "èr",
+       "shí",
+       "gè"
+      ],
+      "vi": "Được! Cho mình hai mươi cái!"
+     }
+    ]
+   }
+  }
+ ],
+ "quick": {
+  "title": "Thử thách cuối",
+  "say": "Mười câu cuối. Chỉ nghe, rồi nói nghĩa.",
+  "q": "Nghĩa là gì?",
+  "ids": [
+   4,
+   6,
+   2,
+   14,
+   15,
+   17,
+   22,
+   10,
+   24,
+   25
+  ]
+ },
+ "score": [
+  [
+   "50–63",
+   "Vào quán gọi món được rồi!"
+  ],
+  [
+   "32–49",
+   "Nghe lại phần 4 nhé"
+  ],
+  [
+   "Dưới 32",
+   "Xem lại từng nhóm từ nhé"
+  ]
+ ],
+ "end": [
+  {
+   "say": "Bạn được bao nhiêu điểm trên sáu mươi ba? Viết vào bình luận: hôm nay bạn muốn ăn gì, bằng tiếng Trung nhé."
+  },
+  {
+   "say": "Bài sau bạn cầm thực đơn thật, gọi món thật. Có món tên là cá luộc nước mà cay xé lưỡi. Đoán xem là món nào?"
+  }
+ ],
+ "youtube": "我想 hay 我要? Nói thích, muốn, cần bằng tiếng Trung | Trọn bộ HSK 1 · Bài 12\n\n我想喝茶 và 我要喝茶 đều là muốn uống trà, nhưng một câu đang nghĩ, một câu đã chốt. Bài này giúp bạn nói mình thích gì, muốn gì, cần gì, và từ chối cho khéo.\n\nMỗi câu trả lời đúng được 1 điểm, tổng cộng 63 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- 20 từ mới về ăn, uống, chơi: 牛奶, 面包, 饺子, 包子, 歌, 电影院…\n- 喜欢, 想, 要; 不想 và 不要; 你觉得怎么样\n- 好 + động từ: 好吃, 好喝, 好听, 好看, 好玩儿\n- 2 đoạn hội thoại, một đoạn bạn đóng vai\n- Cách viết 12 chữ Hán theo từng nét\n\nTừ mới của khóa lấy theo danh sách HSK 1 chuẩn mới (300 từ). Kết quả tùy thời gian bạn học và ôn. Trước khi đăng ký thi, hãy hỏi điểm thi đang dùng bản nào.\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #hsk1 #tiengtrungchonguoimoibatdau"
+}

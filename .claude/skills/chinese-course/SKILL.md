@@ -116,6 +116,10 @@ Shorts in the Shorts feed does not count. A lesson must therefore hold the viewe
     must hear the same words as our text; cut a name at the start only where there is a pause after it.
   - Only the talk of an old clip is used, never its hook, recap or quiz, and never two situations alike: the same video again with
     little added is what YouTube calls repeated content.
+- `recall` opens a lesson of the HSK course (`lessons/hsk1-*.json`): drills with words of earlier lessons, `{"words": [five], "kind": ..., "say": ..., "ask": [...]}`
+  as in a `drill`, but they are not taught again and do not count as entries. One point each question.
+- The HSK course: `hsk/hsk1.md` says which of the 300 official words belongs to which of the 22 lessons. A talk uses only words of
+  this lesson and the ones before. `svg:to1` to `svg:to4` and `svg:to0` draw the path of the voice for each tone.
 - `quick`: the final round, 10 questions (20 for 100 words); `ids` count the phrases or words from 1. `score`: what the points mean. Every game, every question of a drill
   and every question of the final round is one point.
 - `youtube`: title with "Trọn bộ" (the related-video rule of the Shorts looks for these words), blank line, description with

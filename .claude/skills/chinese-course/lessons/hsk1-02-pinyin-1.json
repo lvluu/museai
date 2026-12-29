@@ -1,0 +1,824 @@
+{
+ "slug": "hsk1-02-pinyin-1",
+ "title": "Tờ giấy|có bay không?",
+ "sub": "Pinyin phần 1: b p, d t, g k",
+ "unit": "Mục",
+ "next": "Bài 3: 4 hay 10?",
+ "cover": {
+  "big": [
+   "Tờ giấy",
+   "có bay?"
+  ],
+  "sub": "HSK 1 · 2/22 · b p, d t, g k",
+  "words": [
+   "爸|bà|👨",
+   "怕|pà|😨",
+   "狗|gǒu|🐶"
+  ]
+ },
+ "open": [
+  {
+   "say": "Cầm một tờ giấy mỏng trước miệng. Đọc theo mình."
+  },
+  {
+   "say": "{爸。怕。}",
+   "flash": true
+  },
+  {
+   "say": "Chữ đầu, tờ giấy đứng yên. Chữ sau, tờ giấy phải bay. Không bay là đọc chưa đúng."
+  },
+  {
+   "say": "Pinyin là cách ghi tiếng Trung bằng chữ cái. Nhìn giống tiếng Việt, nhưng có mấy chữ đọc khác hẳn. Bài này học ba cặp hay sai nhất."
+  },
+  {
+   "say": "Cả bài có ba mươi bảy điểm. Lấy giấy chưa?"
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Gọi lại từ cũ",
+   "intro": "Phần một. Trước khi học tiếp, xem bạn còn nhớ gì từ bài một.",
+   "recall": [
+    {
+     "words": [
+      "妈妈|mā ma|mẹ|ma ma|👩",
+      "猫|māo|con mèo|miêu|🐱",
+      "水|shuǐ|nước|thủy|💧",
+      "书|shū|sách|thư|📖",
+      "热|rè|nóng|nhiệt|🥵"
+     ],
+     "kind": "say",
+     "say": "Nhìn hình, nói tiếng Trung thành tiếng. Nhớ đủ cả dấu.",
+     "ask": [
+      2,
+      4,
+      3,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "title": "b và p",
+   "intro": "Phần hai. Cặp đầu tiên. Chữ b của tiếng Trung không giống chữ bờ của mình.",
+   "phrases": [
+    {
+     "zh": "杯子",
+     "py": [
+      "bēi",
+      "zi"
+     ],
+     "vi": "cái cốc",
+     "en": "Cup",
+     "teach": [
+      {
+       "say": "{杯子}. Cái cốc."
+      },
+      {
+       "say": "Chữ b này đọc gần như chữ pờ trong đèn pin, không có hơi. Tờ giấy đứng yên.",
+       "note": "b: như p trong \"đèn pin\", không hơi"
+      },
+      {
+       "say": "{子} ở cuối là thanh nhẹ, thả ra thôi."
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn đang để giấy trước miệng. Đọc {杯子} thì tờ giấy thế nào?",
+      "q": "杯子: tờ giấy sẽ…",
+      "opts": [
+       {
+        "t": "Đứng yên"
+       },
+       {
+        "t": "Bay lên"
+       }
+      ],
+      "ans": 0,
+      "why": "{杯子}. Chữ b không có hơi, giấy đứng yên.",
+      "note": "b: giấy đứng yên",
+      "pic": "📄"
+     },
+     "write": {
+      "ch": "杯",
+      "hv": "bôi",
+      "say": "Bên trái chữ {杯} là chữ mộc, nghĩa là gỗ. Ngày xưa cốc làm bằng gỗ.",
+      "tip": "木 gỗ + 不, 8 nét"
+     }
+    },
+    {
+     "zh": "朋友",
+     "py": [
+      "péng",
+      "you"
+     ],
+     "vi": "bạn bè",
+     "en": "Friend",
+     "teach": [
+      {
+       "say": "{朋友}. Bạn bè."
+      },
+      {
+       "say": "Chữ p này phải bật hơi thật mạnh. Môi ngậm lại, rồi phì ra một cái.",
+       "note": "p: ngậm môi, bật hơi mạnh"
+      },
+      {
+       "say": "Tiếng Việt ít có âm này, nên cứ làm quá lên một chút là vừa."
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Nghe hai chữ. Chữ một, {怕}. Chữ hai, {爸}. Chữ nào làm tờ giấy bay?",
+      "q": "Chữ nào làm giấy bay?",
+      "opts": [
+       {
+        "t": "Chữ 1"
+       },
+       {
+        "t": "Chữ 2"
+       }
+      ],
+      "ans": 0,
+      "why": "{怕}, nghĩa là sợ. {爸} là bố, giấy đứng yên.",
+      "note": "怕 pà sợ · 爸 bà bố",
+      "hear": true
+     },
+     "write": {
+      "ch": "朋",
+      "hv": "bằng",
+      "say": "Chữ {朋} là hai chữ nguyệt đứng cạnh nhau, như hai người bạn.",
+      "tip": "月 + 月, 8 nét"
+     }
+    },
+    {
+     "zh": "漂亮",
+     "py": [
+      "piào",
+      "liang"
+     ],
+     "vi": "đẹp",
+     "en": "Pretty",
+     "teach": [
+      {
+       "say": "{漂亮}. Đẹp."
+      },
+      {
+       "say": "Lại là p, nên bật hơi. Chữ {亮} thả nhẹ.",
+       "note": "漂亮 piàoliang: p bật hơi"
+      },
+      {
+       "say": "Khen áo, khen nhà, khen người đều dùng được."
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn khen cái cốc của bạn mình. Nói câu nào?",
+      "q": "Khen cái cốc",
+      "opts": [
+       {
+        "t": "杯子漂亮",
+        "s": "bēizi piàoliang"
+       },
+       {
+        "t": "杯子热",
+        "s": "bēizi rè"
+       }
+      ],
+      "ans": 0,
+      "why": "{杯子漂亮}. Câu kia là cốc nóng.",
+      "note": "漂亮 đẹp · 热 nóng"
+     },
+     "write": {
+      "ch": "亮",
+      "hv": "lượng",
+      "say": "Phía trên chữ {亮} như mái nhà cao, phía dưới là chữ kỷ. Nghĩa gốc là sáng.",
+      "tip": "9 nét, nghĩa gốc: sáng"
+     }
+    }
+   ]
+  },
+  {
+   "title": "d và t",
+   "intro": "Phần ba. Cặp thứ hai. Đừng đọc d thành đ, cũng đừng đọc t thành tờ của mình.",
+   "phrases": [
+    {
+     "zh": "大",
+     "py": [
+      "dà"
+     ],
+     "vi": "to, lớn",
+     "en": "Big",
+     "teach": [
+      {
+       "say": "{大}. To, lớn."
+      },
+      {
+       "say": "Chữ d này đọc như tờ trong tiếng Việt. Ta, không phải đa.",
+       "note": "d = \"t\" tiếng Việt, không hơi"
+      },
+      {
+       "say": "Đọc gần như tà, nhưng giọng rơi từ cao xuống."
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Nhìn chữ cái d, a. Bạn đọc thế nào?",
+      "q": "dà đọc gần với tiếng nào?",
+      "opts": [
+       {
+        "t": "đa"
+       },
+       {
+        "t": "ta"
+       }
+      ],
+      "ans": 1,
+      "why": "Đọc gần như ta. {大}. Trong tiếng Trung không có âm đờ như của mình.",
+      "note": "dà: gần như \"ta\""
+     },
+     "write": {
+      "ch": "大",
+      "hv": "đại",
+      "say": "Chữ {大} vẽ một người dang hai tay ra, ý là to thế này này.",
+      "tip": "人 + 一, 3 nét"
+     }
+    },
+    {
+     "zh": "他",
+     "py": [
+      "tā"
+     ],
+     "vi": "anh ấy",
+     "en": "He",
+     "teach": [
+      {
+       "say": "{他}. Anh ấy."
+      },
+      {
+       "say": "Chữ t này đọc như thờ trong tiếng Việt. Tha, không phải ta.",
+       "note": "t = \"th\" tiếng Việt, có hơi"
+      },
+      {
+       "say": "Hán Việt cũng là tha, quá dễ nhớ."
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Nghe nhé. {他大}. Trong hai chữ, chữ nào có hơi?",
+      "q": "他大: chữ nào có hơi?",
+      "opts": [
+       {
+        "t": "Chữ đầu",
+        "s": "tā"
+       },
+       {
+        "t": "Chữ sau",
+        "s": "dà"
+       }
+      ],
+      "ans": 0,
+      "why": "{他} có hơi, đọc như tha. {大} không có hơi.",
+      "note": "他 tā \"tha\" · 大 dà \"ta\"",
+      "hear": true
+     },
+     "write": {
+      "ch": "他",
+      "hv": "tha",
+      "say": "Bên trái chữ {他} là một người đứng. Bên phải là chữ dã.",
+      "tip": "亻 người + 也, 5 nét"
+     }
+    }
+   ]
+  },
+  {
+   "title": "g và k",
+   "intro": "Phần bốn. Cặp cuối. Chỗ này người Việt hay đọc k thành khờ.",
+   "phrases": [
+    {
+     "zh": "狗",
+     "py": [
+      "gǒu"
+     ],
+     "vi": "con chó",
+     "en": "Dog",
+     "teach": [
+      {
+       "say": "{狗}. Con chó."
+      },
+      {
+       "say": "Chữ g này đọc như chữ cờ của mình, không có hơi.",
+       "note": "g = \"c\" tiếng Việt, không hơi"
+      },
+      {
+       "say": "Hán Việt là cẩu, đọc gần y như vậy. Thanh ba, trầm."
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Con {狗} của ai kia? Đó là con gì?",
+      "q": "狗",
+      "opts": [
+       {
+        "t": "Con mèo"
+       },
+       {
+        "t": "Con chó"
+       }
+      ],
+      "ans": 1,
+      "why": "{狗} là con chó. Con mèo là {猫}.",
+      "note": "狗 gǒu chó · 猫 māo mèo"
+     },
+     "write": {
+      "ch": "狗",
+      "hv": "cẩu",
+      "say": "Bên trái chữ {狗} là bộ con thú, y như trong chữ {猫}.",
+      "tip": "犭 con thú + 句, 8 nét"
+     }
+    },
+    {
+     "zh": "课",
+     "py": [
+      "kè"
+     ],
+     "vi": "tiết học, bài học",
+     "en": "Class",
+     "teach": [
+      {
+       "say": "{课}. Bài học, tiết học."
+      },
+      {
+       "say": "Chữ k là chữ cờ có bật hơi. Đừng đọc thành khờ, khờ thì cổ họng khò khè.",
+       "note": "k = \"c\" + hơi, không phải \"kh\""
+      },
+      {
+       "say": "Lưỡi chạm rồi mới bật ra. Tờ giấy phải bay."
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Chữ {课}. Cách đọc nào đúng?",
+      "q": "课 kè",
+      "opts": [
+       {
+        "t": "c cộng thêm hơi"
+       },
+       {
+        "t": "kh như \"khẽ\""
+       }
+      ],
+      "ans": 0,
+      "why": "Đọc cờ rồi bật hơi. {课}.",
+      "note": "kè: c + hơi"
+     },
+     "write": {
+      "ch": "课",
+      "hv": "khóa",
+      "say": "Bên trái chữ {课} là bộ ngôn, nghĩa là lời nói. Đi học là ngồi nghe thầy nói.",
+      "tip": "讠 lời nói + 果, 10 nét"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Giấy bay hay đứng yên?",
+   "intro": "Phần năm. Không nhìn chữ cái nữa, chỉ nghe thôi.",
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Nghe này. {兔}. Tờ giấy bay hay đứng yên?",
+     "q": "兔 (con thỏ)",
+     "opts": [
+      {
+       "t": "Bay"
+      },
+      {
+       "t": "Đứng yên"
+      }
+     ],
+     "ans": 0,
+     "why": "Bay. {兔} là con thỏ, đọc như thu có hơi.",
+     "note": "兔 tù con thỏ",
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "{肚子饱了。兔子跑了。} Câu nào nói về con thỏ?",
+     "q": "Câu nào nói về con thỏ?",
+     "opts": [
+      {
+       "t": "Câu 1",
+       "s": "dùzi bǎo le"
+      },
+      {
+       "t": "Câu 2",
+       "s": "tùzi pǎo le"
+      }
+     ],
+     "ans": 1,
+     "why": "{兔子跑了}, con thỏ chạy mất rồi. Câu một là bụng no rồi.",
+     "note": "兔子 thỏ · 肚子 bụng",
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "Một người nói {看}. Âm đầu là g hay k?",
+     "q": "Âm đầu là g hay k?",
+     "opts": [
+      {
+       "t": "g"
+      },
+      {
+       "t": "k"
+      }
+     ],
+     "ans": 1,
+     "why": "Là k. {看} nghĩa là nhìn, xem.",
+     "note": "看 kàn nhìn, xem",
+     "hear": true
+    },
+    {
+     "kind": "order",
+     "ask": "Bạn khen con chó của bạn mình đẹp. Xếp giúp mình.",
+     "goal": "Chó của bạn (tôi) đẹp",
+     "tiles": [
+      "漂亮",
+      "朋友的",
+      "狗"
+     ],
+     "ans": [
+      1,
+      2,
+      0
+     ],
+     "why": "{朋友的狗漂亮}. Chữ {的} nghĩa là của, bài bảy mình học kỹ.",
+     "note": "的: của"
+    },
+    {
+     "kind": "pick",
+     "ask": "Bạn bưng cái cốc nóng. Nói gì để bạn mình cẩn thận?",
+     "q": "Cái cốc này nóng!",
+     "opts": [
+      {
+       "t": "杯子热！",
+       "s": "bēizi rè"
+      },
+      {
+       "t": "杯子大！",
+       "s": "bēizi dà"
+      }
+     ],
+     "ans": 0,
+     "why": "{杯子热！} Câu kia là cốc to.",
+     "note": "热 nóng · 大 to"
+    }
+   ],
+   "talk": {
+    "place": "Trong lớp học",
+    "say": "Hai người bạn ngồi cạnh nhau. Nghe họ nói về cái cốc và con chó.",
+    "again": "role",
+    "lines": [
+     {
+      "who": "a",
+      "zh": "杯子漂亮！",
+      "py": [
+       "bēi",
+       "zi",
+       "piào",
+       "liang"
+      ],
+      "vi": "Cốc đẹp thế!"
+     },
+     {
+      "who": "b",
+      "zh": "朋友买的。",
+      "py": [
+       "péng",
+       "you",
+       "mǎi",
+       "de"
+      ],
+      "vi": "Bạn mình mua đấy."
+     },
+     {
+      "who": "a",
+      "zh": "狗大吗？",
+      "py": [
+       "gǒu",
+       "dà",
+       "ma"
+      ],
+      "vi": "Chó có to không?"
+     },
+     {
+      "who": "b",
+      "zh": "大！",
+      "py": [
+       "dà"
+      ],
+      "vi": "To!"
+     }
+    ],
+    "role": "b",
+    "turn": "Giờ bạn là chủ cái cốc và con chó. Để giấy trước miệng luôn nhé."
+   }
+  },
+  {
+   "title": "Bay hay yên?",
+   "intro": "Phần sáu. Giờ bạn làm giám khảo. Nghe xong, ghi ra giấy: bay, hay là yên.",
+   "digits": {
+    "title": "Tờ giấy bay hay yên?",
+    "q": "Bay hay yên?",
+    "say": "Có hơi thì ghi bay. Không có hơi thì ghi yên.",
+    "items": [
+     "怕|pà|sợ|bay",
+     "大|dà|to|yên",
+     "他|tā|anh ấy|bay",
+     "狗|gǒu|con chó|yên",
+     "课|kè|tiết học|bay"
+    ]
+   },
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Nghe hai chữ. Chữ một, {包}. Chữ hai, {跑}. Chữ nào có hơi?",
+     "q": "Chữ nào có hơi?",
+     "opts": [
+      {
+       "t": "Chữ 1",
+       "s": "bāo"
+      },
+      {
+       "t": "Chữ 2",
+       "s": "pǎo"
+      }
+     ],
+     "ans": 1,
+     "why": "{跑}, nghĩa là chạy. {包} là cái túi, không có hơi.",
+     "note": "包 bāo túi · 跑 pǎo chạy",
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "Chữ một, {天}. Chữ hai, {点}. Chữ nào nghe như thiên trong Hán Việt?",
+     "q": "Chữ nào giống \"thiên\"?",
+     "opts": [
+      {
+       "t": "Chữ 1",
+       "s": "tiān"
+      },
+      {
+       "t": "Chữ 2",
+       "s": "diǎn"
+      }
+     ],
+     "ans": 0,
+     "why": "{天} là trời, Hán Việt là thiên. Chữ t của họ nghe như thờ của mình.",
+     "note": "天 tiān trời, thiên",
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "Chữ một, {哥}. Chữ hai, {课}. Chữ nào là tiết học?",
+     "q": "Chữ nào là tiết học?",
+     "opts": [
+      {
+       "t": "Chữ 1",
+       "s": "gē"
+      },
+      {
+       "t": "Chữ 2",
+       "s": "kè"
+      }
+     ],
+     "ans": 1,
+     "why": "{课} có hơi và rơi xuống. {哥} là anh trai.",
+     "note": "课 kè tiết học · 哥 gē anh trai",
+     "hear": true
+    }
+   ]
+  },
+  {
+   "title": "Ghép hai từ lại",
+   "intro": "Phần bảy. Có từ rồi, ghép lại cho thành ý.",
+   "phrases": [
+    {
+     "zh": "大杯子",
+     "py": [
+      "dà",
+      "bēi",
+      "zi"
+     ],
+     "vi": "cái cốc to",
+     "en": "A big cup",
+     "teach": [
+      {
+       "say": "{大杯子}. Cái cốc to."
+      },
+      {
+       "say": "Chữ tả đứng trước món đồ. Mình nói cốc to, họ nói to cốc.",
+       "note": "chữ tả + món đồ"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Con chó to thì nói sao?",
+      "q": "Con chó to",
+      "opts": [
+       {
+        "t": "大狗",
+        "s": "dà gǒu"
+       },
+       {
+        "t": "狗大的",
+        "s": "gǒu dà de"
+       }
+      ],
+      "ans": 0,
+      "why": "{大狗}. To đứng trước.",
+      "note": "大狗 chó to · 大杯子 cốc to"
+     },
+     "write": {
+      "ch": "子",
+      "hv": "tử",
+      "say": "Chữ {子} vẽ đứa bé quấn tã. Nó hay đứng cuối tên đồ vật.",
+      "tip": "3 nét, hình đứa bé"
+     }
+    },
+    {
+     "zh": "朋友的狗",
+     "py": [
+      "péng",
+      "you",
+      "de",
+      "gǒu"
+     ],
+     "vi": "chó của bạn mình",
+     "en": "My friend's dog",
+     "teach": [
+      {
+       "say": "{朋友的狗}. Chó của bạn mình."
+      },
+      {
+       "say": "{的} là của, nhưng xếp ngược với tiếng Việt: bạn, của, chó.",
+       "note": "người + 的 + đồ"
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Cốc của mẹ. Xếp nhé.",
+      "goal": "Cốc của mẹ",
+      "tiles": [
+       "杯子",
+       "的",
+       "妈妈"
+      ],
+      "ans": [
+       2,
+       1,
+       0
+      ],
+      "why": "{妈妈的杯子}.",
+      "note": "A 的 B: B của A"
+     },
+     "write": {
+      "ch": "友",
+      "hv": "hữu",
+      "say": "Chữ {友} ngày xưa vẽ hai bàn tay nắm lấy nhau.",
+      "tip": "4 nét, 友 hữu"
+     }
+    },
+    {
+     "zh": "他的课",
+     "py": [
+      "tā",
+      "de",
+      "kè"
+     ],
+     "vi": "tiết học của anh ấy",
+     "en": "His class",
+     "teach": [
+      {
+       "say": "{他的课}. Tiết học của anh ấy."
+      },
+      {
+       "say": "Hai chữ có hơi, một chữ {的} nhẹ ở giữa. Tờ giấy bay hai lần.",
+       "note": "他 bay · 的 nhẹ · 课 bay"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "{他朋友的狗。} Con chó này của ai?",
+      "q": "他朋友的狗",
+      "opts": [
+       {
+        "t": "Của bạn anh ấy"
+       },
+       {
+        "t": "Của anh ấy"
+       }
+      ],
+      "ans": 0,
+      "why": "{他朋友的狗}, chó của bạn anh ấy.",
+      "note": "他朋友的狗: chó của bạn anh ấy",
+      "hear": true
+     },
+     "write": {
+      "ch": "的",
+      "hv": "đích",
+      "say": "Đây là chữ gặp nhiều nhất trong tiếng Trung. Bên trái là chữ bạch, nghĩa là trắng.",
+      "tip": "白 trắng + 勺, 8 nét"
+     }
+    }
+   ],
+   "talk": {
+    "place": "Con chó này của ai?",
+    "say": "Hai người gặp một con chó ngoài đường.",
+    "again": "nosub",
+    "lines": [
+     {
+      "who": "a",
+      "zh": "大狗！",
+      "py": [
+       "dà",
+       "gǒu"
+      ],
+      "vi": "Chó to quá!"
+     },
+     {
+      "who": "b",
+      "zh": "漂亮吗？",
+      "py": [
+       "piào",
+       "liang",
+       "ma"
+      ],
+      "vi": "Đẹp không?"
+     },
+     {
+      "who": "a",
+      "zh": "漂亮！你的狗？",
+      "py": [
+       "piào",
+       "liang",
+       "nǐ",
+       "de",
+       "gǒu"
+      ],
+      "vi": "Đẹp! Chó của bạn à?"
+     },
+     {
+      "who": "b",
+      "zh": "朋友的。",
+      "py": [
+       "péng",
+       "you",
+       "de"
+      ],
+      "vi": "Của bạn mình."
+     }
+    ]
+   }
+  }
+ ],
+ "quick": {
+  "title": "Thử thách cuối",
+  "say": "Mười câu cuối. Chỉ nghe, rồi nói nghĩa trước khi hết giờ.",
+  "q": "Nghĩa là gì?",
+  "ids": [
+   2,
+   6,
+   4,
+   1,
+   7,
+   3,
+   5,
+   8,
+   9,
+   10
+  ]
+ },
+ "score": [
+  [
+   "30–37",
+   "Giấy bay đúng lúc hết rồi!"
+  ],
+  [
+   "18–29",
+   "Tập lại p, t, k thêm một lần nhé"
+  ],
+  [
+   "Dưới 18",
+   "Xem lại từng cặp, cầm giấy nhé"
+  ]
+ ],
+ "end": [
+  {
+   "say": "Bạn được bao nhiêu điểm trên ba mươi bảy? Cặp nào khó nhất với bạn, viết vào bình luận nhé."
+  },
+  {
+   "say": "Bài ba có hai con số. {四} và {十}. Một cái là bốn, một cái là mười. Bạn nghe ra cái nào chưa?"
+  }
+ ],
+ "youtube": "Pinyin tiếng Trung phần 1: b p, d t, g k đọc sao cho đúng | Trọn bộ HSK 1 · Bài 2\n\nBa cặp âm người Việt hay đọc sai nhất, và một tờ giấy để tự kiểm tra: đọc đúng thì giấy phải bay. b không phải \"bờ\", d không phải \"đờ\", k không phải \"khờ\".\n\nMỗi câu trả lời đúng được 1 điểm, tổng cộng 37 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- b p, d t, g k so với âm gần nhất trong tiếng Việt\n- Từ mới: 杯子, 朋友, 漂亮, 狗, 课 và 大, 他\n- Luyện tai: nghe và đoán giấy bay hay đứng yên\n- Một đoạn hội thoại trong lớp, bạn đóng vai\n- Cách viết 10 chữ Hán theo từng nét\n\nTừ mới của khóa lấy theo danh sách HSK 1 chuẩn mới (300 từ). Kết quả tùy thời gian bạn học và ôn. Trước khi đăng ký thi, hãy hỏi điểm thi đang dùng bản nào.\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #hsk1 #tiengtrungchonguoimoibatdau"
+}

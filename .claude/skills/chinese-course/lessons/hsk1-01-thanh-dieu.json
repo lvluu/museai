@@ -1,0 +1,813 @@
+{
+ "slug": "hsk1-01-thanh-dieu",
+ "title": "Bốn thanh|một chữ ma",
+ "sub": "Thanh điệu tiếng Trung cho người Việt",
+ "unit": "Mục",
+ "next": "Bài 2: b hay p, d hay t?",
+ "cover": {
+  "big": [
+   "Mua hay",
+   "bán?"
+  ],
+  "sub": "HSK 1 · 1/22 · Thanh điệu",
+  "words": [
+   "买|mǎi|🛒",
+   "卖|mài|🏷️",
+   "马|mǎ|🐴"
+  ]
+ },
+ "open": [
+  {
+   "say": "Bạn ra chợ Trung Quốc, định nói tôi mua. Người bán lại tưởng bạn đang bán."
+  },
+  {
+   "say": "{买。卖。}",
+   "flash": true
+  },
+  {
+   "say": "Hai chữ này chỉ khác nhau đúng một dấu."
+  },
+  {
+   "say": "Đây là bài một. Bạn chưa cần biết gì cả. Người Việt mình nói sáu dấu từ nhỏ, nên bốn dấu này bạn học nhanh hơn người ta đấy."
+  },
+  {
+   "say": "Có câu hỏi thì trả lời thành tiếng. Mỗi câu đúng bạn tự cộng một điểm, cả bài có bốn mươi ba điểm."
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Nghe thử năm chữ ma",
+   "intro": "Phần một. Cứ nghe đã, chưa cần nhớ. Năm chữ này đều đọc là ma, chỉ khác cái dấu. Đường màu đỏ là đường giọng đi.",
+   "groups": [
+    {
+     "words": [
+      "妈|mā|mẹ|ma|svg:to1 👩*.8",
+      "麻|má|tê, như ăn lẩu cay|ma|svg:to2 🌶️*.8",
+      "马|mǎ|con ngựa|mã|svg:to3 🐴*.8",
+      "骂|mà|mắng|mạ|svg:to4 😠*.8",
+      "吗|ma|chữ để hỏi|ma|svg:to0 ❓*.8"
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Giờ thử tai nhé. Nghe rồi chỉ vào đúng hình. Sai cũng không sao, lát nữa mình quay lại.",
+      "ask": [
+       1,
+       4,
+       2
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "title": "Thanh 1 và thanh 2",
+   "intro": "Phần hai. Giờ mới học từng dấu. Hai dấu đầu dễ nhất.",
+   "phrases": [
+    {
+     "zh": "猫",
+     "py": [
+      "māo"
+     ],
+     "vi": "con mèo",
+     "en": "Cat",
+     "teach": [
+      {
+       "say": "{猫}. Con mèo."
+      },
+      {
+       "say": "Thanh một đi ngang, cao và đều. Giống khi bác sĩ bảo bạn há miệng nói a.",
+       "note": "Thanh 1: cao, ngang, giữ đều"
+      },
+      {
+       "say": "Nó giống chữ không dấu của mình, nhưng cao hơn một chút. Đọc xong đừng hạ giọng."
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Nghe hai cách đọc. Cách một, {猫}. Cách hai, {帽}. Cách nào là con mèo?",
+      "q": "Cách nào là con mèo?",
+      "opts": [
+       {
+        "t": "Cách 1",
+        "s": "māo"
+       },
+       {
+        "t": "Cách 2",
+        "s": "mào"
+       }
+      ],
+      "ans": 0,
+      "why": "{猫}, giọng cao và ngang. {帽} thì rơi xuống, đó là cái mũ.",
+      "note": "猫 māo con mèo",
+      "hear": true
+     },
+     "write": {
+      "ch": "猫",
+      "hv": "miêu",
+      "say": "Bên trái chữ {猫} là bộ chỉ con thú. Bên phải là chữ miêu, cho biết cách đọc.",
+      "tip": "犭 con thú + 苗, 11 nét"
+     }
+    },
+    {
+     "zh": "人",
+     "py": [
+      "rén"
+     ],
+     "vi": "người",
+     "en": "Person",
+     "teach": [
+      {
+       "say": "{人}. Người."
+      },
+      {
+       "say": "Thanh hai đi lên. Bạn hỏi lại ai đó, hả, giọng bạn cũng đi lên y như vậy.",
+       "note": "Thanh 2: đi lên, như hỏi \"Hả?\""
+      },
+      {
+       "say": "Gần với dấu sắc, nhưng đi lên từ từ, không bật gắt."
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "{人} đi lên. Trong hai chữ sau, chữ nào cũng đi lên? Chữ một, {妈}. Chữ hai, {麻}.",
+      "q": "Chữ nào đi lên?",
+      "opts": [
+       {
+        "t": "Chữ 1",
+        "s": "mā"
+       },
+       {
+        "t": "Chữ 2",
+        "s": "má"
+       }
+      ],
+      "ans": 1,
+      "why": "{麻}, thanh hai. Còn {妈} thì đi ngang.",
+      "note": "麻 má thanh 2",
+      "hear": true
+     },
+     "write": {
+      "ch": "人",
+      "hv": "nhân",
+      "say": "Chữ {人} vẽ một người đang bước đi. Chỉ có hai nét, viết được ngay.",
+      "tip": "2 nét: phẩy, mác"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Thanh 3 và thanh 4",
+   "intro": "Phần ba. Hai dấu còn lại. Đây mới là chỗ mua thành bán.",
+   "phrases": [
+    {
+     "zh": "水",
+     "py": [
+      "shuǐ"
+     ],
+     "vi": "nước",
+     "en": "Water",
+     "teach": [
+      {
+       "say": "{水}. Nước."
+      },
+      {
+       "say": "Thanh ba là thanh trầm nhất. Giọng chìm xuống đáy, đọc chậm thì cuối còn hơi nhấc lên.",
+       "note": "Thanh 3: chìm xuống thật trầm"
+      },
+      {
+       "say": "Gần giống dấu hỏi giọng Bắc. Khi nói nhanh, bạn chỉ cần giữ giọng thật trầm."
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn khát nước. Người ta hỏi {水吗？} Họ đang mời bạn thứ gì?",
+      "q": "水吗？",
+      "opts": [
+       {
+        "t": "Nước"
+       },
+       {
+        "t": "Sách"
+       }
+      ],
+      "ans": 0,
+      "why": "{水} là nước. Thêm {吗} ở cuối là thành câu hỏi.",
+      "note": "水 nước · 吗 để hỏi"
+     },
+     "write": {
+      "ch": "水",
+      "hv": "thủy",
+      "say": "Nét giữa chữ {水} là dòng nước chính, hai bên là nước bắn ra.",
+      "tip": "4 nét, 水 thủy"
+     }
+    },
+    {
+     "zh": "热",
+     "py": [
+      "rè"
+     ],
+     "vi": "nóng",
+     "en": "Hot",
+     "teach": [
+      {
+       "say": "{热}. Nóng."
+      },
+      {
+       "say": "Thanh bốn rơi thẳng từ trên cao xuống, nhanh và dứt khoát. Như khi bạn nói, thôi!",
+       "note": "Thanh 4: rơi nhanh từ cao xuống"
+      },
+      {
+       "say": "Tiếng Việt không có dấu nào giống hẳn. Đừng đọc thành dấu huyền, dấu huyền vừa thấp vừa nhẹ."
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Nghe hai chữ. Chữ một, {热}. Chữ hai, {人}. Chữ nào rơi xuống?",
+      "q": "Chữ nào rơi xuống?",
+      "opts": [
+       {
+        "t": "Chữ 1"
+       },
+       {
+        "t": "Chữ 2"
+       }
+      ],
+      "ans": 0,
+      "why": "{热} rơi xuống. {人} thì đi lên.",
+      "note": "热 rè · 人 rén",
+      "hear": true
+     },
+     "write": {
+      "ch": "热",
+      "hv": "nhiệt",
+      "say": "Bốn chấm dưới chữ {热} là ngọn lửa. Có lửa ở dưới thì nóng.",
+      "tip": "灬 là lửa, 10 nét"
+     }
+    },
+    {
+     "zh": "妈妈",
+     "py": [
+      "mā",
+      "ma"
+     ],
+     "vi": "mẹ",
+     "en": "Mom",
+     "teach": [
+      {
+       "say": "{妈妈}. Mẹ."
+      },
+      {
+       "say": "Chữ đầu cao và ngang. Chữ sau nhẹ và ngắn, thả ra thôi, không mang dấu nào. Người ta gọi là thanh nhẹ.",
+       "note": "Thanh nhẹ: ngắn, nhẹ, không dấu"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "{妈妈} đọc thế nào mới đúng?",
+      "q": "妈妈 đọc thế nào?",
+      "opts": [
+       {
+        "t": "Hai chữ mạnh như nhau"
+       },
+       {
+        "t": "Trước mạnh, sau nhẹ"
+       }
+      ],
+      "ans": 1,
+      "why": "{妈妈}. Chữ sau thả nhẹ.",
+      "note": "mā ma: chữ sau nhẹ",
+      "hear": true
+     },
+     "write": {
+      "ch": "妈",
+      "hv": "ma",
+      "say": "Bên trái chữ {妈} là chữ nữ, vì mẹ là phụ nữ. Bên phải là chữ mã, cho biết cách đọc.",
+      "tip": "女 nữ + 马 mã, 6 nét"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Quay lại năm chữ ma",
+   "intro": "Phần bốn. Bạn còn nhớ năm chữ lúc đầu không? Lần này bạn có dấu trong tay rồi.",
+   "recall": [
+    {
+     "words": [
+      "妈|mā|mẹ|ma|svg:to1 👩*.8",
+      "麻|má|tê, như ăn lẩu cay|ma|svg:to2 🌶️*.8",
+      "马|mǎ|con ngựa|mã|svg:to3 🐴*.8",
+      "骂|mà|mắng|mạ|svg:to4 😠*.8",
+      "吗|ma|chữ để hỏi|ma|svg:to0 ❓*.8"
+     ],
+     "kind": "find",
+     "say": "Nghe và tìm. Để ý đường giọng: ngang, lên, trầm, rơi, hay nhẹ.",
+     "ask": [
+      3,
+      2,
+      4,
+      1,
+      5
+     ]
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Bạn muốn gọi mẹ mà lỡ đọc trầm xuống, thành {马}. Mẹ bạn vừa thành con gì?",
+     "q": "Gọi mẹ mà đọc mǎ",
+     "opts": [
+      {
+       "t": "Con mèo"
+      },
+      {
+       "t": "Con ngựa"
+      }
+     ],
+     "ans": 1,
+     "why": "Con ngựa. {妈} cao và ngang, {马} thì trầm.",
+     "note": "妈 mā mẹ · 马 mǎ ngựa"
+    },
+    {
+     "kind": "pick",
+     "ask": "Câu này có nghĩa là, mẹ mắng ngựa à? {妈妈骂马吗？} Có mấy chữ đọc là ma?",
+     "q": "妈妈骂马吗？",
+     "opts": [
+      {
+       "t": "Ba chữ"
+      },
+      {
+       "t": "Năm chữ"
+      }
+     ],
+     "ans": 1,
+     "why": "Năm chữ. Đọc chậm từng chữ nhé. {妈妈骂马吗？}",
+     "note": "妈妈骂马吗？ Mẹ mắng ngựa à?",
+     "hear": true
+    }
+   ]
+  },
+  {
+   "title": "Ra chợ: mua hay bán?",
+   "intro": "Phần năm. Quay lại cái chợ lúc đầu. Giờ bạn nghe ra được rồi.",
+   "phrases": [
+    {
+     "zh": "买",
+     "py": [
+      "mǎi"
+     ],
+     "vi": "mua",
+     "en": "To buy",
+     "teach": [
+      {
+       "say": "{买}. Mua."
+      },
+      {
+       "say": "Đây là thanh ba, trầm.",
+       "note": "买 mǎi: thanh 3, trầm"
+      },
+      {
+       "say": "Mẹo nhớ: mua thì tiền trong túi vơi đi, giọng chìm xuống."
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Người ta hỏi bạn {买吗？} Họ muốn biết điều gì?",
+      "q": "买吗？",
+      "opts": [
+       {
+        "t": "Bạn có mua không?"
+       },
+       {
+        "t": "Bạn có bán không?"
+       }
+      ],
+      "ans": 0,
+      "why": "{买} trầm, là mua. Muốn mua thì đáp {买}.",
+      "note": "买吗？ Mua không?",
+      "hear": true
+     },
+     "write": {
+      "ch": "买",
+      "hv": "mãi",
+      "say": "Phần dưới chữ {买} là chữ đầu, trong cái đầu. Muốn mua thì gật đầu.",
+      "tip": "乛 + 头, 6 nét"
+     }
+    },
+    {
+     "zh": "卖",
+     "py": [
+      "mài"
+     ],
+     "vi": "bán",
+     "en": "To sell",
+     "teach": [
+      {
+       "say": "{卖}. Bán."
+      },
+      {
+       "say": "Đây là thanh bốn, rơi mạnh, như người bán chốt giá.",
+       "note": "卖 mài: thanh 4, rơi mạnh"
+      },
+      {
+       "say": "Nhìn chữ cũng dễ nhớ. Người bán có hàng, nên trên đầu chữ {卖} có thêm một chữ thập.",
+       "note": "卖 = 十 + 买"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Nghe cho kỹ. Người này nói {卖}. Họ mua hay bán?",
+      "q": "Họ mua hay bán?",
+      "opts": [
+       {
+        "t": "Mua"
+       },
+       {
+        "t": "Bán"
+       }
+      ],
+      "ans": 1,
+      "why": "{卖} rơi mạnh, là bán. {买} trầm, mới là mua.",
+      "note": "买 mǎi mua · 卖 mài bán",
+      "hear": true
+     },
+     "write": {
+      "ch": "卖",
+      "hv": "mại",
+      "say": "Chữ {卖} là chữ {买} đội thêm chữ thập ở trên.",
+      "tip": "十 + 买, 8 nét"
+     }
+    },
+    {
+     "zh": "书",
+     "py": [
+      "shū"
+     ],
+     "vi": "sách",
+     "en": "Book",
+     "teach": [
+      {
+       "say": "{书}. Quyển sách."
+      },
+      {
+       "say": "Thanh một, cao và ngang. Chữ sh thì cong lưỡi, bài ba mình học kỹ.",
+       "note": "书 shū: thanh 1"
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Bạn hỏi người ta có mua sách không. Xếp giúp mình.",
+      "goal": "Mua sách không?",
+      "tiles": [
+       "吗",
+       "书",
+       "买"
+      ],
+      "ans": [
+       2,
+       1,
+       0
+      ],
+      "why": "{买书吗？} Mua, sách, rồi {吗} để hỏi.",
+      "note": "买书吗？ Mua sách không?"
+     },
+     "write": {
+      "ch": "书",
+      "hv": "thư",
+      "say": "Chữ {书} chỉ có bốn nét. Nét sổ dài xuyên qua giữa, dấu chấm viết sau cùng.",
+      "tip": "4 nét, chấm viết cuối"
+     }
+    }
+   ],
+   "talk": {
+    "place": "Ở chợ sách cũ",
+    "say": "Hai người nói chuyện ở chợ. Nghe xem ai mua, ai bán.",
+    "again": "role",
+    "lines": [
+     {
+      "who": "b",
+      "zh": "买书吗？",
+      "py": [
+       "mǎi",
+       "shū",
+       "ma"
+      ],
+      "vi": "Mua sách không?"
+     },
+     {
+      "who": "a",
+      "zh": "买！",
+      "py": [
+       "mǎi"
+      ],
+      "vi": "Mua!"
+     },
+     {
+      "who": "b",
+      "zh": "水，买吗？",
+      "py": [
+       "shuǐ",
+       "mǎi",
+       "ma"
+      ],
+      "vi": "Nước, có mua không?"
+     },
+     {
+      "who": "a",
+      "zh": "水热吗？",
+      "py": [
+       "shuǐ",
+       "rè",
+       "ma"
+      ],
+      "vi": "Nước có nóng không?"
+     },
+     {
+      "who": "b",
+      "zh": "热！",
+      "py": [
+       "rè"
+      ],
+      "vi": "Nóng!"
+     }
+    ],
+    "role": "a",
+    "turn": "Giờ bạn là người mua. Đến lượt bạn thì nói to lên nhé."
+   }
+  },
+  {
+   "title": "Ghi số thanh",
+   "intro": "Phần sáu. Lấy giấy ra. Bạn nghe một chữ, ghi số của thanh: một, hai, ba hay bốn.",
+   "digits": {
+    "title": "Nghe, ghi số thanh",
+    "q": "Thanh mấy?",
+    "say": "Ngang là một, lên là hai, trầm là ba, rơi là bốn. Mỗi chữ nghe hai giọng.",
+    "items": [
+     "猫|māo|con mèo|1",
+     "水|shuǐ|nước|3",
+     "热|rè|nóng|4",
+     "人|rén|người|2",
+     "书|shū|sách|1"
+    ]
+   }
+  },
+  {
+   "title": "Hai chữ liền nhau",
+   "intro": "Phần bảy. Khó hơn một chút. Người ta không nói từng chữ một, nên giờ nghe hai chữ liền.",
+   "digits": {
+    "title": "Hai chữ, hai số",
+    "q": "Thanh mấy, thanh mấy?",
+    "say": "Ghi hai số. Ví dụ, {买书}, thanh ba rồi thanh một.",
+    "items": [
+     "热水|rè shuǐ|nước nóng|4–3",
+     "卖书|mài shū|bán sách|4–1",
+     "买猫|mǎi māo|mua mèo|3–1",
+     "卖水|mài shuǐ|bán nước|4–3",
+     "买马|mǎi mǎ|mua ngựa|3–3"
+    ]
+   },
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Nghe hai câu. Câu một, {买书}. Câu hai, {卖书}. Câu nào là bán sách?",
+     "q": "Câu nào là bán sách?",
+     "opts": [
+      {
+       "t": "Câu 1"
+      },
+      {
+       "t": "Câu 2"
+      }
+     ],
+     "ans": 1,
+     "why": "{卖书}, chữ đầu rơi mạnh.",
+     "note": "卖书 bán sách · 买书 mua sách",
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "Trời lạnh, bạn muốn uống nước nóng. Đó là {热水} hay {水热}?",
+     "q": "Nước nóng",
+     "opts": [
+      {
+       "t": "热水",
+       "s": "rè shuǐ"
+      },
+      {
+       "t": "水热",
+       "s": "shuǐ rè"
+      }
+     ],
+     "ans": 0,
+     "why": "{热水}. Tiếng Trung để chữ tả lên trước: nóng nước.",
+     "note": "热水 nước nóng"
+    }
+   ]
+  },
+  {
+   "title": "Câu đầu tiên của bạn",
+   "intro": "Phần tám. Từng ấy chữ là đủ ghép câu rồi. Nói thử nhé.",
+   "phrases": [
+    {
+     "zh": "妈妈买马",
+     "py": [
+      "mā",
+      "ma",
+      "mǎi",
+      "mǎ"
+     ],
+     "vi": "Mẹ mua ngựa",
+     "en": "Mom buys a horse",
+     "teach": [
+      {
+       "say": "{妈妈买马}. Mẹ mua ngựa."
+      },
+      {
+       "say": "Trật tự y như tiếng Việt: ai, làm gì, cái gì.",
+       "note": "ai + làm gì + cái gì"
+      },
+      {
+       "say": "Câu này có đủ thanh một, thanh nhẹ và thanh ba. Đọc chậm trước đã."
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Mẹ bán sách. Xếp giúp mình.",
+      "goal": "Mẹ bán sách",
+      "tiles": [
+       "书",
+       "妈妈",
+       "卖"
+      ],
+      "ans": [
+       1,
+       2,
+       0
+      ],
+      "why": "{妈妈卖书}.",
+      "note": "ai + làm gì + cái gì"
+     },
+     "write": {
+      "ch": "马",
+      "hv": "mã",
+      "say": "Chữ {马} ngày xưa vẽ con ngựa có bờm. Giờ còn ba nét.",
+      "tip": "3 nét, 马 mã"
+     }
+    },
+    {
+     "zh": "你买水吗？",
+     "py": [
+      "nǐ",
+      "mǎi",
+      "shuǐ",
+      "ma"
+     ],
+     "vi": "Bạn mua nước không?",
+     "en": "Do you want to buy water?",
+     "teach": [
+      {
+       "say": "{你买水吗？} Bạn mua nước không?"
+      },
+      {
+       "say": "{你} là bạn. Muốn hỏi có không thì thêm {吗} ở cuối, giống chữ không của mình.",
+       "note": "câu + 吗？ = …không?"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn không cần đảo chữ nào. Đâu là câu hỏi?",
+      "q": "Đâu là câu hỏi?",
+      "opts": [
+       {
+        "t": "你买书",
+        "s": "nǐ mǎi shū"
+       },
+       {
+        "t": "你买书吗",
+        "s": "nǐ mǎi shū ma"
+       }
+      ],
+      "ans": 1,
+      "why": "Có {吗} ở cuối là câu hỏi.",
+      "note": "吗 đứng cuối câu"
+     },
+     "write": {
+      "ch": "吗",
+      "hv": "ma",
+      "say": "Bên trái chữ {吗} là cái miệng, vì đây là chữ để hỏi. Bên phải là chữ mã.",
+      "tip": "口 miệng + 马, 6 nét"
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "{妈妈卖猫吗？} Người ta đang hỏi chuyện gì?",
+     "q": "妈妈卖猫吗？",
+     "opts": [
+      {
+       "t": "Mẹ có bán mèo không"
+      },
+      {
+       "t": "Mẹ có mua mèo không"
+      }
+     ],
+     "ans": 0,
+     "why": "{卖} rơi mạnh, là bán. Không đời nào mẹ bán đâu.",
+     "note": "卖猫 bán mèo · 买猫 mua mèo",
+     "hear": true
+    }
+   ],
+   "talk": {
+    "place": "Mua gì nào?",
+    "say": "Đoạn cuối. Nghe xem người này mua được thứ gì.",
+    "again": "nosub",
+    "lines": [
+     {
+      "who": "b",
+      "zh": "你买猫吗？",
+      "py": [
+       "nǐ",
+       "mǎi",
+       "māo",
+       "ma"
+      ],
+      "vi": "Bạn mua mèo không?"
+     },
+     {
+      "who": "a",
+      "zh": "猫？你卖猫？",
+      "py": [
+       "māo",
+       "nǐ",
+       "mài",
+       "māo"
+      ],
+      "vi": "Mèo? Bạn bán mèo à?"
+     },
+     {
+      "who": "b",
+      "zh": "卖！你买吗？",
+      "py": [
+       "mài",
+       "nǐ",
+       "mǎi",
+       "ma"
+      ],
+      "vi": "Bán! Bạn mua không?"
+     },
+     {
+      "who": "a",
+      "zh": "买书！买水！",
+      "py": [
+       "mǎi",
+       "shū",
+       "mǎi",
+       "shuǐ"
+      ],
+      "vi": "Mua sách! Mua nước!"
+     }
+    ]
+   }
+  }
+ ],
+ "quick": {
+  "title": "Thử thách cuối",
+  "say": "Mười câu cuối, không nhìn chữ. Nghe cái dấu rồi nói nghĩa trước khi hết giờ.",
+  "q": "Nghĩa là gì?",
+  "ids": [
+   6,
+   11,
+   8,
+   3,
+   12,
+   9,
+   7,
+   1,
+   13,
+   10
+  ]
+ },
+ "score": [
+  [
+   "34–43",
+   "Tai bạn thính thật đấy!"
+  ],
+  [
+   "22–33",
+   "Nghe lại phần 4 và phần 5 nhé"
+  ],
+  [
+   "Dưới 22",
+   "Xem lại từng thanh nhé"
+  ]
+ ],
+ "end": [
+  {
+   "say": "Bạn được bao nhiêu điểm trên bốn mươi ba? Ghi vào bình luận, ví dụ, bài một, hai mươi lăm điểm."
+  },
+  {
+   "say": "Bài hai cần một thứ: một tờ giấy mỏng. Đọc đúng thì tờ giấy phải bay. Bạn thử ngay nhé?"
+  }
+ ],
+ "youtube": "4 thanh điệu tiếng Trung: đọc sai một dấu, \"mua\" thành \"bán\" | Trọn bộ HSK 1 · Bài 1\n\nBài đầu tiên cho người chưa biết gì về tiếng Trung. Bạn nghe và phân biệt bốn thanh điệu cùng thanh nhẹ, so với các dấu tiếng Việt mình nói mỗi ngày, rồi ra chợ thử: 买 mǎi là mua, 卖 mài là bán.\n\nMỗi câu trả lời đúng được 1 điểm, tổng cộng 43 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- 4 thanh và thanh nhẹ, có hình đường giọng đi\n- Từ mới: 妈妈, 猫, 水, 书, 热 và cặp 买, 卖\n- Một đoạn hội thoại ở chợ, bạn đóng vai người mua\n- Cách viết 10 chữ Hán theo từng nét\n\nTừ mới của khóa lấy theo danh sách HSK 1 chuẩn mới (300 từ). Kết quả tùy thời gian bạn học và ôn. Trước khi đăng ký thi, hãy hỏi điểm thi đang dùng bản nào.\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #hsk1 #tiengtrungchonguoimoibatdau"
+}
