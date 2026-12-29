@@ -95,6 +95,9 @@ While the screen is locked Chrome draws no window: no cover can be set and Studi
 Meta, TikTok and YouTube posts wait and go on by themselves after you unlock it. One that is cut off by the lock stays
 approved too; YouTube first looks for the draft it left, under Shorts and Videos.
 
+A posting window that other windows cover completely draws nothing either. Before a YouTube upload (and before a cover) the
+extension moves its window until it is visible, in front of the others if nothing else helps.
+
 Every video is marked as made with AI: YouTube "AI use" → Yes (set on the edit page), TikTok "AI-generated
 content", X "Made with AI". Business Suite has no such switch, so Facebook and Instagram captions get a last
 line "✨ Made with AI" unless they already say it. A switch that does not turn on fails the item.

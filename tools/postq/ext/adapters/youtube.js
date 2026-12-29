@@ -325,6 +325,11 @@ async function setRelated(want) {
 
     async setVideo(name, type) {
       attach($(SEL.fileInput, { hidden: true }), takeFile('video', name, type));
+      return globalThis.postqAdapters.youtube.form();
+    },
+
+    // The wait after the pick, on its own: run again when the window was covered during the first one.
+    async form() {
       await waitFor(SEL.title, { timeout: 60000, what: 'details form after picking the video' });
       // Studio creates the draft (and its link) a moment after the form shows; fields typed before
       // that get overwritten by the draft's defaults (filename title, channel description).
