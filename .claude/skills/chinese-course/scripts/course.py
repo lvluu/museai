@@ -54,8 +54,9 @@ def pinyin(zh, given=None):
     from pypinyin import Style, load_phrases_dict
     from pypinyin import pinyin as pp
 
-    # words whose second syllable is light in speech; 不 before a 4th tone
+    # words whose second syllable is light in speech; 不 before a 4th tone; 一 before 刻, and unchanged in 十一
     load_phrases_dict({"早上": [["zǎo"], ["shang"]], "晚上": [["wǎn"], ["shang"]], "早上好": [["zǎo"], ["shang"], ["hǎo"]], "晚上好": [["wǎn"], ["shang"], ["hǎo"]],
+                       "差一刻": [["chà"], ["yí"], ["kè"]], "十一点": [["shí"], ["yī"], ["diǎn"]],
                        "客气": [["kè"], ["qi"]], "看看": [["kàn"], ["kan"]],
                        "不客气": [["bú"], ["kè"], ["qi"]], "关系": [["guān"], ["xi"]], "认识": [["rèn"], ["shi"]],
                        "没关系": [["méi"], ["guān"], ["xi"]], "对不起": [["duì"], ["bu"], ["qǐ"]],

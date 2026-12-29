@@ -12,6 +12,7 @@ spec = importlib.util.spec_from_file_location("course", SKILL / "scripts/course.
 course = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(course)
 # pypinyin is not a dependency of museai; the times do not depend on the spelling
+real_pinyin = course.pinyin
 course.pinyin = lambda zh, given=None: given or ["mā"] * len(course.HANZI.findall(zh))
 FILES = sorted((SKILL / "lessons").glob("*.json"))
 LISTEN = [p for p in FILES if json.loads(p.read_text()).get("kind") == "listen"]
@@ -345,3 +346,9 @@ def test_room():
     for x in room["asks"]:
         thing, spot = course.re.match("把(.+)[贴挂放]在(.+)[上里]。", x["zh"]).groups()
         assert spot == x["ans"] and thing in taught and (spot in taught or spot == "树")
+
+
+def test_yi_in_a_time_of_day():
+    pytest.importorskip("pypinyin")
+    assert real_pinyin("差一刻七点见！") == ["chà", "yí", "kè", "qī", "diǎn", "jiàn"]
+    assert real_pinyin("我晚上十一点睡觉。")[3:6] == ["shí", "yī", "diǎn"]
