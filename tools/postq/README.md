@@ -91,8 +91,9 @@ dry-run box. **Approve** opens the platform in a new tab in front (Studio does n
    playlist ticked, related video (fixes and Saves any that drifted), thumbnail changed, visibility Scheduled with the exact
    date and time. Only then is the item archived as scheduled; any mismatch fails it and leaves the tab open.
 
-While the screen is locked Chrome draws no window, so no cover can be set: approved Meta and TikTok posts wait and
-go on by themselves after you unlock it. One that is cut off by the lock before it is submitted stays approved too.
+While the screen is locked Chrome draws no window: no cover can be set and Studio's upload form never opens. Approved
+Meta, TikTok and YouTube posts wait and go on by themselves after you unlock it. One that is cut off by the lock stays
+approved too; YouTube first looks for the draft it left, under Shorts and Videos.
 
 Every video is marked as made with AI: YouTube "AI use" → Yes (set on the edit page), TikTok "AI-generated
 content", X "Made with AI". Business Suite has no such switch, so Facebook and Instagram captions get a last

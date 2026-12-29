@@ -442,7 +442,7 @@ async function setRelated(want) {
           const id = [...r.querySelectorAll('a[href]')].map((a) => a.href.match(/(?:shorts\/|video\/|[?&]v=)([\w-]{11})/)?.[1])
             .concat([...r.querySelectorAll('img')].map((i) => i.src.match(/\/vi\/([\w-]{11})\//)?.[1])).find(Boolean);
           if (id) seen.set(id, { id, title: text(r.querySelector('#video-title')), vis: text(r.querySelector('.tablecell-visibility')),
-            date: text(r.querySelector('.tablecell-date')).replace(/\s+/g, ' ') });
+            date: text(r.querySelector('.tablecell-date')).replace(/\s+/g, ' '), broken: /upload interrupted/i.test(text(r)) });
         }
         const next = $(['#navigate-after']);
         if (!next || next.disabled || next.getAttribute('aria-disabled') === 'true') break;
