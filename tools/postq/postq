@@ -1077,7 +1077,8 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         # /api/items/<id>/claim   200 for the first poster, 409 while another holds a live claim
         # /api/items/<id>/approve body {edited fields}: auto-post it (panel's Approve all)
-        # /api/items/<id>/release body {error}: drop the claim after a failed post
+        # /api/items/<id>/release body {error}: drop the claim after a failed post; {wait: true, edited fields}:
+        #                         not a failure (screen locked), the item stays approved
         # /api/items/<id>/mark    body {video_id}: saved before the extension presses publish, so a retry
         #                         (even after the extension died mid-post) only checks, never posts twice
         # /api/items/<id>         body {status, url?, error?, log?, + edited fields}: archive with the outcome
@@ -1123,15 +1124,21 @@ class Handler(BaseHTTPRequestHandler):
         if self.path.endswith("/release"):
             # A failed post stays pending; its error is kept so `postq wait` / `list` can show it,
             # and `auto` is dropped so it is not retried until approved again.
+            wait = body.get("wait") is True
             with queue_lock():
                 if p.is_file():
-                    item = json.loads(p.read_text()) | {"last_error": body.get("error"), "auto": False}
+                    item = json.loads(p.read_text())
+                    if wait:
+                        item |= {k: body[k] for k in EDITABLE if k in body} | {"last_error": None, "auto": True}
+                    else:
+                        item |= {"last_error": body.get("error"), "auto": False}
                     if body.get("video_id"):  # uploaded before it failed: the retry resumes that video
                         item["video_id"] = body["video_id"]
                     tmp = p.with_suffix(".tmp")
                     tmp.write_text(json.dumps(item, indent=2, ensure_ascii=False))
                     tmp.replace(p)
-                    page_outcome(item, False, body.get("error"))
+                    if not wait:
+                        page_outcome(item, False, body.get("error"))
             claim.unlink(missing_ok=True)
             return self._send(200, b"{}")
         with queue_lock():

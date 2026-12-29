@@ -2,7 +2,7 @@ importScripts('follow.js'); // followDashboard: the badge counts the popup's lis
 // The version of this file, same as manifest.json (tests/test_postq_ext_version.py). Not getManifest():
 // after an update while Chrome was closed, Chrome starts with the new manifest but the old cached
 // service worker (2026-12-27: 0.61 code ran as "0.62", so it neither reloaded nor was refused).
-const CODE = '0.73';
+const CODE = '0.74';
 const QUEUE = 'http://127.0.0.1:8766';
 const DASH = 'http://127.0.0.1:18610/dashboard/posts';
 const CHUNK = 4 * 1024 * 1024; // bytes per executeScript call while moving a video into the tab
@@ -91,6 +91,11 @@ const GAP_MS = { meta: [8 * 60000, 12 * 60000] };
 const PAUSE_MS = 6 * 60 * 60000;
 const BLOCKED = /temporarily blocked|you can.t use this feature right now|going too fast|misusing this feature/i;
 class Blocked extends Error {}
+// Chrome draws no window while the screen is locked, so a cover cannot be set there. Meta and TikTok posts
+// wait, still approved, until it is unlocked (2026-12-28: a locked Mac failed one approved reel after another).
+class Locked extends Error {}
+const NEEDS_SCREEN = new Set(['meta', 'tiktok']);
+const screenLocked = async () => (await chrome.idle.queryState(15)) === 'locked';
 let laneNext = {}; // platform -> ms before which the lane starts nothing new
 let ytCurrent = ''; // YouTube channel Studio is on, as last confirmed: drained before any switch
 // Series channel ("dream", "travel", "healing", "chinese") that posts first on every platform. '' = none.
@@ -113,8 +118,9 @@ let curPlatform = ''; // the one platform the auto queue works on: drained befor
 const lastAcct = {}; // platform -> account last started (YouTube uses ytCurrent)
 async function autoPost(items) {
   await laneNextLoaded;
+  const locked = await screenLocked();
   const now = Date.now();
-  const ready = (i, p) => i.auto && i.platform === p && !running.has(i.id)
+  const ready = (i, p) => i.auto && i.platform === p && !(locked && NEEDS_SCREEN.has(p)) && !running.has(i.id)
     && !starting.has(i.id) && !((skipUntil.get(i.id) || 0) > now);
   const isPrio = (i) => priorityChannel && i.channel === priorityChannel;
   // A held lane (Meta gap) is waited out; a long pause (block page) lets the next platform go.
@@ -200,14 +206,17 @@ async function approve(item, edits, manual = false) {
     return result;
   } catch (e) {
     // An upload that got as far as a video id is kept, so the retry finishes that video, no second copy.
-    await api(`/${item.id}/release`, { error: e.message, video_id: post.video_id });
+    // Locked is thrown only before anything is submitted: the item stays approved, with the card's edits.
+    const wait = e instanceof Locked;
+    await api(`/${item.id}/release`, { error: e.message, video_id: post.video_id, ...(wait && { ...edits, wait }) });
     if (e instanceof Blocked) {
       // Not the item's fault: pause the whole lane and keep the item approved for after the pause.
       await holdLane(item.platform, e.ms || PAUSE_MS);
       await api(`/${item.id}/approve`);
       const until = new Date(laneNext[item.platform]).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
       await progress(item.id, `paused: ${e.message} · ${item.platform} posts wait until ${until}`);
-    } else await progress(item.id, `failed: ${e.message}`);
+    } else if (wait) await progress(item.id, `waiting: ${e.message}`);
+    else await progress(item.id, `failed: ${e.message}`);
     // Close it too: the error is in the queue (last_error) and a retry opens a fresh window.
     if (tabId) chrome.tabs.remove(liveTab(tabId)).catch(() => {});
     throw e;
@@ -300,6 +309,8 @@ function page(tabId, platform, adapter) {
   // stays where it was unless Chrome is the app in use.
   // True when the window was fine where it stood, false when it had to move.
   async function visible() {
+    const unlocked = async () => { if (await screenLocked()) throw new Locked('the screen is locked, nothing posted yet: goes on by itself after you unlock it'); };
+    await unlocked();
     // It has to stay visible: a window just opened or moved says so until Chrome has seen that it is covered.
     const seen = async () => {
       let since = null;
@@ -319,7 +330,8 @@ function page(tabId, platform, adapter) {
       await chrome.windows.update(windowId, spot);
       if (await seen()) return false;
     }
-    throw new Error('the posting window is covered on every screen (or the screen is locked), so the cover cannot be set: nothing posted. Bring Chrome to the front and approve again');
+    await unlocked(); // locked while the window was being moved
+    throw new Error('the posting window is covered on every screen, so the cover cannot be set: nothing posted. Bring Chrome to the front and approve again');
   }
   // Load another page in the same tab and re-inject (status reads 'complete' until the new load starts).
   // `until`: the URL prefix to wait for, where the site rewrites the query string on load.
