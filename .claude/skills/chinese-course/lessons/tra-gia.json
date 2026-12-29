@@ -2,7 +2,7 @@
   "slug": "tra-gia",
   "title": "Mua sắm|và trả giá",
   "sub": "20 câu, từ lúc vào tiệm tới lúc ra về",
-  "next": "Xem tiếp: Số đếm 1–100 và hỏi giá",
+  "next": "Bài sau: Điện thoại đâu rồi?",
   "cover": {"big": ["Trả giá", "120 → 80"], "sub": "20 câu tiếng Trung", "words": ["太贵了|tài guì le|😱", "便宜点|piányi diǎn|🙏", "打八折|dǎ bā zhé|🧣"]},
   "open": [
     {"say": "Chiếc khăn này treo giá một trăm hai. Trong túi bạn chỉ có tám mươi tệ."},
@@ -257,7 +257,7 @@
   "end": [
     {"say": "Bạn được bao nhiêu điểm trên bốn mươi? Viết vào bình luận nhé."},
     {"say": "Kể luôn món đồ bạn từng trả giá được nhiều nhất. Mình cũng muốn biết."},
-    {"say": "Lần sau thấy bảng {不讲价} thì thôi, còn lại cứ thử hỏi một câu. {再见！}"}
+    {"say": "Trả giá xong, bạn mở túi ra thì không thấy điện thoại đâu. Hỏi sao đây? Bài sau mình đi tìm. {再见！}"}
   ],
   "youtube": "Trọn bộ 20 câu mua sắm, trả giá bằng tiếng Trung (kèm cách viết)\n\nMột chiếc khăn giá 120 tệ, trong túi bạn có 80 tệ. Bài học này có 20 câu tiếng Trung từ lúc vào tiệm, hỏi màu, thử đồ, trả giá tới lúc trả tiền. Phần cuối, bạn tự trả giá chiếc khăn đó.\n\nĐây là bài học tương tác: bạn đoán nghĩa, chọn câu đáp, viết theo từng nét và đóng vai người mua. Mỗi câu trả lời đúng được 1 điểm, tổng cộng 40 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- 20 câu với chữ Hán, pinyin có màu theo thanh điệu và nghĩa tiếng Việt\n- 打八折 là giảm 20%, không phải giảm 80%: tập nghe 5 mức giảm giá\n- Vì sao không nên trả giá 250 tệ\n- 5 đoạn hội thoại: tiệm khăn, thử áo, mua mũ, mua túi, quầy tính tiền\n- Cách viết 20 chữ Hán theo từng nét\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #tiengtrunggiaotiep #tiengtrungmuasam"
 }
