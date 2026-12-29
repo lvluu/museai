@@ -9,7 +9,7 @@
    "50 tệ",
    "đi chợ"
   ],
-  "sub": "HSK 1 · 16/22 · Ôn bài 10–15",
+  "sub": "Bài 16 · Ôn tập",
   "words": [
    "鸡蛋|jīdàn|🥚",
    "苹果|píngguǒ|🍎",
@@ -770,41 +770,43 @@
      }
     },
     {
-     "zh": "这个比较好吃",
+     "zh": "我觉得这个很好吃",
      "py": [
+      "wǒ",
+      "jué",
+      "de",
       "zhè",
       "ge",
-      "bǐ",
-      "jiào",
+      "hěn",
       "hǎo",
       "chī"
      ],
-     "vi": "Cái này ngon hơn",
-     "en": "This one tastes better",
+     "vi": "Mình thấy cái này rất ngon",
+     "en": "I think this is delicious",
      "teach": [
       {
-       "say": "{这个比较好吃}. Cái này ngon hơn."
+       "say": "{我觉得这个很好吃}. Mình thấy cái này rất ngon."
       },
       {
-       "say": "{比较} là hơn, khá hơn. Bài hai mươi ba mình học so sánh cho kỹ.",
-       "note": "比较 + chữ tả: …hơn"
+       "say": "Muốn nêu ý kiến thì mở đầu bằng {我觉得}. Chê thì đổi {很} thành {不}.",
+       "note": "我觉得 + ý kiến"
       }
      ],
      "game": {
       "kind": "pick",
-      "ask": "{苹果五块，水果店的苹果四块。} Mua ở đâu rẻ hơn?",
-      "q": "Mua ở đâu rẻ hơn?",
+      "ask": "{这个苹果五块，那个苹果四块。} Táo nào rẻ hơn?",
+      "q": "Táo nào rẻ hơn?",
       "opts": [
        {
-        "t": "Ở chợ, 5 tệ"
+        "t": "Cái này"
        },
        {
-        "t": "Ở tiệm hoa quả, 4 tệ"
+        "t": "Cái kia"
        }
       ],
       "ans": 1,
-      "why": "{四块} rẻ hơn {五块}.",
-      "note": "四块 · 五块",
+      "why": "{那个}, cái kia, bốn tệ.",
+      "note": "这个 5 块 · 那个 4 块",
       "hear": true
      },
      "write": {
@@ -1035,5 +1037,5 @@
    "say": "Bài sau bạn ngồi trên taxi. Tài xế quay lại hỏi {去哪儿？}, còn bạn cầm tờ giấy ghi địa chỉ. Nói sao đây?"
   }
  ],
- "youtube": "Ôn tiếng Trung bài 10–15: một buổi đi chợ chỉ nói tiếng Trung | Trọn bộ HSK 1 · Bài 16\n\nBài ôn không có từ mới. Bạn có 50 tệ và danh sách của mẹ: hẹn giờ đi, hỏi giá, trả giá, mua trứng, rồi về nhà trả lời mẹ, tất cả bằng tiếng Trung.\n\nMỗi câu trả lời đúng được 1 điểm, tổng cộng 42 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- Ôn giờ, 想 và 要, 太…了, 在 và 有, 没有…了\n- Nghe 5 giá tiền và viết ra giấy\n- Trả giá 6 quả trứng từ 12 tệ xuống 10 tệ\n- 2 đoạn hội thoại, một đoạn bạn đóng vai\n- Cách viết 10 chữ Hán theo từng nét\n\nTừ mới của khóa lấy theo danh sách HSK 1 chuẩn mới (300 từ). Kết quả tùy thời gian bạn học và ôn. Trước khi đăng ký thi, hãy hỏi điểm thi đang dùng bản nào.\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #hsk1 #tiengtrungchonguoimoibatdau"
+ "youtube": "Ôn tiếng Trung bài 10–15: một buổi đi chợ chỉ nói tiếng Trung | Trọn bộ HSK 1 · Bài 16\n\nBài ôn không có từ mới. Bạn có 50 tệ và danh sách của mẹ: hẹn giờ đi, hỏi giá, trả giá, mua trứng, rồi về nhà trả lời mẹ, tất cả bằng tiếng Trung.\n\nMỗi câu trả lời đúng được 1 điểm, tổng cộng 42 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- Ôn giờ, 想 và 要, 太…了, 在 và 有, 没有…了\n- Nghe 5 giá tiền và viết ra giấy\n- Trả giá 6 quả trứng từ 12 tệ xuống 10 tệ\n- 3 đoạn hội thoại, một đoạn bạn đóng vai\n- Cách viết 10 chữ Hán theo từng nét\n\nTừ mới của khóa lấy theo danh sách HSK 1 chuẩn mới (300 từ). Kết quả tùy thời gian bạn học và ôn. Trước khi đăng ký thi, hãy hỏi điểm thi đang dùng bản nào.\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #hsk1 #tiengtrungchonguoimoibatdau"
 }
