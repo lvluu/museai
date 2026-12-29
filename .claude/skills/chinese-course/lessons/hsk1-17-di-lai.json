@@ -6,14 +6,19 @@
  "next": "Bài 18: Ba chữ \"có thể\"",
  "cover": {
   "big": [
-   "Tới đúng",
-   "nơi!"
+   "Tài xế hỏi:",
+   "đi đâu?"
   ],
   "sub": "HSK 1 · Bài 17",
+  "part": [
+   17,
+   22
+  ],
+  "size": 205,
   "words": [
-   "出租车|chūzūchē|🚕",
-   "火车|huǒchē|🚆",
-   "飞机|fēijī|✈️"
+   "去哪儿|qù nǎr|🚕",
+   "医院|yīyuàn|🏥",
+   "火车|huǒchē|🚆"
   ]
  },
  "open": [
@@ -37,7 +42,7 @@
  "chapters": [
   {
    "title": "Gọi lại từ cũ",
-   "intro": "Phần một. Từ của bài mười lăm, và vài từ cũ hơn.",
+   "intro": "Phần một. Vài từ của bài mười lăm. Mới vào xem thì cứ đoán, sai không sao.",
    "recall": [
     {
      "words": [
@@ -53,22 +58,6 @@
       1,
       4,
       3
-     ]
-    },
-    {
-     "words": [
-      "车|chē|xe|xa|🚗",
-      "学校|xué xiào|trường học|học hiệu|🏫",
-      "电影院|diàn yǐng yuàn|rạp phim|điện ảnh viện|🎬 🏢*.8",
-      "电话|diàn huà|điện thoại|điện thoại|☎️",
-      "钱|qián|tiền|tiền|💰"
-     ],
-     "kind": "say",
-     "say": "Nhìn hình, nói tiếng Trung.",
-     "ask": [
-      2,
-      4,
-      5
      ]
     }
    ]
@@ -711,6 +700,22 @@
       2,
       4
      ]
+    },
+    {
+     "words": [
+      "车|chē|xe|xa|🚗",
+      "学校|xué xiào|trường học|học hiệu|🏫",
+      "电影院|diàn yǐng yuàn|rạp phim|điện ảnh viện|🎬 🏢*.8",
+      "电话|diàn huà|điện thoại|điện thoại|☎️",
+      "钱|qián|tiền|tiền|💰"
+     ],
+     "kind": "say",
+     "say": "Nhìn hình, nói tiếng Trung.",
+     "ask": [
+      2,
+      4,
+      5
+     ]
     }
    ]
   },
@@ -914,7 +919,7 @@
       "dào"
      ],
      "vi": "Năm phút nữa mình tới",
-     "en": "I'll be there in five minutes",
+     "en": "I will be there in five minutes",
      "teach": [
       {
        "say": "{我五分钟后到}. Năm phút nữa mình tới."
@@ -1111,5 +1116,5 @@
    "say": "Tài xế hỏi {你会开车吗？} Rồi hỏi tiếp {你能开车吗？} Hai câu này khác nhau đấy. Bài sau mình gỡ ra."
   }
  ],
- "youtube": "Bắt taxi, đi xe buýt bằng tiếng Trung: tới đúng nơi | Trọn bộ HSK 1 · Bài 17\n\nTài xế hỏi 去哪儿? và bạn có ba giây để trả lời. Bài này có xe cộ, những nơi hay đi và những câu đủ để bạn bắt taxi, hỏi đường và hẹn gặp bằng tiếng Trung.\n\nMỗi câu trả lời đúng được 1 điểm, tổng cộng 64 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- 20 từ mới: 出租车, 火车, 飞机, 医院, 公司, 超市, 书店…\n- 去 + nơi, 坐 + xe + 去 + nơi, 怎么走, 分 và 分钟\n- 元 để viết, 块 để nói; vì sao nghe điện thoại 喂 lại lên giọng\n- 3 đoạn hội thoại, một đoạn bạn làm khách đi taxi\n- Cách viết 11 chữ Hán theo từng nét\n\nTừ mới của khóa lấy theo danh sách HSK 1 chuẩn mới (300 từ). Kết quả tùy thời gian bạn học và ôn. Trước khi đăng ký thi, hãy hỏi điểm thi đang dùng bản nào.\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #hsk1 #tiengtrungchonguoimoibatdau"
+ "youtube": "Bắt taxi, đi xe buýt bằng tiếng Trung: tới đúng nơi | Trọn bộ HSK 1 · Bài 17\n\nTài xế hỏi 去哪儿? và bạn có ba giây để trả lời. Bài này có xe cộ, những nơi hay đi và những câu đủ để bạn bắt taxi, hỏi đường và hẹn gặp bằng tiếng Trung.\n\nHọc theo thứ tự trong playlist Tiếng Trung từ số 0. Tiếp theo là Bài 18: 会, 能, 可以.\n\nMỗi câu trả lời đúng được 1 điểm, tổng cộng 64 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- 20 từ mới: 出租车, 火车, 飞机, 医院, 公司, 超市, 书店…\n- 去 + nơi, 坐 + xe + 去 + nơi, 怎么走, 分 và 分钟\n- 元 để viết, 块 để nói; vì sao nghe điện thoại 喂 lại lên giọng\n- 3 đoạn hội thoại, một đoạn bạn làm khách đi taxi\n- Cách viết 11 chữ Hán theo từng nét\n\nTừ mới của khóa lấy theo danh sách HSK 1 chuẩn mới (300 từ). Kết quả tùy thời gian bạn học và ôn. Trước khi đăng ký thi, hãy hỏi điểm thi đang dùng bản nào.\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #hsk1 #tiengtrungchonguoimoibatdau"
 }

@@ -10,6 +10,10 @@
    "bán?"
   ],
   "sub": "HSK 1 · Bài 1",
+  "part": [
+   1,
+   22
+  ],
   "words": [
    "买|mǎi|🛒",
    "卖|mài|🏷️",
@@ -385,12 +389,6 @@
       "why": "{买} trầm, là mua. Muốn mua thì đáp {买}.",
       "note": "买吗？ Mua không?",
       "hear": true
-     },
-     "write": {
-      "ch": "买",
-      "hv": "mãi",
-      "say": "Phần dưới chữ {买} là chữ đầu, trong cái đầu. Muốn mua thì gật đầu.",
-      "tip": "乛 + 头, 6 nét"
      }
     },
     {
@@ -429,12 +427,6 @@
       "why": "{卖} rơi mạnh, là bán. {买} trầm, mới là mua.",
       "note": "买 mǎi mua · 卖 mài bán",
       "hear": true
-     },
-     "write": {
-      "ch": "卖",
-      "hv": "mại",
-      "say": "Chữ {卖} là chữ {买} đội thêm chữ thập ở trên.",
-      "tip": "十 + 买, 8 nét"
      }
     },
     {
@@ -469,12 +461,6 @@
       ],
       "why": "{买书吗？} Mua, sách, rồi {吗} để hỏi.",
       "note": "买书吗？ Mua sách không?"
-     },
-     "write": {
-      "ch": "书",
-      "hv": "thư",
-      "say": "Chữ {书} chỉ có bốn nét. Nét sổ dài xuyên qua giữa, dấu chấm viết sau cùng.",
-      "tip": "4 nét, chấm viết cuối"
      }
     }
    ],
@@ -645,12 +631,6 @@
       ],
       "why": "{妈妈卖书}.",
       "note": "ai + làm gì + cái gì"
-     },
-     "write": {
-      "ch": "马",
-      "hv": "mã",
-      "say": "Chữ {马} ngày xưa vẽ con ngựa có bờm. Giờ còn ba nét.",
-      "tip": "3 nét, 马 mã"
      }
     },
     {
@@ -689,12 +669,6 @@
       "ans": 1,
       "why": "Có {吗} ở cuối là câu hỏi.",
       "note": "吗 đứng cuối câu"
-     },
-     "write": {
-      "ch": "吗",
-      "hv": "ma",
-      "say": "Bên trái chữ {吗} là cái miệng, vì đây là chữ để hỏi. Bên phải là chữ mã.",
-      "tip": "口 miệng + 马, 6 nét"
      }
     }
    ],
@@ -809,5 +783,5 @@
    "say": "Bài hai cần một thứ: một tờ giấy mỏng. Đọc đúng thì tờ giấy phải bay. Bạn thử ngay nhé?"
   }
  ],
- "youtube": "4 thanh điệu tiếng Trung: đọc sai một dấu, \"mua\" thành \"bán\" | Trọn bộ HSK 1 · Bài 1\n\nBài đầu tiên cho người chưa biết gì về tiếng Trung. Bạn nghe và phân biệt bốn thanh điệu cùng thanh nhẹ, so với các dấu tiếng Việt mình nói mỗi ngày, rồi ra chợ thử: 买 mǎi là mua, 卖 mài là bán.\n\nMỗi câu trả lời đúng được 1 điểm, tổng cộng 43 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- 4 thanh và thanh nhẹ, có hình đường giọng đi\n- Từ mới: 妈妈, 猫, 水, 书, 热 và cặp 买, 卖\n- 2 đoạn hội thoại, một đoạn bạn đóng vai người mua\n- Cách viết 10 chữ Hán theo từng nét\n\nTừ mới của khóa lấy theo danh sách HSK 1 chuẩn mới (300 từ). Kết quả tùy thời gian bạn học và ôn. Trước khi đăng ký thi, hãy hỏi điểm thi đang dùng bản nào.\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #hsk1 #tiengtrungchonguoimoibatdau"
+ "youtube": "4 thanh điệu tiếng Trung: đọc sai một dấu, \"mua\" thành \"bán\" | Trọn bộ HSK 1 · Bài 1\n\nBài đầu tiên cho người chưa biết gì về tiếng Trung. Bạn nghe và phân biệt bốn thanh điệu cùng thanh nhẹ, so với các dấu tiếng Việt mình nói mỗi ngày, rồi ra chợ thử: 买 mǎi là mua, 卖 mài là bán.\n\nHọc theo thứ tự trong playlist Tiếng Trung từ số 0. Tiếp theo là Bài 2: b p, d t, g k.\n\nMỗi câu trả lời đúng được 1 điểm, tổng cộng 43 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- 4 thanh và thanh nhẹ, có hình đường giọng đi\n- Từ mới: 妈妈, 猫, 水, 书, 热 và cặp 买, 卖\n- 2 đoạn hội thoại, một đoạn bạn đóng vai người mua\n- Cách viết 5 chữ Hán theo từng nét\n\nTừ mới của khóa lấy theo danh sách HSK 1 chuẩn mới (300 từ). Kết quả tùy thời gian bạn học và ôn. Trước khi đăng ký thi, hãy hỏi điểm thi đang dùng bản nào.\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #hsk1 #tiengtrungchonguoimoibatdau"
 }

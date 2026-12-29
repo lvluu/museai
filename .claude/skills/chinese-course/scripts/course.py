@@ -1016,7 +1016,8 @@ class Build:
                 steps = [self.game, self.teach] if p.get("first") else [self.teach, self.game]
                 for f in steps:
                     f(n, p)
-                self.write(n, p, strokes)
+                if "write" in p:
+                    self.write(n, p, strokes)
                 self.say(n, p)
             if "digits" in c:
                 self.digits(i, c)
@@ -1202,8 +1203,9 @@ def cover(path):
                             "-vf", f"crop={round(h * 690 / 956)}:{h}:{x}:{y},scale=1380:-2:flags=lanczos", "-q:v", "2", str(d / "cover-photo.jpg")], check=True)
             who = '<img src="cover-photo.jpg" alt="">'
         art = f'{who}<div class="bub"><i>{c["py"]}</i><b>{c["zh"]}</b></div>'
+    part = "" if "part" not in c else f'<div class="part"><i style="width:{c["part"][0] / c["part"][1]:.1%}"></i></div>'  # lesson 3 of 22
     html = (HERE / "cover.html").read_text()
-    for k, x in (("%%HANZI%%", hanzi), ("%%FONTS%%", css), ("%%BIG%%", "<br>".join(c["big"])), ("%%SUB%%", c["sub"]), ("%%ART%%", art), ("%%PICS%%", links((w[2] for w in cards), theme))):
+    for k, x in (("%%HANZI%%", hanzi), ("%%FONTS%%", css), ("%%BIG%%", "<br>".join(c["big"])), ("%%SUB%%", c["sub"]), ("%%SIZE%%", f' style="font-size:{c["size"]}px"' if "size" in c else ""), ("%%PART%%", part), ("%%ART%%", art), ("%%PICS%%", links((w[2] for w in cards), theme))):
         html = html.replace(k, x)
     (d / "cover.html").write_text(html)
     capture(d, "cover.html", "--still", "cover")

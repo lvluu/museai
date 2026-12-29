@@ -6,14 +6,19 @@
  "next": "Bài 12: Muốn hay cần?",
  "cover": {
   "big": [
-   "Một ngày",
-   "của bạn"
+   "Nói ngược",
+   "mới đúng"
   ],
   "sub": "HSK 1 · Bài 11",
+  "part": [
+   11,
+   22
+  ],
+  "size": 198,
   "words": [
-   "早饭|zǎofàn|🍳",
-   "上课|shàngkè|🧑‍🏫",
-   "晚饭|wǎnfàn|🍲"
+   "我|wǒ|🙋",
+   "七点|qī diǎn|🕖",
+   "起床|qǐchuáng|⏰"
   ]
  },
  "open": [
@@ -37,7 +42,7 @@
  "chapters": [
   {
    "title": "Gọi lại từ cũ",
-   "intro": "Phần một. Giờ giấc của bài mười, và vài từ của bài trước nữa.",
+   "intro": "Phần một. Vài từ của bài trước. Mới vào xem thì cứ đoán, sai không sao.",
    "recall": [
     {
      "words": [
@@ -52,22 +57,6 @@
      "ask": [
       3,
       1,
-      2
-     ]
-    },
-    {
-     "words": [
-      "一点|yì diǎn|một giờ||🕐",
-      "三点|sān diǎn|ba giờ||🕒",
-      "六点半|liù diǎn bàn|sáu rưỡi||🕡",
-      "八点|bā diǎn|tám giờ||🕗",
-      "十点|shí diǎn|mười giờ||🕙"
-     ],
-     "kind": "find",
-     "say": "Nghe giờ, tìm đồng hồ.",
-     "ask": [
-      3,
-      5,
       2
      ]
     }
@@ -654,6 +643,22 @@
       3,
       2
      ]
+    },
+    {
+     "words": [
+      "一点|yì diǎn|một giờ||🕐",
+      "三点|sān diǎn|ba giờ||🕒",
+      "六点半|liù diǎn bàn|sáu rưỡi||🕡",
+      "八点|bā diǎn|tám giờ||🕗",
+      "十点|shí diǎn|mười giờ||🕙"
+     ],
+     "kind": "find",
+     "say": "Nghe giờ, tìm đồng hồ.",
+     "ask": [
+      3,
+      5,
+      2
+     ]
     }
    ]
   },
@@ -1058,5 +1063,5 @@
    "say": "Bài sau bạn vào quán trà. Người ta hỏi {你想喝什么？} Muốn thì nói {想} hay {要}? Khác nhau đấy."
   }
  ],
- "youtube": "Kể một ngày của bạn bằng tiếng Trung: từ lúc dậy tới lúc ngủ | Trọn bộ HSK 1 · Bài 11\n\nTiếng Việt nói \"mình dậy lúc bảy giờ\", tiếng Trung nói \"mình, bảy giờ, dậy\". Nắm được luật này là bạn kể được cả ngày của mình, từ bữa sáng tới lúc đi ngủ.\n\nMỗi câu trả lời đúng được 1 điểm, tổng cộng 63 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- 20 từ mới: 上午, 下午, 早饭, 午饭, 晚饭, 上课, 下课, 下班, 回…\n- Thời gian đứng trước việc; 也, 都, 和; 每天…都\n- 3 đoạn hội thoại, một đoạn bạn đóng vai\n- Ôn giờ và từ của các bài trước\n- Cách viết 10 chữ Hán theo từng nét\n\nTừ mới của khóa lấy theo danh sách HSK 1 chuẩn mới (300 từ). Kết quả tùy thời gian bạn học và ôn. Trước khi đăng ký thi, hãy hỏi điểm thi đang dùng bản nào.\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #hsk1 #tiengtrungchonguoimoibatdau"
+ "youtube": "Kể một ngày của bạn bằng tiếng Trung: từ lúc dậy tới lúc ngủ | Trọn bộ HSK 1 · Bài 11\n\nTiếng Việt nói \"mình dậy lúc bảy giờ\", tiếng Trung nói \"mình, bảy giờ, dậy\". Nắm được luật này là bạn kể được cả ngày của mình, từ bữa sáng tới lúc đi ngủ.\n\nHọc theo thứ tự trong playlist Tiếng Trung từ số 0. Tiếp theo là Bài 12: 想 hay 要.\n\nMỗi câu trả lời đúng được 1 điểm, tổng cộng 63 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- 20 từ mới: 上午, 下午, 早饭, 午饭, 晚饭, 上课, 下课, 下班, 回…\n- Thời gian đứng trước việc; 也, 都, 和; 每天…都\n- 3 đoạn hội thoại, một đoạn bạn đóng vai\n- Ôn giờ và từ của các bài trước\n- Cách viết 10 chữ Hán theo từng nét\n\nTừ mới của khóa lấy theo danh sách HSK 1 chuẩn mới (300 từ). Kết quả tùy thời gian bạn học và ôn. Trước khi đăng ký thi, hãy hỏi điểm thi đang dùng bản nào.\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #hsk1 #tiengtrungchonguoimoibatdau"
 }

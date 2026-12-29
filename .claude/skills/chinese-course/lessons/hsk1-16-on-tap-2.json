@@ -9,7 +9,11 @@
    "50 tệ",
    "đi chợ"
   ],
-  "sub": "Bài 16 · Ôn tập",
+  "sub": "HSK 1 · Bài 16",
+  "part": [
+   16,
+   22
+  ],
   "words": [
    "鸡蛋|jīdàn|🥚",
    "苹果|píngguǒ|🍎",
@@ -37,7 +41,7 @@
  "chapters": [
   {
    "title": "Trước khi ra cửa",
-   "intro": "Phần một. Kiểm tra túi đồ, ôn mười lăm từ.",
+   "intro": "Phần một. Kiểm tra túi đồ, ôn mấy món đồ ăn.",
    "recall": [
     {
      "words": [
@@ -53,38 +57,6 @@
       3,
       1,
       2
-     ]
-    },
-    {
-     "words": [
-      "上午|shàng wǔ|buổi sáng|thượng ngọ|🌤️",
-      "下课|xià kè|tan học|hạ khóa|🔔",
-      "忙|máng|bận|mang|😵‍💫",
-      "也|yě|cũng|dã|🙋 🙋‍♂️",
-      "回|huí|về|hồi|↩️ 🏠"
-     ],
-     "kind": "read",
-     "say": "Nhìn chữ, nói nghĩa.",
-     "ask": [
-      4,
-      1,
-      5
-     ]
-    },
-    {
-     "words": [
-      "电脑|diàn nǎo|máy tính|điện não|💻",
-      "衣服|yī fu|quần áo|y phục|👕",
-      "椅子|yǐ zi|cái ghế|ỷ tử|🪑",
-      "房间|fáng jiān|căn phòng|phòng gian|🛏️",
-      "外边|wài bian|bên ngoài|ngoại biên|🌳"
-     ],
-     "kind": "say",
-     "say": "Nhìn hình, nói tiếng Trung.",
-     "ask": [
-      2,
-      3,
-      1
      ]
     }
    ]
@@ -860,6 +832,40 @@
       "tip": "讠 lời nói + 青, 10 nét"
      }
     }
+   ],
+   "recall": [
+    {
+     "words": [
+      "上午|shàng wǔ|buổi sáng|thượng ngọ|🌤️",
+      "下课|xià kè|tan học|hạ khóa|🔔",
+      "忙|máng|bận|mang|😵‍💫",
+      "也|yě|cũng|dã|🙋 🙋‍♂️",
+      "回|huí|về|hồi|↩️ 🏠"
+     ],
+     "kind": "read",
+     "say": "Nhìn chữ, nói nghĩa.",
+     "ask": [
+      4,
+      1,
+      5
+     ]
+    },
+    {
+     "words": [
+      "电脑|diàn nǎo|máy tính|điện não|💻",
+      "衣服|yī fu|quần áo|y phục|👕",
+      "椅子|yǐ zi|cái ghế|ỷ tử|🪑",
+      "房间|fáng jiān|căn phòng|phòng gian|🛏️",
+      "外边|wài bian|bên ngoài|ngoại biên|🌳"
+     ],
+     "kind": "say",
+     "say": "Nhìn hình, nói tiếng Trung.",
+     "ask": [
+      2,
+      3,
+      1
+     ]
+    }
    ]
   },
   {
@@ -1037,5 +1043,5 @@
    "say": "Bài sau bạn ngồi trên taxi. Tài xế quay lại hỏi {去哪儿？}, còn bạn cầm tờ giấy ghi địa chỉ. Nói sao đây?"
   }
  ],
- "youtube": "Ôn tiếng Trung bài 10–15: một buổi đi chợ chỉ nói tiếng Trung | Trọn bộ HSK 1 · Bài 16\n\nBài ôn không có từ mới. Bạn có 50 tệ và danh sách của mẹ: hẹn giờ đi, hỏi giá, trả giá, mua trứng, rồi về nhà trả lời mẹ, tất cả bằng tiếng Trung.\n\nMỗi câu trả lời đúng được 1 điểm, tổng cộng 42 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- Ôn giờ, 想 và 要, 太…了, 在 và 有, 没有…了\n- Nghe 5 giá tiền và viết ra giấy\n- Trả giá 6 quả trứng từ 12 tệ xuống 10 tệ\n- 3 đoạn hội thoại, một đoạn bạn đóng vai\n- Cách viết 10 chữ Hán theo từng nét\n\nTừ mới của khóa lấy theo danh sách HSK 1 chuẩn mới (300 từ). Kết quả tùy thời gian bạn học và ôn. Trước khi đăng ký thi, hãy hỏi điểm thi đang dùng bản nào.\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #hsk1 #tiengtrungchonguoimoibatdau"
+ "youtube": "Đi chợ Trung Quốc với 50 tệ: hỏi giá, trả giá, ôn bài 10–15 | HSK 1 · Bài 16\n\nBài ôn không có từ mới. Bạn có 50 tệ và danh sách của mẹ: hẹn giờ đi, hỏi giá, trả giá, mua trứng, rồi về nhà trả lời mẹ, tất cả bằng tiếng Trung.\n\nHọc theo thứ tự trong playlist Tiếng Trung từ số 0. Tiếp theo là Bài 17: bắt taxi.\n\nMỗi câu trả lời đúng được 1 điểm, tổng cộng 42 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- Ôn giờ, 想 và 要, 太…了, 在 và 有, 没有…了\n- Nghe 5 giá tiền và viết ra giấy\n- Trả giá 6 quả trứng từ 12 tệ xuống 10 tệ\n- 3 đoạn hội thoại, một đoạn bạn đóng vai\n- Cách viết 10 chữ Hán theo từng nét\n\nTừ mới của khóa lấy theo danh sách HSK 1 chuẩn mới (300 từ). Kết quả tùy thời gian bạn học và ôn. Trước khi đăng ký thi, hãy hỏi điểm thi đang dùng bản nào.\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #hsk1 #tiengtrungchonguoimoibatdau"
 }

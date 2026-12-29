@@ -6,13 +6,18 @@
  "next": "Bài 16: Một buổi đi chợ",
  "cover": {
   "big": [
-   "Để quên",
-   "ở đâu?"
+   "Điện thoại",
+   "đâu rồi?"
   ],
-  "sub": "Bài 15 · 在 và 有",
+  "sub": "HSK 1 · Bài 15",
+  "part": [
+   15,
+   22
+  ],
+  "size": 196,
   "words": [
-   "电话|diànhuà|📞",
-   "电脑|diànnǎo|💻",
+   "手机|shǒujī|📱",
+   "哪儿|nǎr|❓",
    "椅子|yǐzi|🪑"
   ]
  },
@@ -25,10 +30,10 @@
    "flash": true
   },
   {
-   "say": "Câu này bạn sẽ nói cả đời, ở nước nào cũng vậy."
+   "say": "Đi tìm một món đồ thì dùng {在}. {手机在椅子上}. Điện thoại ở trên ghế."
   },
   {
-   "say": "Tiếng Trung chỉ chỗ bằng hai chữ, {在} và {有}. Dùng ngược là người ta ngớ ra. Bài này có hai mươi từ, và một căn phòng cho bạn tìm đồ."
+   "say": "Còn kể trên ghế có gì thì dùng {有}. {椅子上有手机}. Trên ghế có điện thoại. Bài này có hai mươi từ, và một căn phòng cho bạn tìm đồ."
   },
   {
    "say": "Cả bài có sáu mươi bốn điểm."
@@ -37,7 +42,7 @@
  "chapters": [
   {
    "title": "Gọi lại từ cũ",
-   "intro": "Phần một. Từ của hai bài gần nhất, và vài món đồ trong nhà.",
+   "intro": "Phần một. Vài món đồ trong nhà. Mới vào xem thì cứ đoán, sai không sao.",
    "recall": [
     {
      "words": [
@@ -53,22 +58,6 @@
       3,
       1,
       5
-     ]
-    },
-    {
-     "words": [
-      "喝|hē|uống|hát|🥤",
-      "好吃|hǎo chī|ngon|hảo ngật|😋",
-      "觉得|jué de|thấy, cho là|giác đắc|🤔",
-      "玩|wán|chơi|ngoạn|🎮",
-      "非常|fēi cháng|rất, vô cùng|phi thường|💯"
-     ],
-     "kind": "read",
-     "say": "Nhìn chữ, nói nghĩa.",
-     "ask": [
-      5,
-      3,
-      4
      ]
     }
    ]
@@ -660,6 +649,22 @@
       3,
       4
      ]
+    },
+    {
+     "words": [
+      "喝|hē|uống|hát|🥤",
+      "好吃|hǎo chī|ngon|hảo ngật|😋",
+      "觉得|jué de|thấy, cho là|giác đắc|🤔",
+      "玩|wán|chơi|ngoạn|🎮",
+      "非常|fēi cháng|rất, vô cùng|phi thường|💯"
+     ],
+     "kind": "read",
+     "say": "Nhìn chữ, nói nghĩa.",
+     "ask": [
+      5,
+      3,
+      4
+     ]
     }
    ]
   },
@@ -1059,5 +1064,5 @@
    "say": "Bài sau không có từ mới. Bạn có năm mươi tệ, một danh sách đi chợ, và không được nói tiếng Việt câu nào."
   }
  ],
- "youtube": "在 và 有: chỉ đồ vật ở đâu bằng tiếng Trung | Trọn bộ HSK 1 · Bài 15\n\nĐiện thoại đang reo mà không thấy đâu? Bài này giúp bạn hỏi và chỉ chỗ bằng tiếng Trung, phân biệt 在 (đi tìm đồ) với 有 (kể ở đó có gì), rồi tự tìm 6 món đồ trong một căn phòng.\n\nMỗi câu trả lời đúng được 1 điểm, tổng cộng 64 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- 20 từ mới: 房间, 椅子, 电脑, 电话, 衣服, 这儿, 那儿, 哪儿…\n- 在 và 有; 上, 下, 里, 前, 后 đứng sau đồ vật\n- Phân biệt 哪儿 nǎr (ở đâu) và 那儿 nàr (ở đó)\n- Trò chơi tìm đồ và 2 đoạn hội thoại, một đoạn bạn đóng vai\n- Cách viết 11 chữ Hán theo từng nét\n\nTừ mới của khóa lấy theo danh sách HSK 1 chuẩn mới (300 từ). Kết quả tùy thời gian bạn học và ôn. Trước khi đăng ký thi, hãy hỏi điểm thi đang dùng bản nào.\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #hsk1 #tiengtrungchonguoimoibatdau"
+ "youtube": "Hỏi “ở đâu” bằng tiếng Trung: 在哪儿? Khi nào dùng 在, khi nào 有 | HSK 1 · Bài 15\n\nĐiện thoại đang reo mà không thấy đâu? Bài này giúp bạn hỏi và chỉ chỗ bằng tiếng Trung, phân biệt 在 (đi tìm đồ) với 有 (kể ở đó có gì), rồi tự tìm 6 món đồ trong một căn phòng.\n\nHọc theo thứ tự trong playlist Tiếng Trung từ số 0. Tiếp theo là Bài 16: đi chợ với 50 tệ.\n\nMỗi câu trả lời đúng được 1 điểm, tổng cộng 64 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- 20 từ mới: 房间, 椅子, 电脑, 电话, 衣服, 这儿, 那儿, 哪儿…\n- 在 và 有; 上, 下, 里, 前, 后 đứng sau đồ vật\n- Phân biệt 哪儿 nǎr (ở đâu) và 那儿 nàr (ở đó)\n- Trò chơi tìm đồ và 2 đoạn hội thoại, một đoạn bạn đóng vai\n- Cách viết 11 chữ Hán theo từng nét\n\nTừ mới của khóa lấy theo danh sách HSK 1 chuẩn mới (300 từ). Kết quả tùy thời gian bạn học và ôn. Trước khi đăng ký thi, hãy hỏi điểm thi đang dùng bản nào.\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #hsk1 #tiengtrungchonguoimoibatdau"
 }

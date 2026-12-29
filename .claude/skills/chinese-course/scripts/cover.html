@@ -8,6 +8,8 @@ div{position:absolute}
 .veil{inset:0;background:var(--coverveil)}
 .big{left:96px;top:120px;font:800 262px/1 var(--dis);letter-spacing:-.04em;color:var(--big)}
 .sub{left:104px;top:780px;padding:22px 46px 28px;border-radius:36px;background:var(--sub);color:var(--subink);font:800 82px/1.1 var(--dis);letter-spacing:-.01em;white-space:nowrap}
+.part{left:104px;top:946px;width:860px;height:26px;border-radius:13px;background:var(--card);overflow:hidden}
+.part i{display:block;height:100%;background:var(--big)}
 .pa{right:90px;bottom:-60px;width:700px;height:640px;background:var(--pa) center bottom/contain no-repeat;clip-path:polygon(0 0,71% 0,71% 49%,100% 49%,100% 100%,0 100%)}
 .pd:before{margin-bottom:60px}
 .bub{right:110px;top:70px;padding:8px 60px 30px;border-radius:64px;background:var(--card);border:9px solid var(--bub);text-align:center;white-space:nowrap}
@@ -26,9 +28,9 @@ img+.bub:after{left:76%;top:-62px;bottom:auto;border:34px solid transparent;bord
 .grid b{font:900 158px/1.08 var(--han);color:var(--ink)}
 %%FONTS%%
 </style>
-<div class="veil"></div><div class="big">%%BIG%%</div><div class="sub">%%SUB%%</div>
+<div class="veil"></div><div class="big"%%SIZE%%>%%BIG%%</div><div class="sub">%%SUB%%</div>%%PART%%
 %%ART%%
 <script>
 window.ready=document.fonts.ready.then(()=>Promise.all([...document.fonts].map(f=>f.load().catch(()=>0)))).then(()=>document.fonts.ready);
-const wide=()=>[...document.querySelectorAll('.big,.sub,.bub,.grid p')].filter(e=>{const r=e.getBoundingClientRect();return r.left<60||r.right>1870||r.top<40||r.bottom>1040}).map(e=>e.className);
+const wide=()=>[...document.querySelectorAll('.big,.sub,.bub,.grid p')].filter(e=>{const r=e.getBoundingClientRect();return r.left<60||r.right>1870||r.top<40||r.bottom>1040}).map(e=>e.className).concat([...document.querySelectorAll('.big,.sub')].filter(e=>document.querySelector('.grid,.bub')&&e.getBoundingClientRect().right>(document.querySelector('.grid,.bub').getBoundingClientRect().left-20)).map(e=>e.className+' under the cards'));
 </script></html>

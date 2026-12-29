@@ -124,7 +124,8 @@ Shorts in the Shorts feed does not count. A lesson must therefore hold the viewe
   and every question of the final round is one point.
 - `youtube`: title with "Trọn bộ" (the related-video rule of the Shorts looks for these words), blank line, description with
   `%%CHAPTERS%%` (and `%%WORDS%%` for the word list). `cover`: 2-5 words, with `zh` and `py` beside the Panda, three word cards (`words`), or a face from a clip
-  with the word (`photo`: `["taxi.mp4", 3.4, 285, 330, 780]` = clip, second, x, y, height; no old text in it). Look at it: words must not touch.
+  with the word (`photo`: `["taxi.mp4", 3.4, 285, 330, 780]` = clip, second, x, y, height; no old text in it). `part`: `[3, 22]` draws how far the course is; `size` makes long words smaller
+  (`TOO WIDE big under the cards`). Look at it: words must not touch.
 - `theme`: leave it out. Every new lesson gets `bac-ha`, the channel's main look: a watercolour river at dawn with lotus, mint and
   apricot (owner, 26 December 2026: light, warm and calm, a painting, not dark and not like Panda English). The first two lessons
   (`chao-hoi`, `100-tu`) keep `panda`. The other files in `scripts/themes/` are for when the owner asks: `mat-ong` (autumn village,

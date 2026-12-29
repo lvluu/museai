@@ -9,7 +9,11 @@
    "4 hay",
    "10?"
   ],
-  "sub": "Bài 3 · zh, z, j",
+  "sub": "HSK 1 · Bài 3",
+  "part": [
+   3,
+   22
+  ],
   "words": [
    "四|sì|4️⃣",
    "十|shí|🔟",
@@ -25,7 +29,7 @@
    "flash": true
   },
   {
-   "say": "Người Việt mới học rất hay nhầm hai số này. Mua bốn cái, người ta gói cho mười cái."
+   "say": "Người Việt mới học rất hay nhầm hai số này. Mua bốn cái, người ta gói cho mười cái. Số bốn, lưỡi để thẳng. Số mười, lưỡi cong lên."
   },
   {
    "say": "Bài này có ba nhóm âm. Bí quyết chỉ nằm ở cái lưỡi: cong lên, để thẳng, hay hạ xuống."
@@ -37,7 +41,7 @@
  "chapters": [
   {
    "title": "Gọi lại từ cũ",
-   "intro": "Phần một. Từ của bài một và bài hai. Nói thành tiếng, đừng nghĩ trong đầu.",
+   "intro": "Phần một. Vài từ của bài hai. Nói thành tiếng, đừng nghĩ trong đầu. Mới vào xem thì cứ đoán, sai không sao.",
    "recall": [
     {
      "words": [
@@ -52,22 +56,6 @@
      "ask": [
       1,
       4,
-      5
-     ]
-    },
-    {
-     "words": [
-      "妈妈|mā ma|mẹ|ma ma|👩",
-      "买|mǎi|mua|mãi|🛒",
-      "卖|mài|bán|mại|🏷️",
-      "水|shuǐ|nước|thủy|💧",
-      "热|rè|nóng|nhiệt|🥵"
-     ],
-     "kind": "find",
-     "say": "Nghe rồi tìm hình. Cẩn thận mua với bán.",
-     "ask": [
-      3,
-      2,
       5
      ]
     }
@@ -341,12 +329,6 @@
       "ans": 0,
       "why": "Gần như chuy có hơi. {去}.",
       "note": "qù: \"chuy\" có hơi"
-     },
-     "write": {
-      "ch": "去",
-      "hv": "khứ",
-      "say": "Chữ {去} có chữ thổ ở trên, nghĩa là đất. Đi thì bước trên đất.",
-      "tip": "土 đất + 厶, 5 nét"
      }
     },
     {
@@ -385,12 +367,6 @@
       "why": "{学生} là học sinh. {去买书} là đi mua sách.",
       "note": "去买书: đi mua sách",
       "hear": true
-     },
-     "write": {
-      "ch": "学",
-      "hv": "học",
-      "say": "Phần dưới chữ {学} là chữ tử, đứa trẻ. Đứa trẻ ngồi dưới mái trường.",
-      "tip": "子 đứa trẻ ở dưới, 8 nét"
      }
     }
    ]
@@ -509,7 +485,25 @@
     ],
     "role": "a",
     "turn": "Giờ bạn là khách. Nói cho rõ, không là phải uống mười cốc đấy."
-   }
+   },
+   "recall": [
+    {
+     "words": [
+      "妈妈|mā ma|mẹ|ma ma|👩",
+      "买|mǎi|mua|mãi|🛒",
+      "卖|mài|bán|mại|🏷️",
+      "水|shuǐ|nước|thủy|💧",
+      "热|rè|nóng|nhiệt|🥵"
+     ],
+     "kind": "find",
+     "say": "Nghe rồi tìm hình. Cẩn thận mua với bán.",
+     "ask": [
+      3,
+      2,
+      5
+     ]
+    }
+   ]
   },
   {
    "title": "Cong hay thẳng?",
@@ -624,12 +618,6 @@
       "ans": 0,
       "why": "{热水}. {热书} là sách nóng, nghe hơi lạ.",
       "note": "热茶 trà nóng · 热水 nước nóng"
-     },
-     "write": {
-      "ch": "热",
-      "hv": "nhiệt",
-      "say": "Bốn chấm dưới chữ {热} là lửa.",
-      "tip": "灬 lửa ở dưới, 10 nét"
      }
     },
     {
@@ -666,12 +654,6 @@
       ],
       "why": "{十杯水}.",
       "note": "十杯水 mười cốc nước"
-     },
-     "write": {
-      "ch": "杯",
-      "hv": "bôi",
-      "say": "Bên trái chữ {杯} là chữ mộc, nghĩa là gỗ.",
-      "tip": "木 gỗ + 不, 8 nét"
      }
     },
     {
@@ -708,56 +690,42 @@
       "why": "{车} là xe. Mẹ chơi lớn thật.",
       "note": "买车 mua xe · 买茶 mua trà",
       "hear": true
-     },
-     "write": {
-      "ch": "买",
-      "hv": "mãi",
-      "say": "Phần dưới chữ {买} là chữ đầu. Muốn mua thì gật đầu.",
-      "tip": "乛 + 头, 6 nét"
      }
     },
     {
-     "zh": "学生的桌子",
+     "zh": "去学车",
      "py": [
+      "qù",
       "xué",
-      "sheng",
-      "de",
-      "zhuō",
-      "zi"
+      "chē"
      ],
-     "vi": "bàn của học sinh",
-     "en": "The student's desk",
+     "vi": "đi học lái xe",
+     "en": "Go learn to drive",
      "teach": [
       {
-       "say": "{学生的桌子}. Bàn của học sinh."
+       "say": "{去学车}. Đi học lái xe."
       },
       {
-       "say": "Câu này có x, sh, zh và z. Đọc trôi được là qua bài.",
-       "note": "x · sh · zh · z"
+       "say": "Hai chữ đầu hạ lưỡi, miệng cười. Chữ cuối cong lưỡi lên.",
+       "note": "q, x: hạ lưỡi · ch: cong lưỡi"
       }
      ],
      "game": {
       "kind": "pick",
-      "ask": "Đọc theo rồi trả lời. {学生的书}. Quyển sách này của ai?",
-      "q": "学生的书",
+      "ask": "{妈妈去学车。} Mẹ đi học gì?",
+      "q": "妈妈去学车",
       "opts": [
        {
-        "t": "Của học sinh"
+        "t": "Lái xe"
        },
        {
-        "t": "Của mẹ"
+        "t": "Pha trà"
        }
       ],
       "ans": 0,
-      "why": "{学生的书}, sách của học sinh.",
-      "note": "A 的 B: B của A",
+      "why": "{学车} là học lái xe.",
+      "note": "学车 học lái xe",
       "hear": true
-     },
-     "write": {
-      "ch": "生",
-      "hv": "sinh",
-      "say": "Chữ {生} vẽ cái mầm nhú lên từ đất. Nghĩa gốc là sinh ra.",
-      "tip": "5 nét, mầm cây trên đất"
      }
     }
    ],
@@ -852,5 +820,5 @@
    "say": "Còn chữ {你好} mà ai cũng biết, sách ghi hai thanh ba. Nhưng người Trung không đọc vậy. Bài bốn mình xem vì sao."
   }
  ],
- "youtube": "Pinyin tiếng Trung phần 2: phân biệt zh ch sh, z c s, j q x | Trọn bộ HSK 1 · Bài 3\n\n四 là 4, 十 là 10, và người Việt mới học rất hay nhầm. Bài này chỉ cho bạn đặt lưỡi ở đâu để đọc đúng ba nhóm âm khó nhất của pinyin: cong lưỡi, lưỡi thẳng và lưỡi hạ xuống.\n\nMỗi câu trả lời đúng được 1 điểm, tổng cộng 43 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- zh ch sh, z c s, j q x, và cách đọc i thành \"ư\", u thành \"uy\"\n- Từ mới: 桌子, 茶, 车, 去, 学生 và 四, 十\n- Nghe số rồi viết ra giấy: 4, 10, 14, 40, 44\n- 2 đoạn hội thoại, một đoạn bạn đóng vai khách ở quán trà\n- Cách viết 11 chữ Hán theo từng nét\n\nTừ mới của khóa lấy theo danh sách HSK 1 chuẩn mới (300 từ). Kết quả tùy thời gian bạn học và ôn. Trước khi đăng ký thi, hãy hỏi điểm thi đang dùng bản nào.\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #hsk1 #tiengtrungchonguoimoibatdau"
+ "youtube": "4 (sì) hay 10 (shí)? Phát âm zh ch sh, z c s, j q x cho người Việt | HSK 1 · Bài 3\n\n四 là 4, 十 là 10, và người Việt mới học rất hay nhầm. Bài này chỉ cho bạn đặt lưỡi ở đâu để đọc đúng ba nhóm âm khó nhất của pinyin: cong lưỡi, lưỡi thẳng và lưỡi hạ xuống.\n\nHọc theo thứ tự trong playlist Tiếng Trung từ số 0. Tiếp theo là Bài 4: vì sao 你好 không đọc là nǐ hǎo.\n\nMỗi câu trả lời đúng được 1 điểm, tổng cộng 43 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- zh ch sh, z c s, j q x, và cách đọc i thành \"ư\", u thành \"uy\"\n- Từ mới: 桌子, 茶, 车, 去, 学生 và 四, 十\n- Nghe số rồi viết ra giấy: 4, 10, 14, 40, 44\n- 2 đoạn hội thoại, một đoạn bạn đóng vai khách ở quán trà\n- Cách viết 5 chữ Hán theo từng nét\n\nTừ mới của khóa lấy theo danh sách HSK 1 chuẩn mới (300 từ). Kết quả tùy thời gian bạn học và ôn. Trước khi đăng ký thi, hãy hỏi điểm thi đang dùng bản nào.\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #hsk1 #tiengtrungchonguoimoibatdau"
 }

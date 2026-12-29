@@ -6,12 +6,17 @@
  "next": "Bài 5: 20 câu chào hỏi",
  "cover": {
   "big": [
-   "Viết chữ",
-   "đầu tiên"
+   "Đừng đọc",
+   "“nǐ hǎo”"
   ],
   "sub": "HSK 1 · Bài 4",
+  "part": [
+   4,
+   22
+  ],
+  "size": 212,
   "zh": "你好",
-  "py": "nǐ hǎo"
+  "py": "ní hǎo"
  },
  "open": [
   {
@@ -28,13 +33,13 @@
    "say": "Bài này có ba luật đổi dấu, và tám nét để viết mọi chữ Hán. Cuối bài, bạn tự viết được chữ {你}."
   },
   {
-   "say": "Lấy giấy bút nhé. Cả bài có ba mươi lăm điểm."
+   "say": "Lấy giấy bút nhé. Cả bài có ba mươi bốn điểm."
   }
  ],
  "chapters": [
   {
    "title": "Gọi lại từ cũ",
-   "intro": "Phần một. Mười từ của ba bài trước, xem còn lại bao nhiêu.",
+   "intro": "Phần một. Vài từ của bài ba, xem còn lại bao nhiêu. Mới vào xem thì cứ đoán, sai không sao.",
    "recall": [
     {
      "words": [
@@ -48,23 +53,6 @@
      "say": "Nhìn hình, nói tiếng Trung.",
      "ask": [
       4,
-      1,
-      5,
-      2
-     ]
-    },
-    {
-     "words": [
-      "书|shū|sách|thư|📖",
-      "猫|māo|con mèo|miêu|🐱",
-      "朋友|péng you|bạn bè|bằng hữu|🧑‍🤝‍🧑",
-      "杯子|bēi zi|cái cốc|bôi tử|🥛",
-      "课|kè|tiết học|khóa|🧑‍🏫"
-     ],
-     "kind": "read",
-     "say": "Giờ chỉ nhìn chữ, nói nghĩa.",
-     "ask": [
-      3,
       1,
       5
      ]
@@ -587,6 +575,24 @@
      "note": "3 3 3: chữ cuối mới trầm",
      "hear": true
     }
+   ],
+   "recall": [
+    {
+     "words": [
+      "书|shū|sách|thư|📖",
+      "猫|māo|con mèo|miêu|🐱",
+      "朋友|péng you|bạn bè|bằng hữu|🧑‍🤝‍🧑",
+      "杯子|bēi zi|cái cốc|bôi tử|🥛",
+      "课|kè|tiết học|khóa|🧑‍🏫"
+     ],
+     "kind": "read",
+     "say": "Giờ chỉ nhìn chữ, nói nghĩa.",
+     "ask": [
+      3,
+      1,
+      5
+     ]
+    }
    ]
   },
   {
@@ -721,46 +727,40 @@
      }
     },
     {
-     "zh": "你们的书",
+     "zh": "你们去吗？",
      "py": [
       "nǐ",
       "men",
-      "de",
-      "shū"
+      "qù",
+      "ma"
      ],
-     "vi": "sách của các bạn",
-     "en": "Your books",
+     "vi": "Các bạn đi không?",
+     "en": "Are you all going?",
      "teach": [
       {
-       "say": "{你们的书}. Sách của các bạn."
+       "say": "{你们去吗？} Các bạn đi không?"
       },
       {
-       "say": "Thêm {的} sau {你们}, {他们} là thành của ai.",
-       "note": "你们的 · 他们的"
+       "say": "Muốn trả lời không thì nói {不去}. Chữ {去} là thanh bốn, nên {不} đi lên.",
+       "note": "不去 bú qù"
       }
      ],
      "game": {
       "kind": "pick",
-      "ask": "{他们的朋友去中国。} Ai đi Trung Quốc?",
-      "q": "他们的朋友去中国",
+      "ask": "{我去，他们不去。} Ai ở nhà?",
+      "q": "我去，他们不去",
       "opts": [
        {
-        "t": "Họ"
+        "t": "Mình"
        },
        {
-        "t": "Bạn của họ"
+        "t": "Họ"
        }
       ],
       "ans": 1,
-      "why": "{他们的朋友}, bạn của họ.",
-      "note": "他们的: của họ",
+      "why": "{他们不去}, họ không đi.",
+      "note": "他们不去: họ không đi",
       "hear": true
-     },
-     "write": {
-      "ch": "书",
-      "hv": "thư",
-      "say": "Chữ {书} chỉ có bốn nét, dấu chấm viết sau cùng.",
-      "tip": "4 nét, chấm viết cuối"
      }
     }
    ],
@@ -838,25 +838,25 @@
  },
  "score": [
   [
-   "28–35",
+   "27–34",
    "Nghe như người Trung rồi đấy!"
   ],
   [
-   "18–27",
+   "17–26",
    "Nghe lại 不 và 一 nhé"
   ],
   [
-   "Dưới 18",
+   "Dưới 17",
    "Xem lại từng luật nhé"
   ]
  ],
  "end": [
   {
-   "say": "Bạn được bao nhiêu điểm trên ba mươi lăm? Chụp chữ {你} bạn vừa viết, giữ lại. Ba tháng nữa mở ra xem."
+   "say": "Bạn được bao nhiêu điểm trên ba mươi bốn? Chụp chữ {你} bạn vừa viết, giữ lại. Ba tháng nữa mở ra xem."
   },
   {
    "say": "Xong phần phát âm rồi. Từ bài năm, mình nói chuyện với người thật. Câu đầu tiên người ta hỏi bạn, bạn đáp gì đây?"
   }
  ],
- "youtube": "Vì sao 你好 không đọc là nǐ hǎo? Biến điệu và 8 nét chữ Hán | Trọn bộ HSK 1 · Bài 4\n\nSách ghi nǐ hǎo, nhưng người Trung đọc ní hǎo. Bài này có ba luật đổi dấu bạn gặp mỗi ngày (hai thanh 3 liền nhau, 不 và 一), tám nét cơ bản và thứ tự viết chữ Hán.\n\nMỗi câu trả lời đúng được 1 điểm, tổng cộng 35 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- Biến điệu của thanh 3, của 不 và của 一\n- 8 nét cơ bản trong chữ 永 và 3 quy tắc thứ tự nét\n- Từ mới: 你们, 他们, 本, 一半, 中国\n- 2 đoạn hội thoại, một đoạn bạn đóng vai\n- Cách viết 13 chữ Hán theo từng nét\n\nTừ mới của khóa lấy theo danh sách HSK 1 chuẩn mới (300 từ). Kết quả tùy thời gian bạn học và ôn. Trước khi đăng ký thi, hãy hỏi điểm thi đang dùng bản nào.\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #hsk1 #tiengtrungchonguoimoibatdau"
+ "youtube": "Vì sao 你好 không đọc là nǐ hǎo? Biến điệu và 8 nét chữ Hán | Trọn bộ HSK 1 · Bài 4\n\nSách ghi nǐ hǎo, nhưng người Trung đọc ní hǎo. Bài này có ba luật đổi dấu bạn gặp mỗi ngày (hai thanh 3 liền nhau, 不 và 一), tám nét cơ bản và thứ tự viết chữ Hán.\n\nHọc theo thứ tự trong playlist Tiếng Trung từ số 0. Tiếp theo là Bài 5: chào hỏi.\n\nMỗi câu trả lời đúng được 1 điểm, tổng cộng 34 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- Biến điệu của thanh 3, của 不 và của 一\n- 8 nét cơ bản trong chữ 永 và 3 quy tắc thứ tự nét\n- Từ mới: 你们, 他们, 本, 一半, 中国\n- 2 đoạn hội thoại, một đoạn bạn đóng vai\n- Cách viết 12 chữ Hán theo từng nét\n\nTừ mới của khóa lấy theo danh sách HSK 1 chuẩn mới (300 từ). Kết quả tùy thời gian bạn học và ôn. Trước khi đăng ký thi, hãy hỏi điểm thi đang dùng bản nào.\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #hsk1 #tiengtrungchonguoimoibatdau"
 }
