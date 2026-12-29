@@ -55,7 +55,7 @@ def test_lesson(path):
     assert all(y - x >= 10 for x, y in zip(marks, marks[1:], strict=False))
     games = sum(1 for s in b.scenes if s["k"] in ("pick", "order", "reply"))
     assert games == sum(len(c.get("phrases", [])) + len(c.get("games", [])) for c in lesson["chapters"])
-    games += sum(len(s["asks"]) for s in b.scenes if s["k"] in ("drill", "board", "digits", "deal", "menu", "profile", "merge", "map", "clock", "calendar"))
+    games += sum(len(s["asks"]) for s in b.scenes if s["k"] in ("drill", "board", "digits", "deal", "menu", "profile", "merge", "map", "clock", "calendar", "tree"))
     games += sum(1 for s in b.scenes if s["k"] == "watch")  # one question for each situation
     # the points that the last scene speaks of are the points one can get
     top = max(int(n) for row in lesson["score"] for n in course.re.findall(r"\d+", row[0]))
@@ -311,3 +311,25 @@ def test_clock_and_calendar():
     says = {"后天": today.day + 2, "一个星期以后": today.day + 7, "下个星期一": today.day + 7 - today.weekday(), "二月二十四号": 24, "星期六是春节": 6}
     assert [x["ans"] for x in page["asks"]] == [next(d for w, d in says.items() if w in x["zh"]) for x in page["asks"]]
     assert course.date(2027, 2, 6).weekday() == 5  # the first day of the year of the goat is a Saturday
+
+
+def test_family_tree():
+    """Following the words of a description through the tree leads to the person that counts as right."""
+    lesson, _ = built(SKILL / "lessons/ho-hang.json")
+    (tree,) = [c["tree"] for c in lesson["chapters"] if "tree" in c]
+    people = {p["zh"]: p for p in map(course.person, tree["people"])}
+    taught = {w.split("|")[0]: w.split("|")[1] for c in lesson["chapters"] for g in c.get("groups", []) for w in g["words"]}
+    assert len(taught) == 30 and all(" ".join(p["py"]) == taught.get(z, " ".join(p["py"])) for z, p in people.items())
+    assert len({(p["col"], p["row"]) for p in people.values()}) == len(people)
+    women = set("奶奶 外婆 姑姑 妈妈 姨妈 阿姨 表姐".split())
+    for x in tree["asks"]:
+        who, what = course.re.match("[他她]是我(..)的(..)", x["zh"]).groups()
+        if what == "爸爸":
+            ok = {next(a for a, b, k in tree["links"] if who in k)}
+        elif what in ("儿子", "女儿"):
+            ok = {z for z in next(k for a, b, k in tree["links"] if who in (a, b)) if (z in women) == (what == "女儿")}
+        else:
+            age = "lớn" if what == "姐姐" else "nhỏ"
+            ok = {z for z in next(k for a, b, k in tree["links"] if who in k) if z != who and (z in women) == (what != "弟弟") and people[z]["tag"] in ("", age)}
+        assert ok == {x["ans"]}, x["zh"]
+        assert x["ans"] not in x["zh"] and x["zh"][0] == ("她" if x["ans"] in women else "他")

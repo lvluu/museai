@@ -114,6 +114,13 @@ def beside(at, side):
     return int(x + dx * k), int(y + dy * k)
 
 
+def person(x):
+    """One of a family tree: Chinese, pinyin, meaning, picture, column (0-7), row (0-2), a tag or nothing, "known" when named from the start."""
+    zh, py, vi, pic, col, row, *more = x.split("|")
+    tag, known = [*more, "", ""][:2]
+    return {"zh": zh, "py": py.split(), "vi": vi, "pic": pic, "col": float(col), "row": int(row), "tag": tag, "known": bool(known)}
+
+
 def word(x):
     """'老师|lǎo shī|thầy cô giáo|lão sư|👩' -> a word of a group: Chinese, pinyin, meaning, Hán Việt, picture. A sixth part is how to
     remember one character ('火|huǒ|lửa|hỏa|🔥|Đống lửa, hai bên có hai tàn lửa.'): it is then written stroke by stroke."""
@@ -637,8 +644,10 @@ class Build:
 
     def find(self, i, c, kind):
         """`clock`: a time is said twice and the viewer finds its clock among four. `calendar`: something is said about a day and the
-        viewer finds it on the page of a month."""
+        viewer finds it on the page of a month. `tree`: somebody is described by their place in the family; the viewer finds them,
+        then hears what to call them."""
         k, a, asks = c[kind], self.t, []
+        people = [person(x) for x in k.get("people", [])]
         self.sound(a, "whoosh")
         self.t += 0.35
         self.line(k["say"], f"c{i + 1}-{kind}", after=0.5)
@@ -652,18 +661,25 @@ class Build:
             c0, c1 = self.count(DEAL)
             self.right(c1)
             self.t = grid(self.put(x["who"], x["zh"], c1 + 0.75, sub=f"{x['zh']}\n{x['vi']}") + 0.4)
+            more, named = {}, 0
+            if kind == "tree":
+                n = next(p for p in people if p["zh"] == x["ans"])
+                named = grid(self.t)
+                self.sound(named, "pop", 700)
+                self.t = grid(self.put("a", n["zh"], named + 0.15, -10, sub=f"{n['zh']}: {n['vi']}") + 0.4)
+                more = {"name": n["zh"], "npy": pinyin(n["zh"], n["py"]), "nvi": n["vi"], "tn": named}
             if "why" in x:
                 self.line(x["why"], f"c{i + 1}-w{len(asks) + 1}", after=0.6)
             else:
                 self.t = grid(self.t + 0.9)
-            asks.append({"zh": x["zh"], "py": pinyin(x["zh"], x["py"]), "vi": x["vi"], "ans": x["ans"], "clocks": x.get("clocks", []), "rows": x.get("rows"), "t": t,
+            asks.append({"zh": x["zh"], "py": pinyin(x["zh"], x["py"]), "vi": x["vi"], **more, "ans": x["ans"], "clocks": x.get("clocks", []), "rows": x.get("rows"), "t": t,
                          "talk": [[t + 0.25, z1], [b, z2]], "c0": c0, "c1": c1, "ta": c1, "z": self.t})
         month = {}
         if kind == "calendar":
             d = date.fromisoformat(k["today"])
             month = {"title": k["title"], "today": d.day, "skip": d.replace(day=1).weekday(), "days": monthrange(d.year, d.month)[1],
                      "pics": {int(n): p for n, p in k.get("pics", {}).items()}}
-        self.scene(kind, a, asks=asks, **month)
+        self.scene(kind, a, asks=asks, **month, **({"people": people, "links": k["links"]} if people else {}))
 
     def menu(self, i, c):
         """A menu with prices. `asks`: a guest orders and the viewer finds the dishes, or adds up the bill (`sum`). `rounds`: the
@@ -1004,7 +1020,7 @@ class Build:
                 self.menu(i, c)
             if "map" in c:
                 self.map(i, c)
-            for x in ("clock", "calendar"):
+            for x in ("clock", "calendar", "tree"):
                 if x in c:
                     self.find(i, c, x)
             if "profile" in c:
