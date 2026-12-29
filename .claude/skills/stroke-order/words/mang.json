@@ -1,0 +1,19 @@
+{
+ "word": "忙",
+ "pinyin": [
+  "máng"
+ ],
+ "tones": [
+  2
+ ],
+ "vi": "Bận",
+ "en": "Busy",
+ "hanviet": "mang",
+ "example": {
+  "zh": "爸爸很忙。",
+  "py": "Bàba hěn máng",
+  "vi": "Bố rất bận."
+ },
+ "scene": "a busy father at a desk with a laptop, a phone at his ear and stacks of blank paper",
+ "picture": "pictures/mang.jpg"
+}

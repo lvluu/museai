@@ -1,0 +1,23 @@
+{
+ "word": "对不起",
+ "pinyin": [
+  "duì",
+  "bu",
+  "qǐ"
+ ],
+ "tones": [
+  4,
+  0,
+  3
+ ],
+ "vi": "Xin lỗi",
+ "en": "Sorry",
+ "hanviet": "đối bất khởi",
+ "example": {
+  "zh": "对不起，我来晚了。",
+  "py": "Duìbuqǐ, wǒ lái wǎn le",
+  "vi": "Xin lỗi, mình đến muộn."
+ },
+ "scene": "a boy with a backpack bowing apologetically to a friend who has been waiting on a park bench",
+ "picture": "pictures/duibuqi.jpg"
+}

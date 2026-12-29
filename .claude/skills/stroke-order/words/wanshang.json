@@ -1,0 +1,21 @@
+{
+ "word": "晚上",
+ "pinyin": [
+  "wǎn",
+  "shang"
+ ],
+ "tones": [
+  3,
+  0
+ ],
+ "vi": "Buổi tối",
+ "en": "Evening",
+ "hanviet": "vãn thượng",
+ "example": {
+  "zh": "晚上好！",
+  "py": "Wǎnshang hǎo",
+  "vi": "Chào buổi tối!"
+ },
+ "scene": "two neighbours greeting each other under a street lamp and a crescent moon",
+ "picture": "pictures/wanshang.jpg"
+}

@@ -1,0 +1,19 @@
+{
+ "word": "不",
+ "pinyin": [
+  "bù"
+ ],
+ "tones": [
+  4
+ ],
+ "vi": "Không",
+ "en": "Not, no",
+ "hanviet": "bất",
+ "example": {
+  "zh": "我不喝咖啡。",
+  "py": "Wǒ bù hē kāfēi",
+  "vi": "Mình không uống cà phê."
+ },
+ "scene": "a young man politely raising his hand to refuse a cup of coffee",
+ "picture": "pictures/bu.jpg"
+}

@@ -4,9 +4,10 @@ Run: uv run --no-project --python 3.12 --with pillow --with numpy --with soundfi
 One vertical (9:16, 1080x1920) "How to write <hanzi> | Cách viết từ <hanzi>" Short in the look of the channel's
 series (reference: youtube.com/shorts/7YV4U8QT8ro, 很): a cream title card, then one large practice box where
 every stroke is drawn in order (grey to blue to black), one character at a time, then an example sentence with
-a picture on a yellow page. No muse clips. The word is checked against ledger.json first: a word the series
+a picture on a yellow page, piano music under it all. No muse clips. The word is checked against ledger.json first: a word the series
 already has is refused. Stroke data: hanzi-writer-data (Make Me a Hanzi), downloaded once per character from
-cdn.jsdelivr.net and cached in scripts/.cache/hanzi/. Voice: edge-tts zh-CN-XiaoxiaoNeural.
+cdn.jsdelivr.net and cached in scripts/.cache/hanzi/. Voice: edge-tts zh-CN-XiaoxiaoNeural. Music: "Hovering Thoughts" by Spence (YouTube Audio
+Library, the track on the reference; STROKE_MUSIC for another file). Times measured on the reference's frames and sound.
 --preview=DIR  write stills of the parts only (no voice, no video, ledger untouched)
 --picture      draw the example picture from the word's "scene" text with the local museai server
 """
@@ -54,7 +55,10 @@ PAPER, BORDER, GUIDE = (252, 252, 252), (222, 158, 70), (208, 208, 208)
 GHOST, INK, BLUE, BLACK = (202, 202, 202), (0, 0, 0), (0, 0, 232), (10, 10, 10)
 YELLOW = (243, 229, 115)
 BOX = (60, 772, 1020, 1710)  # practice box
-GAP, BETWEEN, HOLD, SCENE = 0.35, 0.6, 0.8, 4.6  # seconds: after a stroke, a character, the last one; example
+COVER, GAP, BETWEEN, SCENE = 0.9, 0.2, 0.4, 4.3  # seconds: title card, after a stroke, a character; example
+FIRST, SECOND = 0.95, 2.15  # the word is read twice as the writing starts
+# the series' own track (YouTube Audio Library, free in YouTube videos; not for this public repo)
+MUSIC = Path(os.environ.get("STROKE_MUSIC", Path.home() / "dev/museai-renders/music/Hovering Thoughts - Spence.mp3"))
 VOICE, RATE = "zh-CN-XiaoxiaoNeural", -10
 
 
@@ -147,10 +151,10 @@ class Glyph:
             self.medians.append([(x * k, (900 - y) * k) for x, y in m])
 
     def draw_time(self, i):
-        """Seconds to draw stroke i: longer strokes take longer, as in the reference's animation."""
+        """Seconds to draw stroke i, fitted to the reference's nine strokes (hanzi-writer's own pace)."""
         pts = self.medians[i]
         length = sum(np.hypot(b[0] - a[0], b[1] - a[1]) for a, b in zip(pts, pts[1:], strict=False))
-        return float(min(max(0.45 + 0.9 * length / self.S, 0.5), 1.1))
+        return float(0.46 + 1.76 * length / self.S)
 
     def reveal(self, i, p):
         """Mask of stroke i drawn up to fraction p along its median."""
@@ -201,6 +205,23 @@ async def say(text, dst):
     await asyncio.to_thread(subprocess.run, [*cmd, str(dst)], check=True)
     data, _ = sf.read(dst)
     return data.astype(np.float32)
+
+
+def music(work):
+    """The music track as float samples, from its first note."""
+    if not MUSIC.exists():
+        sys.exit(f"no music: {MUSIC} (YouTube Studio > Audio library, or set STROKE_MUSIC)")
+    wav = work / "music.wav"
+    cmd = ["ffmpeg", "-v", "error", "-y", "-i", str(MUSIC), "-af", "silenceremove=start_periods=1:start_threshold=-50dB"]
+    subprocess.run([*cmd, "-ar", str(SR), "-ac", "1", str(wav)], check=True)
+    return sf.read(wav)[0].astype(np.float32)
+
+
+def loudness(wav):
+    """Integrated loudness of a sound file in LUFS."""
+    cmd = ["ffmpeg", "-hide_banner", "-i", str(wav), "-af", "ebur128", "-f", "null", "-"]
+    res = subprocess.run(cmd, capture_output=True, text=True, check=True)
+    return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", res.stderr)[-1])
 
 
 # ---------- title card ----------
@@ -557,31 +578,42 @@ def main():
     def dur(k):
         return len(v[k]) / SR
 
-    # timeline: title card, strokes, hold on the finished character, example
-    t_cover = max(1.1, dur("word") + 0.35)
+    # timeline: title card, strokes, then the example at once (or a short hold on the finished character)
+    t_cover = COVER
     sched, t_end = schedule(glyphs, t_cover + 0.4)
-    t_ex = t_end + max(HOLD, dur("word") + 0.4)
-    total = t_ex + (max(SCENE, dur("ex") + 1.4) if ex else 0.8)
+    t_ex = t_end if ex else t_end + 0.8
+    total = t_ex + (max(SCENE, 2 * dur("ex") + 1.55) if ex else 0.0)
 
-    mix = np.zeros(int(total * SR) + SR, dtype=np.float32)
+    mix = np.zeros(int(total * SR) + 3 * SR, dtype=np.float32)
 
     def put(a, at):
         i = int(at * SR)
         mix[i : i + len(a)] += a
 
-    put(v["word"], 0.15)
-    put(v["word"], t_end + 0.15)
+    put(v["word"], FIRST)
+    put(v["word"], max(SECOND, FIRST + dur("word") + 0.3))
     if ex:
-        put(v["ex"], t_ex + 0.4)
+        put(v["ex"], t_ex + 0.35)
+        put(v["ex"], t_ex + 0.35 + dur("ex") + 0.8)
     mix = mix[: int(total * SR)]
+    bed = np.resize(music(work), len(mix))
+    fade = np.ones(len(bed), dtype=np.float32)
+    fade[-SR // 2 :] = np.linspace(1, 0, SR // 2)
+
+    def rms(x):
+        return float(np.sqrt(np.mean(x**2)) + 1e-9)
+
+    mix += bed * fade * (rms(v["word"]) / rms(bed) * 0.5)  # under the voice
     mix /= max(1.0, float(np.abs(mix).max()) / 0.95)
     sf.write(work / "mix.wav", mix, SR)
+    # one fixed gain: loudnorm in one pass lifts the music in the gaps to the level of the voice
+    sound = f"volume={-14 - loudness(work / 'mix.wav'):.2f}dB,alimiter=limit=0.84:level=false"
 
     ff = subprocess.Popen(
         ["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
          "-i", "-", "-i", str(work / "mix.wav"), "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
          "-threads", "4", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k",
-         "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-shortest", str(out)],
+         "-af", sound, "-shortest", str(out)],
         stdin=subprocess.PIPE,
     )  # fmt: skip
     stills = {id(first): first.tobytes(), id(last): last.tobytes() if last else b""}

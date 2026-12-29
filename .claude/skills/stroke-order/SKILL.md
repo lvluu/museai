@@ -49,12 +49,16 @@ MUSE_SKILL_DEV=1 DEST=<folder> uv run --no-project --python 3.12 --with pillow -
 5. YouTube: set "Video liên quan" to the long lesson of the same theme.
 
 ## Format
-- Title card (~1 s): cream with leaves, "HOW TO WRITE", the word in orange, the English meaning. Word read once.
+Times were measured on the reference's frames and sound (很, with 我, 谢谢 and 不客气 beside it).
+- Title card (0.9 s): cream with leaves, "HOW TO WRITE", the word in orange, the English meaning.
 - Practice page: word (orange), `/Pinyin/`, "Vi - En", one large box with dotted guides; strokes grey, the one
-  being drawn blue, then black; one character at a time, a repeated character (谢谢) once. ~1.2 s per stroke.
-- Example (~4.6 s): yellow page, speech bubble with the sentence, picture, Vietnamese, `/pinyin/`; read aloud.
-- Sound: the word on the title card and after the last stroke, then the example sentence; silent while writing.
-  Not checked against the reference's audio (nobody has listened to it), so this is the first thing to compare.
+  being drawn blue, then black; one character at a time, a repeated character (谢谢) once. A stroke takes
+  0.46 s + 1.76 x its length (of the box), 0.2 s apart. The word is read twice, at 0.95 s and 2.15 s.
+- Example (4.3 s or more): straight after the last stroke; yellow page, speech bubble with the sentence,
+  picture, Vietnamese, `/pinyin/`; the sentence is read twice.
+- Sound: "Hovering Thoughts" by Spence under everything (the reference's own track, YouTube Audio Library; keep the
+  mp3 at `~/dev/museai-renders/music/` or set `STROKE_MUSIC`, never commit it), female voice
+  zh-CN-XiaoxiaoNeural.
 - No counter, tone colours, ticks or call-to-action card. The reference fills the frame (box down to y 1710),
   so the usual Shorts safe zones do not apply here.
-- Length: about 7 s + 1.2 s per stroke.
+- Length: about 6 s + 1.3 s per stroke.

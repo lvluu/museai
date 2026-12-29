@@ -1,0 +1,21 @@
+{
+ "word": "过年",
+ "pinyin": [
+  "guò",
+  "nián"
+ ],
+ "tones": [
+  4,
+  2
+ ],
+ "vi": "Ăn Tết",
+ "en": "Celebrate New Year",
+ "hanviet": "quá niên",
+ "example": {
+  "zh": "我们一起过年。",
+  "py": "Wǒmen yìqǐ guònián",
+  "vi": "Chúng mình cùng ăn Tết."
+ },
+ "scene": "a family making dumplings together at a kitchen table",
+ "picture": "pictures/guonian.jpg"
+}

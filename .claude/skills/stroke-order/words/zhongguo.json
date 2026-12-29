@@ -1,0 +1,21 @@
+{
+ "word": "中国",
+ "pinyin": [
+  "Zhōng",
+  "guó"
+ ],
+ "tones": [
+  1,
+  2
+ ],
+ "vi": "Trung Quốc",
+ "en": "China",
+ "hanviet": "trung quốc",
+ "example": {
+  "zh": "我想去中国。",
+  "py": "Wǒ xiǎng qù Zhōngguó",
+  "vi": "Mình muốn đi Trung Quốc."
+ },
+ "scene": "a happy traveller with a suitcase looking at the Great Wall winding over green hills",
+ "picture": "pictures/zhongguo.jpg"
+}

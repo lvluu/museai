@@ -1,0 +1,21 @@
+{
+ "word": "你好",
+ "pinyin": [
+  "nǐ ",
+  "hǎo"
+ ],
+ "tones": [
+  3,
+  3
+ ],
+ "vi": "Xin chào",
+ "en": "Hello",
+ "hanviet": "nhĩ hảo",
+ "example": {
+  "zh": "你好，我是小明。",
+  "py": "Nǐ hǎo, wǒ shì Xiǎomíng",
+  "vi": "Xin chào, mình là Tiểu Minh."
+ },
+ "scene": "two smiling children meeting on a garden path, one waving hello with a raised hand",
+ "picture": "pictures/nihao.jpg"
+}

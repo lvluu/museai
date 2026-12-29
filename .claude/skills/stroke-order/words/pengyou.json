@@ -1,0 +1,21 @@
+{
+ "word": "朋友",
+ "pinyin": [
+  "péng",
+  "you"
+ ],
+ "tones": [
+  2,
+  0
+ ],
+ "vi": "Bạn bè",
+ "en": "Friend",
+ "hanviet": "bằng hữu",
+ "example": {
+  "zh": "他是我朋友。",
+  "py": "Tā shì wǒ péngyou",
+  "vi": "Cậu ấy là bạn mình."
+ },
+ "scene": "two friends with arms around each other's shoulders, laughing in a park",
+ "picture": "pictures/pengyou.jpg"
+}

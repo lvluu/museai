@@ -1,0 +1,21 @@
+{
+ "word": "什么",
+ "pinyin": [
+  "shén",
+  "me"
+ ],
+ "tones": [
+  2,
+  0
+ ],
+ "vi": "Cái gì",
+ "en": "What",
+ "hanviet": "thập ma",
+ "example": {
+  "zh": "这是什么？",
+  "py": "Zhè shì shénme",
+  "vi": "Đây là cái gì?"
+ },
+ "scene": "a curious child peeking into a mysterious plain cardboard box",
+ "picture": "pictures/shenme.jpg"
+}

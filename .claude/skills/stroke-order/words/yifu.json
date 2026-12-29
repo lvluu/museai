@@ -1,0 +1,21 @@
+{
+ "word": "衣服",
+ "pinyin": [
+  "yī",
+  "fu"
+ ],
+ "tones": [
+  1,
+  0
+ ],
+ "vi": "Quần áo",
+ "en": "Clothes",
+ "hanviet": "y phục",
+ "example": {
+  "zh": "这件衣服很漂亮。",
+  "py": "Zhè jiàn yīfu hěn piàoliang",
+  "vi": "Bộ quần áo này đẹp quá."
+ },
+ "scene": "a woman happily holding up a pretty dress in front of a mirror",
+ "picture": "pictures/yifu.jpg"
+}

@@ -1,0 +1,21 @@
+{
+ "word": "明天",
+ "pinyin": [
+  "míng",
+  "tiān"
+ ],
+ "tones": [
+  2,
+  1
+ ],
+ "vi": "Ngày mai",
+ "en": "Tomorrow",
+ "hanviet": "minh thiên",
+ "example": {
+  "zh": "明天见！",
+  "py": "Míngtiān jiàn",
+  "vi": "Hẹn gặp ngày mai!"
+ },
+ "scene": "two coworkers waving goodbye at sunset as they leave a building",
+ "picture": "pictures/mingtian.jpg"
+}

@@ -1,0 +1,19 @@
+{
+ "word": "吗",
+ "pinyin": [
+  "ma"
+ ],
+ "tones": [
+  0
+ ],
+ "vi": "Trợ từ hỏi",
+ "en": "Question particle",
+ "hanviet": "ma",
+ "example": {
+  "zh": "你喜欢吗？",
+  "py": "Nǐ xǐhuan ma",
+  "vi": "Bạn có thích không?"
+ },
+ "scene": "a boy offering a plain wrapped gift box to a friend with a hopeful questioning smile",
+ "picture": "pictures/ma.jpg"
+}

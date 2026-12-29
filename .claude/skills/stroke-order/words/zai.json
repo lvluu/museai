@@ -1,0 +1,19 @@
+{
+ "word": "在",
+ "pinyin": [
+  "zài"
+ ],
+ "tones": [
+  4
+ ],
+ "vi": "Ở, đang",
+ "en": "At, in",
+ "hanviet": "tại",
+ "example": {
+  "zh": "妈妈在家。",
+  "py": "Māma zài jiā",
+  "vi": "Mẹ đang ở nhà."
+ },
+ "scene": "a mother reading a book on a sofa in a cosy living room",
+ "picture": "pictures/zai.jpg"
+}

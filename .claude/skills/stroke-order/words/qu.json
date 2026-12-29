@@ -1,0 +1,19 @@
+{
+ "word": "去",
+ "pinyin": [
+  "qù"
+ ],
+ "tones": [
+  4
+ ],
+ "vi": "Đi",
+ "en": "To go",
+ "hanviet": "khứ",
+ "example": {
+  "zh": "我们去学校。",
+  "py": "Wǒmen qù xuéxiào",
+  "vi": "Chúng mình đi học."
+ },
+ "scene": "two children with backpacks walking together to school",
+ "picture": "pictures/qu.jpg"
+}

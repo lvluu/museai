@@ -1,0 +1,21 @@
+{
+ "word": "银行",
+ "pinyin": [
+  "yín",
+  "háng"
+ ],
+ "tones": [
+  2,
+  2
+ ],
+ "vi": "Ngân hàng",
+ "en": "Bank",
+ "hanviet": "ngân hàng",
+ "example": {
+  "zh": "银行在哪儿？",
+  "py": "Yínháng zài nǎr",
+  "vi": "Ngân hàng ở đâu?"
+ },
+ "scene": "a man asking a passer-by for directions in front of a classical building with columns and no signs",
+ "picture": "pictures/yinhang.jpg"
+}

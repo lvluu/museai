@@ -1,0 +1,19 @@
+{
+ "word": "想",
+ "pinyin": [
+  "xiǎng"
+ ],
+ "tones": [
+  3
+ ],
+ "vi": "Nhớ, muốn",
+ "en": "Miss, want",
+ "hanviet": "tưởng",
+ "example": {
+  "zh": "我很想你。",
+  "py": "Wǒ hěn xiǎng nǐ",
+  "vi": "Mình nhớ bạn lắm."
+ },
+ "scene": "a girl sitting by a window, hugging a small framed photo and looking wistful",
+ "picture": "pictures/xiang.jpg"
+}

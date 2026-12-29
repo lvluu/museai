@@ -1,0 +1,19 @@
+{
+ "word": "叫",
+ "pinyin": [
+  "jiào"
+ ],
+ "tones": [
+  4
+ ],
+ "vi": "Gọi là, tên là",
+ "en": "To be called",
+ "hanviet": "khiếu",
+ "example": {
+  "zh": "你叫什么名字？",
+  "py": "Nǐ jiào shénme míngzi",
+  "vi": "Bạn tên là gì?"
+ },
+ "scene": "two children introducing themselves, one pointing a finger at their own chest",
+ "picture": "pictures/jiao.jpg"
+}

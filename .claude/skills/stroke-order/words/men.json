@@ -1,0 +1,19 @@
+{
+ "word": "们",
+ "pinyin": [
+  "men"
+ ],
+ "tones": [
+  0
+ ],
+ "vi": "Các, chúng",
+ "en": "Plural marker",
+ "hanviet": "môn",
+ "example": {
+  "zh": "我们是朋友。",
+  "py": "Wǒmen shì péngyou",
+  "vi": "Chúng mình là bạn bè."
+ },
+ "scene": "four cheerful children standing side by side holding hands",
+ "picture": "pictures/men.jpg"
+}

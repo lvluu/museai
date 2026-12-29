@@ -1,0 +1,25 @@
+{
+ "word": "新年快乐",
+ "pinyin": [
+  "Xīn",
+  "nián ",
+  "kuài",
+  "lè"
+ ],
+ "tones": [
+  1,
+  2,
+  4,
+  4
+ ],
+ "vi": "Chúc mừng năm mới",
+ "en": "Happy New Year",
+ "hanviet": "tân niên khoái lạc",
+ "example": {
+  "zh": "祝你新年快乐！",
+  "py": "Zhù nǐ xīnnián kuàilè",
+  "vi": "Chúc bạn năm mới vui vẻ!"
+ },
+ "scene": "a family toasting at dinner with fireworks outside the window and plain unmarked red lanterns",
+ "picture": "pictures/xinniankuaile.jpg"
+}

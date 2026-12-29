@@ -1,0 +1,21 @@
+{
+ "word": "红包",
+ "pinyin": [
+  "hóng",
+  "bāo"
+ ],
+ "tones": [
+  2,
+  1
+ ],
+ "vi": "Lì xì",
+ "en": "Red envelope",
+ "hanviet": "hồng bao",
+ "example": {
+  "zh": "奶奶给我红包。",
+  "py": "Nǎinai gěi wǒ hóngbāo",
+  "vi": "Bà lì xì cho cháu."
+ },
+ "scene": "a grandmother handing a completely plain blank red envelope to a happy child",
+ "picture": "pictures/hongbao.jpg"
+}

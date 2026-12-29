@@ -1,0 +1,21 @@
+{
+ "word": "北京",
+ "pinyin": [
+  "Běi",
+  "jīng"
+ ],
+ "tones": [
+  3,
+  1
+ ],
+ "vi": "Bắc Kinh",
+ "en": "Beijing",
+ "hanviet": "bắc kinh",
+ "example": {
+  "zh": "我住在北京。",
+  "py": "Wǒ zhù zài Běijīng",
+  "vi": "Mình sống ở Bắc Kinh."
+ },
+ "scene": "a smiling person riding a bicycle past the Temple of Heaven",
+ "picture": "pictures/beijing.jpg"
+}

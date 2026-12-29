@@ -1,0 +1,21 @@
+{
+ "word": "昨天",
+ "pinyin": [
+  "zuó",
+  "tiān"
+ ],
+ "tones": [
+  2,
+  1
+ ],
+ "vi": "Hôm qua",
+ "en": "Yesterday",
+ "hanviet": "tạc thiên",
+ "example": {
+  "zh": "昨天很冷。",
+  "py": "Zuótiān hěn lěng",
+  "vi": "Hôm qua trời lạnh."
+ },
+ "scene": "a child in a thick scarf and coat shivering in light snow",
+ "picture": "pictures/zuotian.jpg"
+}

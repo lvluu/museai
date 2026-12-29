@@ -1,0 +1,19 @@
+{
+ "word": "买",
+ "pinyin": [
+  "mǎi"
+ ],
+ "tones": [
+  3
+ ],
+ "vi": "Mua",
+ "en": "To buy",
+ "hanviet": "mãi",
+ "example": {
+  "zh": "我想买水果。",
+  "py": "Wǒ xiǎng mǎi shuǐguǒ",
+  "vi": "Mình muốn mua hoa quả."
+ },
+ "scene": "a girl with a basket choosing fruit at a market stall",
+ "picture": "pictures/mai.jpg"
+}

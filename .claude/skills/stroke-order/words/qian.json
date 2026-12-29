@@ -1,0 +1,19 @@
+{
+ "word": "钱",
+ "pinyin": [
+  "qián"
+ ],
+ "tones": [
+  2
+ ],
+ "vi": "Tiền",
+ "en": "Money",
+ "hanviet": "tiền",
+ "example": {
+  "zh": "多少钱？",
+  "py": "Duōshao qián",
+  "vi": "Bao nhiêu tiền?"
+ },
+ "scene": "a woman at a market stall holding a fruit and asking the friendly seller, a few coins in her hand",
+ "picture": "pictures/qian.jpg"
+}

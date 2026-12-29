@@ -1,0 +1,19 @@
+{
+ "word": "要",
+ "pinyin": [
+  "yào"
+ ],
+ "tones": [
+  4
+ ],
+ "vi": "Muốn, cần",
+ "en": "To want",
+ "hanviet": "yếu",
+ "example": {
+  "zh": "我要喝水。",
+  "py": "Wǒ yào hē shuǐ",
+  "vi": "Mình muốn uống nước."
+ },
+ "scene": "a thirsty boy after running, reaching for a big glass of water",
+ "picture": "pictures/yao.jpg"
+}
