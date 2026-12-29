@@ -108,7 +108,7 @@ const ctx = { chrome, console, URL, Intl, Date: Clock, fetch: async () => ({ ok:
 ctx.globalThis = ctx; ctx.self = ctx;
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(process.argv[1], 'background.js'), 'utf8') + ';globalThis.page = page;', ctx);
-ctx.page(1, 'meta', {}).visible().then((stayed) => ({ stayed }), (e) => ({ error: e.message }))
+ctx.page(1, 'meta', {}).visible(+(process.argv[3] || 0)).then((stayed) => ({ stayed }), (e) => ({ error: e.message }))
   .then((r) => console.log(JSON.stringify({ ...r, moves })));
 """
 
@@ -124,3 +124,10 @@ def test_the_window_moves_until_it_stays_visible(screen):
         assert res["stayed"] is False and [m["left"] for m in res["moves"]] == [40, 1040], res
     else:
         assert "covered on every screen" in res["error"] and len(res["moves"]) == 4, res
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node not installed")
+def test_windows_that_post_together_keep_their_cascade_when_moved():
+    out = subprocess.run(["node", "-e", VISIBLE, str(EXT), "1", "2"], capture_output=True, text=True, check=True).stdout
+    res = json.loads(out.strip().splitlines()[-1])
+    assert [(m["left"], m["top"]) for m in res["moves"]] == [(180, 140), (1180, 140)], res

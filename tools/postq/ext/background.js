@@ -2,7 +2,7 @@ importScripts('follow.js'); // followDashboard: the badge counts the popup's lis
 // The version of this file, same as manifest.json (tests/test_postq_ext_version.py). Not getManifest():
 // after an update while Chrome was closed, Chrome starts with the new manifest but the old cached
 // service worker (2026-12-27: 0.61 code ran as "0.62", so it neither reloaded nor was refused).
-const CODE = '0.75';
+const CODE = '0.76';
 const QUEUE = 'http://127.0.0.1:8766';
 const DASH = 'http://127.0.0.1:18610/dashboard/posts';
 const CHUNK = 4 * 1024 * 1024; // bytes per executeScript call while moving a video into the tab
@@ -311,7 +311,8 @@ function page(tabId, platform, adapter) {
   // screen until the page is visible. Second round with focus: over Chrome's own windows there; the keyboard
   // stays where it was unless Chrome is the app in use.
   // True when the window was fine where it stood, false when it had to move.
-  async function visible() {
+  // `slot` keeps the cascade: YouTube windows that post at the same time must not end up on top of each other.
+  async function visible(slot = 0) {
     const unlocked = async () => { if (await screenLocked()) throw new Locked('the screen is locked, nothing posted yet: goes on by itself after you unlock it'); };
     await unlocked();
     // It has to stay visible: a window just opened or moved says so until Chrome has seen that it is covered.
@@ -328,13 +329,13 @@ function page(tabId, platform, adapter) {
     };
     if (await seen()) return true;
     const { windowId } = await chrome.tabs.get(id());
-    const spots = (await chrome.system.display.getInfo()).map(({ workArea: a }) => ({ left: a.left + 40, top: a.top + 40 }));
+    const spots = (await chrome.system.display.getInfo()).map(({ workArea: a }) => ({ left: a.left + 40 + slot * 70, top: a.top + 40 + slot * 50 }));
     for (const spot of [...spots, ...spots.map((s) => ({ ...s, focused: true }))]) {
       await chrome.windows.update(windowId, spot);
       if (await seen()) return false;
     }
     await unlocked(); // locked while the window was being moved
-    throw new Error('the posting window is covered on every screen, so the cover cannot be set: nothing posted. Bring Chrome to the front and approve again');
+    throw new Error('the posting window is covered on every screen, so the site does not draw its form: nothing posted. Bring Chrome to the front and approve again');
   }
   // Load another page in the same tab and re-inject (status reads 'complete' until the new load starts).
   // `until`: the URL prefix to wait for, where the site rewrites the query string on load.
@@ -435,7 +436,16 @@ async function youtubeFlow(item, pg) {
   }
   await say(`Channel ${who.name} ✓ · moving video into the tab…`);
   await pg.send('video', item.video, (p) => say(`Moving video into the tab ${p}%`));
-  await pg.step('setVideo', item.video.name, mimeOf(item.video.file));
+  // Studio never opens its details form in a covered window (2026-12-29: the film went up, the post failed).
+  await pg.visible(item.slot);
+  try {
+    await pg.step('setVideo', item.video.name, mimeOf(item.video.file));
+  } catch (e) {
+    // Covered while it waited: the file is already in, so uncover the window and only wait for the form.
+    if (!/window covered by others/.test(e.message)) throw e;
+    await pg.visible(item.slot);
+    await pg.step('form');
+  }
   item.video_id = (await pg.step('progress')).url?.match(/(?:shorts\/|youtu\.be\/|[?&]v=)([\w-]{11})/)?.[1];
   await say('Filling details…');
   const warnings = await pg.step('fill', item);

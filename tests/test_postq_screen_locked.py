@@ -49,6 +49,18 @@ if (mode === 'queue') {
     step: async (n) => (n === 'uploads' && tab === 'upload' ? JSON.parse(state).map((r) => ({ title: 'course goi mon', ...r })) : []) };
   ctx.youtubeFlow({ id: 'i', title: 'T', video: { name: 'course-goi-mon.mp4', file: 'v.mp4' } }, pg)
     .then((r) => r.status, (e) => e.message).then((r) => console.log(JSON.stringify(r)));
+} else if (mode === 'upload') {
+  const steps = [], fails = state.split(',').filter(Boolean);
+  const pg = { go: async () => {}, send: async () => steps.push('send'), visible: async (slot) => { steps.push(`visible ${slot}`); },
+    step: async (n) => {
+      if (n === 'uploads') return [];
+      if (n === 'fill') throw new Error('stop');
+      if (['setVideo', 'form'].includes(n)) steps.push(n);
+      if (n === 'setVideo' && fails.length) throw new Error(fails[0]);
+      return {};
+    } };
+  ctx.youtubeFlow({ id: 'i', slot: 2, title: 'T', video: { name: 'v.mp4', file: 'v.mp4' } }, pg)
+    .catch((e) => console.log(JSON.stringify({ steps, error: e.message })));
 } else {
   ctx.approve({ id: 'i', platform: mode.startsWith('youtube') ? 'youtube' : 'meta', account: 'A' }, { title: 'edited' }).catch((e) => console.log(JSON.stringify({ error: e.message,
     release: calls.filter(([p]) => p === '/i/release').map(([, b]) => b), hits: calls.map(([p]) => p) })));
@@ -95,6 +107,15 @@ def test_a_youtube_step_that_failed_behind_the_lock_waits():
 def test_a_long_film_left_as_a_draft_is_finished_not_uploaded_again(rows, end):
     """The copies are listed under Videos, none under Shorts, with the file name as their title."""
     assert end in run("copies", json.dumps(rows))
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node not installed")
+def test_a_youtube_window_is_uncovered_before_the_upload_and_when_covered_during_it():
+    assert run("upload", "") == {"steps": ["send", "visible 2", "setVideo"], "error": "stop"}
+    # The file is already in: only the form is waited for again, no second pick.
+    res = run("upload", "not found after 60s: details form (window covered by others)")
+    assert res == {"steps": ["send", "visible 2", "setVideo", "visible 2", "form"], "error": "stop"}
+    assert run("upload", "wrong file") == {"steps": ["send", "visible 2", "setVideo"], "error": "wrong file"}
 
 
 @pytest.mark.parametrize("wait", [True, False])
