@@ -55,7 +55,7 @@ def test_lesson(path):
     assert all(y - x >= 10 for x, y in zip(marks, marks[1:], strict=False))
     games = sum(1 for s in b.scenes if s["k"] in ("pick", "order", "reply"))
     assert games == sum(len(c.get("phrases", [])) + len(c.get("games", [])) for c in lesson["chapters"])
-    games += sum(len(s["asks"]) for s in b.scenes if s["k"] in ("drill", "board", "digits", "deal", "menu", "profile", "merge", "map", "clock", "calendar", "tree"))
+    games += sum(len(s["asks"]) for s in b.scenes if s["k"] in ("drill", "board", "digits", "deal", "menu", "profile", "merge", "map", "clock", "calendar", "tree", "room"))
     games += sum(1 for s in b.scenes if s["k"] == "watch")  # one question for each situation
     # the points that the last scene speaks of are the points one can get
     top = max(int(n) for row in lesson["score"] for n in course.re.findall(r"\d+", row[0]))
@@ -333,3 +333,15 @@ def test_family_tree():
             ok = {z for z in next(k for a, b, k in tree["links"] if who in k) if z != who and (z in women) == (what != "弟弟") and people[z]["tag"] in ("", age)}
         assert ok == {x["ans"]}, x["zh"]
         assert x["ans"] not in x["zh"] and x["zh"][0] == ("她" if x["ans"] in women else "他")
+
+
+def test_room():
+    """Everything lands where the sentence puts it, and every place gets one thing."""
+    lesson, _ = built(SKILL / "lessons/tu-vung-tet.json")
+    (room,) = [c["room"] for c in lesson["chapters"] if "room" in c]
+    spots = [x.split("|")[0] for x in room["spots"]]
+    assert sorted(x["ans"] for x in room["asks"]) == sorted(spots)
+    taught = {w["zh"] for w in course.entries(lesson)}
+    for x in room["asks"]:
+        thing, spot = course.re.match("把(.+)[贴挂放]在(.+)[上里]。", x["zh"]).groups()
+        assert spot == x["ans"] and thing in taught and (spot in taught or spot == "树")

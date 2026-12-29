@@ -87,6 +87,8 @@ Shorts in the Shorts feed does not count. A lesson must therefore hold the viewe
 - `tree` (`lessons/ho-hang.json`): a family. `people`: `"叔叔|shū shu|chú|👱‍♂️|2|1|nhỏ"` (Chinese, pinyin, meaning, picture, column 0-7, row 0-2, a tag
   or nothing, `known` when the name is there from the start). `links`: `[father, mother or null, [children]]`. `asks`: `他是我爸爸的弟弟。`,
   heard twice; the viewer finds the person (`ans`) and says the name, then hears it. Only one person may fit. One point each.
+- `room` (`lessons/tu-vung-tet.json`): six places at home (`spots`, `"门|cửa|🚪"`; `svg:fridge` and `svg:fu` exist) and six `asks`: `把福字贴在门上。`,
+  heard twice; the viewer finds the place (`ans`), then the thing (`item`, a picture) lands there and stays. The words come before the game.
 - A meaning such as `"chú, em của bố"` (a comma, then "của") is read whole; small cards show only what stands before the comma.
 - A listening video (`lessons/nghe-ngu-200.json`: 200 sentences, 60 minutes, to fall asleep with) has `"kind": "listen"`, `minutes`, and
   `lines` in a chapter: `"我饿了。|wǒ è le|Tôi đói rồi.|I'm hungry."` (Chinese, pinyin as spoken, Vietnamese, English). Each sentence is

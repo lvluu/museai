@@ -645,7 +645,7 @@ class Build:
     def find(self, i, c, kind):
         """`clock`: a time is said twice and the viewer finds its clock among four. `calendar`: something is said about a day and the
         viewer finds it on the page of a month. `tree`: somebody is described by their place in the family; the viewer finds them,
-        then hears what to call them."""
+        then hears what to call them. `room`: somebody says where a thing goes at home; the viewer finds the place and the thing lands there."""
         k, a, asks = c[kind], self.t, []
         people = [person(x) for x in k.get("people", [])]
         self.sound(a, "whoosh")
@@ -662,6 +662,9 @@ class Build:
             self.right(c1)
             self.t = grid(self.put(x["who"], x["zh"], c1 + 0.75, sub=f"{x['zh']}\n{x['vi']}") + 0.4)
             more, named = {}, 0
+            if kind == "room":
+                more = {"item": x["item"], "tn": grid(c1 + 0.4)}
+                self.sound(more["tn"], "pop", 700)
             if kind == "tree":
                 n = next(p for p in people if p["zh"] == x["ans"])
                 named = grid(self.t)
@@ -679,7 +682,8 @@ class Build:
             d = date.fromisoformat(k["today"])
             month = {"title": k["title"], "today": d.day, "skip": d.replace(day=1).weekday(), "days": monthrange(d.year, d.month)[1],
                      "pics": {int(n): p for n, p in k.get("pics", {}).items()}}
-        self.scene(kind, a, asks=asks, **month, **({"people": people, "links": k["links"]} if people else {}))
+        self.scene(kind, a, asks=asks, **month, **({"people": people, "links": k["links"]} if people else {}),
+                   **({"spots": [dict(zip(("zh", "vi", "pic"), y.split("|"), strict=True)) for y in k["spots"]]} if "spots" in k else {}))
 
     def menu(self, i, c):
         """A menu with prices. `asks`: a guest orders and the viewer finds the dishes, or adds up the bill (`sum`). `rounds`: the
@@ -1020,7 +1024,7 @@ class Build:
                 self.menu(i, c)
             if "map" in c:
                 self.map(i, c)
-            for x in ("clock", "calendar", "tree"):
+            for x in ("clock", "calendar", "tree", "room"):
                 if x in c:
                     self.find(i, c, x)
             if "profile" in c:
