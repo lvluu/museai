@@ -57,7 +57,8 @@ Shorts in the Shorts feed does not count. A lesson must therefore hold the viewe
     the viewer says them. About 2.5 minutes.
   - `digits`: `{"say": ..., "items": ["三块五|sān kuài wǔ|ba tệ rưỡi|3,5", ... five]}`, with `title` and `q` where it is about prices:
     heard from two voices, written on paper by the viewer, then shown. Each number in `you` and each item is one point.
-  - A `pick` with `pic` ("🤙") shows a picture beside its question.
+  - A `pick` with `pic` ("🤙") shows a picture beside its question. Three `opts` are allowed (A, B, C); `p` in place of `t` is a picture; `secs` is the time to think
+    (`lessons/hsk1-22-thi-thu.json`, a mock test).
 - `deal` (`lessons/tra-gia.json`), a chapter of its own: a thing (`item`: emoji, `name`) with its price on a tag and what the viewer has
   (`purse`). In each of the `rounds` the seller says `b`, the viewer picks one of two answers in Chinese (`opts`: `t`, pinyin in `s`), and
   the tag drops when the seller names a new `price`. `done` and `won` close it. The right answers use only phrases of the lesson. One point each.
@@ -135,6 +136,8 @@ Shorts in the Shorts feed does not count. A lesson must therefore hold the viewe
 - The Vietnamese voice is as fast as the Chinese voices (user, 28 December 2026): `SPEED` in `course.py`, for every lesson. A
   listening video keeps its slow narrator.
 - A real voice is better than a machine voice: `rec/<slug>/<id>.wav|m4a|mp3` (ids from `script`) replaces a Vietnamese line.
+- The narrator is Mai (user, 31 December 2026), a voice of muse.ai, from lesson 18 on and in the lessons that were not online by then:
+  `scripts/mai.py` records the Vietnamese lines into `rec/<slug>/`, 10 lines a clip, about 4 minutes a clip. The recordings stay out of git.
 
 ## Rules
 - The answer is never seen or heard before the time to think is up; one voice at a time. `build` stops when this is broken.

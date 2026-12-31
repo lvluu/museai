@@ -1,0 +1,1054 @@
+{
+ "slug": "hsk1-22-thi-thu",
+ "title": "Thi thử|HSK 1",
+ "sub": "40 câu nghe và đọc, chữa ngay từng câu",
+ "unit": "Câu",
+ "next": "Xem lại từ Bài 1",
+ "cover": {
+  "big": [
+   "Bạn được",
+   "mấy điểm?"
+  ],
+  "sub": "Bài 22 · Thi thử",
+  "part": [
+   22,
+   22
+  ],
+  "size": 175,
+  "words": [
+   "听|tīng|👂",
+   "读|dú|📖",
+   "字|zì|🀄"
+  ]
+ },
+ "open": [
+  {
+   "say": "Bốn mươi câu. Hai mươi câu nghe, hai mươi câu đọc. Bút giấy sẵn sàng chưa?"
+  },
+  {
+   "say": "{现在上课！}",
+   "flash": true
+  },
+  {
+   "say": "Mỗi câu có ba đáp án, và vài giây để chọn. Hết giờ là chữa luôn, nên bạn biết ngay mình sai ở đâu."
+  },
+  {
+   "say": "Đề này kênh tự viết từ từ vựng hai mươi mốt bài vừa rồi, không phải đề chính thức. Đúng một câu, một điểm."
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Nghe từ, chọn hình",
+   "intro": "Phần một. Nghe một từ, đọc hai lần. Chọn hình.",
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Câu một. {鸡蛋} {鸡蛋}",
+     "q": "Nghe hai lần",
+     "opts": [
+      {
+       "t": "",
+       "p": "🍎"
+      },
+      {
+       "t": "",
+       "p": "🥚"
+      },
+      {
+       "t": "",
+       "p": "🍞"
+      }
+     ],
+     "ans": 1,
+     "why": "{鸡蛋}, trứng gà.",
+     "note": "鸡蛋 jīdàn trứng gà",
+     "secs": 5,
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "Câu hai. {火车} {火车}",
+     "q": "Nghe hai lần",
+     "opts": [
+      {
+       "t": "",
+       "p": "🚕"
+      },
+      {
+       "t": "",
+       "p": "✈️"
+      },
+      {
+       "t": "",
+       "p": "🚆"
+      }
+     ],
+     "ans": 2,
+     "why": "{火车}, tàu hỏa.",
+     "note": "火车 huǒchē tàu hỏa",
+     "secs": 5,
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "Câu ba. {医生} {医生}",
+     "q": "Nghe hai lần",
+     "opts": [
+      {
+       "t": "",
+       "p": "👨‍⚕️"
+      },
+      {
+       "t": "",
+       "p": "👩‍🏫"
+      },
+      {
+       "t": "",
+       "p": "🎒"
+      }
+     ],
+     "ans": 0,
+     "why": "{医生}, bác sĩ.",
+     "note": "医生 yīshēng bác sĩ",
+     "secs": 5,
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "Câu bốn. {下雨} {下雨}",
+     "q": "Nghe hai lần",
+     "opts": [
+      {
+       "t": "",
+       "p": "❄️"
+      },
+      {
+       "t": "",
+       "p": "🌧️"
+      },
+      {
+       "t": "",
+       "p": "☀️"
+      }
+     ],
+     "ans": 1,
+     "why": "{下雨}, trời mưa.",
+     "note": "下雨 xiàyǔ mưa",
+     "secs": 5,
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "Câu năm. {猫} {猫}",
+     "q": "Nghe hai lần",
+     "opts": [
+      {
+       "t": "",
+       "p": "🐱"
+      },
+      {
+       "t": "",
+       "p": "🐶"
+      },
+      {
+       "t": "",
+       "p": "🐴"
+      }
+     ],
+     "ans": 0,
+     "why": "{猫}, con mèo.",
+     "note": "猫 māo con mèo",
+     "secs": 5,
+     "hear": true
+    }
+   ]
+  },
+  {
+   "title": "Nghe câu, chọn hình",
+   "intro": "Phần hai. Giờ là cả câu. Nghe ý chính thôi.",
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Câu sáu. {他正在打电话。} {他正在打电话。}",
+     "q": "Nghe hai lần",
+     "opts": [
+      {
+       "t": "",
+       "p": "📖"
+      },
+      {
+       "t": "",
+       "p": "📺"
+      },
+      {
+       "t": "",
+       "p": "📞"
+      }
+     ],
+     "ans": 2,
+     "why": "{打电话}, gọi điện thoại.",
+     "note": "他正在打电话 anh ấy đang gọi điện",
+     "secs": 5,
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "Câu bảy. {我想喝茶。} {我想喝茶。}",
+     "q": "Nghe hai lần",
+     "opts": [
+      {
+       "t": "",
+       "p": "🍵"
+      },
+      {
+       "t": "",
+       "p": "🥛"
+      },
+      {
+       "t": "",
+       "p": "💧"
+      }
+     ],
+     "ans": 0,
+     "why": "{喝茶}, uống trà.",
+     "note": "我想喝茶 mình muốn uống trà",
+     "secs": 5,
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "Câu tám. {妈妈去超市了。} {妈妈去超市了。}",
+     "q": "Nghe hai lần",
+     "opts": [
+      {
+       "t": "",
+       "p": "🏥"
+      },
+      {
+       "t": "",
+       "p": "🏫"
+      },
+      {
+       "t": "",
+       "p": "🛒"
+      }
+     ],
+     "ans": 2,
+     "why": "{超市}, siêu thị.",
+     "note": "妈妈去超市了 mẹ đi siêu thị rồi",
+     "secs": 5,
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "Câu chín. {她今天生病了。} {她今天生病了。}",
+     "q": "Nghe hai lần",
+     "opts": [
+      {
+       "t": "",
+       "p": "😴"
+      },
+      {
+       "t": "",
+       "p": "🤒"
+      },
+      {
+       "t": "",
+       "p": "🥶"
+      }
+     ],
+     "ans": 1,
+     "why": "{生病}, bị ốm.",
+     "note": "她今天生病了 hôm nay cô ấy ốm",
+     "secs": 5,
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "Câu mười. {这件衣服很漂亮。} {这件衣服很漂亮。}",
+     "q": "Nghe hai lần",
+     "opts": [
+      {
+       "t": "",
+       "p": "👕"
+      },
+      {
+       "t": "",
+       "p": "📱"
+      },
+      {
+       "t": "",
+       "p": "🪑"
+      }
+     ],
+     "ans": 0,
+     "why": "{衣服}, quần áo.",
+     "note": "这件衣服很漂亮 cái áo này rất đẹp",
+     "secs": 5,
+     "hear": true
+    }
+   ]
+  },
+  {
+   "title": "Nghe câu, trả lời",
+   "intro": "Phần ba. Đọc câu hỏi trước, rồi mới nghe. Mẹo này đi thi thật cũng dùng được.",
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Câu mười một. {我每天六点半起床。} {我每天六点半起床。}",
+     "q": "Mấy giờ anh ấy dậy?",
+     "opts": [
+      {
+       "t": "6:00"
+      },
+      {
+       "t": "6:30"
+      },
+      {
+       "t": "7:30"
+      }
+     ],
+     "ans": 1,
+     "why": "{六点半}, sáu giờ rưỡi.",
+     "note": "六点半 6 giờ rưỡi",
+     "secs": 5,
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "Câu mười hai. {你的书在桌子上。} {你的书在桌子上。}",
+     "q": "Quyển sách ở đâu?",
+     "opts": [
+      {
+       "t": "Trên bàn"
+      },
+      {
+       "t": "Dưới bàn"
+      },
+      {
+       "t": "Trên ghế"
+      }
+     ],
+     "ans": 0,
+     "why": "{桌子上}, trên bàn.",
+     "note": "桌子上 trên bàn",
+     "secs": 5,
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "Câu mười ba. {苹果四十块钱。} {苹果四十块钱。}",
+     "q": "Bao nhiêu tiền?",
+     "opts": [
+      {
+       "t": "14 tệ"
+      },
+      {
+       "t": "40 tệ"
+      },
+      {
+       "t": "44 tệ"
+      }
+     ],
+     "ans": 1,
+     "why": "{四十}. Mười bốn phải là {十四}.",
+     "note": "四十块 40 tệ",
+     "secs": 5,
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "Câu mười bốn. {昨天她没上班，看了一个电影。} {昨天她没上班，看了一个电影。}",
+     "q": "Hôm qua cô ấy làm gì?",
+     "opts": [
+      {
+       "t": "Đi làm"
+      },
+      {
+       "t": "Đi khám bệnh"
+      },
+      {
+       "t": "Xem phim"
+      }
+     ],
+     "ans": 2,
+     "why": "{看了一个电影}, xem một bộ phim.",
+     "note": "昨天 + 看了",
+     "secs": 5,
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "Câu mười lăm. {我家有五口人。} {我家有五口人。}",
+     "q": "Nhà cô ấy có mấy người?",
+     "opts": [
+      {
+       "t": "3"
+      },
+      {
+       "t": "4"
+      },
+      {
+       "t": "5"
+      }
+     ],
+     "ans": 2,
+     "why": "{五口人}, năm người.",
+     "note": "五口人 5 người",
+     "secs": 5,
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "Câu mười sáu. {明天我很忙，星期天见吧。} {明天我很忙，星期天见吧。}",
+     "q": "Họ gặp nhau ngày nào?",
+     "opts": [
+      {
+       "t": "Hôm nay"
+      },
+      {
+       "t": "Ngày mai"
+      },
+      {
+       "t": "Chủ nhật"
+      }
+     ],
+     "ans": 2,
+     "why": "{星期天}, Chủ nhật. Ngày mai thì anh ấy bận.",
+     "note": "明天我很忙，星期天见吧",
+     "secs": 5,
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "Câu mười bảy. {我不会开车，我坐出租车去。} {我不会开车，我坐出租车去。}",
+     "q": "Anh ấy đi bằng gì?",
+     "opts": [
+      {
+       "t": "Taxi"
+      },
+      {
+       "t": "Tự lái xe"
+      },
+      {
+       "t": "Máy bay"
+      }
+     ],
+     "ans": 0,
+     "why": "{坐出租车}, đi taxi.",
+     "note": "坐出租车去 đi bằng taxi",
+     "secs": 5,
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "Câu mười tám. {我儿子今年八岁，是小学生。} {我儿子今年八岁，是小学生。}",
+     "q": "Con trai cô ấy mấy tuổi?",
+     "opts": [
+      {
+       "t": "6 tuổi"
+      },
+      {
+       "t": "8 tuổi"
+      },
+      {
+       "t": "9 tuổi"
+      }
+     ],
+     "ans": 1,
+     "why": "{八岁}, tám tuổi.",
+     "note": "今年八岁 năm nay 8 tuổi",
+     "secs": 5,
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "Câu mười chín. {外边下雪了，我有点儿冷。} {外边下雪了，我有点儿冷。}",
+     "q": "Cô ấy thấy thế nào?",
+     "opts": [
+      {
+       "t": "Nóng"
+      },
+      {
+       "t": "Hơi lạnh"
+      },
+      {
+       "t": "Hơi bận"
+      }
+     ],
+     "ans": 1,
+     "why": "{有点儿冷}, hơi lạnh.",
+     "note": "有点儿冷 hơi lạnh",
+     "secs": 5,
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "Câu hai mươi. {我爸爸是医生，妈妈是老师。} {我爸爸是医生，妈妈是老师。}",
+     "q": "Ai là giáo viên?",
+     "opts": [
+      {
+       "t": "Bố"
+      },
+      {
+       "t": "Mẹ"
+      },
+      {
+       "t": "Chị gái"
+      }
+     ],
+     "ans": 1,
+     "why": "{妈妈是老师}. Bố thì là bác sĩ.",
+     "note": "妈妈是老师",
+     "secs": 5,
+     "hear": true
+    }
+   ]
+  },
+  {
+   "title": "Đọc chữ, chọn hình",
+   "intro": "Phần bốn. Hết phần nghe. Từ đây mình im lặng, bạn tự đọc.",
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Câu hai mươi mốt.",
+     "q": "水果",
+     "opts": [
+      {
+       "t": "",
+       "p": "🍜"
+      },
+      {
+       "t": "",
+       "p": "🍎 🍌"
+      },
+      {
+       "t": "",
+       "p": "🥛"
+      }
+     ],
+     "ans": 1,
+     "why": "{水果}, trái cây.",
+     "note": "水果 shuǐguǒ trái cây",
+     "secs": 5
+    },
+    {
+     "kind": "pick",
+     "ask": "Câu hai mươi hai.",
+     "q": "学校",
+     "opts": [
+      {
+       "t": "",
+       "p": "🏫"
+      },
+      {
+       "t": "",
+       "p": "🏥"
+      },
+      {
+       "t": "",
+       "p": "🏪"
+      }
+     ],
+     "ans": 0,
+     "why": "{学校}, trường học.",
+     "note": "学校 xuéxiào trường học",
+     "secs": 5
+    },
+    {
+     "kind": "pick",
+     "ask": "Câu hai mươi ba.",
+     "q": "睡觉",
+     "opts": [
+      {
+       "t": "",
+       "p": "🍚"
+      },
+      {
+       "t": "",
+       "p": "💼"
+      },
+      {
+       "t": "",
+       "p": "😴"
+      }
+     ],
+     "ans": 2,
+     "why": "{睡觉}, ngủ.",
+     "note": "睡觉 shuìjiào ngủ",
+     "secs": 5
+    },
+    {
+     "kind": "pick",
+     "ask": "Câu hai mươi bốn.",
+     "q": "朋友",
+     "opts": [
+      {
+       "t": "",
+       "p": "🧑‍🤝‍🧑"
+      },
+      {
+       "t": "",
+       "p": "👶"
+      },
+      {
+       "t": "",
+       "p": "👨‍⚕️"
+      }
+     ],
+     "ans": 0,
+     "why": "{朋友}, bạn bè.",
+     "note": "朋友 péngyou bạn bè",
+     "secs": 5
+    },
+    {
+     "kind": "pick",
+     "ask": "Câu hai mươi lăm.",
+     "q": "电脑",
+     "opts": [
+      {
+       "t": "",
+       "p": "📺"
+      },
+      {
+       "t": "",
+       "p": "💻"
+      },
+      {
+       "t": "",
+       "p": "☎️"
+      }
+     ],
+     "ans": 1,
+     "why": "{电脑}, máy tính.",
+     "note": "电脑 diànnǎo máy tính",
+     "secs": 5
+    }
+   ]
+  },
+  {
+   "title": "Điền chữ còn thiếu",
+   "intro": "Phần năm. Chọn chữ cho chỗ trống. Phần này hay mất điểm nhất.",
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Câu hai mươi sáu.",
+     "q": "你是老师＿＿？",
+     "opts": [
+      {
+       "t": "了",
+       "s": "le"
+      },
+      {
+       "t": "吗",
+       "s": "ma"
+      },
+      {
+       "t": "的",
+       "s": "de"
+      }
+     ],
+     "ans": 1,
+     "why": "{你是老师吗？} Câu hỏi thì có {吗}.",
+     "note": "câu + 吗？",
+     "secs": 6
+    },
+    {
+     "kind": "pick",
+     "ask": "Câu hai mươi bảy.",
+     "q": "我＿＿开车，可是没有车。",
+     "opts": [
+      {
+       "t": "会",
+       "s": "huì"
+      },
+      {
+       "t": "吧",
+       "s": "ba"
+      },
+      {
+       "t": "在",
+       "s": "zài"
+      }
+     ],
+     "ans": 0,
+     "why": "{我会开车}. Đã học thì là {会}.",
+     "note": "会 biết làm vì đã học",
+     "secs": 6
+    },
+    {
+     "kind": "pick",
+     "ask": "Câu hai mươi tám.",
+     "q": "昨天我＿＿去上课。",
+     "opts": [
+      {
+       "t": "不",
+       "s": "bù"
+      },
+      {
+       "t": "没",
+       "s": "méi"
+      },
+      {
+       "t": "吗",
+       "s": "ma"
+      }
+     ],
+     "ans": 1,
+     "why": "{昨天我没去上课}. Việc hôm qua đã không làm thì dùng {没}.",
+     "note": "昨天 + 没",
+     "secs": 6
+    },
+    {
+     "kind": "pick",
+     "ask": "Câu hai mươi chín.",
+     "q": "我要一＿＿茶。",
+     "opts": [
+      {
+       "t": "本",
+       "s": "běn"
+      },
+      {
+       "t": "个",
+       "s": "gè"
+      },
+      {
+       "t": "杯",
+       "s": "bēi"
+      }
+     ],
+     "ans": 2,
+     "why": "{一杯茶}, một cốc trà. {本} là để đếm sách.",
+     "note": "一杯茶 · 一本书",
+     "secs": 6
+    },
+    {
+     "kind": "pick",
+     "ask": "Câu ba mươi.",
+     "q": "手机＿＿桌子上。",
+     "opts": [
+      {
+       "t": "在",
+       "s": "zài"
+      },
+      {
+       "t": "有",
+       "s": "yǒu"
+      },
+      {
+       "t": "是",
+       "s": "shì"
+      }
+     ],
+     "ans": 0,
+     "why": "{手机在桌子上}. Đồ vật trước, chỗ sau, thì dùng {在}.",
+     "note": "đồ + 在 + chỗ",
+     "secs": 6
+    },
+    {
+     "kind": "pick",
+     "ask": "Câu ba mươi mốt.",
+     "q": "天气冷＿＿，多穿衣服。",
+     "opts": [
+      {
+       "t": "吗",
+       "s": "ma"
+      },
+      {
+       "t": "呢",
+       "s": "ne"
+      },
+      {
+       "t": "了",
+       "s": "le"
+      }
+     ],
+     "ans": 2,
+     "why": "{天气冷了}. Trời vừa đổi.",
+     "note": "câu + 了: thay đổi",
+     "secs": 6
+    }
+   ]
+  },
+  {
+   "title": "Chọn câu đáp",
+   "intro": "Phần sáu. Có người nói với bạn một câu. Đáp câu nào cho hợp?",
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Câu ba mươi hai.",
+     "q": "谢谢你！",
+     "opts": [
+      {
+       "t": "不客气！",
+       "s": "bú kèqi"
+      },
+      {
+       "t": "对不起！",
+       "s": "duìbuqǐ"
+      },
+      {
+       "t": "你好！",
+       "s": "nǐ hǎo"
+      }
+     ],
+     "ans": 0,
+     "why": "{谢谢} thì đáp {不客气}.",
+     "note": "谢谢 · 不客气",
+     "secs": 6
+    },
+    {
+     "kind": "pick",
+     "ask": "Câu ba mươi ba.",
+     "q": "你叫什么名字？",
+     "opts": [
+      {
+       "t": "我二十岁。",
+       "s": "wǒ èrshí suì"
+      },
+      {
+       "t": "我叫小明。",
+       "s": "wǒ jiào Xiǎo Míng"
+      },
+      {
+       "t": "我很好。",
+       "s": "wǒ hěn hǎo"
+      }
+     ],
+     "ans": 1,
+     "why": "Hỏi tên thì đáp {我叫小明}.",
+     "note": "你叫什么？ · 我叫…",
+     "secs": 6
+    },
+    {
+     "kind": "pick",
+     "ask": "Câu ba mươi bốn.",
+     "q": "我可以坐这儿吗？",
+     "opts": [
+      {
+       "t": "我会。",
+       "s": "wǒ huì"
+      },
+      {
+       "t": "没去。",
+       "s": "méi qù"
+      },
+      {
+       "t": "可以，请坐。",
+       "s": "kěyǐ, qǐng zuò"
+      }
+     ],
+     "ans": 2,
+     "why": "{可以，请坐}. Được, mời ngồi.",
+     "note": "可以吗？ · 可以",
+     "secs": 6
+    },
+    {
+     "kind": "pick",
+     "ask": "Câu ba mươi lăm.",
+     "q": "你怎么去公司？",
+     "opts": [
+      {
+       "t": "坐车去。",
+       "s": "zuò chē qù"
+      },
+      {
+       "t": "八点去。",
+       "s": "bā diǎn qù"
+      },
+      {
+       "t": "和他去。",
+       "s": "hé tā qù"
+      }
+     ],
+     "ans": 0,
+     "why": "{怎么去} hỏi đi bằng gì. {坐车去}, đi bằng xe.",
+     "note": "怎么去？ · 坐车去",
+     "secs": 6
+    }
+   ]
+  },
+  {
+   "title": "Đọc đoạn ngắn",
+   "intro": "Phần bảy, phần cuối. Đọc câu tiếng Trung, rồi chọn ý đúng.",
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Câu ba mươi sáu.",
+     "q": "我和姐姐一起去商店，她买了衣服，我没买东西。",
+     "opts": [
+      {
+       "t": "Mình mua áo"
+      },
+      {
+       "t": "Chị mua áo"
+      },
+      {
+       "t": "Cả hai đều mua"
+      }
+     ],
+     "ans": 1,
+     "why": "Chị mua áo, còn {我没买东西}, mình không mua gì.",
+     "note": "她买了衣服，我没买东西",
+     "secs": 9
+    },
+    {
+     "kind": "pick",
+     "ask": "Câu ba mươi bảy.",
+     "q": "今天星期五，明天我不上班，想在家看书。",
+     "opts": [
+      {
+       "t": "Mai nghỉ ở nhà"
+      },
+      {
+       "t": "Mai đi làm"
+      },
+      {
+       "t": "Hôm nay nghỉ"
+      }
+     ],
+     "ans": 0,
+     "why": "{明天我不上班}. Mai không đi làm, ở nhà đọc sách.",
+     "note": "明天我不上班，想在家看书",
+     "secs": 9
+    },
+    {
+     "kind": "pick",
+     "ask": "Câu ba mươi tám.",
+     "q": "小兰的家在学校后边，走十分钟。",
+     "opts": [
+      {
+       "t": "Nhà trước trường"
+      },
+      {
+       "t": "Nhà sau trường"
+      },
+      {
+       "t": "Nhà trong trường"
+      }
+     ],
+     "ans": 1,
+     "why": "{学校后边}, phía sau trường.",
+     "note": "在学校后边",
+     "secs": 9
+    },
+    {
+     "kind": "pick",
+     "ask": "Câu ba mươi chín.",
+     "q": "他喜欢吃饺子，不喜欢吃面条儿，今天他吃了米饭。",
+     "opts": [
+      {
+       "t": "Hôm nay ăn mì"
+      },
+      {
+       "t": "Hôm nay ăn sủi cảo"
+      },
+      {
+       "t": "Hôm nay ăn cơm"
+      }
+     ],
+     "ans": 2,
+     "why": "Đọc tới cuối câu: {今天他吃了米饭}.",
+     "note": "今天他吃了米饭",
+     "secs": 9
+    },
+    {
+     "kind": "pick",
+     "ask": "Câu bốn mươi.",
+     "q": "去年我不会说汉语，现在我会说一点儿了。",
+     "opts": [
+      {
+       "t": "Giờ nói được một chút"
+      },
+      {
+       "t": "Giờ vẫn chưa nói được"
+      },
+      {
+       "t": "Năm ngoái nói giỏi"
+      }
+     ],
+     "ans": 0,
+     "why": "{现在我会说一点儿了}. Đó là chuyện của bạn đấy.",
+     "note": "现在我会说一点儿了",
+     "secs": 9
+    }
+   ],
+   "phrases": [
+    {
+     "zh": "我会了！",
+     "py": [
+      "wǒ",
+      "huì",
+      "le"
+     ],
+     "vi": "Mình biết rồi!",
+     "en": "I can do it now!",
+     "teach": [
+      {
+       "say": "{我会了！} Mình biết rồi!"
+      },
+      {
+       "say": "Chữ {会} là đã học nên biết, chữ {了} là giờ khác trước rồi. Hai mươi hai bài gói lại trong ba chữ.",
+       "note": "会 + 了: trước chưa biết, giờ biết rồi"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bốn mươi câu đã xong. Người ta hỏi {你会说汉语吗？} Bạn đáp sao?",
+      "q": "你会说汉语吗？",
+      "opts": [
+       {
+        "t": "会一点儿！",
+        "s": "huì yìdiǎnr"
+       },
+       {
+        "t": "我不知道。",
+        "s": "wǒ bù zhīdào"
+       }
+      ],
+      "ans": 0,
+      "why": "{会一点儿！} Biết một chút. Nói câu này ra, bạn không còn là người mới nữa.",
+      "note": "会一点儿: biết một chút"
+     },
+     "write": {
+      "ch": "会",
+      "hv": "hội",
+      "say": "Phía trên chữ {会} là chữ nhân.",
+      "tip": "人 + 云, 6 nét"
+     }
+    }
+   ]
+  }
+ ],
+ "quick": {
+  "title": "Một câu cuối",
+  "say": "Một câu nữa thôi. Nghe, rồi nói nghĩa.",
+  "q": "Nghĩa là gì?",
+  "ids": [
+   1
+  ]
+ },
+ "score": [
+  [
+   "34–42",
+   "Xong HSK 1, giỏi quá!"
+  ],
+  [
+   "21–33",
+   "Xem lại bài 15 tới bài 20 nhé"
+  ],
+  [
+   "Dưới 21",
+   "Học lại từ bài 5, chậm thôi nhé"
+  ]
+ ],
+ "end": [
+  {
+   "say": "Bạn được bao nhiêu điểm trên bốn mươi hai? Viết vào bình luận, kèm số câu sai của phần năm."
+  },
+  {
+   "say": "Hai mươi hai bài, bạn đi hết rồi. Phần nào còn yếu thì mở lại đúng bài đó trong playlist, đừng học lại từ đầu."
+  }
+ ],
+ "youtube": "Thi thử HSK 1: 40 câu nghe và đọc, chữa ngay từng câu | Trọn bộ HSK 1 · Bài 22\n\nThi thử cuối cấp: 20 câu nghe, 20 câu đọc, có đồng hồ đếm giờ và chữa ngay sau từng câu. Câu hỏi do kênh tự viết từ từ vựng của 21 bài trước, không phải đề thi chính thức.\n\nHọc theo thứ tự trong playlist Tiếng Trung từ số 0. Đây là bài cuối của HSK 1.\n\nMỗi câu trả lời đúng được 1 điểm, tổng cộng 42 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- Nghe từ, nghe câu, chọn hình và trả lời câu hỏi\n- Đọc chữ, điền chữ còn thiếu, chọn câu đáp, đọc đoạn ngắn\n- Biết ngay mình yếu phần nào để xem lại đúng bài\n- Cách viết 1 chữ Hán theo từng nét\n\nTừ mới của khóa lấy theo danh sách HSK 1 chuẩn mới (300 từ). Kết quả tùy thời gian bạn học và ôn. Trước khi đăng ký thi, hãy hỏi điểm thi đang dùng bản nào.\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #hsk1 #tiengtrungchonguoimoibatdau"
+}

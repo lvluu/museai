@@ -1,0 +1,1125 @@
+{
+ "slug": "hsk1-20-hom-qua",
+ "title": "昨天|Hôm qua làm gì?",
+ "sub": "Kể chuyện đã qua và đang làm",
+ "unit": "Từ",
+ "next": "Bài 21: Ngày đầu ở Bắc Kinh",
+ "cover": {
+  "big": [
+   "Hôm qua",
+   "làm gì?"
+  ],
+  "sub": "HSK 1 · Bài 20",
+  "part": [
+   20,
+   22
+  ],
+  "words": [
+   "昨天|zuótiān|📅",
+   "正在|zhèngzài|⏳",
+   "去年|qùnián|🗓️"
+  ]
+ },
+ "open": [
+  {
+   "say": "Sáng thứ hai, cả công ty hỏi nhau đúng một câu."
+  },
+  {
+   "say": "{昨天你做什么了？}",
+   "flash": true
+  },
+  {
+   "say": "Hôm qua bạn làm gì. Muốn kể, bạn cần đặt chữ {了} cho đúng chỗ. Và muốn nói là không làm, thì chữ {了} biến mất."
+  },
+  {
+   "say": "Hai chuyện đó có ở phần hai. Rồi mình gọi điện hỏi xem người ta đang làm gì."
+  },
+  {
+   "say": "Cả bài có sáu mươi mốt điểm. Kể thôi."
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Gọi lại từ cũ",
+   "intro": "Phần một. Ba câu hỏi nhanh. Mới vào xem thì cứ đoán, sai không sao.",
+   "recall": [
+    {
+     "words": [
+      "今天|jīn tiān|hôm nay|kim thiên|📅",
+      "明天|míng tiān|ngày mai|minh thiên|🌅",
+      "电影|diàn yǐng|phim|điện ảnh|🎬",
+      "饺子|jiǎo zi|sủi cảo|giảo tử|🥟",
+      "有点儿|yǒu diǎn r|hơi hơi|hữu điểm nhi|🤏"
+     ],
+     "kind": "read",
+     "say": "Nhìn chữ, nói nghĩa.",
+     "ask": [
+      1,
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Làm rồi, chưa làm",
+   "intro": "Phần hai. Chữ {了} đứng ngay sau việc đã làm. Nghe rồi đoán nghĩa.",
+   "phrases": [
+    {
+     "zh": "我看了一个电影",
+     "py": [
+      "wǒ",
+      "kàn",
+      "le",
+      "yí",
+      "gè",
+      "diàn",
+      "yǐng"
+     ],
+     "vi": "Mình xem một bộ phim rồi",
+     "en": "I watched a movie",
+     "teach": [
+      {
+       "say": "{我看了一个电影}. Mình xem một bộ phim rồi."
+      },
+      {
+       "say": "{了} đứng sau {看}: việc xem đã xong. Cái được xem nói sau cùng.",
+       "note": "việc + 了 + bao nhiêu + cái gì"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn kể: hôm qua mình mua hai quyển sách. Câu nào đúng?",
+      "q": "Mình mua hai quyển sách rồi",
+      "opts": [
+       {
+        "t": "我买了两本书",
+        "s": "wǒ mǎile liǎng běn shū"
+       },
+       {
+        "t": "我了买两本书",
+        "s": "wǒ le mǎi liǎng běn shū"
+       }
+      ],
+      "ans": 0,
+      "why": "{我买了两本书}. Chữ {了} đi sau {买}.",
+      "note": "买了 mua rồi, 了 đi sau việc"
+     },
+     "write": {
+      "ch": "了",
+      "hv": "liễu",
+      "say": "Chữ {了} chỉ có hai nét. Viết ngắn nhất, mà gặp nhiều nhất.",
+      "tip": "2 nét, 了 liễu"
+     },
+     "first": true
+    },
+    {
+     "zh": "昨天我没去上班",
+     "py": [
+      "zuó",
+      "tiān",
+      "wǒ",
+      "méi",
+      "qù",
+      "shàng",
+      "bān"
+     ],
+     "vi": "Hôm qua mình không đi làm",
+     "en": "I didn't go to work yesterday",
+     "teach": [
+      {
+       "say": "{昨天我没去上班}. Hôm qua mình không đi làm."
+      },
+      {
+       "say": "Việc đã không làm thì dùng {没}. Có {没} rồi thì bỏ {了}.",
+       "note": "没 + việc, không có 了"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Hôm qua bạn không uống trà. Câu nào đúng?",
+      "q": "Hôm qua không uống trà",
+      "opts": [
+       {
+        "t": "昨天我没喝了茶",
+        "s": "zuótiān wǒ méi hēle chá"
+       },
+       {
+        "t": "昨天我没喝茶",
+        "s": "zuótiān wǒ méi hē chá"
+       }
+      ],
+      "ans": 1,
+      "why": "{昨天我没喝茶}. {没} và {了} không đi chung với nhau ở đây.",
+      "note": "没喝, không nói 没喝了"
+     },
+     "write": {
+      "ch": "昨",
+      "hv": "tạc",
+      "say": "Bên trái chữ {昨} là mặt trời, vì đây là chữ chỉ ngày.",
+      "tip": "日 mặt trời + 乍, 9 nét"
+     }
+    },
+    {
+     "zh": "我不喝牛奶",
+     "py": [
+      "wǒ",
+      "bù",
+      "hē",
+      "niú",
+      "nǎi"
+     ],
+     "vi": "Mình không uống sữa",
+     "en": "I don't drink milk",
+     "teach": [
+      {
+       "say": "{我不喝牛奶}. Mình không uống sữa."
+      },
+      {
+       "say": "{不} là không thích, không định. {没} là lúc đó đã không làm.",
+       "note": "不 = không (thói quen, ý định) · 没 = đã không"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Mẹ hỏi {你吃早饭了吗？} Sáng nay bạn chưa ăn. Đáp sao?",
+      "q": "Sáng nay chưa ăn",
+      "opts": [
+       {
+        "t": "我没吃",
+        "s": "wǒ méi chī"
+       },
+       {
+        "t": "我不吃",
+        "s": "wǒ bù chī"
+       }
+      ],
+      "ans": 0,
+      "why": "{我没吃}. Nói {我不吃} thì mẹ tưởng bạn không chịu ăn.",
+      "note": "没吃 chưa ăn · 不吃 không ăn đâu"
+     },
+     "write": {
+      "ch": "不",
+      "hv": "bất",
+      "say": "Chữ {不} có bốn nét, nét ngang nằm trên cùng.",
+      "tip": "4 nét, 不 bất"
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "{昨天很冷。} Kể trời hôm qua lạnh, có cần thêm {了} không?",
+     "q": "Hôm qua trời lạnh",
+     "opts": [
+      {
+       "t": "Không cần"
+      },
+      {
+       "t": "Phải có"
+      }
+     ],
+     "ans": 0,
+     "why": "Không cần. Tả trời, tả người thì để nguyên: {昨天很冷}.",
+     "note": "昨天很冷: không có 了"
+    }
+   ]
+  },
+  {
+   "title": "Ngày nào, năm nào",
+   "intro": "Phần ba. Thời gian trước đã, rồi tới người.",
+   "groups": [
+    {
+     "words": [
+      "昨天|zuó tiān|hôm qua|tạc thiên|📅 ⬅️*.8",
+      "前天|qián tiān|hôm kia|tiền thiên|📅 ⏪*.8",
+      "去年|qù nián|năm ngoái|khứ niên|🗓️ ⬅️*.8",
+      "今年|jīn nián|năm nay|kim niên|🗓️ 📍*.8",
+      "明年|míng nián|năm sau|minh niên|🗓️ ➡️*.8"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Nhìn chữ, nói nghĩa.",
+      "ask": [
+       1,
+       5,
+       3
+      ]
+     }
+    },
+    {
+     "words": [
+      "男|nán|nam, con trai|nam|👨",
+      "男朋友|nán péng you|bạn trai|nam bằng hữu|👨 ❤️*.7",
+      "女朋友|nǚ péng you|bạn gái|nữ bằng hữu|👩 ❤️*.7",
+      "她|tā|cô ấy|tha|👩",
+      "家人|jiā rén|người nhà|gia nhân|👨‍👩‍👧"
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Nghe rồi tìm hình.",
+      "ask": [
+       5,
+       2,
+       3
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "{去} là đi, {年} là năm. Năm đã đi mất là năm nào?",
+     "q": "去年",
+     "opts": [
+      {
+       "t": "Năm sau"
+      },
+      {
+       "t": "Năm ngoái"
+      }
+     ],
+     "ans": 1,
+     "why": "{去年} là năm ngoái, năm đã đi rồi.",
+     "note": "去年 năm ngoái"
+    },
+    {
+     "kind": "pick",
+     "ask": "Đọc thì {他} và {她} giống hệt nhau. Khác ở đâu?",
+     "q": "他 và 她",
+     "opts": [
+      {
+       "t": "Khác cách viết"
+      },
+      {
+       "t": "Khác thanh điệu"
+      }
+     ],
+     "ans": 0,
+     "why": "Chỉ khác chữ viết. Nghe thì phải đoán theo câu chuyện.",
+     "note": "他 anh ấy · 她 cô ấy, cùng đọc tā"
+    }
+   ],
+   "write": {
+    "ch": "男",
+    "hv": "nam",
+    "say": "Phía trên chữ {男} là ruộng, phía dưới là sức lực. Người ra sức ngoài ruộng.",
+    "tip": "田 ruộng + 力 sức, 7 nét"
+   }
+  },
+  {
+   "title": "Các cô ấy, và chúng nó",
+   "intro": "Phần bốn. Thêm chữ {们} là thành nhiều.",
+   "groups": [
+    {
+     "words": [
+      "她们|tā men|các cô ấy|tha môn|👩 👩 👩",
+      "它们|tā men|chúng nó|tha môn|🐱 🐶",
+      "星期日|xīng qī rì|Chủ nhật|tinh kỳ nhật|🛋️ ☀️*.8",
+      "岁|suì|tuổi|tuế|🎂",
+      "照片|zhào piàn|tấm ảnh|chiếu phiến|🖼️"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Nhìn chữ, nói nghĩa.",
+      "ask": [
+       4,
+       5,
+       2
+      ]
+     }
+    },
+    {
+     "words": [
+      "正在|zhèng zài|đang|chính tại|⏳",
+      "第|dì|thứ (mấy)|đệ|🔢",
+      "千|qiān|nghìn|thiên|💴 💴 💴",
+      "一起|yì qǐ|cùng nhau|nhất khởi|🤝",
+      "后天|hòu tiān|ngày kia|hậu thiên|📅 ⏩*.8"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Nhìn chữ, nói nghĩa.",
+      "ask": [
+       1,
+       3,
+       4
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Nhà bạn có hai con mèo. Nói chúng nó đang ngủ thì viết chữ nào?",
+     "q": "Hai con mèo",
+     "opts": [
+      {
+       "t": "她们",
+       "s": "tāmen"
+      },
+      {
+       "t": "它们",
+       "s": "tāmen"
+      }
+     ],
+     "ans": 1,
+     "why": "{它们} cho con vật và đồ vật. {她们} chỉ cho các cô ấy.",
+     "note": "它们 con vật, đồ vật"
+    }
+   ],
+   "write": {
+    "ch": "正",
+    "hv": "chính",
+    "say": "Chữ {正} có năm nét. Người Trung đếm phiếu bằng chữ này, đủ năm phiếu là xong một chữ.",
+    "tip": "5 nét, 正 chính"
+   }
+  },
+  {
+   "title": "Đang làm gì đấy?",
+   "intro": "Phần năm. Gọi điện cho bạn, câu đầu tiên hay là câu này.",
+   "phrases": [
+    {
+     "zh": "你在做什么呢？",
+     "py": [
+      "nǐ",
+      "zài",
+      "zuò",
+      "shén",
+      "me",
+      "ne"
+     ],
+     "vi": "Bạn đang làm gì đấy?",
+     "en": "What are you doing?",
+     "teach": [
+      {
+       "say": "{你在做什么呢？} Bạn đang làm gì đấy?"
+      },
+      {
+       "say": "{在} đứng trước việc là đang. {呢} ở cuối cho câu nói nhẹ đi.",
+       "note": "在 + việc + 呢: đang … đấy"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "{他在睡觉呢。} Gọi cho anh ấy lúc này được không?",
+      "q": "他在睡觉呢",
+      "opts": [
+       {
+        "t": "Được, anh ấy rảnh"
+       },
+       {
+        "t": "Đừng, anh ấy đang ngủ"
+       }
+      ],
+      "ans": 1,
+      "why": "{在睡觉}, đang ngủ. Lát nữa gọi.",
+      "note": "在睡觉 đang ngủ",
+      "hear": true
+     },
+     "write": {
+      "ch": "在",
+      "hv": "tại",
+      "say": "Phía dưới chữ {在} là đất. Ở đâu cũng phải đứng trên đất.",
+      "tip": "土 đất ở dưới, 6 nét"
+     }
+    },
+    {
+     "zh": "我正在做饭呢",
+     "py": [
+      "wǒ",
+      "zhèng",
+      "zài",
+      "zuò",
+      "fàn",
+      "ne"
+     ],
+     "vi": "Mình đang nấu cơm",
+     "en": "I'm cooking right now",
+     "teach": [
+      {
+       "say": "{我正在做饭呢}. Mình đang nấu cơm."
+      },
+      {
+       "say": "{正在} là ngay lúc này. Bỏ {正} đi vẫn đúng, chỉ nhẹ hơn.",
+       "note": "正在 = ngay lúc này đang"
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Mẹ mình đang gọi điện. Xếp nhé.",
+      "goal": "Mẹ mình đang gọi điện",
+      "tiles": [
+       "打电话",
+       "我妈妈",
+       "正在"
+      ],
+      "ans": [
+       1,
+       2,
+       0
+      ],
+      "why": "{我妈妈正在打电话}.",
+      "note": "ai + 正在 + việc"
+     },
+     "write": {
+      "ch": "做",
+      "hv": "tố",
+      "say": "Bên trái chữ {做} là người đứng. Việc thì phải có người làm.",
+      "tip": "亻 người, 11 nét"
+     }
+    },
+    {
+     "zh": "我和家人一起吃了晚饭",
+     "py": [
+      "wǒ",
+      "hé",
+      "jiā",
+      "rén",
+      "yì",
+      "qǐ",
+      "chī",
+      "le",
+      "wǎn",
+      "fàn"
+     ],
+     "vi": "Mình ăn tối với người nhà",
+     "en": "I had dinner with my family",
+     "teach": [
+      {
+       "say": "{我和家人一起吃了晚饭}. Mình ăn tối với người nhà."
+      },
+      {
+       "say": "{和}, tên người, {一起}, rồi mới tới việc.",
+       "note": "和 + ai + 一起 + việc"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Kể: mình xem phim với bạn. Câu nào đúng?",
+      "q": "Mình xem phim với bạn",
+      "opts": [
+       {
+        "t": "我和朋友一起看电影",
+        "s": "wǒ hé péngyou yìqǐ kàn diànyǐng"
+       },
+       {
+        "t": "我看电影和朋友",
+        "s": "wǒ kàn diànyǐng hé péngyou"
+       }
+      ],
+      "ans": 0,
+      "why": "Người đi cùng nói trước, việc nói sau. Ngược với tiếng Việt.",
+      "note": "和朋友 + 看电影"
+     },
+     "write": {
+      "ch": "晚",
+      "hv": "vãn",
+      "say": "Bên trái chữ {晚} là mặt trời. Mặt trời lặn là tối.",
+      "tip": "日 mặt trời + 免, 11 nét"
+     }
+    }
+   ],
+   "talk": {
+    "place": "Gọi điện tối Chủ nhật",
+    "say": "Tiểu Minh gọi cho Tiểu Lan. Nghe xem hôm qua cô ấy đi đâu.",
+    "again": "role",
+    "lines": [
+     {
+      "who": "b",
+      "zh": "喂，小兰，你在做什么呢？",
+      "py": [
+       "wéi",
+       "xiǎo",
+       "lán",
+       "nǐ",
+       "zài",
+       "zuò",
+       "shén",
+       "me",
+       "ne"
+      ],
+      "vi": "A lô, Tiểu Lan, bạn đang làm gì đấy?"
+     },
+     {
+      "who": "a",
+      "zh": "我正在做饭呢。",
+      "py": [
+       "wǒ",
+       "zhèng",
+       "zài",
+       "zuò",
+       "fàn",
+       "ne"
+      ],
+      "vi": "Mình đang nấu cơm."
+     },
+     {
+      "who": "b",
+      "zh": "昨天你做什么了？",
+      "py": [
+       "zuó",
+       "tiān",
+       "nǐ",
+       "zuò",
+       "shén",
+       "me",
+       "le"
+      ],
+      "vi": "Hôm qua bạn làm gì?"
+     },
+     {
+      "who": "a",
+      "zh": "我和朋友一起看了一个电影。",
+      "py": [
+       "wǒ",
+       "hé",
+       "péng",
+       "you",
+       "yì",
+       "qǐ",
+       "kàn",
+       "le",
+       "yí",
+       "gè",
+       "diàn",
+       "yǐng"
+      ],
+      "vi": "Mình xem một bộ phim với bạn."
+     },
+     {
+      "who": "b",
+      "zh": "昨天我没看电影，我睡了一天！",
+      "py": [
+       "zuó",
+       "tiān",
+       "wǒ",
+       "méi",
+       "kàn",
+       "diàn",
+       "yǐng",
+       "wǒ",
+       "shuì",
+       "le",
+       "yì",
+       "tiān"
+      ],
+      "vi": "Hôm qua mình không xem phim, mình ngủ cả ngày!"
+     }
+    ],
+    "role": "a",
+    "turn": "Giờ bạn là người nghe điện thoại."
+   },
+   "recall": [
+    {
+     "words": [
+      "昨天|zuó tiān|hôm qua|tạc thiên|📅 ⬅️*.8",
+      "前天|qián tiān|hôm kia|tiền thiên|📅 ⏪*.8",
+      "去年|qù nián|năm ngoái|khứ niên|🗓️ ⬅️*.8",
+      "今年|jīn nián|năm nay|kim niên|🗓️ 📍*.8",
+      "明年|míng nián|năm sau|minh niên|🗓️ ➡️*.8"
+     ],
+     "kind": "say",
+     "say": "Xem lại ngày và năm. Lần này bạn nói.",
+     "ask": [
+      1,
+      4,
+      3,
+      5
+     ]
+    },
+    {
+     "words": [
+      "妹妹|mèi mei|em gái|muội muội|👧",
+      "儿子|ér zi|con trai|nhi tử|👦",
+      "朋友|péng you|bạn bè|bằng hữu|🧑‍🤝‍🧑",
+      "孩子|hái zi|đứa trẻ, con|hài tử|👶",
+      "医生|yī shēng|bác sĩ|y sinh|👨‍⚕️"
+     ],
+     "kind": "say",
+     "say": "Nhìn hình, nói tiếng Trung.",
+     "ask": [
+      1,
+      5,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Kể cho bạn mới nghe",
+   "intro": "Phần sáu. Hôm qua kể xong rồi. Giờ kể về người nhà, và về năm sau.",
+   "phrases": [
+    {
+     "zh": "她有男朋友了",
+     "py": [
+      "tā",
+      "yǒu",
+      "nán",
+      "péng",
+      "you",
+      "le"
+     ],
+     "vi": "Cô ấy có bạn trai rồi",
+     "en": "She has a boyfriend now",
+     "teach": [
+      {
+       "say": "{她有男朋友了}. Cô ấy có bạn trai rồi."
+      },
+      {
+       "say": "Chữ {了} ở cuối câu là tin mới, y như trời lạnh rồi của bài mười chín.",
+       "note": "câu + 了: tin mới"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Nghe câu {她没有男朋友}. Cô ấy có bạn trai chưa?",
+      "q": "她没有男朋友",
+      "opts": [
+       {
+        "t": "Có rồi"
+       },
+       {
+        "t": "Chưa có"
+       }
+      ],
+      "ans": 1,
+      "why": "{没有}, chưa có.",
+      "note": "有…了 có rồi · 没有 chưa có",
+      "hear": true
+     },
+     "write": {
+      "ch": "她",
+      "hv": "tha",
+      "say": "Bên trái chữ {她} là chữ nữ, nên đây là cô ấy. Chữ {他} có người đứng, là anh ấy.",
+      "tip": "女 nữ + 也, 6 nét"
+     }
+    },
+    {
+     "zh": "我儿子今年五岁",
+     "py": [
+      "wǒ",
+      "ér",
+      "zi",
+      "jīn",
+      "nián",
+      "wǔ",
+      "suì"
+     ],
+     "vi": "Con trai mình năm nay năm tuổi",
+     "en": "My son is five this year",
+     "teach": [
+      {
+       "say": "{我儿子今年五岁}. Con trai mình năm nay năm tuổi."
+      },
+      {
+       "say": "Nói tuổi không cần {是}. Số rồi tới {岁} là đủ.",
+       "note": "ai + 今年 + số + 岁"
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Mẹ mình năm nay sáu mươi tuổi. Xếp nhé.",
+      "goal": "Mẹ mình năm nay 60 tuổi",
+      "tiles": [
+       "六十岁",
+       "我妈妈",
+       "今年"
+      ],
+      "ans": [
+       1,
+       2,
+       0
+      ],
+      "why": "{我妈妈今年六十岁}.",
+      "note": "ai + 今年 + … 岁"
+     },
+     "write": {
+      "ch": "岁",
+      "hv": "tuế",
+      "say": "Phía trên chữ {岁} là ngọn núi, phía dưới là chữ tịch, buổi chiều.",
+      "tip": "山 núi + 夕, 6 nét"
+     }
+    },
+    {
+     "zh": "明年我想去中国",
+     "py": [
+      "míng",
+      "nián",
+      "wǒ",
+      "xiǎng",
+      "qù",
+      "zhōng",
+      "guó"
+     ],
+     "vi": "Năm sau mình muốn đi Trung Quốc",
+     "en": "I want to go to China next year",
+     "teach": [
+      {
+       "say": "{明年我想去中国}. Năm sau mình muốn đi Trung Quốc."
+      },
+      {
+       "say": "Chuyện chưa tới thì không có {了}.",
+       "note": "明年, 明天 + việc: không có 了"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "{我去年去了中国。} Chuyến đi này xong chưa?",
+      "q": "我去年去了中国",
+      "opts": [
+       {
+        "t": "Đi rồi"
+       },
+       {
+        "t": "Sắp đi"
+       }
+      ],
+      "ans": 0,
+      "why": "{去年} là năm ngoái, lại có {去了}. Đi rồi.",
+      "note": "去年 năm ngoái · 明年 năm sau",
+      "hear": true
+     },
+     "write": {
+      "ch": "年",
+      "hv": "niên",
+      "say": "Chữ {年} ngày xưa vẽ người vác lúa. Gặt xong một mùa là hết một năm.",
+      "tip": "6 nét, 年 niên"
+     }
+    },
+    {
+     "zh": "我是第一个到的",
+     "py": [
+      "wǒ",
+      "shì",
+      "dì",
+      "yī",
+      "gè",
+      "dào",
+      "de"
+     ],
+     "vi": "Mình là người tới đầu tiên",
+     "en": "I was the first to arrive",
+     "teach": [
+      {
+       "say": "{我是第一个到的}. Mình là người tới đầu tiên."
+      },
+      {
+       "say": "{第} đứng trước số là thứ mấy: {第一}, {第二}, {第三}.",
+       "note": "第 + số: thứ mấy"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn đứng thứ ba trong hàng. Nói sao?",
+      "q": "Người thứ ba",
+      "opts": [
+       {
+        "t": "三个人",
+        "s": "sān gè rén"
+       },
+       {
+        "t": "第三个人",
+        "s": "dì sān gè rén"
+       }
+      ],
+      "ans": 1,
+      "why": "{第三个人} là người thứ ba. Còn {三个人} là ba người.",
+      "note": "三个人 ba người · 第三个人 người thứ ba"
+     },
+     "write": {
+      "ch": "第",
+      "hv": "đệ",
+      "say": "Phía trên chữ {第} là bộ trúc. Ngày xưa người ta viết lên thẻ tre, xếp theo thứ tự.",
+      "tip": "⺮ tre, 11 nét"
+     }
+    },
+    {
+     "zh": "这件衣服一千块",
+     "py": [
+      "zhè",
+      "jiàn",
+      "yī",
+      "fu",
+      "yì",
+      "qiān",
+      "kuài"
+     ],
+     "vi": "Cái áo này một nghìn tệ",
+     "en": "This costs a thousand yuan",
+     "teach": [
+      {
+       "say": "{这件衣服一千块}. Cái áo này một nghìn tệ."
+      },
+      {
+       "say": "{百} là trăm, {千} là nghìn.",
+       "note": "一百 100 · 一千 1000"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "{手机三千块，电脑四千块。} Món nào rẻ hơn?",
+      "q": "Món nào rẻ hơn?",
+      "opts": [
+       {
+        "t": "Điện thoại"
+       },
+       {
+        "t": "Máy tính"
+       }
+      ],
+      "ans": 0,
+      "why": "Điện thoại, ba nghìn tệ.",
+      "note": "三千 3000 · 四千 4000",
+      "hear": true
+     },
+     "write": {
+      "ch": "千",
+      "hv": "thiên",
+      "say": "Chữ {千} là chữ thập, thêm một nét phẩy trên đầu.",
+      "tip": "十 + nét phẩy, 3 nét"
+     }
+    }
+   ],
+   "recall": [
+    {
+     "words": [
+      "男|nán|nam, con trai|nam|👨",
+      "男朋友|nán péng you|bạn trai|nam bằng hữu|👨 ❤️*.7",
+      "女朋友|nǚ péng you|bạn gái|nữ bằng hữu|👩 ❤️*.7",
+      "她|tā|cô ấy|tha|👩",
+      "家人|jiā rén|người nhà|gia nhân|👨‍👩‍👧"
+     ],
+     "kind": "read",
+     "say": "Đọc chữ. Ai là ai?",
+     "ask": [
+      3,
+      2,
+      5,
+      4
+     ]
+    },
+    {
+     "words": [
+      "她们|tā men|các cô ấy|tha môn|👩 👩 👩",
+      "它们|tā men|chúng nó|tha môn|🐱 🐶",
+      "星期日|xīng qī rì|Chủ nhật|tinh kỳ nhật|🛋️ ☀️*.8",
+      "岁|suì|tuổi|tuế|🎂",
+      "照片|zhào piàn|tấm ảnh|chiếu phiến|🖼️"
+     ],
+     "kind": "find",
+     "say": "Nghe rồi tìm hình.",
+     "ask": [
+      4,
+      1,
+      3,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tấm ảnh hôm qua",
+   "intro": "Phần bảy. Tiểu Minh gửi cho Tiểu Lan một tấm ảnh. Nghe xem trong ảnh có ai.",
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "{昨天是星期日，小明没去上课。} Vì sao hôm qua Tiểu Minh không đi học?",
+     "q": "Vì sao không đi học?",
+     "opts": [
+      {
+       "t": "Hôm qua là Chủ nhật"
+      },
+      {
+       "t": "Cậu ấy bị ốm"
+      }
+     ],
+     "ans": 0,
+     "why": "{星期日} là Chủ nhật, giống {星期天}.",
+     "note": "星期日 = 星期天",
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "{他和家人去饭店吃了饺子。} Cậu ấy đi với ai?",
+     "q": "Đi với ai?",
+     "opts": [
+      {
+       "t": "Với bạn gái"
+      },
+      {
+       "t": "Với người nhà"
+      }
+     ],
+     "ans": 1,
+     "why": "{家人} là người nhà.",
+     "note": "家人 người nhà",
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "{照片里有一个女孩子，她正在看手机。} Cô gái trong ảnh đang làm gì?",
+     "q": "Cô gái đang làm gì?",
+     "opts": [
+      {
+       "t": "Đang ăn sủi cảo"
+      },
+      {
+       "t": "Đang xem điện thoại"
+      }
+     ],
+     "ans": 1,
+     "why": "{正在看手机}, đang xem điện thoại.",
+     "note": "正在看手机",
+     "hear": true
+    }
+   ],
+   "talk": {
+    "place": "Cô ấy là ai?",
+    "say": "Giờ nghe cả đoạn. Tiểu Lan đoán đúng hay sai?",
+    "again": "nosub",
+    "lines": [
+     {
+      "who": "a",
+      "zh": "小明，她是谁？你女朋友吗？",
+      "py": [
+       "xiǎo",
+       "míng",
+       "tā",
+       "shì",
+       "shéi",
+       "nǐ",
+       "nǚ",
+       "péng",
+       "you",
+       "ma"
+      ],
+      "vi": "Tiểu Minh, cô ấy là ai? Bạn gái bạn à?"
+     },
+     {
+      "who": "b",
+      "zh": "不是！她是我妹妹。",
+      "py": [
+       "bú",
+       "shì",
+       "tā",
+       "shì",
+       "wǒ",
+       "mèi",
+       "mei"
+      ],
+      "vi": "Không phải! Em gái mình đấy."
+     },
+     {
+      "who": "a",
+      "zh": "她很漂亮！她多大了？",
+      "py": [
+       "tā",
+       "hěn",
+       "piào",
+       "liang",
+       "tā",
+       "duō",
+       "dà",
+       "le"
+      ],
+      "vi": "Xinh quá! Em ấy bao nhiêu tuổi rồi?"
+     },
+     {
+      "who": "b",
+      "zh": "今年十八岁。你呢？你有男朋友了吗？",
+      "py": [
+       "jīn",
+       "nián",
+       "shí",
+       "bā",
+       "suì",
+       "nǐ",
+       "ne",
+       "nǐ",
+       "yǒu",
+       "nán",
+       "péng",
+       "you",
+       "le",
+       "ma"
+      ],
+      "vi": "Năm nay mười tám. Còn bạn? Bạn có bạn trai chưa?"
+     },
+     {
+      "who": "a",
+      "zh": "我正在忙呢，再见！",
+      "py": [
+       "wǒ",
+       "zhèng",
+       "zài",
+       "máng",
+       "ne",
+       "zài",
+       "jiàn"
+      ],
+      "vi": "Mình đang bận, chào nhé!"
+     }
+    ]
+   },
+   "recall": [
+    {
+     "words": [
+      "正在|zhèng zài|đang|chính tại|⏳",
+      "第|dì|thứ (mấy)|đệ|🔢",
+      "千|qiān|nghìn|thiên|💴 💴 💴",
+      "一起|yì qǐ|cùng nhau|nhất khởi|🤝",
+      "后天|hòu tiān|ngày kia|hậu thiên|📅 ⏩*.8"
+     ],
+     "kind": "say",
+     "say": "Nhìn hình, nói tiếng Trung.",
+     "ask": [
+      4,
+      1,
+      5
+     ]
+    }
+   ]
+  }
+ ],
+ "quick": {
+  "title": "Thử thách cuối",
+  "say": "Mười câu cuối. Chỉ nghe, rồi nói nghĩa.",
+  "q": "Nghĩa là gì?",
+  "ids": [
+   1,
+   2,
+   4,
+   6,
+   10,
+   13,
+   17,
+   25,
+   26,
+   14
+  ]
+ },
+ "score": [
+  [
+   "49–61",
+   "Chuyện hôm qua bạn kể được rồi!"
+  ],
+  [
+   "30–48",
+   "Nghe lại phần 2 nhé"
+  ],
+  [
+   "Dưới 30",
+   "Xem lại từng nhóm từ nhé"
+  ]
+ ],
+ "end": [
+  {
+   "say": "Bạn được bao nhiêu điểm trên sáu mươi mốt? Viết vào bình luận một câu: {昨天我…}. Hôm qua bạn làm gì?"
+  },
+  {
+   "say": "Hai mươi bài rồi. Bài sau bạn xuống máy bay ở Bắc Kinh, một mình, từ sáng tới tối. Không có từ mới, chỉ có bạn và những gì đã học."
+  }
+ ],
+ "youtube": "Hôm qua bạn làm gì? Kể chuyện đã qua bằng tiếng Trung | Trọn bộ HSK 1 · Bài 20\n\n昨天你做什么了? Bài này giúp bạn kể chuyện hôm qua, nói việc đang làm và chuyện năm sau, và biết khi nào có 了, khi nào phải bỏ nó đi.\n\nHọc theo thứ tự trong playlist Tiếng Trung từ số 0. Tiếp theo là Bài 21: ngày đầu ở Bắc Kinh.\n\nMỗi câu trả lời đúng được 1 điểm, tổng cộng 61 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- 20 từ: 昨天, 去年, 明年, 男朋友, 家人, 岁, 正在, 第…\n- 了 sau động từ; 没 và 不; 在…呢, 正在\n- 他 và 她 và 它, đọc giống nhau, viết khác nhau\n- 3 đoạn hội thoại, một đoạn bạn nghe điện thoại\n- Cách viết 13 chữ Hán theo từng nét\n\nTừ mới của khóa lấy theo danh sách HSK 1 chuẩn mới (300 từ). Kết quả tùy thời gian bạn học và ôn. Trước khi đăng ký thi, hãy hỏi điểm thi đang dùng bản nào.\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #hsk1 #tiengtrungchonguoimoibatdau"
+}

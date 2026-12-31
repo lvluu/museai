@@ -407,7 +407,7 @@ class Build:
         for i, x in enumerate(to):
             self.sound(x, "pop", 460 + 90 * i)
         self.t = max(self.t, to[-1] + 0.5)
-        c0, c1 = self.count(THINK + (1 if g["kind"] == "order" else 0))
+        c0, c1 = self.count(g.get("secs", THINK) + (1 if g["kind"] == "order" else 0))
         if g["kind"] == "pick":
             self.right(c1)
             _, _, zh2 = self.line(g["why"], rid + "w", at=c1 + 0.75, after=0.7)
