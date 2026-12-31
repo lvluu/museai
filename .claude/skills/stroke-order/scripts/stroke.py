@@ -60,6 +60,8 @@ FIRST, SECOND = 0.95, 2.15  # the word is read twice as the writing starts
 # the series' own track (YouTube Audio Library, free in YouTube videos; not for this public repo)
 MUSIC = Path(os.environ.get("STROKE_MUSIC", Path.home() / "dev/museai-renders/music/Hovering Thoughts - Spence.mp3"))
 VOICE, RATE = "zh-CN-XiaoxiaoNeural", -10
+HOOK_VOICE, HOOK_RATE = "vi-VN-HoaiMyNeural", 0  # the Vietnamese opening line of a word with "hook"
+HOLD = 0.9  # seconds the finished character stays under the answer
 
 
 def font(face, size):
@@ -181,10 +183,10 @@ class Glyph:
 
 
 # ---------- voice ----------
-async def say(text, dst):
+async def say(text, dst, voice=VOICE, rate=RATE):
     import edge_tts
 
-    key = hashlib.sha1(f"{text}|{VOICE}|{RATE}".encode()).hexdigest()[:12]
+    key = hashlib.sha1(f"{text}|{voice}|{rate}".encode()).hexdigest()[:12]
     mp3 = CACHE / "voice" / f"{key}.mp3"
     mp3.parent.mkdir(parents=True, exist_ok=True)
     part = mp3.with_suffix(".part")  # a dropped request leaves an empty file; it must not count as cached
@@ -192,7 +194,7 @@ async def say(text, dst):
         if mp3.exists():
             break
         try:
-            talk = edge_tts.Communicate(text.replace("！", "。"), VOICE, rate=f"{RATE:+d}%")
+            talk = edge_tts.Communicate(text.replace("！", "。"), voice, rate=f"{rate:+d}%")
             await talk.save(str(part))
             part.replace(mp3)
         except Exception as e:  # the free service refuses often: one request at a time, wait, retry
@@ -332,6 +334,18 @@ def page(spec):
         dashed(d, a, b)
     dashed(d, (cx, y0), (cx, y1))
     dashed(d, (x0, cy), (x1, cy))
+    return img
+
+
+def headline(blank, lines):
+    """The practice page with big Vietnamese lines in place of the word, pinyin and meaning."""
+    img = blank.copy()
+    d = ImageDraw.Draw(img)
+    d.rectangle((0, 0, W, BOX[1] - 6), fill=WHITE)
+    size = min(fit(d, x, "bold", 170, 980).size for x in lines)
+    step = size * 1.25
+    for i, text in enumerate(lines):
+        middle(d, text, 430 + (i - (len(lines) - 1) / 2) * step, font("bold", size), BLACK)
     return img
 
 
@@ -494,14 +508,17 @@ def deliver(spec, video, slug, date=None):
 
 
 # ---------- the video ----------
-def schedule(glyphs, start):
-    """[(glyph, stroke, begins, draw seconds)] for every stroke, then the time the last one is finished."""
+def schedule(glyphs, start, pause=0.0):
+    """[(glyph, stroke, begins, draw seconds)] for every stroke, then the time the last one is finished.
+    pause = extra wait before the very last stroke."""
     out, t = [], start
     for g, glyph in enumerate(glyphs):
         if g:
             t += BETWEEN
         for i in range(len(glyph.masks)):
             d = glyph.draw_time(i)
+            if g == len(glyphs) - 1 and i == len(glyph.masks) - 1:
+                t += pause
             out.append((g, i, t, d))
             t += d + GAP
     return out, t
@@ -543,6 +560,9 @@ def main():
     side = min(BOX[2] - BOX[0], BOX[3] - BOX[1]) - 16
     glyphs = [Glyph(c, side) for c in dict.fromkeys(word)]  # 谢谢 is written once, as in the series
     blank, first = page(spec), cover(spec)
+    hook = spec.get("hook")  # {"text": [lines], "say", "start", "pause", "end_text": [lines], "end_say"}
+    asks = headline(blank, hook["text"]) if hook else None
+    answers = headline(blank, hook["end_text"]) if hook else None
     ex = spec.get("example")
     last = example_page(spec) if ex else None
 
@@ -556,6 +576,10 @@ def main():
             "2-writing": writing_frame(blank, glyphs, sched, mid[2] + mid[3] / 2),
             "3-done": writing_frame(blank, glyphs, sched, end),
         }
+        if hook:
+            stills["1-cover"] = writing_frame(asks, glyphs, sched, 0)
+            stills["3-done"] = writing_frame(answers, glyphs, sched, end)
+            print("strokes per character:", [len(g.masks) for g in glyphs])
         if last:
             stills["4-example"] = last
         for name, img in stills.items():
@@ -571,6 +595,10 @@ def main():
         v = {"word": await say(word, work / "word.wav")}
         if ex:
             v["ex"] = await say(ex["zh"], work / "ex.wav")
+        if hook:
+            v["hook"] = await say(hook["say"], work / "hook.wav", HOOK_VOICE, HOOK_RATE)
+            if hook.get("end_say"):
+                v["end"] = await say(hook["end_say"], work / "end.wav", HOOK_VOICE, HOOK_RATE)
         return v
 
     v = asyncio.run(voices())
@@ -579,9 +607,12 @@ def main():
         return len(v[k]) / SR
 
     # timeline: title card, strokes, then the example at once (or a short hold on the finished character)
-    t_cover = COVER
-    sched, t_end = schedule(glyphs, t_cover + 0.4)
-    t_ex = t_end if ex else t_end + 0.8
+    t_cover = 0 if hook else COVER
+    sched, t_end = schedule(glyphs, hook["start"] if hook else t_cover + 0.4, hook.get("pause", 0) if hook else 0)
+    t_last = sched[-1][2]
+    if hook and "end" in v:
+        t_end = max(t_end, t_last + dur("end"))
+    t_ex = t_end + (HOLD if hook else 0) if ex else t_end + 0.8
     total = t_ex + (max(SCENE, 2 * dur("ex") + 1.55) if ex else 0.0)
 
     mix = np.zeros(int(total * SR) + 3 * SR, dtype=np.float32)
@@ -590,8 +621,17 @@ def main():
         i = int(at * SR)
         mix[i : i + len(a)] += a
 
-    put(v["word"], FIRST)
-    put(v["word"], max(SECOND, FIRST + dur("word") + 0.3))
+    if hook:  # no title card: the Vietnamese line from the first frame, then the word
+        t_ask = dur("hook") + 0.15
+        put(v["hook"], 0)
+        put(v["word"], t_ask)
+        if t_ask + 2 * dur("word") + 0.5 < t_last or "end" not in v:
+            put(v["word"], t_ask + dur("word") + 0.35)
+        if "end" in v:
+            put(v["end"], t_last)
+    else:
+        put(v["word"], FIRST)
+        put(v["word"], max(SECOND, FIRST + dur("word") + 0.3))
     if ex:
         put(v["ex"], t_ex + 0.35)
         put(v["ex"], t_ex + 0.35 + dur("ex") + 0.8)
@@ -624,7 +664,10 @@ def main():
         elif last and t >= t_ex:
             ff.stdin.write(stills[id(last)])
         else:
-            ff.stdin.write(writing_frame(blank, glyphs, sched, t).tobytes())
+            head = blank
+            if hook:
+                head = asks if t < t_ask else answers if t >= t_last else blank
+            ff.stdin.write(writing_frame(head, glyphs, sched, t).tobytes())
     ff.stdin.close()
     if ff.wait():
         sys.exit("ffmpeg failed")

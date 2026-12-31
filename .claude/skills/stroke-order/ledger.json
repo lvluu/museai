@@ -441,5 +441,7 @@
 {"key": "made:zaijian", "word": "再见", "pinyin": "zàijiàn", "meaning": "Tạm biệt - goodbye", "source": "stroke.py", "state": "made", "title": "How to write 再见 /Zàijiàn/ - Goodbye | Cách viết từ 再见 /Zàijiàn/ - Tạm biệt |", "date": "2026-12-28"},
 {"key": "made:zhidao", "word": "知道", "pinyin": "zhī dào", "meaning": "Biết - To know", "title": "How to write 知道 /Zhīdào/ - To know | Cách viết từ 知道 /Zhīdào/ - Biết |", "date": "2026-12-28", "source": "stroke.py", "state": "made"},
 {"key": "made:zhongguo", "word": "中国", "pinyin": "Zhōng guó", "meaning": "Trung Quốc - China", "title": "How to write 中国 /Zhōngguó/ - China | Cách viết từ 中国 /Zhōngguó/ - Trung Quốc |", "date": "2026-12-28", "source": "stroke.py", "state": "made"},
-{"key": "made:zuotian", "word": "昨天", "pinyin": "zuó tiān", "meaning": "Hôm qua - Yesterday", "title": "How to write 昨天 /Zuótiān/ - Yesterday | Cách viết từ 昨天 /Zuótiān/ - Hôm qua |", "date": "2026-12-28", "source": "stroke.py", "state": "made"}
+{"key": "made:zuotian", "word": "昨天", "pinyin": "zuó tiān", "meaning": "Hôm qua - Yesterday", "title": "How to write 昨天 /Zuótiān/ - Yesterday | Cách viết từ 昨天 /Zuótiān/ - Hôm qua |", "date": "2026-12-28", "source": "stroke.py", "state": "made"},
+{"key": "made:nv", "word": "女", "pinyin": "nǚ", "meaning": "Nữ, con gái - Woman", "title": "How to write 女 /Nǚ/ - Woman | Cách viết từ 女 /Nǚ/ - Nữ, con gái |", "date": "2026-12-31", "source": "stroke.py", "state": "made"},
+{"key": "made:xin", "word": "心", "pinyin": "xīn", "meaning": "Tim, lòng - Heart", "title": "How to write 心 /Xīn/ - Heart | Cách viết từ 心 /Xīn/ - Tim, lòng |", "date": "2026-12-31", "source": "stroke.py", "state": "made"}
 ]

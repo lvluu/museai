@@ -1,0 +1,32 @@
+{
+ "word": "女",
+ "pinyin": [
+  "nǚ"
+ ],
+ "tones": [
+  3
+ ],
+ "vi": "Nữ, con gái",
+ "en": "Woman",
+ "hanviet": "nữ",
+ "example": {
+  "zh": "这是我女儿。",
+  "py": "Zhè shì wǒ nǚ'ér",
+  "vi": "Đây là con gái mình."
+ },
+ "scene": "a smiling mother standing beside her little daughter, one hand on her shoulder, presenting her",
+ "hook": {
+  "text": [
+   "Nét cuối",
+   "là nét nào?"
+  ],
+  "say": "Chữ nữ này, nét cuối là nét nào?",
+  "start": 0.8,
+  "pause": 0.4,
+  "end_text": [
+   "Nét ngang!"
+  ],
+  "end_say": "Nét ngang."
+ },
+ "picture": "pictures/nv.jpg"
+}
