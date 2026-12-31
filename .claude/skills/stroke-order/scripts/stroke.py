@@ -342,10 +342,12 @@ def headline(blank, lines, first=BLACK):
     img = blank.copy()
     d = ImageDraw.Draw(img)
     d.rectangle((0, 0, W, BOX[1] - 6), fill=WHITE)
-    size = min(fit(d, x, "bold", 170, 980).size for x in lines)
-    step = size * 1.25
+    sizes = [fit(d, x, "bold", 170, 980).size for x in lines]
+    if first == BLACK:  # one sentence over the lines: one size; a coloured first line keeps its own
+        sizes = [min(sizes)] * len(lines)
+    step = max(sizes) * 1.25
     for i, text in enumerate(lines):
-        middle(d, text, 430 + (i - (len(lines) - 1) / 2) * step, font("bold", size), BLACK if i else first)
+        middle(d, text, 430 + (i - (len(lines) - 1) / 2) * step, font("bold", sizes[i]), BLACK if i else first)
     return img
 
 

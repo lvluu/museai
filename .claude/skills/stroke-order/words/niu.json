@@ -1,0 +1,33 @@
+{
+ "word": "牛",
+ "pinyin": [
+  "niú"
+ ],
+ "tones": [
+  2
+ ],
+ "vi": "Con bò",
+ "en": "Cow",
+ "hanviet": "ngưu",
+ "example": {
+  "zh": "我爱喝牛奶。",
+  "py": "Wǒ ài hē niúnǎi",
+  "vi": "Mình thích uống sữa bò."
+ },
+ "scene": "a cheerful boy drinking a glass of milk beside a friendly black and white cow",
+ "hook": {
+  "text": [
+   "NGƯU trong “Kim Ngưu”",
+   "Nét nào viết cuối?"
+  ],
+  "say": "Chữ ngưu này, nét nào viết cuối?",
+  "flash": true,
+  "start": 1.0,
+  "pause": 0.6,
+  "end_text": [
+   "Nét sổ viết cuối!"
+  ],
+  "end_say": "Nét sổ."
+ },
+ "picture": "pictures/niu.jpg"
+}

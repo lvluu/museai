@@ -1,0 +1,33 @@
+{
+ "word": "火",
+ "pinyin": [
+  "huǒ"
+ ],
+ "tones": [
+  3
+ ],
+ "vi": "Lửa",
+ "en": "Fire",
+ "hanviet": "hỏa",
+ "example": {
+  "zh": "我们去吃火锅。",
+  "py": "Wǒmen qù chī huǒguō",
+  "vi": "Chúng mình đi ăn lẩu."
+ },
+ "scene": "three happy friends sitting around a steaming hot pot on a table, holding chopsticks",
+ "hook": {
+  "text": [
+   "HỎA trong “cứu hỏa”",
+   "Nét nào viết cuối?"
+  ],
+  "say": "Chữ hỏa này, nét nào viết cuối?",
+  "flash": true,
+  "start": 1.0,
+  "pause": 0.6,
+  "end_text": [
+   "Nét mác viết cuối!"
+  ],
+  "end_say": "Nét mác."
+ },
+ "picture": "pictures/huo.jpg"
+}

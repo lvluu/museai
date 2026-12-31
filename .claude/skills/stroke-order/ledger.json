@@ -442,6 +442,9 @@
 {"key": "made:zhidao", "word": "知道", "pinyin": "zhī dào", "meaning": "Biết - To know", "title": "How to write 知道 /Zhīdào/ - To know | Cách viết từ 知道 /Zhīdào/ - Biết |", "date": "2026-12-28", "source": "stroke.py", "state": "made"},
 {"key": "made:zhongguo", "word": "中国", "pinyin": "Zhōng guó", "meaning": "Trung Quốc - China", "title": "How to write 中国 /Zhōngguó/ - China | Cách viết từ 中国 /Zhōngguó/ - Trung Quốc |", "date": "2026-12-28", "source": "stroke.py", "state": "made"},
 {"key": "made:zuotian", "word": "昨天", "pinyin": "zuó tiān", "meaning": "Hôm qua - Yesterday", "title": "How to write 昨天 /Zuótiān/ - Yesterday | Cách viết từ 昨天 /Zuótiān/ - Hôm qua |", "date": "2026-12-28", "source": "stroke.py", "state": "made"},
+{"key": "made:huo", "word": "火", "pinyin": "huǒ", "meaning": "Lửa - Fire", "title": "How to write 火 /Huǒ/ - Fire | Cách viết từ 火 /Huǒ/ - Lửa |", "date": "2026-12-31", "source": "stroke.py", "state": "made"},
+{"key": "made:nian", "word": "年", "pinyin": "nián", "meaning": "Năm - Year", "title": "How to write 年 /Nián/ - Year | Cách viết từ 年 /Nián/ - Năm |", "date": "2026-12-31", "source": "stroke.py", "state": "made"},
+{"key": "made:niu", "word": "牛", "pinyin": "niú", "meaning": "Con bò - Cow", "title": "How to write 牛 /Niú/ - Cow | Cách viết từ 牛 /Niú/ - Con bò |", "date": "2026-12-31", "source": "stroke.py", "state": "made"},
 {"key": "made:nv", "word": "女", "pinyin": "nǚ", "meaning": "Nữ, con gái - Woman", "title": "How to write 女 /Nǚ/ - Woman | Cách viết từ 女 /Nǚ/ - Nữ, con gái |", "date": "2026-12-31", "source": "stroke.py", "state": "made"},
 {"key": "made:xin", "word": "心", "pinyin": "xīn", "meaning": "Tim, lòng - Heart", "title": "How to write 心 /Xīn/ - Heart | Cách viết từ 心 /Xīn/ - Tim, lòng |", "date": "2026-12-31", "source": "stroke.py", "state": "made"}
 ]
