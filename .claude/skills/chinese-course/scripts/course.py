@@ -508,7 +508,7 @@ class Build:
             self.right(c1)
             e = self.put("a", w["zh"], c1 + 0.55)
             if d["kind"] == "read":
-                e = self.put("vi", w["vi"], e + 0.25, rid=f"w{n - len(ws) + k:03d}" if learned else f"{rid}-{k}")
+                e = self.put("vi", w["vi"], e + 0.25, rid=f"w{n - len(ws) + k:03d}" if learned else f"{rid}-{k + 50}")  # +50: the pieces of d["say"] count from 0
             self.t = grid(e + 0.75)
             asks.append({"i": k - 1, "t": t, "talk": [[t + 0.25, z], [c1 + 0.55, e]], "c0": c0, "c1": c1, "ta": c1, "z": self.t})
         self.scene("drill", a, mode=d["kind"], items=ws, asks=asks, no_p=n)
@@ -1284,8 +1284,11 @@ def script(path):
     spec, _ = load(path)
     v = Voice(spec["slug"])
     Build(spec, v, True).run(dict.fromkeys(writes(spec), 5))
+    seen = {}
     for (who, text, _), rid in v.want.items():
         if who == "vi":
+            if seen.setdefault(rid, text) != text:  # one recording cannot be two lines
+                sys.exit(f"two lines share the id {rid}: {seen[rid]!r} and {text!r}")
             print(f"{rid}\t{text}")
 
 
