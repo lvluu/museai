@@ -53,7 +53,9 @@ A word file with `hook` opens on the practice page, without the title card: big 
 from the first frame, and an answer at the last stroke. Words without `hook` keep the reference look. First two: 女
 (question answered by the last stroke) and 心 (known Hán-Việt word). Keep it only if "Stayed to watch" is clearly better.
 `{"text": [lines], "say", "start": first stroke at s, "pause": wait before the last stroke, "end_text": [lines], "end_say"}`
-(`end_say` optional). The claim must match the stroke data: look at `3-done.jpg` of `--preview`.
+(`end_say` optional). `"flash": true` (second test, 女): the finished character in black from the first frame, its strokes lit orange one
+after the other for `start` seconds (out of writing order, so the answer stays hidden), first line orange, question on
+screen until the answer, the last stroke lit once during `pause`, word and meaning under the answer. The claim must match the stroke data: look at `3-done.jpg` of `--preview`.
 
 ## Format
 Times were measured on the reference's frames and sound (很, with 我, 谢谢 and 不客气 beside it).

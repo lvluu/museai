@@ -17,14 +17,15 @@
  "scene": "a smiling mother standing beside her little daughter, one hand on her shoulder, presenting her",
  "hook": {
   "text": [
-   "Nét cuối",
-   "là nét nào?"
+   "NỮ trong “phụ nữ”",
+   "Nét nào viết cuối?"
   ],
-  "say": "Chữ nữ này, nét cuối là nét nào?",
-  "start": 0.8,
-  "pause": 0.4,
+  "say": "Chữ nữ này, nét nào viết cuối?",
+  "flash": true,
+  "start": 0.75,
+  "pause": 0.6,
   "end_text": [
-   "Nét ngang!"
+   "Nét ngang viết cuối!"
   ],
   "end_say": "Nét ngang."
  },
