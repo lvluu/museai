@@ -1,0 +1,31 @@
+{
+ "word": "心",
+ "pinyin": [
+  "xīn"
+ ],
+ "tones": [
+  1
+ ],
+ "vi": "Tim, lòng",
+ "en": "Heart",
+ "hanviet": "tâm",
+ "example": {
+  "zh": "我很开心。",
+  "py": "Wǒ hěn kāixīn",
+  "vi": "Mình rất vui."
+ },
+ "scene": "a cheerful young woman laughing with both arms raised in joy",
+ "hook": {
+  "text": [
+   "TÂM trong",
+   "“yên tâm”"
+  ],
+  "say": "Chữ tâm trong yên tâm, chỉ bốn nét.",
+  "start": 0.3,
+  "pause": 0,
+  "end_text": [
+   "Đủ 4 nét!"
+  ]
+ },
+ "picture": "pictures/xin.jpg"
+}

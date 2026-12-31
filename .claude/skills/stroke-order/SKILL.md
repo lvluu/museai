@@ -48,6 +48,13 @@ MUSE_SKILL_DEV=1 DEST=<folder> uv run --no-project --python 3.12 --with pillow -
    the captions. Look at frames of the mp4 before showing it.
 5. YouTube: set "Video liên quan" to the long lesson of the same theme.
 
+## Hook opening (test, 2026-12-31)
+A word file with `hook` opens on the practice page, without the title card: big Vietnamese lines and a Vietnamese voice
+from the first frame, and an answer at the last stroke. Words without `hook` keep the reference look. First two: 女
+(question answered by the last stroke) and 心 (known Hán-Việt word). Keep it only if "Stayed to watch" is clearly better.
+`{"text": [lines], "say", "start": first stroke at s, "pause": wait before the last stroke, "end_text": [lines], "end_say"}`
+(`end_say` optional). The claim must match the stroke data: look at `3-done.jpg` of `--preview`.
+
 ## Format
 Times were measured on the reference's frames and sound (很, with 我, 谢谢 and 不客气 beside it).
 - Title card (0.9 s): cream with leaves, "HOW TO WRITE", the word in orange, the English meaning.
