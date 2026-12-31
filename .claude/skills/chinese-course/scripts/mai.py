@@ -158,7 +158,10 @@ def cut(slug, tsv, model="small"):
             before, after = [j for j in at if j < n], [j for j in at if j >= n]
             a = heard[at[max(before)]][1] if before else 0
             z = heard[at[min(after)]][2] if after else len(y) / sr
-            lo, hi = max(cuts[-1] * 100 // sr + 5, int(a * 100)), min(len(soft) - 1, int(z * 100))
+            # whisper lets a word begin inside the pause before it: the piece must hold its voice first, then the cut may come
+            spoke = np.cumsum(e[cuts[-1] * 100 // sr :] > 0.012)
+            full = cuts[-1] * 100 // sr + int(np.searchsorted(spoke, 10 * len(words(pieces[k - 1][1]))))
+            lo, hi = max(full, int(a * 100)), min(len(soft) - 1, int(z * 100))
             j = lo + int(np.argmin(soft[lo:hi])) if hi > lo else lo
             if soft[j] > 0.012 or (max(before or [0]) < n - 2 and min(after or [n]) > n + 1):
                 rough.append(pieces[k][0])
@@ -167,8 +170,9 @@ def cut(slug, tsv, model="small"):
         for (rid, _), a, z in zip(pieces, cuts[:-1], cuts[1:], strict=True):
             sf.write(out / f"{rid}.wav", y[a:z], sr)
             e1 = e[a * 100 // sr : z * 100 // sr]
-            talk = float((e1 > 0.012).sum()) / 100 / max(1, len(words(dict(pieces)[rid])))
-            if not 0.09 < talk < 0.55:  # seconds of voice for each word: something is missing or too much
+            many = max(1, len(words(dict(pieces)[rid])))
+            talk = float((e1 > 0.012).sum()) / 100 / many
+            if not 0.09 < talk < (0.8 if many == 1 else 0.55):  # seconds of voice a word (one word alone is drawn out): missing, too much
                 rough.append(f"{rid} {talk:.2f}s a word")
         diff = [
             f"{' '.join(x for x, _ in said[a:b]) or '-'} > {' '.join(x[0] for x in heard[p:q]) or '-'}"
