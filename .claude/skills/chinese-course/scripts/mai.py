@@ -8,6 +8,7 @@ A clip of muse holds up to a minute, so 10-15 lines are spoken in one go. The pi
 sentence with a pause ("Dùng … thì nghe như đã quyết rồi."), then cut there. `cut` prints what was heard differently and exits 1 while a
 chunk is bad: listen, then record that chunk again. Work files: ~/dev/museai-work/chinese-course/mai/<slug>/.
 """
+
 import difflib
 import hashlib
 import json
@@ -21,8 +22,10 @@ from pathlib import Path
 SKILL = Path(__file__).resolve().parents[1]
 WORK = Path.home() / "dev/museai-work/chinese-course/mai"
 KEY = Path.home() / "dev/museai-work/data/api_key"
-WHO = ("Mai, a warm Vietnamese woman aged thirty from Hanoi, a friendly teacher with a clear, smooth, mid-pitched voice and a standard "
-       "Northern (Hanoi) Vietnamese accent")
+WHO = (
+    "Mai, a warm Vietnamese woman aged thirty from Hanoi, a friendly teacher with a clear, smooth, mid-pitched voice and a standard "
+    "Northern (Hanoi) Vietnamese accent"
+)
 SR, RATE, SIZE, LANES = 24000, 3.6, 85, 3
 
 
@@ -71,7 +74,8 @@ def record(slug, tsv, again):
         f"A plain still scene in a quiet recording booth. {WHO}, talks in Vietnamese to one learner sitting at the same table. The voice "
         f"speaks this Vietnamese script exactly, word for word, at a natural conversational pace, relaxed and lively. Every line is separate: "
         f"after each line there is one full second of silence. Where the script has … there is half a second of silence and the sentence goes "
-        f"on. No music, no background noise, no extra words, no added sentences, nothing left out:\n\"{text}\"")
+        f'on. No music, no background noise, no extra words, no added sentences, nothing left out:\n"{text}"'
+    )
     T.video_seconds = lambda t: min(60, round(len(t.split()) / RATE + 0.9 * (t.count("\n") + 1) + 0.4 * t.count("…")) + 3)
     s = T.Synth("http://127.0.0.1:18610", T.read_api_key(KEY), d, LANES, attempts=2)
 
@@ -97,14 +101,35 @@ def record(slug, tsv, again):
             sys.exit("some chunks are missing: run it again")
 
 
+D = "không một hai ba bốn năm sáu bảy tám chín".split()
+
+
+def number(n):
+    if n > 99:
+        return str(n)
+    a, b = divmod(n, 10)
+    if n < 10:
+        return D[n]
+    ten = "mười" if a == 1 else D[a] + " mươi"
+    return ten + ("" if b == 0 else " lăm" if b == 5 else " mốt" if b == 1 and a > 1 else " " + D[b])
+
+
 def words(t):
-    return re.sub(r"[^\w\s]", " ", unicodedata.normalize("NFC", t).lower()).split()
+    """Words to compare: 2 is hai, kỷ is kĩ's twin kỉ."""
+    t = unicodedata.normalize("NFC", t).lower()
+    t = re.sub(r"\d+", lambda m: f" {number(int(m[0]))} ", t)
+    t = re.sub(r"\b([hklmst])([yỳýỷỹỵ])\b", lambda m: m[1] + "iìíỉĩị"["yỳýỷỹỵ".index(m[2])], t)
+    return re.sub(r"[^\w\s]", " ", t).split()
 
 
 def cut(slug, tsv, model="small"):
     import numpy as np
     import soundfile as sf
-    from faster_whisper import WhisperModel
+
+    try:
+        from faster_whisper import WhisperModel
+    except ImportError:
+        WhisperModel = None  # every chunk was heard elsewhere
 
     d, out = WORK / slug, SKILL / "rec" / slug
     out.mkdir(parents=True, exist_ok=True)
@@ -113,14 +138,18 @@ def cut(slug, tsv, model="small"):
         f, hear = d / f"{i:02d}.wav", d / f"{i:02d}.words.json"
         if not hear.exists() or hear.stat().st_mtime < f.stat().st_mtime:
             m = m or WhisperModel(model, device="cpu", compute_type="int8", cpu_threads=4)
-            pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, check=True)
-            seg, _ = m.transcribe(np.frombuffer(pcm.stdout, np.float32), language="vi", beam_size=5, word_timestamps=True, condition_on_previous_text=False)
+            pcm = subprocess.run(
+                ["ffmpeg", "-v", "error", "-i", str(f), "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, check=True
+            )
+            seg, _ = m.transcribe(
+                np.frombuffer(pcm.stdout, np.float32), language="vi", beam_size=5, word_timestamps=True, condition_on_previous_text=False
+            )
             hear.write_text(json.dumps([[w.word, w.start, w.end] for s in seg for w in s.words], ensure_ascii=False))
         heard = [(x, a, z) for w, a, z in json.loads(hear.read_text()) for x in words(w)]
         pieces = [p for g in c for p in g]
         said = [(x, k) for k, (_, t) in enumerate(pieces) for x in words(t)]
         sm = difflib.SequenceMatcher(None, [x for x, _ in said], [x for x, _, _ in heard], autojunk=False)
-        at = {a: b for x in sm.get_matching_blocks() for a, b in zip(range(x.a, x.a + x.size), range(x.b, x.b + x.size))}
+        at = {a: b for x in sm.get_matching_blocks() for a, b in zip(range(x.a, x.a + x.size), range(x.b, x.b + x.size), strict=True)}
         y, sr = sf.read(f)
         e = np.array([np.sqrt((y[j : j + sr // 100] ** 2).mean()) for j in range(0, len(y) - sr // 100, sr // 100)])
         soft, cuts, rough = np.convolve(e, np.ones(12) / 12, "same"), [0], []
@@ -135,9 +164,17 @@ def cut(slug, tsv, model="small"):
                 rough.append(pieces[k][0])
             cuts.append(j * sr // 100)
         cuts.append(len(y))
-        for (rid, _), a, z in zip(pieces, cuts, cuts[1:]):
+        for (rid, _), a, z in zip(pieces, cuts[:-1], cuts[1:], strict=True):
             sf.write(out / f"{rid}.wav", y[a:z], sr)
-        diff = [f"{' '.join(x for x, _ in said[a:b]) or '-'} > {' '.join(x[0] for x in heard[p:q]) or '-'}" for o, a, b, p, q in sm.get_opcodes() if o != "equal"]
+            e1 = e[a * 100 // sr : z * 100 // sr]
+            talk = float((e1 > 0.012).sum()) / 100 / max(1, len(words(dict(pieces)[rid])))
+            if not 0.09 < talk < 0.55:  # seconds of voice for each word: something is missing or too much
+                rough.append(f"{rid} {talk:.2f}s a word")
+        diff = [
+            f"{' '.join(x for x, _ in said[a:b]) or '-'} > {' '.join(x[0] for x in heard[p:q]) or '-'}"
+            for o, a, b, p, q in sm.get_opcodes()
+            if o != "equal"
+        ]
         print(f"{i:02d} match {sm.ratio():.2f}  {len(y) / sr:.0f}s  rough {rough}  {'; '.join(diff)}", flush=True)
         if sm.ratio() < 0.9 or rough:
             bad.append(i)
