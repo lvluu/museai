@@ -420,8 +420,10 @@
     },
 
     // The footer button: "Schedule" or "Share". Waits until the composer leaves (or says it is done).
-    async submit() {
-      const label = button('Schedule', { last: true }) && button('Save as draft') ? 'Schedule' : 'Share';
+    // `scheduled`: which one. Not read from the page: the "Schedule" option next to "Share now" is a button
+    // with the footer's name, so a reel to share now pressed that instead (2026-12-31).
+    async submit(scheduled) {
+      const label = scheduled ? 'Schedule' : 'Share';
       const b = await waitButton(label, { last: true, timeout: 60000 });
       b.click();
       const end = Date.now() + 120000;
@@ -462,17 +464,21 @@
       }
       await sleep(800);
       const heads = [].concat(captions).filter(Boolean).map((c) => fold(c).slice(0, 40));
+      // A published reel's row puts the video's length before its caption: "0:11 How to write…"
+      // (2026-12-31: no published reel ever matched, so one that was out read as missing).
+      const noLength = (t) => t.replace(/^\d{1,2}:\d{2}(?::\d{2})?(?=\s|$)/, '');
       const header = document.querySelector(SEL.row);
       const found = new Map();
       // The list renders lazily (and may drop rows that scrolled away): collect on every pass while
-      // scrolling to the end, until a pass adds nothing.
+      // scrolling to the end, until about 6 s of passes add nothing. Rows come in batches from the server: two
+      // dry passes (1.4 s) ended the scan early on a busy Mac, so posts that were there read as missing (2027-01-01).
       const scrollParent = (el) => {
         for (let p = el?.parentElement; p; p = p.parentElement) {
           if (p.scrollHeight > p.clientHeight + 20 && /auto|scroll/.test(getComputedStyle(p).overflowY)) return p;
         }
         return document.scrollingElement;
       };
-      for (let i = 0, idle = 0; i < 40 && idle < 2; i++) {
+      for (let i = 0, idle = 0; i < 80 && idle < 8; i++) {
         const before = found.size;
         const rows = [...document.querySelectorAll(SEL.row)];
         for (const r of rows) {
@@ -487,8 +493,8 @@
           found.set(key, {
             title, date, platform,
             thumb: rowThumb(r, imgs),
-            match: heads.some((h) => fold(title).startsWith(h)),
-            blank: !fold(title) || /^your reel reel\b/.test(fold(title)), // "Your reel Reel · <Page>"
+            match: heads.some((h) => [title, noLength(title)].some((t) => fold(t).startsWith(h))),
+            blank: !fold(noLength(title)) || /^your reel reel\b/.test(fold(noLength(title))), // "Your reel Reel · <Page>"
           });
         }
         idle = found.size === before ? idle + 1 : 0;

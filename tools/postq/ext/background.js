@@ -2,7 +2,7 @@ importScripts('follow.js'); // followDashboard: the badge counts the popup's lis
 // The version of this file, same as manifest.json (tests/test_postq_ext_version.py). Not getManifest():
 // after an update while Chrome was closed, Chrome starts with the new manifest but the old cached
 // service worker (2026-12-27: 0.61 code ran as "0.62", so it neither reloaded nor was refused).
-const CODE = '0.76';
+const CODE = '0.77';
 const QUEUE = 'http://127.0.0.1:8766';
 const DASH = 'http://127.0.0.1:18610/dashboard/posts';
 const CHUNK = 4 * 1024 * 1024; // bytes per executeScript call while moving a video into the tab
@@ -930,7 +930,7 @@ async function metaPost(stored, pg) {
   stored.video_id = item.video_id = 'meta-submitted';
   const mark = await api(`/${item.id}/mark`, { video_id: stored.video_id });
   if (!mark.ok) throw new Error(`could not mark the item submitted (HTTP ${mark.status}): not pressing ${when ? 'Schedule' : 'Share'}`);
-  const sent = await pg.step('submit');
+  const sent = await pg.step('submit', !!at);
   await say(`${sent.confirm} · checking the ${when ? 'Scheduled' : 'Published'} list`);
   await pg.go(list, `${BS}/posts/`);
   return checkMetaList(item, pg, list, at, note);

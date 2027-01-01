@@ -98,8 +98,10 @@ globalThis.postqAdapters.tiktok ??= (() => {
       || document.scrollingElement;
     scroller.scrollTop = 0; // virtualized: rows scrolled past are gone from the DOM
     await sleep(1200);
-    for (let i = 0, last = -1; i < 15 && rows.size !== last; i++) {
-      last = rows.size;
+    // Less than one screen a step: only ~11 rows are drawn at a time, and steps of 3000 px (30 rows) jumped
+    // over most of the list, so a video that was there read as missing (2026-12-31).
+    for (let i = 0, still = 0; i < 40 && still < 2; i++) {
+      const [size, top] = [rows.size, scroller.scrollTop];
       for (const a of document.querySelectorAll('a[href*="/video/"]')) {
         const id = a.getAttribute('href').match(/\/video\/(\d+)/)?.[1];
         // The row: the largest ancestor whose links all go to this one video.
@@ -112,8 +114,9 @@ globalThis.postqAdapters.tiktok ??= (() => {
           || [...row.querySelectorAll('*')].some((e) => getComputedStyle(e).backgroundImage !== 'none');
         if (id) rows.set(id, { id, caption, line: timeLine, at: timeLine ? rowTime(timeLine) : null, thumb });
       }
-      scroller.scrollTop += 3000;
+      scroller.scrollTop += Math.max(300, Math.round(scroller.clientHeight * 0.8));
       await sleep(700);
+      still = rows.size === size && scroller.scrollTop === top ? still + 1 : 0;
     }
     return [...rows.values()];
   }
