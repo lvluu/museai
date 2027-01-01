@@ -50,10 +50,16 @@ LAYOUTS = {
 ASPECT, L = "16:9", LAYOUTS["16:9"]
 W, H = L["size"]
 LEAD = 3.2  # date card alone before the first line
+HOOK_LEAD = 0.25  # "open": "hook": the first line starts at once over the first picture
 OFF = 0.5  # voice starts this long after a shot's dissolve begins
 XF = 0.9  # dissolve between shots
 OUTRO = 7.0  # word recap at the end
 NO_TEXT = "No text, letters, subtitles, captions, logos or watermarks anywhere in the image."
+
+
+def hooked(ep):
+    """An episode that opens on its first line ("open": "hook") in place of the date card and a greeting."""
+    return ep.get("open") == "hook"
 
 
 def load(name):
@@ -161,7 +167,7 @@ def cmd_new(a):
         sys.exit(f"{f} exists")
     ep = {"seed": p["id"], "theme": p["theme"], "frame": p["frame"], "look": p["look"], "voice": p["voice"],
           "music": p["music"], "date": a.date or (date.today() + timedelta(days=1)).isoformat(), "slug": d.name, "aspect": a.aspect,
-          "title": "", "title_vi": "",
+          "open": "hook", "title": "", "title_vi": "", "hook_vi": "", "ask": "", "answer": None,
           "brief": {"truth": p["truth"], "shape": p["shape"], "theme": f"{p['theme_zh']} ({p['theme_vi']})"},
           "lines": [{"zh": "", "vi": "", "shot": "", "word": None}]}
     f.write_text(json.dumps(ep, ensure_ascii=False, indent=1) + "\n")
@@ -383,7 +389,8 @@ def caption_png(ln, out):
     y0 = H - ln.get("bottom", L["bottom"]) - block
     gradient(img, max(0, y0 - 160), 175)
     y = draw_ruby(img, pairs, y0, hz_size=hz, py_size=py)
-    pill(img, W / 2, y + 6, ln["vi"], fv)
+    if ln["vi"]:
+        pill(img, W / 2, y + 6, ln["vi"], fv)
     img.save(out)
 
 
@@ -419,6 +426,48 @@ def card_png(ep, out):
     vf = font(FONT_IT, 40)
     for k, row in enumerate(wrap(vf, ep["title_vi"], W - 2 * L["side"])):
         draw_shadow_text(img, ((W - tw(vf, row)) / 2, y + 12 + k * 54), row, vf, (*CREAM, 235))
+    img.save(out)
+
+
+def hook_png(ep, out):
+    """Opening of an "open": "hook" episode: what this is and the date in small type, the first line big in
+    Vietnamese. No veil: the first picture stays as bright as it is."""
+    from PIL import Image, ImageDraw
+
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    top = L["card_y"] - 150
+    d = date.fromisoformat(ep["date"])
+    small = font(FONT_LAT, 30)
+    tag = f"LUYỆN NGHE HSK  ·  {d:%d.%m}"
+    w = tw(small, tag) + 48
+    box = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(box).rounded_rectangle(((W - w) / 2, top, (W + w) / 2, top + 58), radius=29, fill=(20, 18, 16, 130))
+    img.alpha_composite(box)
+    ImageDraw.Draw(img).text((W / 2, top + 29), tag, font=small, fill=(*CREAM, 255), anchor="mm")
+    big = font(FONT_VI, 84)
+    for k, row in enumerate(wrap(big, ep.get("hook_vi") or ep["lines"][0]["vi"], W - 2 * L["side"])):
+        draw_shadow_text(img, ((W - tw(big, row)) / 2, top + 88 + k * 104), row, big, (255, 255, 255, 255),
+                         shadow=210, r=7)
+    img.save(out)
+
+
+def ask_png(text, out):
+    """The one thing to listen for, over the second line."""
+    from PIL import Image, ImageDraw
+
+    img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    fh, ft = font(FONT_LAT, 28), font(FONT_LAT, 42)
+    rows = wrap(ft, text, W - 2 * L["side"] - 60)
+    w = max(tw(ft, r) for r in rows) + 80
+    y = L["word_y"]
+    box = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    ImageDraw.Draw(box).rounded_rectangle(((W - w) / 2, y, (W + w) / 2, y + 86 + 56 * len(rows)), radius=20,
+                                          fill=(20, 18, 16, 165))
+    img.alpha_composite(box)
+    dr = ImageDraw.Draw(img)
+    dr.text((W / 2, y + 36), "NGHE VÀ TÌM", font=fh, fill=(*CREAM, 210), anchor="mm")
+    for k, r in enumerate(rows):
+        dr.text((W / 2, y + 92 + 56 * k), r, font=ft, fill=(255, 255, 255, 255), anchor="mm")
     img.save(out)
 
 
@@ -458,6 +507,13 @@ def outro_png(ep, out):
         x += f.getlength(t)
     fh, fp, fv = font(FONT_HZ, 54), font(FONT_LAT, 32), font(FONT_IT, 34)
     y = 540 if tall else 270
+    if ep.get("answer"):  # what the question over the second line was listening for
+        an = ep["answer"]
+        y = draw_ruby(img, syllables(an["zh"], an.get("py")), y - 10, hz_size=72, py_size=34)
+        for row in wrap(fv, an["vi"], W - 2 * L["side"]):
+            draw_shadow_text(img, ((W - tw(fv, row)) / 2, y), row, fv, (*CREAM, 240))
+            y += 46
+        y += 60
     for wd in words:
         if tall:  # hanzi and pinyin on one row, the meaning under them
             dr.text((200, y), wd["zh"], font=fh, fill=(255, 255, 255, 255))
@@ -478,16 +534,23 @@ def cmd_captions(a):
     cap = d / "cap"
     cap.mkdir(exist_ok=True)
     for i, ln in enumerate(ep["lines"]):
-        caption_png(ln, cap / f"l{i:02d}.png")
+        # the hook line's Vietnamese is already big on its card
+        caption_png({**ln, "vi": ""} if hooked(ep) and i == 0 else ln, cap / f"l{i:02d}.png")
         if ln.get("word"):
             word_png(ln["word"], cap / f"w{i:02d}.png")
         print(f"l{i:02d} " + " ".join(p for _, p in syllables(ln["zh"], ln.get("py")) if p))
-    card_png(ep, cap / "card.png")
+    (hook_png if hooked(ep) else card_png)(ep, cap / "card.png")
+    if ep.get("ask"):
+        ask_png(ep["ask"], cap / "ask.png")
     outro_png(ep, cap / "outro.png")
     print(f"captions: {cap}")
 
 
 # ---------------------------------------------------------------- stills / music
+
+
+REF = ("The attached picture shows the same place, objects and people: keep them exactly as they look there, in a new "
+       "photograph from a new camera position.")
 
 
 def muse_key():
@@ -497,11 +560,16 @@ def muse_key():
     sys.exit("no data/api_key (MUSEAI_HOME)")
 
 
-def still(prompt, out, key):
+def still(prompt, out, key, ref=None):
     import base64
     import urllib.request
 
-    body = json.dumps({"prompt": prompt, "n": 1, "size": f"{W}x{H}", "response_format": "b64_json"}).encode()
+    body = {"prompt": prompt, "n": 1, "size": f"{W}x{H}", "response_format": "b64_json"}
+    if ref:
+        raw = ref.read_bytes()
+        kind = "webp" if raw[8:12] == b"WEBP" else "jpeg" if raw[:2] == b"\xff\xd8" else "png"
+        body |= {"image": f"data:image/{kind};base64,{base64.b64encode(raw).decode()}", "prompt": f"{REF} {prompt}"}
+    body = json.dumps(body).encode()
     base = os.environ.get("MUSEAI_BASE", "http://127.0.0.1:18610")
     for k in range(6):
         try:
@@ -530,11 +598,23 @@ def cmd_stills(a):
     for i, ln in enumerate(ep["lines"]):
         out = st / f"s{i:02d}.png"
         if not out.exists() or (a.only and i in a.only):
-            jobs.append((f"{look['block']} {ln['shot']} {no_text()}", out))
-    with ThreadPoolExecutor(a.j) as ex:
-        res = list(ex.map(lambda j: (j[1].name, still(j[0], j[1], key)), jobs))
+            ref = st / f"s{ln['ref']:02d}.png" if "ref" in ln else None
+            jobs.append((f"{look['block']} {ln['shot']} {no_text()}", out, key, ref))
+    # a line with "ref": N keeps the place and things of line N's picture, so line N's picture is made first
+    res = []
+    while jobs:
+        todo = {j[1] for j in jobs}
+        now = [j for j in jobs if j[3] not in todo]
+        if not now:
+            sys.exit(f"stills: lines refer to each other in a circle: {sorted(x.name for x in todo)}")
+        gone = sorted({j[3].name for j in now if j[3] and not j[3].exists()})
+        if gone:
+            sys.exit(f"stills: reference {gone} missing" + (f"; FAILED {[n for n, ok in res if not ok]}" if res else ""))
+        with ThreadPoolExecutor(a.j) as ex:
+            res += list(ex.map(lambda j: (j[1].name, still(*j)), now))
+        jobs = [j for j in jobs if j not in now]
     bad = [n for n, ok in res if not ok]
-    print(f"stills: {len(jobs) - len(bad)}/{len(jobs)} new in {st}" + (f"; FAILED {bad}" if bad else ""))
+    print(f"stills: {len(res) - len(bad)}/{len(res)} new in {st}" + (f"; FAILED {bad}" if bad else ""))
     sys.exit(1 if bad else 0)
 
 
@@ -609,8 +689,9 @@ def plan(d, ep):
     durs = json.loads((d / "vo/durations.json").read_text())
     t, out = 0.0, []
     n = len(ep["lines"])
+    lead = HOOK_LEAD if hooked(ep) else LEAD
     for i, ln in enumerate(ep["lines"]):
-        off = LEAD if i == 0 else OFF
+        off = lead if i == 0 else OFF
         vo = durs[f"l{i:02d}"]
         pause = ln.get("pause", 1.3 if ln["zh"].rstrip().endswith(("。", "？", "！", "…")) else 0.8)
         slot = off + vo + pause
@@ -635,7 +716,7 @@ def clip_input(src, seg, length, start=0.0):
     return [*skip, *(["-t", f"{seg:.3f}"] if slow == 1.0 else []), "-i", str(src)], slow
 
 
-def seg_video(d, p, ln, build, enc):
+def seg_video(d, p, ln, build, enc, hook=False):
     i = p["i"]
     src = d / "stills" / f"s{i:02d}.mp4"
     if not src.exists():
@@ -653,7 +734,8 @@ def seg_video(d, p, ln, build, enc):
         inp, slow = clip_input(src, p["seg"], dur(src), ln.get("in", 0.0))
         base = (f"[0:v]setpts={slow:.4f}*(PTS-STARTPTS),{cover(W, H, ln.get('cx', 0.5))},"
                 f"fps={FPS},trim=0:{p['seg']:.3f},setpts=PTS-STARTPTS")
-    grade = "eq=contrast=0.97:saturation=0.9:gamma=1.02,noise=alls=5:allf=t,vignette=PI/5"
+    grade = ("eq=saturation=1.04:gamma=1.04,noise=alls=3:allf=t,vignette=PI/9" if hook  # bright, clear colour
+             else "eq=contrast=0.97:saturation=0.9:gamma=1.02,noise=alls=5:allf=t,vignette=PI/5")
     fc = [f"{base},{grade},format=rgba[v0]"]
     ov = []  # (png, t0, t1)
     a0, a1 = max(0.0, p["off"] - 0.25), p["off"] + p["vo"] + 0.45
@@ -662,12 +744,16 @@ def seg_video(d, p, ln, build, enc):
         ov.append((d / "cap" / f"w{i:02d}.png", a0 + 0.3, min(p["seg"] - 0.2, a1 + 1.2)))
     if i == 0:
         ov.insert(0, (d / "cap" / "card.png", 0.2, a1 + 0.2))
+    if i == 1 and (d / "cap" / "ask.png").exists():
+        ov.append((d / "cap" / "ask.png", a0, p["seg"] - 0.2))
     if p["seg"] > p["slot"] + XF + 1:  # last shot: the word recap after the final line
         ov.append((d / "cap" / "outro.png", p["slot"], p["seg"]))
     last = "v0"
     for k, (png, t0, t1) in enumerate(ov, 1):
         inp += ["-loop", "1", "-framerate", str(FPS), "-t", f"{p['seg']:.3f}", "-i", str(png)]
-        fc.append(f"[{k}:v]format=rgba,fade=t=in:st={t0:.2f}:d=0.35:alpha=1,"
+        # the hook is readable on the very first frame (also the picture a platform shows before play)
+        fade_in = "" if hook and i == 0 else f"fade=t=in:st={t0:.2f}:d=0.35:alpha=1,"
+        fc.append(f"[{k}:v]format=rgba,{fade_in}"
                   f"fade=t=out:st={max(t0 + 0.4, t1 - 0.35):.2f}:d=0.35:alpha=1[o{k}]")
         fc.append(f"[{last}][o{k}]overlay=0:0:format=auto[v{k}]")
         last = f"v{k}"
@@ -770,7 +856,7 @@ def cmd_compose(a):
     nv = os.environ.get("HV_NVENC") == "1"
     enc = (["-c:v", "h264_nvenc", "-preset", "p5", "-cq", "20", "-b:v", "0"] if nv
            else ["-c:v", "libx264", "-preset", "medium", "-crf", "19"]) + ["-pix_fmt", "yuv420p", "-r", str(FPS)]
-    segs = [seg_video(d, p, ep["lines"][p["i"]], build, enc) for p in pl]  # no zip(strict=): Mac python3 is 3.9
+    segs = [seg_video(d, p, ep["lines"][p["i"]], build, enc, hooked(ep)) for p in pl]  # no zip(strict=): Mac python3 is 3.9
     print(f"compose: {len(segs)} shots", flush=True)
     total = pl[-1]["end"]
     # video: dissolve chain
@@ -780,7 +866,8 @@ def cmd_compose(a):
     for k in range(1, len(segs)):
         fc.append(f"[{last}][{k}:v]xfade=transition=fade:duration={XF}:offset={pl[k]['start']:.3f}[x{k}]")
         last = f"x{k}"
-    fc.append(f"[{last}]fade=t=in:st=0:d=1.2,fade=t=out:st={total - 2.5:.2f}:d=2.5,format=yuv420p[v]")
+    opening = "" if hooked(ep) else "fade=t=in:st=0:d=1.2,"  # a hook never starts on black
+    fc.append(f"[{last}]{opening}fade=t=out:st={total - 2.5:.2f}:d=2.5,format=yuv420p[v]")
     ainp, afc = sound(d, pl, music, len(segs))
     inp += ainp
     fc += afc
@@ -860,7 +947,8 @@ def cmd_deliver(a):
         run(["uv", "run", "--no-project", "--python", "3.12", "--with", "opencv-python-headless==4.10.0.84",
              "--with", "pillow==11.0.0", "--with", "fonttools", "python",
              str(tool), "podcast", str(thumbs), *map(str, stills), "--name", slug, *wide,
-             "--title", ep["title_vi"], "--zh", ep["title"], "--badge", "TRUYỆN TIẾNG TRUNG"])
+             "--title", ep["title_vi"], "--zh", ep["title"], "--badge",
+             "LUYỆN NGHE HSK" if hooked(ep) else "TRUYỆN TIẾNG TRUNG"])
     folder.mkdir(parents=True, exist_ok=True)
     when = f"{day:%a %d-%m} {a.time.replace('h', ':')}"
     (folder / "captions.txt").write_text("\n\n".join(

@@ -100,3 +100,39 @@ def test_new_sound_needs_the_music_and_a_film_of_the_same_length(tmp_path, monke
     (tmp_path / "music.m4a").write_bytes(b"")
     with pytest.raises(SystemExit, match="miss their captions"):
         podcast.cmd_sound(args)
+
+
+def test_a_hook_episode_speaks_at_once_and_others_keep_the_date_card(tmp_path):
+    lines = [{"zh": "一。", "vi": "a"}, {"zh": "二。", "vi": "b"}]
+    (tmp_path / "vo").mkdir()
+    (tmp_path / "vo/durations.json").write_text(json.dumps({"l00": 2.0, "l01": 2.0}))
+    old, new = podcast.plan(tmp_path, {"lines": lines}), podcast.plan(tmp_path, {"lines": lines, "open": "hook"})
+    assert old[0]["off"] == podcast.LEAD == 3.2
+    assert new[0]["off"] < 0.5
+    assert old[1]["start"] - new[1]["start"] == pytest.approx(podcast.LEAD - podcast.HOOK_LEAD)
+
+
+def stills(tmp_path, monkeypatch, lines):
+    made = []
+
+    def fake(prompt, out, key, ref=None):
+        made.append((out.name, ref and ref.name))
+        out.write_bytes(b"x")
+        return True
+
+    (tmp_path / "episode.json").write_text(json.dumps({"look": "water-dream", "lines": lines}))
+    monkeypatch.setattr(podcast, "still", fake)
+    monkeypatch.setattr(podcast, "muse_key", lambda: "k")
+    with pytest.raises(SystemExit) as e:
+        podcast.cmd_stills(argparse.Namespace(dir=str(tmp_path), j=1, only=None))
+    return made, e.value.code
+
+
+def test_a_still_waits_for_the_picture_it_refers_to(tmp_path, monkeypatch):
+    made, rc = stills(tmp_path, monkeypatch, [{"shot": "a", "ref": 2}, {"shot": "b"}, {"shot": "c", "ref": 1}])
+    assert made == [("s01.png", None), ("s02.png", "s01.png"), ("s00.png", "s02.png")] and rc == 0
+
+
+def test_stills_that_refer_in_a_circle_stop(tmp_path, monkeypatch):
+    made, rc = stills(tmp_path, monkeypatch, [{"shot": "a", "ref": 1}, {"shot": "b", "ref": 0}])
+    assert made == [] and "circle" in rc
