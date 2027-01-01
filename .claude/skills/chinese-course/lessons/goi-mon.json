@@ -1,0 +1,1742 @@
+{
+ "slug": "goi-mon",
+ "title": "Gọi món|và ăn uống",
+ "sub": "20 câu, từ lúc vào quán tới lúc tính tiền",
+ "unit": "Mục",
+ "next": "Xem tiếp: Mua sắm và trả giá",
+ "cover": {
+  "big": [
+   "Gọi món",
+   "tránh ớt!"
+  ],
+  "sub": "20 câu tiếng Trung",
+  "words": [
+   "水煮鱼|shuǐzhǔ yú|🌶️",
+   "服务员|fúwùyuán|🙋",
+   "买单|mǎidān|💵"
+  ]
+ },
+ "open": [
+  {
+   "say": "Bạn không ăn được cay, nên chọn món nào nghe hiền nhất trên thực đơn."
+  },
+  {
+   "say": "{水煮鱼。}",
+   "flash": true
+  },
+  {
+   "say": "Dịch từng chữ là cá luộc nước."
+  },
+  {
+   "say": "Mười phút sau, tô cá bưng ra, ớt đỏ phủ kín tới mức không thấy con cá đâu."
+  },
+  {
+   "say": "Bài này có hai mươi câu, từ lúc bước vào quán tới lúc tính tiền. Cuối bài, bạn tự gọi một bữa cho hai người, không dính trái ớt nào."
+  },
+  {
+   "say": "Mỗi câu đúng bạn tự cộng một điểm. Cả bài có bốn mươi lăm điểm."
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Vào quán",
+   "intro": "Phần một. Vừa bước qua cửa, nhân viên đã hỏi bạn một câu rồi.",
+   "phrases": [
+    {
+     "zh": "几位？",
+     "py": [
+      "jǐ",
+      "wèi"
+     ],
+     "vi": "Mấy người ạ?",
+     "en": "How many people?",
+     "first": true,
+     "teach": [
+      {
+       "say": "{几位？} Mấy người ạ?"
+      },
+      {
+       "say": "{位} dùng để đếm người cho lịch sự, như mình nói mấy vị.",
+       "note": "位: đếm người, lịch sự"
+      },
+      {
+       "say": "Đi hai người thì đáp {两个人}. Đi một mình thì {一个人}.",
+       "note": "两个人 hai người · 一个人 một người"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Nhân viên đứng ở cửa hỏi bạn {几位？} Theo bạn, họ muốn biết gì?",
+      "q": "几位？",
+      "opts": [
+       {
+        "t": "Bạn đi mấy người"
+       },
+       {
+        "t": "Bạn ăn mấy món"
+       }
+      ],
+      "ans": 0,
+      "why": "{几} là mấy, {位} là vị. Mấy vị, tức là mấy người.",
+      "note": "几 mấy · 位 vị"
+     },
+     "write": {
+      "ch": "位",
+      "hv": "vị",
+      "say": "Chữ {位} có người ở bên trái. Bên phải là chữ lập, nghĩa là đứng.",
+      "tip": "亻 người + 立 đứng, 7 nét"
+     }
+    },
+    {
+     "zh": "可以坐这里吗？",
+     "py": [
+      "kě",
+      "yǐ",
+      "zuò",
+      "zhè",
+      "lǐ",
+      "ma"
+     ],
+     "vi": "Ngồi đây được không?",
+     "en": "Can I sit here?",
+     "teach": [
+      {
+       "say": "{可以坐这里吗？} Ngồi đây được không?"
+      },
+      {
+       "say": "Muốn xin phép làm gì, đặt việc đó vào giữa {可以} và {吗}.",
+       "note": "可以 + việc muốn làm + 吗？"
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Bạn thích ngồi cạnh cửa sổ. Cạnh cửa sổ là {靠窗}. Xếp thành câu nhé.",
+      "goal": "Có chỗ cạnh cửa sổ không?",
+      "tiles": [
+       "靠窗的",
+       "吗",
+       "有"
+      ],
+      "ans": [
+       2,
+       0,
+       1
+      ],
+      "why": "{有靠窗的吗？} Quán đông cũng cứ hỏi, biết đâu còn.",
+      "note": "有 + thứ cần tìm + 吗？"
+     },
+     "write": {
+      "ch": "坐",
+      "hv": "tọa",
+      "say": "Chữ {坐} vẽ hai người ngồi trên mặt đất.",
+      "tip": "人 + 人 ngồi trên 土 đất, 7 nét"
+     }
+    },
+    {
+     "zh": "扫码点菜",
+     "py": [
+      "sǎo",
+      "mǎ",
+      "diǎn",
+      "cài"
+     ],
+     "vi": "Quét mã gọi món",
+     "en": "Scan the code to order",
+     "first": true,
+     "teach": [
+      {
+       "say": "{扫码点菜}. Quét mã gọi món."
+      },
+      {
+       "say": "Nhiều quán ở Trung Quốc giờ không đưa thực đơn nữa. Bạn quét mã trên bàn rồi chọn món ngay trên điện thoại.",
+       "note": "Quét mã trên bàn, chọn món trên điện thoại"
+      },
+      {
+       "say": "Điện thoại không có mạng thì hỏi {有菜单吗？}, có thực đơn không.",
+       "note": "有菜单吗？ Có thực đơn không?"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "pic": "📱",
+      "ask": "Trên bàn dán một mã vuông, bên cạnh ghi {扫码点菜}. Quét vào thì được gì?",
+      "q": "扫码点菜",
+      "opts": [
+       {
+        "t": "Vào wifi"
+       },
+       {
+        "t": "Gọi món"
+       }
+      ],
+      "ans": 1,
+      "why": "{扫码} là quét mã, {点菜} là gọi món.",
+      "note": "扫码 quét mã · 点菜 gọi món"
+     },
+     "write": {
+      "ch": "菜",
+      "hv": "thái",
+      "say": "Phía trên chữ {菜} là cỏ. Nghĩa gốc của nó là rau, sau này món ăn nào cũng gọi là {菜}.",
+      "tip": "艹 cỏ ở trên, 11 nét"
+     }
+    },
+    {
+     "zh": "我先看看菜单",
+     "py": [
+      "wǒ",
+      "xiān",
+      "kàn",
+      "kan",
+      "cài",
+      "dān"
+     ],
+     "vi": "Để tôi xem thực đơn đã",
+     "en": "Let me look at the menu first",
+     "teach": [
+      {
+       "say": "{我先看看菜单}. Để tôi xem thực đơn đã."
+      },
+      {
+       "say": "Nhân viên đứng chờ mà bạn chưa chọn xong thì cứ nói câu này, rồi thong thả lật từng trang."
+      },
+      {
+       "say": "{先} là làm trước. {我先吃} là tôi ăn trước nhé.",
+       "note": "先 + việc: làm việc đó trước"
+      }
+     ],
+     "game": {
+      "kind": "reply",
+      "ask": "Đến lượt bạn. Vừa ngồi xuống, nhân viên đã cầm sổ tới.",
+      "a": {
+       "zh": "可以点菜了吗？",
+       "vi": "Mình gọi món được chưa ạ?"
+      },
+      "hint": "Để tôi xem thực đơn đã",
+      "help": "trước = 先",
+      "b": {
+       "zh": "我先看看菜单。",
+       "vi": "Để tôi xem thực đơn đã."
+      }
+     },
+     "write": {
+      "ch": "先",
+      "hv": "tiên",
+      "say": "Phần dưới chữ {先} vẽ hai cái chân. Chân bước trước thì tới trước.",
+      "tip": "儿 hai chân ở dưới, 6 nét"
+     }
+    }
+   ],
+   "talk": {
+    "place": "Ở cửa quán",
+    "say": "Nghe hai người vừa bước vào một quán ăn.",
+    "again": "nosub",
+    "lines": [
+     {
+      "who": "b",
+      "zh": "欢迎光临！几位？",
+      "py": [
+       "huān",
+       "yíng",
+       "guāng",
+       "lín",
+       "jǐ",
+       "wèi"
+      ],
+      "vi": "Mời vào! Mấy người ạ?"
+     },
+     {
+      "who": "a",
+      "zh": "两个人。可以坐这里吗？",
+      "py": [
+       "liǎng",
+       "ge",
+       "rén",
+       "kě",
+       "yǐ",
+       "zuò",
+       "zhè",
+       "lǐ",
+       "ma"
+      ],
+      "vi": "Hai người. Ngồi đây được không?"
+     },
+     {
+      "who": "b",
+      "zh": "可以，请坐。扫码点菜。",
+      "py": [
+       "kě",
+       "yǐ",
+       "qǐng",
+       "zuò",
+       "sǎo",
+       "mǎ",
+       "diǎn",
+       "cài"
+      ],
+      "vi": "Được, mời ngồi. Quét mã gọi món nhé."
+     },
+     {
+      "who": "a",
+      "zh": "好，我先看看菜单。",
+      "py": [
+       "hǎo",
+       "wǒ",
+       "xiān",
+       "kàn",
+       "kan",
+       "cài",
+       "dān"
+      ],
+      "vi": "Vâng, để tôi xem thực đơn đã."
+     }
+    ]
+   }
+  },
+  {
+   "title": "Đọc tên món",
+   "intro": "Phần hai. Tên món nhìn dài vậy thôi, trong đó thường có một chữ cho biết món đó nấu kiểu gì.",
+   "groups": [
+    {
+     "words": [
+      "炒饭|chǎo fàn|cơm chiên|sao phạn|🍳 🍚",
+      "煮鸡蛋|zhǔ jī dàn|trứng luộc|chử kê đản|🥚",
+      "蒸鱼|zhēng yú|cá hấp|chưng ngư|🐟 ♨️",
+      "烤鸭|kǎo yā|vịt quay|khảo áp|🦆 🔥",
+      "炸鸡|zhá jī|gà rán|tạc kê|🍗"
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Nghe tên món, tìm đúng hình.",
+      "ask": [
+       4,
+       3,
+       5
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Thực đơn còn có {烤羊肉}. {羊肉} là thịt cừu. Món này làm kiểu gì?",
+     "q": "烤羊肉",
+     "opts": [
+      {
+       "t": "Cừu nướng"
+      },
+      {
+       "t": "Cừu hấp"
+      }
+     ],
+     "ans": 0,
+     "why": "{烤} là quay, là nướng. Thấy chữ này là gần như ngửi được mùi khói.",
+     "note": "炒 xào · 煮 luộc · 蒸 hấp · 烤 nướng · 炸 chiên"
+    },
+    {
+     "kind": "pick",
+     "ask": "Món này là {鱼香肉丝}. Có chữ cá, có chữ thịt. Theo bạn, trong món này có cá không?",
+     "q": "鱼香肉丝 có cá không?",
+     "opts": [
+      {
+       "t": "Có"
+      },
+      {
+       "t": "Không"
+      }
+     ],
+     "ans": 1,
+     "why": "Không có con cá nào. Đó là thịt heo xào với loại gia vị mà người Tứ Xuyên hay dùng để nấu cá.",
+     "note": "鱼香肉丝: thịt heo xào, không có cá"
+    }
+   ],
+   "write": {
+    "ch": "鱼",
+    "hv": "ngư",
+    "say": "Ngày xưa chữ {鱼} vẽ một con cá. Nét ngang cuối cùng là cái đuôi.",
+    "tip": "8 nét, nét ngang cuối là đuôi cá"
+   }
+  },
+  {
+   "title": "Gọi món",
+   "intro": "Phần ba. Chọn được món rồi thì gọi thôi.",
+   "phrases": [
+    {
+     "zh": "服务员，点菜！",
+     "py": [
+      "fú",
+      "wù",
+      "yuán",
+      "diǎn",
+      "cài"
+     ],
+     "vi": "Em ơi, cho gọi món!",
+     "en": "Excuse me, we'd like to order!",
+     "teach": [
+      {
+       "say": "{服务员，点菜！} Em ơi, cho gọi món!"
+      },
+      {
+       "say": "{服务员} là nhân viên phục vụ. Quán ồn thì cứ gọi lớn lên, không ai thấy lạ đâu.",
+       "note": "服务员: nhân viên phục vụ"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn làm rớt đôi đũa, cần gọi nhân viên lại. Gọi thế nào?",
+      "q": "Gọi nhân viên lại",
+      "opts": [
+       {
+        "t": "服务员！",
+        "s": "fúwùyuán"
+       },
+       {
+        "t": "老师！",
+        "s": "lǎoshī"
+       }
+      ],
+      "ans": 0,
+      "why": "{服务员！} Còn {老师} là thầy cô giáo.",
+      "note": "服务员 nhân viên · 老师 thầy cô"
+     },
+     "write": {
+      "ch": "点",
+      "hv": "điểm",
+      "say": "Bốn chấm dưới chữ {点} là lửa. Khách gọi món là bếp nổi lửa.",
+      "tip": "灬 lửa ở dưới, 9 nét"
+     }
+    },
+    {
+     "zh": "来一份炒青菜",
+     "py": [
+      "lái",
+      "yí",
+      "fèn",
+      "chǎo",
+      "qīng",
+      "cài"
+     ],
+     "vi": "Cho một phần rau xào",
+     "en": "One stir-fried greens, please",
+     "teach": [
+      {
+       "say": "{来一份炒青菜}. Cho một phần rau xào."
+      },
+      {
+       "say": "{来} bình thường là đến. Khi gọi món, nó nghĩa là cho tôi.",
+       "note": "来 + món: cho tôi món đó"
+      },
+      {
+       "say": "Món xào đếm bằng {份}, là phần. Cơm với mì đếm bằng {碗}, là chén, là tô.",
+       "note": "份 phần · 碗 chén, tô"
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Giờ gọi hai phần gà rán. Xếp thành câu nhé.",
+      "goal": "Cho hai phần gà rán",
+      "tiles": [
+       "炸鸡",
+       "来",
+       "两份"
+      ],
+      "ans": [
+       1,
+       2,
+       0
+      ],
+      "why": "{来两份炸鸡}. Đổi món nào vào cuối câu cũng được.",
+      "note": "来 + số phần + món"
+     },
+     "write": {
+      "ch": "份",
+      "hv": "phần",
+      "say": "Chữ {份} có người đứng cạnh chữ phân, nghĩa là chia. Chia ra, mỗi người một phần.",
+      "tip": "亻 người + 分 chia, 6 nét"
+     }
+    },
+    {
+     "zh": "有什么推荐的？",
+     "py": [
+      "yǒu",
+      "shén",
+      "me",
+      "tuī",
+      "jiàn",
+      "de"
+     ],
+     "vi": "Quán có món nào ngon?",
+     "en": "What do you recommend?",
+     "teach": [
+      {
+       "say": "{有什么推荐的？} Quán có món nào ngon?"
+      },
+      {
+       "say": "{推荐} là giới thiệu. Không biết gọi gì thì để nhân viên chọn giúp.",
+       "note": "推荐: giới thiệu món ngon"
+      },
+      {
+       "say": "Có điều, ở quán Tứ Xuyên, món họ thích giới thiệu hay là món cay. Phần sau có câu để bạn hỏi lại."
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "hear": true,
+      "ask": "Nhân viên đáp {我推荐清蒸鱼}. Họ giới thiệu món gì?",
+      "q": "Nhân viên giới thiệu món gì?",
+      "opts": [
+       {
+        "t": "Cá hấp"
+       },
+       {
+        "t": "Cá nướng"
+       }
+      ],
+      "ans": 0,
+      "why": "{蒸} là hấp. {清蒸鱼} là cá hấp, món này không cay.",
+      "note": "清蒸鱼: cá hấp, không cay"
+     },
+     "write": {
+      "ch": "推",
+      "hv": "thôi",
+      "say": "Bên trái chữ {推} là bàn tay. Gặp chữ này trên cửa ra vào thì bạn đẩy.",
+      "tip": "扌 bàn tay, 11 nét. Trên cửa: đẩy"
+     }
+    },
+    {
+     "zh": "就这些，谢谢",
+     "py": [
+      "jiù",
+      "zhè",
+      "xiē",
+      "xiè",
+      "xie"
+     ],
+     "vi": "Vậy thôi, cảm ơn",
+     "en": "That's all, thanks",
+     "teach": [
+      {
+       "say": "{就这些，谢谢}. Vậy thôi, cảm ơn."
+      },
+      {
+       "say": "{这些} là những cái này. Gọi đủ rồi thì chốt bằng câu này.",
+       "note": "Gọi xong rồi: 就这些"
+      }
+     ],
+     "game": {
+      "kind": "reply",
+      "ask": "Đến lượt bạn. Bạn đã gọi đủ món, nhân viên hỏi thêm.",
+      "a": {
+       "zh": "还要别的吗？",
+       "vi": "Còn lấy gì nữa không ạ?"
+      },
+      "hint": "Vậy thôi, cảm ơn",
+      "help": "những cái này = 这些",
+      "b": {
+       "zh": "就这些，谢谢！",
+       "vi": "Vậy thôi, cảm ơn!"
+      }
+     },
+     "write": {
+      "ch": "这",
+      "hv": "giá",
+      "say": "Chữ {这} có chữ văn ngồi trên bộ đi. Viết chữ văn trước, bộ đi sau cùng.",
+      "tip": "文 trước, 辶 sau, 7 nét"
+     }
+    }
+   ],
+   "talk": {
+    "place": "Gọi món",
+    "say": "Nghe một bàn đang gọi món. Lát nữa tới lượt bạn gọi.",
+    "again": "role",
+    "role": "a",
+    "turn": "Bây giờ bạn là khách. Nói phần của bạn thành tiếng nhé.",
+    "lines": [
+     {
+      "who": "a",
+      "zh": "服务员，点菜！有什么推荐的？",
+      "py": [
+       "fú",
+       "wù",
+       "yuán",
+       "diǎn",
+       "cài",
+       "yǒu",
+       "shén",
+       "me",
+       "tuī",
+       "jiàn",
+       "de"
+      ],
+      "vi": "Em ơi, gọi món! Quán có món nào ngon?"
+     },
+     {
+      "who": "b",
+      "zh": "我们的烤鸭很好吃。",
+      "py": [
+       "wǒ",
+       "men",
+       "de",
+       "kǎo",
+       "yā",
+       "hěn",
+       "hǎo",
+       "chī"
+      ],
+      "vi": "Vịt quay ở đây ngon lắm."
+     },
+     {
+      "who": "a",
+      "zh": "来一份烤鸭，两碗米饭。",
+      "py": [
+       "lái",
+       "yí",
+       "fèn",
+       "kǎo",
+       "yā",
+       "liǎng",
+       "wǎn",
+       "mǐ",
+       "fàn"
+      ],
+      "vi": "Cho một phần vịt quay, hai chén cơm."
+     },
+     {
+      "who": "b",
+      "zh": "还要别的吗？",
+      "py": [
+       "hái",
+       "yào",
+       "bié",
+       "de",
+       "ma"
+      ],
+      "vi": "Còn lấy gì nữa không ạ?"
+     },
+     {
+      "who": "a",
+      "zh": "就这些，谢谢。",
+      "py": [
+       "jiù",
+       "zhè",
+       "xiē",
+       "xiè",
+       "xie"
+      ],
+      "vi": "Vậy thôi, cảm ơn."
+     }
+    ]
+   },
+   "menu": {
+    "title": "川味小馆",
+    "name": "Quán ăn Tứ Xuyên",
+    "say": "Đây là thực đơn của một quán Tứ Xuyên. Nghe khách gọi món, rồi tìm món đó trên thực đơn.",
+    "dishes": [
+     "水煮鱼|shuǐ zhǔ yú|cá nấu dầu ớt|🐟 🌶️|58",
+     "清蒸鱼|qīng zhēng yú|cá hấp|🐟 ♨️|48",
+     "宫保鸡丁|gōng bǎo jī dīng|gà xào đậu phộng|🍗 🥜 🌶️|32",
+     "麻婆豆腐|má pó dòu fu|đậu hũ sốt cay|svg:tofu 🌶️|22",
+     "番茄炒蛋|fān qié chǎo dàn|trứng xào cà chua|🍅 🥚|20",
+     "炒青菜|chǎo qīng cài|rau xào|🥬|18",
+     "酸辣汤|suān là tāng|canh chua cay|🥣 🌶️|16",
+     "米饭|mǐ fàn|cơm trắng|🍚|2"
+    ],
+    "asks": [
+     {
+      "who": "a",
+      "zh": "来一份番茄炒蛋，一碗米饭。",
+      "py": [
+       "lái",
+       "yí",
+       "fèn",
+       "fān",
+       "qié",
+       "chǎo",
+       "dàn",
+       "yì",
+       "wǎn",
+       "mǐ",
+       "fàn"
+      ],
+      "vi": "Cho một phần trứng xào cà chua, một chén cơm.",
+      "find": {
+       "番茄炒蛋": 1,
+       "米饭": 1
+      }
+     },
+     {
+      "who": "b",
+      "zh": "我要宫保鸡丁和炒青菜。",
+      "py": [
+       "wǒ",
+       "yào",
+       "gōng",
+       "bǎo",
+       "jī",
+       "dīng",
+       "hé",
+       "chǎo",
+       "qīng",
+       "cài"
+      ],
+      "vi": "Tôi lấy gà xào đậu phộng và rau xào.",
+      "find": {
+       "宫保鸡丁": 1,
+       "炒青菜": 1
+      }
+     },
+     {
+      "who": "a",
+      "zh": "来一份清蒸鱼，两碗米饭。",
+      "py": [
+       "lái",
+       "yí",
+       "fèn",
+       "qīng",
+       "zhēng",
+       "yú",
+       "liǎng",
+       "wǎn",
+       "mǐ",
+       "fàn"
+      ],
+      "vi": "Cho một phần cá hấp, hai chén cơm.",
+      "find": {
+       "清蒸鱼": 1,
+       "米饭": 2
+      }
+     },
+     {
+      "who": "b",
+      "zh": "一份麻婆豆腐，两份酸辣汤。",
+      "py": [
+       "yí",
+       "fèn",
+       "má",
+       "pó",
+       "dòu",
+       "fu",
+       "liǎng",
+       "fèn",
+       "suān",
+       "là",
+       "tāng"
+      ],
+      "vi": "Một phần đậu hũ sốt cay, hai phần canh chua cay.",
+      "find": {
+       "麻婆豆腐": 1,
+       "酸辣汤": 2
+      }
+     },
+     {
+      "who": "b",
+      "say": "Bàn ăn cá hấp với hai chén cơm gọi tính tiền. Nhìn giá trên thực đơn, cộng thử xem bao nhiêu.",
+      "q": "Bàn này hết bao nhiêu?",
+      "zh": "一共五十二块。",
+      "py": [
+       "yí",
+       "gòng",
+       "wǔ",
+       "shí",
+       "èr",
+       "kuài"
+      ],
+      "vi": "Tổng cộng 52 tệ.",
+      "find": {
+       "清蒸鱼": 1,
+       "米饭": 2
+      },
+      "sum": 52
+     }
+    ]
+   }
+  },
+  {
+   "title": "Dặn bếp",
+   "intro": "Phần bốn. Bốn câu này giữ cho cái lưỡi của bạn được yên.",
+   "phrases": [
+    {
+     "zh": "我不能吃辣",
+     "py": [
+      "wǒ",
+      "bù",
+      "néng",
+      "chī",
+      "là"
+     ],
+     "vi": "Tôi không ăn cay được",
+     "en": "I can't eat spicy food",
+     "teach": [
+      {
+       "say": "{我不能吃辣}. Tôi không ăn cay được."
+      },
+      {
+       "say": "{不能} là không thể. Nghe câu này, người ta hiểu là bạn chịu không nổi thật.",
+       "note": "不能: không thể, không được"
+      },
+      {
+       "say": "Ăn được chút xíu thì nói {微辣}, cay nhẹ. Nhưng cay nhẹ của người Tứ Xuyên và cay nhẹ của bạn chưa chắc giống nhau.",
+       "note": "微辣: cay nhẹ"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Nhân viên hỏi {能吃辣吗？} Bạn không ăn cay được. Đáp câu nào?",
+      "q": "能吃辣吗？",
+      "opts": [
+       {
+        "t": "能，谢谢。",
+        "s": "néng, xièxie"
+       },
+       {
+        "t": "不能，谢谢。",
+        "s": "bù néng, xièxie"
+       }
+      ],
+      "ans": 1,
+      "why": "{不能}. Lỡ đáp {能} thì gọi sẵn nước nhé.",
+      "note": "能 được · 不能 không được"
+     },
+     "write": {
+      "ch": "能",
+      "hv": "năng",
+      "say": "Ngày xưa chữ {能} vẽ một con gấu. Gấu khỏe, nên chữ này thành nghĩa là có sức làm được.",
+      "tip": "10 nét. 能 + 灬 = 熊 con gấu"
+     }
+    },
+    {
+     "zh": "这个辣不辣？",
+     "py": [
+      "zhè",
+      "ge",
+      "là",
+      "bu",
+      "là"
+     ],
+     "vi": "Món này có cay không?",
+     "en": "Is this one spicy?",
+     "teach": [
+      {
+       "say": "{这个辣不辣？} Món này có cay không?"
+      },
+      {
+       "say": "Hỏi có hay không thì nói chữ đó hai lần, giữa chen chữ {不}. {辣不辣}, cay hay không cay.",
+       "note": "辣不辣？ Có cay không?"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Cũng khuôn đó. Ngon là {好吃}. Vậy hỏi món này có ngon không thì nói sao?",
+      "q": "Món này có ngon không?",
+      "opts": [
+       {
+        "t": "好不好吃？",
+        "s": "hǎo bu hǎochī"
+       },
+       {
+        "t": "不好吃。",
+        "s": "bù hǎochī"
+       }
+      ],
+      "ans": 0,
+      "why": "{好不好吃？} Còn {不好吃} là chê dở rồi đó.",
+      "note": "好不好吃？ Có ngon không?"
+     },
+     "write": {
+      "ch": "辣",
+      "hv": "lạt",
+      "say": "Bên trái chữ {辣} là chữ tân, nghĩa là cay.",
+      "tip": "辛 cay + 束, 14 nét"
+     }
+    },
+    {
+     "zh": "不要放香菜",
+     "py": [
+      "bú",
+      "yào",
+      "fàng",
+      "xiāng",
+      "cài"
+     ],
+     "vi": "Đừng bỏ ngò rí",
+     "en": "No cilantro, please",
+     "teach": [
+      {
+       "say": "{不要放香菜}. Đừng bỏ ngò rí."
+      },
+      {
+       "say": "{放} là bỏ vào. Không ăn thứ gì thì đặt thứ đó ở cuối câu.",
+       "note": "不要放 + thứ bạn không ăn"
+      },
+      {
+       "say": "{香菜} dịch từng chữ là rau thơm. Nhưng người Trung Quốc nói {香菜} là chỉ ngò rí thôi.",
+       "note": "香菜: ngò rí, rau mùi"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn không ăn được hành. Hành là {葱}. Nói câu nào?",
+      "q": "Không ăn hành",
+      "opts": [
+       {
+        "t": "多放一点葱",
+        "s": "duō fàng yìdiǎn cōng"
+       },
+       {
+        "t": "不要放葱",
+        "s": "bú yào fàng cōng"
+       }
+      ],
+      "ans": 1,
+      "why": "{不要放葱}. Câu kia là bỏ thêm hành vào.",
+      "note": "不要放 đừng bỏ · 多放 bỏ thêm"
+     },
+     "write": {
+      "ch": "香",
+      "hv": "hương",
+      "say": "Phía trên chữ {香} là cây lúa. Cơm gạo mới thì thơm.",
+      "tip": "禾 cây lúa ở trên, 9 nét"
+     }
+    },
+    {
+     "zh": "我对花生过敏",
+     "py": [
+      "wǒ",
+      "duì",
+      "huā",
+      "shēng",
+      "guò",
+      "mǐn"
+     ],
+     "vi": "Tôi dị ứng đậu phộng",
+     "en": "I'm allergic to peanuts",
+     "teach": [
+      {
+       "say": "{我对花生过敏}. Tôi dị ứng đậu phộng."
+      },
+      {
+       "say": "{花生} là đậu phộng, {过敏} là dị ứng. Dị ứng thứ khác thì đổi chữ ở giữa.",
+       "note": "我对 + thứ bạn dị ứng + 过敏"
+      },
+      {
+       "say": "Ai dị ứng thì nên chép sẵn câu này vào điện thoại. Nói không ra thì đưa cho nhân viên đọc."
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn dị ứng đậu phộng. Hai món này, món nào phải tránh?",
+      "q": "Dị ứng đậu phộng, tránh món nào?",
+      "opts": [
+       {
+        "t": "宫保鸡丁",
+        "s": "gōngbǎo jīdīng"
+       },
+       {
+        "t": "番茄炒蛋",
+        "s": "fānqié chǎo dàn"
+       }
+      ],
+      "ans": 0,
+      "why": "{宫保鸡丁} là gà xào với đậu phộng và ớt khô.",
+      "note": "宫保鸡丁: gà, đậu phộng, ớt khô"
+     },
+     "write": {
+      "ch": "花",
+      "hv": "hoa",
+      "say": "Chữ {花} có cỏ ở trên, phía dưới là chữ hóa. Hoa với hóa, đọc gần giống nhau.",
+      "tip": "艹 cỏ + 化 hóa, 7 nét"
+     }
+    }
+   ],
+   "talk": {
+    "place": "Dặn món",
+    "say": "Bàn này có người không ăn được cay. Nghe xem cuối cùng họ gọi món nào.",
+    "again": "nosub",
+    "lines": [
+     {
+      "who": "a",
+      "zh": "水煮鱼辣不辣？",
+      "py": [
+       "shuǐ",
+       "zhǔ",
+       "yú",
+       "là",
+       "bu",
+       "là"
+      ],
+      "vi": "Món cá nấu dầu ớt có cay không?"
+     },
+     {
+      "who": "b",
+      "zh": "很辣！您能吃辣吗？",
+      "py": [
+       "hěn",
+       "là",
+       "nín",
+       "néng",
+       "chī",
+       "là",
+       "ma"
+      ],
+      "vi": "Cay lắm! Chị ăn cay được không?"
+     },
+     {
+      "who": "a",
+      "zh": "我不能吃辣。来一份清蒸鱼。",
+      "py": [
+       "wǒ",
+       "bù",
+       "néng",
+       "chī",
+       "là",
+       "lái",
+       "yí",
+       "fèn",
+       "qīng",
+       "zhēng",
+       "yú"
+      ],
+      "vi": "Tôi không ăn cay được. Cho một phần cá hấp."
+     },
+     {
+      "who": "b",
+      "zh": "好的，放香菜吗？",
+      "py": [
+       "hǎo",
+       "de",
+       "fàng",
+       "xiāng",
+       "cài",
+       "ma"
+      ],
+      "vi": "Vâng, có bỏ ngò rí không ạ?"
+     },
+     {
+      "who": "a",
+      "zh": "不要放香菜，谢谢。",
+      "py": [
+       "bú",
+       "yào",
+       "fàng",
+       "xiāng",
+       "cài",
+       "xiè",
+       "xie"
+      ],
+      "vi": "Đừng bỏ ngò rí, cảm ơn."
+     }
+    ]
+   }
+  },
+  {
+   "title": "Trong bữa ăn",
+   "intro": "Phần năm. Món lên bàn rồi. Hoặc là chưa lên, mà bạn thì đói.",
+   "phrases": [
+    {
+     "zh": "我们的菜还没来",
+     "py": [
+      "wǒ",
+      "men",
+      "de",
+      "cài",
+      "hái",
+      "méi",
+      "lái"
+     ],
+     "vi": "Món của chúng tôi chưa ra",
+     "en": "Our food hasn't come yet",
+     "teach": [
+      {
+       "say": "{我们的菜还没来}. Món của chúng tôi chưa ra."
+      },
+      {
+       "say": "{还没} là vẫn chưa. {我还没吃} là tôi vẫn chưa ăn.",
+       "note": "还没 + việc: vẫn chưa"
+      },
+      {
+       "say": "Nói nhẹ nhàng thôi. Nghe câu này là nhân viên tự chạy vào bếp hỏi."
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Nhân viên đáp {马上来！} Nghĩa là gì?",
+      "q": "马上来！",
+      "opts": [
+       {
+        "t": "Hết món rồi ạ!"
+       },
+       {
+        "t": "Có ngay ạ!"
+       }
+      ],
+      "ans": 1,
+      "why": "{马上} là ngay lập tức. Dịch từng chữ là trên lưng ngựa, hèn gì nhanh.",
+      "note": "马上: ngay lập tức"
+     },
+     "write": {
+      "ch": "还",
+      "hv": "hoàn",
+      "say": "Chữ này là chữ {不} thêm bộ đi. Mẹo nhớ: không đi, thì vẫn còn ở đây.",
+      "tip": "不 + 辶, 7 nét"
+     }
+    },
+    {
+     "zh": "再来一碗米饭",
+     "py": [
+      "zài",
+      "lái",
+      "yì",
+      "wǎn",
+      "mǐ",
+      "fàn"
+     ],
+     "vi": "Cho thêm một chén cơm",
+     "en": "One more bowl of rice",
+     "teach": [
+      {
+       "say": "{再来一碗米饭}. Cho thêm một chén cơm."
+      },
+      {
+       "say": "{再来} là cho thêm nữa. Món nào cũng ghép được.",
+       "note": "再来 + số lượng + món"
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Gọi thêm hai chai bia. Chai là {瓶}, bia là {啤酒}. Xếp thành câu nhé.",
+      "goal": "Cho thêm hai chai bia",
+      "tiles": [
+       "啤酒",
+       "两瓶",
+       "再来"
+      ],
+      "ans": [
+       2,
+       1,
+       0
+      ],
+      "why": "{再来两瓶啤酒}.",
+      "note": "瓶 chai · 碗 chén · 杯 ly"
+     },
+     "write": {
+      "ch": "碗",
+      "hv": "oản",
+      "say": "Bên trái chữ {碗} là chữ thạch, nghĩa là đá.",
+      "tip": "石 đá ở bên trái, 13 nét"
+     }
+    },
+    {
+     "zh": "味道不错",
+     "py": [
+      "wèi",
+      "dào",
+      "bú",
+      "cuò"
+     ],
+     "vi": "Ngon đó",
+     "en": "It tastes good",
+     "first": true,
+     "teach": [
+      {
+       "say": "{味道不错}. Ngon đó."
+      },
+      {
+       "say": "{味道} là mùi vị. Ngon tới mức muốn gọi thêm thì nói {太好吃了！}",
+       "note": "太好吃了！ Ngon quá!"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Người ngồi cạnh nếm một miếng rồi nói {味道不错}. {错} là sai, {不错} là không sai. Họ thấy món này thế nào?",
+      "q": "味道不错",
+      "opts": [
+       {
+        "t": "Khá ngon"
+       },
+       {
+        "t": "Hơi dở"
+       }
+      ],
+      "ans": 0,
+      "why": "{不错} là lời khen thật lòng. Nấu ăn mà được khen vậy là vui rồi.",
+      "note": "不错: khá lắm, tốt lắm"
+     },
+     "write": {
+      "ch": "味",
+      "hv": "vị",
+      "say": "Chữ {味} có cái miệng ở bên trái. Muốn biết vị thì phải nếm.",
+      "tip": "口 miệng + 未, 8 nét"
+     }
+    },
+    {
+     "zh": "干杯！",
+     "py": [
+      "gān",
+      "bēi"
+     ],
+     "vi": "Cạn ly!",
+     "en": "Cheers!",
+     "teach": [
+      {
+       "say": "{干杯！} Cạn ly!"
+      },
+      {
+       "say": "Nghe câu này, nhiều người sẽ chờ bạn uống hết ly thật.",
+       "note": "干杯: uống cạn ly"
+      },
+      {
+       "say": "Uống không nổi thì nói {我随意}, tôi xin uống tùy sức.",
+       "note": "我随意: tôi uống tùy sức"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Sếp giơ ly lên, nói {干杯！} Bạn uống không được nhiều. Đáp câu nào cho khéo?",
+      "q": "Sếp nói 干杯！",
+      "opts": [
+       {
+        "t": "我随意。",
+        "s": "wǒ suíyì"
+       },
+       {
+        "t": "再来一杯！",
+        "s": "zài lái yì bēi"
+       }
+      ],
+      "ans": 0,
+      "why": "{我随意}, rồi nhấp một ngụm. Câu kia là cho thêm một ly nữa đó.",
+      "note": "我随意 tùy sức · 再来一杯 thêm một ly"
+     },
+     "write": {
+      "ch": "杯",
+      "hv": "bôi",
+      "say": "Bên trái chữ {杯} là chữ mộc, nghĩa là gỗ. Bên phải là chữ {不}.",
+      "tip": "木 gỗ + 不, 8 nét"
+     }
+    }
+   ],
+   "talk": {
+    "place": "Giữa bữa ăn",
+    "say": "Bàn bên này chờ món hơi lâu. Nghe trước một lượt, rồi tới lượt bạn.",
+    "again": "role",
+    "role": "a",
+    "turn": "Bạn là người đang đói. Nói thành tiếng nhé.",
+    "lines": [
+     {
+      "who": "a",
+      "zh": "服务员，我们的菜还没来。",
+      "py": [
+       "fú",
+       "wù",
+       "yuán",
+       "wǒ",
+       "men",
+       "de",
+       "cài",
+       "hái",
+       "méi",
+       "lái"
+      ],
+      "vi": "Em ơi, món của chúng tôi chưa ra."
+     },
+     {
+      "who": "b",
+      "zh": "不好意思，马上来！",
+      "py": [
+       "bù",
+       "hǎo",
+       "yì",
+       "si",
+       "mǎ",
+       "shàng",
+       "lái"
+      ],
+      "vi": "Xin lỗi chị, có ngay ạ!"
+     },
+     {
+      "who": "a",
+      "zh": "味道不错！再来一碗米饭。",
+      "py": [
+       "wèi",
+       "dào",
+       "bú",
+       "cuò",
+       "zài",
+       "lái",
+       "yì",
+       "wǎn",
+       "mǐ",
+       "fàn"
+      ],
+      "vi": "Ngon đó! Cho thêm một chén cơm."
+     },
+     {
+      "who": "b",
+      "zh": "好的，请稍等。",
+      "py": [
+       "hǎo",
+       "de",
+       "qǐng",
+       "shāo",
+       "děng"
+      ],
+      "vi": "Vâng, chị chờ một chút."
+     }
+    ]
+   }
+  },
+  {
+   "title": "Tính tiền",
+   "intro": "Phần sáu. Ăn no rồi. Còn bốn câu nữa là ra về.",
+   "phrases": [
+    {
+     "zh": "买单！",
+     "py": [
+      "mǎi",
+      "dān"
+     ],
+     "vi": "Tính tiền!",
+     "en": "The bill, please!",
+     "teach": [
+      {
+       "say": "{买单！} Tính tiền!"
+      },
+      {
+       "say": "Có nơi người ta nói {结账}. Hai câu này dùng thay nhau được.",
+       "note": "买单 = 结账: tính tiền"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn ăn xong rồi, muốn trả tiền. Vẫy tay gọi câu nào?",
+      "q": "Ăn xong rồi",
+      "opts": [
+       {
+        "t": "菜单！",
+        "s": "càidān"
+       },
+       {
+        "t": "买单！",
+        "s": "mǎidān"
+       }
+      ],
+      "ans": 1,
+      "why": "{买单！} Gọi nhầm thành {菜单} thì nhân viên lại đem thực đơn ra cho bạn.",
+      "note": "买单 tính tiền · 菜单 thực đơn"
+     },
+     "write": {
+      "ch": "单",
+      "hv": "đơn",
+      "say": "Chữ này là đơn trong thực đơn, hóa đơn. Nét dọc ở giữa viết sau cùng.",
+      "tip": "8 nét, nét dọc viết cuối"
+     }
+    },
+    {
+     "zh": "今天我请客",
+     "py": [
+      "jīn",
+      "tiān",
+      "wǒ",
+      "qǐng",
+      "kè"
+     ],
+     "vi": "Hôm nay tôi mời",
+     "en": "It's on me today",
+     "teach": [
+      {
+       "say": "{今天我请客}. Hôm nay tôi mời."
+      },
+      {
+       "say": "{请客} là mời khách, nghĩa là mình trả tiền.",
+       "note": "请客: mời, mình trả tiền"
+      },
+      {
+       "say": "Muốn chia đều thì nói {我们AA吧}.",
+       "note": "我们AA吧: mình chia đều nhé"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn vừa trả tiền xong, đồng nghiệp nói {下次我请}. {下次} là lần sau. Ý họ là gì?",
+      "q": "下次我请",
+      "opts": [
+       {
+        "t": "Lần sau tôi trả"
+       },
+       {
+        "t": "Lần sau bạn trả tiếp"
+       }
+      ],
+      "ans": 0,
+      "why": "{我请} là tôi mời. Bữa sau tới lượt họ.",
+      "note": "下次我请: lần sau tôi mời"
+     },
+     "write": {
+      "ch": "今",
+      "hv": "kim",
+      "say": "Chữ {今} chỉ có bốn nét. Nó có trong {今天}, là hôm nay.",
+      "tip": "4 nét. 今天 hôm nay · 今年 năm nay"
+     }
+    },
+    {
+     "zh": "可以刷卡吗？",
+     "py": [
+      "kě",
+      "yǐ",
+      "shuā",
+      "kǎ",
+      "ma"
+     ],
+     "vi": "Quẹt thẻ được không?",
+     "en": "Can I pay by card?",
+     "teach": [
+      {
+       "say": "{可以刷卡吗？} Quẹt thẻ được không?"
+      },
+      {
+       "say": "{刷} là quẹt, {卡} là thẻ.",
+       "note": "刷 quẹt · 卡 thẻ"
+      },
+      {
+       "say": "Quán nhỏ có khi không nhận thẻ, nên hỏi trước khi gọi món.",
+       "note": "Quán nhỏ: hỏi trước khi gọi món"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Nhân viên lắc đầu, nói {只收现金}. {只收} là chỉ nhận, {现金} là tiền mặt. Bạn làm gì?",
+      "q": "只收现金",
+      "opts": [
+       {
+        "t": "Quẹt thẻ"
+       },
+       {
+        "t": "Trả tiền mặt"
+       }
+      ],
+      "ans": 1,
+      "why": "Chỉ nhận tiền mặt. Ra ngoài nên thủ sẵn vài tờ.",
+      "note": "只收现金: chỉ nhận tiền mặt"
+     },
+     "write": {
+      "ch": "卡",
+      "hv": "",
+      "say": "Chữ {卡} là chữ thượng với chữ hạ dính vào nhau. Lên không được, xuống không xong, nên nó còn có nghĩa là kẹt.",
+      "tip": "上 trên + 下 dưới, 5 nét"
+     }
+    },
+    {
+     "zh": "请帮我打包",
+     "py": [
+      "qǐng",
+      "bāng",
+      "wǒ",
+      "dǎ",
+      "bāo"
+     ],
+     "vi": "Gói mang về giúp tôi",
+     "en": "Could you pack this to go?",
+     "teach": [
+      {
+       "say": "{请帮我打包}. Gói mang về giúp tôi."
+      },
+      {
+       "say": "{打包} là gói lại. Đồ ăn còn dư thì nói câu này, chẳng có gì phải ngại.",
+       "note": "打包: gói mang về"
+      }
+     ],
+     "game": {
+      "kind": "reply",
+      "ask": "Đến lượt bạn. Trên bàn còn nửa con vịt quay, nhân viên tới hỏi.",
+      "a": {
+       "zh": "这个还要吗？",
+       "vi": "Món này còn dùng nữa không ạ?"
+      },
+      "hint": "Gói mang về giúp tôi",
+      "help": "gói = 打包",
+      "b": {
+       "zh": "请帮我打包。",
+       "vi": "Gói mang về giúp tôi."
+      }
+     },
+     "write": {
+      "ch": "包",
+      "hv": "bao",
+      "say": "Chữ {包} nghĩa là bao, là gói. Nét ngoài ôm trọn phần bên trong.",
+      "tip": "勹 ôm bên ngoài, 5 nét"
+     }
+    }
+   ],
+   "talk": {
+    "place": "Cuối bữa ăn",
+    "say": "Bàn này ăn xong rồi. Nghe xem họ hết bao nhiêu tiền.",
+    "again": "nosub",
+    "lines": [
+     {
+      "who": "a",
+      "zh": "服务员，买单！",
+      "py": [
+       "fú",
+       "wù",
+       "yuán",
+       "mǎi",
+       "dān"
+      ],
+      "vi": "Em ơi, tính tiền!"
+     },
+     {
+      "who": "b",
+      "zh": "一共一百二十块。",
+      "py": [
+       "yí",
+       "gòng",
+       "yì",
+       "bǎi",
+       "èr",
+       "shí",
+       "kuài"
+      ],
+      "vi": "Tổng cộng một trăm hai mươi tệ."
+     },
+     {
+      "who": "a",
+      "zh": "可以刷卡吗？",
+      "py": [
+       "kě",
+       "yǐ",
+       "shuā",
+       "kǎ",
+       "ma"
+      ],
+      "vi": "Quẹt thẻ được không?"
+     },
+     {
+      "who": "b",
+      "zh": "可以。这个要打包吗？",
+      "py": [
+       "kě",
+       "yǐ",
+       "zhè",
+       "ge",
+       "yào",
+       "dǎ",
+       "bāo",
+       "ma"
+      ],
+      "vi": "Được ạ. Món này có gói về không ạ?"
+     },
+     {
+      "who": "a",
+      "zh": "要，请帮我打包。",
+      "py": [
+       "yào",
+       "qǐng",
+       "bāng",
+       "wǒ",
+       "dǎ",
+       "bāo"
+      ],
+      "vi": "Có, gói mang về giúp tôi."
+     }
+    ]
+   }
+  },
+  {
+   "title": "Tự gọi một bữa",
+   "intro": "Phần bảy. Vẫn là quán Tứ Xuyên lúc nãy. Bạn đi với một người bạn, và cả hai đều không ăn được cay.",
+   "menu": {
+    "say": "Nhân viên nói một câu, bạn chọn câu đáp lại. Chọn khéo thì trên bàn không có trái ớt nào.",
+    "rounds": [
+     {
+      "b": {
+       "zh": "您好，几位？",
+       "py": [
+        "nín",
+        "hǎo",
+        "jǐ",
+        "wèi"
+       ],
+       "vi": "Chào chị, mấy người ạ?"
+      },
+      "opts": [
+       {
+        "t": "两个人。",
+        "s": "liǎng ge rén"
+       },
+       {
+        "t": "两碗米饭。",
+        "s": "liǎng wǎn mǐfàn"
+       }
+      ],
+      "ans": 0,
+      "why": "Hai người. Chưa ngồi xuống mà gọi cơm thì hơi vội.",
+      "note": "几位？ Mấy người?"
+     },
+     {
+      "b": {
+       "zh": "我们的水煮鱼很有名！",
+       "py": [
+        "wǒ",
+        "men",
+        "de",
+        "shuǐ",
+        "zhǔ",
+        "yú",
+        "hěn",
+        "yǒu",
+        "míng"
+       ],
+       "vi": "Cá nấu dầu ớt của quán nổi tiếng lắm!"
+      },
+      "opts": [
+       {
+        "t": "太好了，来一份！",
+        "s": "tài hǎo le, lái yí fèn"
+       },
+       {
+        "t": "我不能吃辣，来一份清蒸鱼。",
+        "s": "wǒ bù néng chī là, lái yí fèn qīngzhēng yú"
+       }
+      ],
+      "ans": 1,
+      "why": "Vậy là né được tô cá đầy ớt rồi.",
+      "note": "Né 水煮鱼, gọi 清蒸鱼",
+      "add": {
+       "清蒸鱼": 1
+      }
+     },
+     {
+      "b": {
+       "zh": "还要别的菜吗？",
+       "py": [
+        "hái",
+        "yào",
+        "bié",
+        "de",
+        "cài",
+        "ma"
+       ],
+       "vi": "Còn gọi món nào nữa không ạ?"
+      },
+      "opts": [
+       {
+        "t": "来一份番茄炒蛋。",
+        "s": "lái yí fèn fānqié chǎo dàn"
+       },
+       {
+        "t": "来一份麻婆豆腐。",
+        "s": "lái yí fèn mápó dòufu"
+       }
+      ],
+      "ans": 0,
+      "why": "Trứng xào cà chua thì con nít cũng ăn được. {麻婆豆腐} thì vừa cay vừa tê lưỡi.",
+      "note": "麻 tê · 辣 cay",
+      "add": {
+       "番茄炒蛋": 1
+      }
+     },
+     {
+      "b": {
+       "zh": "要几碗米饭？",
+       "py": [
+        "yào",
+        "jǐ",
+        "wǎn",
+        "mǐ",
+        "fàn"
+       ],
+       "vi": "Lấy mấy chén cơm ạ?"
+      },
+      "opts": [
+       {
+        "t": "两位，谢谢。",
+        "s": "liǎng wèi, xièxie"
+       },
+       {
+        "t": "两碗，就这些。",
+        "s": "liǎng wǎn, jiù zhèxiē"
+       }
+      ],
+      "ans": 1,
+      "why": "Cơm đếm bằng {碗}. Còn {位} để đếm người.",
+      "note": "碗 đếm cơm · 位 đếm người",
+      "add": {
+       "米饭": 2
+      }
+     },
+     {
+      "b": {
+       "zh": "味道怎么样？",
+       "py": [
+        "wèi",
+        "dào",
+        "zěn",
+        "me",
+        "yàng"
+       ],
+       "vi": "Món ăn thế nào ạ?"
+      },
+      "opts": [
+       {
+        "t": "味道不错，买单！",
+        "s": "wèidào búcuò, mǎidān"
+       },
+       {
+        "t": "我们的菜还没来。",
+        "s": "wǒmen de cài hái méi lái"
+       }
+      ],
+      "ans": 0,
+      "why": "Khen một câu, rồi gọi tính tiền.",
+      "note": "Khen xong rồi mới 买单"
+     }
+    ],
+    "done": "{一共七十二块。} Cá hấp, trứng xào cà chua, hai chén cơm. Bảy mươi hai tệ, và không có trái ớt nào.",
+    "won": "72 tệ<br>0 trái ớt",
+    "sum": 72
+   }
+  }
+ ],
+ "quick": {
+  "title": "Thử thách cuối",
+  "say": "Mười câu cuối. Không nhìn chữ, chỉ nghe, và nói nghĩa trước khi hết giờ.",
+  "q": "Nghĩa là gì?",
+  "ids": [
+   15,
+   1,
+   25,
+   11,
+   18,
+   14,
+   8,
+   23,
+   16,
+   22
+  ]
+ },
+ "score": [
+  [
+   "37–45",
+   "Vào quán gọi món được rồi!"
+  ],
+  [
+   "22–36",
+   "Nghe lại phần gọi món nhé"
+  ],
+  [
+   "Dưới 22",
+   "Xem lại từng phần nhé"
+  ]
+ ],
+ "end": [
+  {
+   "say": "Bạn được bao nhiêu điểm trên bốn mươi lăm? Viết vào bình luận nhé."
+  },
+  {
+   "say": "Kể luôn món bạn từng gọi nhầm mà nhớ tới giờ."
+  },
+  {
+   "say": "Lần sau thấy hai chữ {水煮} trên thực đơn, nhớ hỏi trước một câu: {辣不辣？} {再见！}"
+  }
+ ],
+ "youtube": "Trọn bộ 20 câu gọi món, ăn uống bằng tiếng Trung (kèm cách viết)\n\nMón 水煮鱼 dịch từng chữ là cá luộc nước, nhưng bưng ra thì ớt đỏ phủ kín tô. Bài học này có 20 câu tiếng Trung để bạn vào quán, đọc thực đơn, gọi món, dặn bếp không cay và tính tiền. Phần cuối, bạn tự gọi một bữa cho hai người mà không dính trái ớt nào.\n\nĐây là bài học tương tác: bạn đoán nghĩa, nghe khách gọi rồi tìm món trên thực đơn, viết theo từng nét và đóng vai khách. Mỗi câu trả lời đúng được 1 điểm, tổng cộng 45 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- 20 câu với chữ Hán, pinyin có màu theo thanh điệu và nghĩa tiếng Việt\n- 5 chữ giúp đoán món nấu kiểu gì: 炒 xào, 煮 luộc, 蒸 hấp, 烤 nướng, 炸 chiên\n- Vì sao món 鱼香肉丝 không có con cá nào\n- Cách nói không ăn cay, không ngò rí, dị ứng đậu phộng\n- 5 đoạn hội thoại trong quán ăn và một thực đơn 8 món để tập nghe\n- Cách viết 21 chữ Hán theo từng nét\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #tiengtrunggiaotiep #goimontiengtrung"
+}

@@ -1,0 +1,784 @@
+{
+ "slug": "tu-vung-tet",
+ "title": "Từ vựng|ngày Tết",
+ "sub": "30 từ: sắm Tết, trang trí, món ăn, phong tục",
+ "unit": "Mục",
+ "next": "Xem tiếp: 30 câu chúc Tết",
+ "cover": {
+  "big": [
+   "Từ vựng",
+   "Tết"
+  ],
+  "sub": "30 từ, kèm cách viết",
+  "words": [
+   "红包|hóng bāo|🧧",
+   "饺子|jiǎo zi|🥟",
+   "灯笼|dēng long|🏮"
+  ]
+ },
+ "open": [
+  {
+   "say": "Còn mấy ngày nữa là Tết. Bạn muốn khoe Tết nhà mình với một người bạn Trung Quốc."
+  },
+  {
+   "say": "{春节快到了！}",
+   "flash": true
+  },
+  {
+   "say": "Rồi bạn chỉ vào đèn lồng, câu đối, bánh chưng, và chỉ biết cười."
+  },
+  {
+   "say": "Bài này có ba mươi từ về Tết và bốn câu dùng ngay. Gần cuối bài, bạn sẽ tự trang trí một căn nhà, chỉ bằng cách nghe."
+  },
+  {
+   "say": "Mỗi câu đúng bạn tự cộng một điểm. Cả bài có bốn mươi bốn điểm."
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Đêm giao thừa",
+   "intro": "Phần một. Bắt đầu từ đêm mà cả nhà không ai muốn ngủ.",
+   "groups": [
+    {
+     "words": [
+      "春节|chūn jié|Tết|xuân tiết|🧧 🎇",
+      "除夕|chú xī|đêm giao thừa|trừ tịch|🌙 🎇*.6",
+      "初一|chū yī|mùng một|sơ nhất|1/1",
+      "年夜饭|nián yè fàn|cơm tất niên|niên dạ phạn|🍲 👴*.5 👶*.5",
+      "守岁|shǒu suì|thức đón năm mới|thủ tuế|🥱 🕛*.6"
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Nghe rồi tìm đúng hình.",
+      "ask": [
+       4,
+       2,
+       3
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "{初一} là mùng một. Vậy {初三} là ngày nào?",
+     "q": "初三 là ngày nào?",
+     "opts": [
+      {
+       "t": "Mùng ba"
+      },
+      {
+       "t": "Tháng ba"
+      }
+     ],
+     "ans": 0,
+     "why": "{初} đứng trước số là mùng. {初一}, {初二}, {初三}.",
+     "note": "初 + số: mùng …"
+    }
+   ],
+   "write": {
+    "ch": "夜",
+    "hv": "dạ",
+    "say": "Chữ {夜} có một mái nhà, dưới mái có người. Đêm xuống thì ai cũng ở trong nhà.",
+    "tip": "夜 đêm, 8 nét"
+   }
+  },
+  {
+   "title": "Sắm Tết, dọn nhà",
+   "intro": "Phần hai. Trước Tết một tuần, nhà nào cũng bận mấy việc này.",
+   "groups": [
+    {
+     "words": [
+      "年货|nián huò|đồ sắm Tết|niên hóa|🛍️ 🧧*.5",
+      "大扫除|dà sǎo chú|tổng vệ sinh|đại tảo trừ|🧹 🧽*.6",
+      "回家|huí jiā|về nhà|hồi gia|🧳 🏠",
+      "新衣服|xīn yī fu|quần áo mới|tân y phục|👗 ✨*.5",
+      "礼物|lǐ wù|quà|lễ vật|🎁"
+     ],
+     "drill": {
+      "kind": "say",
+      "say": "Nhìn hình, nói tiếng Trung trước khi hết giờ.",
+      "ask": [
+       3,
+       5,
+       1
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Nhà dọn sạch từ trước Tết, vì sang mùng một thì nhiều người kiêng quét nhà. Theo bạn, họ sợ gì?",
+     "q": "Mùng một kiêng quét nhà",
+     "opts": [
+      {
+       "t": "Quét mất lộc"
+      },
+      {
+       "t": "Quét trúng khách"
+      }
+     ],
+     "ans": 0,
+     "why": "Quét rác ra cửa là quét luôn may mắn ra ngoài. Nhà mình cũng kiêng y như vậy.",
+     "note": "大扫除: dọn xong trước Tết"
+    }
+   ],
+   "write": {
+    "ch": "货",
+    "hv": "hóa",
+    "say": "Dưới chữ {货} là chữ bối, vỏ sò. Ngày xưa vỏ sò dùng làm tiền để mua hàng.",
+    "tip": "贝 vỏ sò, tiền, 8 nét"
+   }
+  },
+  {
+   "title": "Trang trí nhà",
+   "intro": "Phần ba. Nhà dọn xong thì tới lúc treo đèn, dán chữ.",
+   "groups": [
+    {
+     "words": [
+      "春联|chūn lián|câu đối Tết|xuân liên|📜 📜",
+      "福字|fú zì|chữ Phúc|phúc tự|svg:fu",
+      "灯笼|dēng long|đèn lồng|đăng lung|🏮",
+      "桃花|táo huā|hoa đào|đào hoa|🌸",
+      "窗花|chuāng huā|hoa giấy dán cửa|song hoa|🏵️ ✂️*.6"
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Nghe rồi tìm đúng món đồ trang trí.",
+      "ask": [
+       3,
+       1,
+       5
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "{窗} là cửa sổ, {花} là hoa. Nhưng {窗花} thì không tưới nước được. Nó là gì?",
+     "q": "窗花 là gì?",
+     "opts": [
+      {
+       "t": "Chậu hoa cửa sổ"
+      },
+      {
+       "t": "Giấy cắt dán cửa sổ"
+      }
+     ],
+     "ans": 1,
+     "why": "Người ta cắt giấy đỏ thành hoa văn, rồi dán lên kính.",
+     "note": "窗花: giấy cắt dán cửa sổ"
+    }
+   ],
+   "write": {
+    "ch": "灯",
+    "hv": "đăng",
+    "say": "Bên trái chữ {灯} là lửa. Đèn ngày xưa phải đốt lên mới sáng.",
+    "tip": "火 lửa + 丁, 6 nét"
+   }
+  },
+  {
+   "title": "Món ăn ngày Tết",
+   "intro": "Phần bốn. Phần này nên học lúc no bụng.",
+   "groups": [
+    {
+     "words": [
+      "饺子|jiǎo zi|sủi cảo|giảo tử|🥟",
+      "粽子|zòng zi|bánh gói lá|tống tử|🍙 🍃*.6",
+      "年糕|nián gāo|bánh tổ|niên cao|🍮",
+      "糖果|táng guǒ|kẹo|đường quả|🍬",
+      "瓜子|guā zǐ|hạt dưa|qua tử|🌻 😋*.6"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Giờ chỉ nhìn chữ. Bạn nói xem đó là món gì.",
+      "ask": [
+       1,
+       4,
+       2
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Mình ăn bánh chưng ngày Tết. Còn người Trung Quốc ăn {粽子} vào dịp nào?",
+     "q": "Người Trung Quốc ăn 粽子 khi nào?",
+     "opts": [
+      {
+       "t": "Tết Nguyên đán"
+      },
+      {
+       "t": "Tết Đoan Ngọ"
+      }
+     ],
+     "ans": 1,
+     "why": "{粽子} giống bánh chưng, nhưng họ thường ăn vào tháng năm âm lịch. Kể về bánh chưng thì bạn nói {越南粽子} cho rõ.",
+     "note": "越南粽子: bánh chưng Việt Nam"
+    }
+   ],
+   "write": {
+    "ch": "饺",
+    "hv": "giảo",
+    "say": "Bên trái chữ {饺} là bộ thực, nghĩa là ăn. Bên phải cho biết cách đọc.",
+    "tip": "饣 ăn + 交 jiāo, 9 nét"
+   }
+  },
+  {
+   "title": "Phong tục",
+   "intro": "Phần năm. Lì xì, pháo hoa, múa lân. Phần trẻ con thích nhất.",
+   "groups": [
+    {
+     "words": [
+      "红包|hóng bāo|bao lì xì|hồng bao|🧧",
+      "压岁钱|yā suì qián|tiền mừng tuổi|áp tuế tiền|🧧*.8 💵",
+      "拜年|bài nián|đi chúc Tết|bái niên|🙏 😊",
+      "烟花|yān huā|pháo hoa|yên hoa|🎆",
+      "舞狮|wǔ shī|múa lân|vũ sư|🦁 🥁*.6"
+     ],
+     "drill": {
+      "kind": "say",
+      "say": "Nhìn hình, nói tiếng Trung. Nhanh lên một chút nhé.",
+      "ask": [
+       4,
+       1,
+       5
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Tiền mừng tuổi là {压岁钱}. {压} là đè xuống. Ngày xưa người ta cho trẻ con tiền này để làm gì?",
+     "q": "压岁钱 ngày xưa để làm gì?",
+     "opts": [
+      {
+       "t": "Đè điều xấu, giữ bình an"
+      },
+      {
+       "t": "Trả công trông nhà"
+      }
+     ],
+     "ans": 0,
+     "why": "Tiền để dưới gối, giữ cho đứa trẻ một năm bình an. Còn nhà bạn, mẹ có giữ giùm không?",
+     "note": "压岁钱: tiền mừng tuổi"
+    }
+   ],
+   "write": {
+    "ch": "狮",
+    "hv": "sư",
+    "say": "Bên trái chữ {狮} là bộ khuyển, dùng cho các con thú. Bên phải là chữ sư, cho biết cách đọc.",
+    "tip": "犭 thú + 师 shī, 9 nét"
+   }
+  },
+  {
+   "title": "Đồ đạc trong nhà",
+   "intro": "Phần sáu. Học thêm năm chỗ trong nhà, lát nữa bạn sẽ cần tới.",
+   "groups": [
+    {
+     "words": [
+      "门|mén|cửa|môn|🚪",
+      "窗户|chuāng hu|cửa sổ|song hộ|🪟",
+      "桌子|zhuō zi|cái bàn|trác tử|svg:table",
+      "墙|qiáng|bức tường|tường|🧱",
+      "冰箱|bīng xiāng|tủ lạnh|băng tương|svg:fridge"
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Nghe rồi tìm đúng chỗ.",
+      "ask": [
+       2,
+       5,
+       4
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "order",
+     "ask": "Trên bàn là {桌子上}. Xếp thành câu nhé.",
+     "goal": "Trên bàn có quà",
+     "tiles": [
+      "有礼物",
+      "桌子",
+      "上"
+     ],
+     "ans": [
+      1,
+      2,
+      0
+     ],
+     "why": "{桌子上有礼物}. Chữ {上} đứng sau cái bàn, ngược với mình.",
+     "note": "đồ vật + 上: trên … · 里: trong …"
+    }
+   ],
+   "write": {
+    "ch": "门",
+    "hv": "môn",
+    "say": "Chữ {门} vẽ một khung cửa. Chỉ có ba nét, viết cái chấm trước.",
+    "tip": "门 cửa, 3 nét"
+   }
+  },
+  {
+   "title": "Dán, treo, đặt",
+   "intro": "Phần bảy. Có đồ, có chỗ rồi. Giờ nhờ người nhà làm giúp một tay.",
+   "phrases": [
+    {
+     "zh": "把福字贴在门上",
+     "py": [
+      "bǎ",
+      "fú",
+      "zì",
+      "tiē",
+      "zài",
+      "mén",
+      "shàng"
+     ],
+     "vi": "Dán chữ Phúc lên cửa",
+     "en": "Stick the Fu character on the door",
+     "teach": [
+      {
+       "say": "{把福字贴在门上}. Dán chữ Phúc lên cửa."
+      },
+      {
+       "say": "{把} đưa món đồ ra trước, rồi mới nói làm gì với nó.",
+       "note": "把 + món đồ + 贴在 + chỗ"
+      },
+      {
+       "say": "{贴} là dán. {门上} là trên cửa."
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Tới giấy cắt hoa. Xếp thành câu nhé.",
+      "goal": "Dán giấy hoa lên cửa sổ",
+      "tiles": [
+       "贴在",
+       "窗户上",
+       "把窗花"
+      ],
+      "ans": [
+       2,
+       0,
+       1
+      ],
+      "why": "{把窗花贴在窗户上}. Món đồ trước, dán ở giữa, chỗ dán sau cùng.",
+      "note": "把 … 贴在 … 上"
+     },
+     "write": {
+      "ch": "贴",
+      "hv": "thiếp",
+      "say": "Chữ {贴} có chữ bối là tiền ở bên trái, chữ chiêm ở bên phải.",
+      "tip": "贝 + 占, 9 nét"
+     }
+    },
+    {
+     "zh": "把灯笼挂在墙上",
+     "py": [
+      "bǎ",
+      "dēng",
+      "long",
+      "guà",
+      "zài",
+      "qiáng",
+      "shàng"
+     ],
+     "vi": "Treo đèn lồng lên tường",
+     "en": "Hang the lantern on the wall",
+     "teach": [
+      {
+       "say": "{把灯笼挂在墙上}. Treo đèn lồng lên tường."
+      },
+      {
+       "say": "{挂} là treo. Còn đặt xuống thì dùng {放}. {放在桌子上}, đặt lên bàn.",
+       "note": "贴 dán · 挂 treo · 放 đặt"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Câu đối Tết làm bằng giấy, có keo ở mặt sau. Dùng chữ nào thì hợp?",
+      "q": "春联: dán hay treo?",
+      "opts": [
+       {
+        "t": "挂"
+       },
+       {
+        "t": "贴"
+       }
+      ],
+      "ans": 1,
+      "why": "Giấy có keo thì dán, {贴春联}. Đèn lồng có dây mới treo.",
+      "note": "贴春联 · 挂灯笼"
+     },
+     "write": {
+      "ch": "挂",
+      "hv": "quải",
+      "say": "Bên trái chữ {挂} là bàn tay. Bên phải có hai chữ thổ chồng lên nhau.",
+      "tip": "扌 tay + 圭, 9 nét"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Trang trí nhà đón Tết",
+   "intro": "Phần tám. Còn sáu chỗ trống trong nhà. Bạn nghe rồi để đồ vào đúng chỗ nhé.",
+   "room": {
+    "say": "Mỗi câu nghe hai lần. Hết giờ thì món đồ sẽ tự bay vào chỗ của nó.",
+    "spots": [
+     "门|cửa|🚪",
+     "窗户|cửa sổ|🪟",
+     "墙|tường|🧱",
+     "桌子|bàn|svg:table",
+     "冰箱|tủ lạnh|svg:fridge",
+     "树|cây|🌳"
+    ],
+    "asks": [
+     {
+      "who": "a",
+      "zh": "把福字贴在门上。",
+      "py": [
+       "bǎ",
+       "fú",
+       "zì",
+       "tiē",
+       "zài",
+       "mén",
+       "shàng"
+      ],
+      "vi": "Dán chữ Phúc lên cửa.",
+      "ans": "门",
+      "item": "svg:fu"
+     },
+     {
+      "who": "b",
+      "zh": "把桃花放在桌子上。",
+      "py": [
+       "bǎ",
+       "táo",
+       "huā",
+       "fàng",
+       "zài",
+       "zhuō",
+       "zi",
+       "shàng"
+      ],
+      "vi": "Đặt hoa đào lên bàn.",
+      "ans": "桌子",
+      "item": "🌸"
+     },
+     {
+      "who": "a",
+      "zh": "把灯笼挂在墙上。",
+      "py": [
+       "bǎ",
+       "dēng",
+       "long",
+       "guà",
+       "zài",
+       "qiáng",
+       "shàng"
+      ],
+      "vi": "Treo đèn lồng lên tường.",
+      "ans": "墙",
+      "item": "🏮"
+     },
+     {
+      "who": "b",
+      "zh": "把饺子放在冰箱里。",
+      "py": [
+       "bǎ",
+       "jiǎo",
+       "zi",
+       "fàng",
+       "zài",
+       "bīng",
+       "xiāng",
+       "lǐ"
+      ],
+      "vi": "Để sủi cảo vào tủ lạnh.",
+      "ans": "冰箱",
+      "item": "🥟",
+      "why": "{里} là ở trong. Sủi cảo gói sẵn, để tủ lạnh, giao thừa lấy ra luộc."
+     },
+     {
+      "who": "a",
+      "zh": "把窗花贴在窗户上。",
+      "py": [
+       "bǎ",
+       "chuāng",
+       "huā",
+       "tiē",
+       "zài",
+       "chuāng",
+       "hu",
+       "shàng"
+      ],
+      "vi": "Dán giấy hoa lên cửa sổ.",
+      "ans": "窗户",
+      "item": "🏵️"
+     },
+     {
+      "who": "b",
+      "zh": "把红包挂在树上。",
+      "py": [
+       "bǎ",
+       "hóng",
+       "bāo",
+       "guà",
+       "zài",
+       "shù",
+       "shàng"
+      ],
+      "vi": "Treo bao lì xì lên cây.",
+      "ans": "树",
+      "item": "🧧",
+      "why": "{树} là cây. Nhà đẹp rồi đó, giờ chỉ còn đợi khách."
+     }
+    ]
+   }
+  },
+  {
+   "title": "Kể về Tết Việt Nam",
+   "intro": "Phần chín. Bạn bè Trung Quốc thế nào cũng hỏi Tết nhà bạn ra sao. Hai câu này để bắt đầu kể.",
+   "phrases": [
+    {
+     "zh": "你过年回家吗？",
+     "py": [
+      "nǐ",
+      "guò",
+      "nián",
+      "huí",
+      "jiā",
+      "ma"
+     ],
+     "vi": "Tết bạn có về nhà không?",
+     "en": "Are you going home for the New Year?",
+     "teach": [
+      {
+       "say": "{你过年回家吗？} Tết bạn có về nhà không?"
+      },
+      {
+       "say": "{过年} là ăn Tết. {回家} là về nhà mình, nên không dùng {去}.",
+       "note": "过年: ăn Tết"
+      }
+     ],
+     "game": {
+      "kind": "reply",
+      "ask": "Đến lượt bạn. Đồng nghiệp người Trung vừa nhìn lịch, mắt sáng lên.",
+      "a": {
+       "zh": "快过年了！",
+       "vi": "Sắp Tết rồi!"
+      },
+      "hint": "Tết bạn có về nhà không?",
+      "help": "ăn Tết = 过年",
+      "b": {
+       "zh": "你过年回家吗？",
+       "vi": "Tết bạn có về nhà không?"
+      }
+     },
+     "write": {
+      "ch": "回",
+      "hv": "hồi",
+      "say": "Chữ {回} vẽ một vòng nhỏ nằm trong một vòng lớn. Đi một vòng rồi quay về.",
+      "tip": "回 về, 6 nét"
+     }
+    },
+    {
+     "zh": "越南人也过春节",
+     "py": [
+      "yuè",
+      "nán",
+      "rén",
+      "yě",
+      "guò",
+      "chūn",
+      "jié"
+     ],
+     "vi": "Người Việt cũng ăn Tết",
+     "en": "Vietnamese people celebrate it too",
+     "first": true,
+     "teach": [
+      {
+       "say": "{越南人也过春节}. Người Việt cũng ăn Tết."
+      },
+      {
+       "say": "{也} là cũng, luôn đứng trước động từ.",
+       "note": "也 + động từ: cũng …"
+      },
+      {
+       "say": "Kể thêm món thì nói {我们吃越南粽子}."
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn nói với một người bạn Trung Quốc, {越南人也过春节}. Bạn vừa kể điều gì?",
+      "q": "越南人也过春节",
+      "opts": [
+       {
+        "t": "Người Việt không ăn Tết"
+       },
+       {
+        "t": "Người Việt cũng ăn Tết"
+       }
+      ],
+      "ans": 1,
+      "why": "{也} là cũng. Mình cũng có Tết, chỉ khác vài món thôi.",
+      "note": "也: cũng"
+     },
+     "write": {
+      "ch": "也",
+      "hv": "dã",
+      "say": "Chữ {也} chỉ có ba nét. Thêm bộ nhân đứng vào trước thì thành {他}.",
+      "tip": "也 cũng, 3 nét"
+     }
+    }
+   ],
+   "talk": {
+    "place": "Kể chuyện Tết",
+    "say": "Một người Việt và một người Trung nói chuyện Tết.",
+    "again": "role",
+    "role": "a",
+    "turn": "Giờ bạn là người Việt. Nói bằng tiếng Trung nhé.",
+    "lines": [
+     {
+      "who": "b",
+      "zh": "越南人也过春节吗？",
+      "py": [
+       "yuè",
+       "nán",
+       "rén",
+       "yě",
+       "guò",
+       "chūn",
+       "jié",
+       "ma"
+      ],
+      "vi": "Người Việt cũng ăn Tết à?"
+     },
+     {
+      "who": "a",
+      "zh": "对，越南人也过春节。",
+      "py": [
+       "duì",
+       "yuè",
+       "nán",
+       "rén",
+       "yě",
+       "guò",
+       "chūn",
+       "jié"
+      ],
+      "vi": "Đúng rồi, người Việt cũng ăn Tết.",
+      "you": "Đúng rồi, người Việt cũng ăn Tết."
+     },
+     {
+      "who": "b",
+      "zh": "你们吃饺子吗？",
+      "py": [
+       "nǐ",
+       "men",
+       "chī",
+       "jiǎo",
+       "zi",
+       "ma"
+      ],
+      "vi": "Các bạn có ăn sủi cảo không?"
+     },
+     {
+      "who": "a",
+      "zh": "我们吃越南粽子。",
+      "py": [
+       "wǒ",
+       "men",
+       "chī",
+       "yuè",
+       "nán",
+       "zòng",
+       "zi"
+      ],
+      "vi": "Chúng tôi ăn bánh chưng.",
+      "you": "Chúng tôi ăn bánh chưng."
+     },
+     {
+      "who": "b",
+      "zh": "你过年回家吗？",
+      "py": [
+       "nǐ",
+       "guò",
+       "nián",
+       "huí",
+       "jiā",
+       "ma"
+      ],
+      "vi": "Tết bạn có về nhà không?"
+     },
+     {
+      "who": "a",
+      "zh": "回家，给爸爸妈妈拜年！",
+      "py": [
+       "huí",
+       "jiā",
+       "gěi",
+       "bà",
+       "ba",
+       "mā",
+       "ma",
+       "bài",
+       "nián"
+      ],
+      "vi": "Về chứ, về chúc Tết bố mẹ!",
+      "you": "Về chứ, về chúc Tết bố mẹ!"
+     }
+    ]
+   }
+  }
+ ],
+ "quick": {
+  "title": "Thử thách cuối",
+  "say": "Mười câu cuối. Không nhìn chữ, chỉ nghe, và nói nghĩa trước khi hết giờ.",
+  "q": "Nghĩa là gì?",
+  "ids": [
+   2,
+   13,
+   24,
+   6,
+   16,
+   22,
+   10,
+   31,
+   18,
+   34
+  ]
+ },
+ "score": [
+  [
+   "36–44",
+   "Kể chuyện Tết được rồi!"
+  ],
+  [
+   "22–35",
+   "Nghe lại phần trang trí nhé"
+  ],
+  [
+   "Dưới 22",
+   "Xem lại từng phần nhé"
+  ]
+ ],
+ "end": [
+  {
+   "say": "Bạn được bao nhiêu điểm trên bốn mươi bốn? Viết vào bình luận nhé."
+  },
+  {
+   "say": "Kể luôn món Tết bạn thích nhất, bằng tiếng Trung càng tốt."
+  },
+  {
+   "say": "Chúc cả nhà một cái Tết ấm. {新年快乐！}"
+  }
+ ],
+ "youtube": "Trọn bộ 30 từ vựng tiếng Trung về Tết (kèm cách viết)\n\nBạn muốn khoe Tết nhà mình với một người bạn Trung Quốc, mà đèn lồng, câu đối, bánh chưng thì chưa biết nói sao. Bài học này có 30 từ về giao thừa, sắm Tết, trang trí nhà, món ăn, phong tục và 4 câu để kể về Tết Việt Nam.\n\nĐây là bài học tương tác: bạn nghe rồi tìm đúng hình, nhìn hình nói tiếng Trung, viết theo từng nét và tự trang trí một căn nhà chỉ bằng cách nghe. Mỗi câu trả lời đúng được 1 điểm, tổng cộng 44 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- 30 từ với chữ Hán, pinyin có màu theo thanh điệu, âm Hán Việt và nghĩa tiếng Việt\n- Cách dùng 把: dán lên cửa, treo lên tường, đặt lên bàn\n- Vì sao mùng một kiêng quét nhà, và 压岁钱 ngày xưa để làm gì\n- Người Trung Quốc ăn 粽子 vào dịp nào\n- Một đoạn hội thoại kể về Tết Việt Nam\n- Cách viết 10 chữ Hán theo từng nét, kèm mẹo nhớ\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #tuvungtiengtrung #tetnguyendan"
+}

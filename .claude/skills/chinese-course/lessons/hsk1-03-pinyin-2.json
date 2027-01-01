@@ -1,0 +1,824 @@
+{
+ "slug": "hsk1-03-pinyin-2",
+ "title": "Bốn hay mười?|四 十",
+ "sub": "Pinyin phần 2: zh ch sh, z c s, j q x",
+ "unit": "Mục",
+ "next": "Bài 4: Vì sao không đọc nǐ hǎo?",
+ "cover": {
+  "big": [
+   "4 hay",
+   "10?"
+  ],
+  "sub": "HSK 1 · Bài 3",
+  "part": [
+   3,
+   22
+  ],
+  "words": [
+   "四|sì|4️⃣",
+   "十|shí|🔟",
+   "茶|chá|🍵"
+  ]
+ },
+ "open": [
+  {
+   "say": "Bốn hay mười? Nghe lại nhé."
+  },
+  {
+   "say": "{四。十。}",
+   "flash": true
+  },
+  {
+   "say": "Người Việt mới học rất hay nhầm hai số này. Mua bốn cái, người ta gói cho mười cái. Số bốn, lưỡi để thẳng. Số mười, lưỡi cong lên."
+  },
+  {
+   "say": "Bài này có ba nhóm âm. Bí quyết chỉ nằm ở cái lưỡi: cong lên, để thẳng, hay hạ xuống."
+  },
+  {
+   "say": "Cả bài có bốn mươi ba điểm. Bắt đầu nhé."
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Gọi lại từ cũ",
+   "intro": "Phần một. Vài từ của bài hai. Nói thành tiếng, đừng nghĩ trong đầu. Mới vào xem thì cứ đoán, sai không sao.",
+   "recall": [
+    {
+     "words": [
+      "杯子|bēi zi|cái cốc|bôi tử|🥛",
+      "朋友|péng you|bạn bè|bằng hữu|🧑‍🤝‍🧑",
+      "漂亮|piào liang|đẹp|phiêu lượng|👗",
+      "狗|gǒu|con chó|cẩu|🐶",
+      "课|kè|tiết học|khóa|🧑‍🏫"
+     ],
+     "kind": "read",
+     "say": "Nhìn chữ, nói nghĩa.",
+     "ask": [
+      1,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Cong lưỡi: zh ch sh r",
+   "intro": "Phần hai. Đầu lưỡi cong lên, gần chạm vòm miệng. Giống chữ tr và s của người miền Trung, miền Nam.",
+   "phrases": [
+    {
+     "zh": "桌子",
+     "py": [
+      "zhuō",
+      "zi"
+     ],
+     "vi": "cái bàn",
+     "en": "Table",
+     "teach": [
+      {
+       "say": "{桌子}. Cái bàn."
+      },
+      {
+       "say": "Chữ zh gần như tr đọc cong lưỡi, không có hơi.",
+       "note": "zh = \"tr\" cong lưỡi, không hơi"
+      },
+      {
+       "say": "Cái cốc trên bàn: {杯子} và {桌子}, cùng có {子} ở cuối."
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Hai thứ này đều có {子}. {桌子}, {杯子}. Thứ nào để đặt thứ kia lên?",
+      "q": "Thứ nào để đặt đồ lên?",
+      "opts": [
+       {
+        "t": "桌子",
+        "s": "zhuōzi"
+       },
+       {
+        "t": "杯子",
+        "s": "bēizi"
+       }
+      ],
+      "ans": 0,
+      "why": "{桌子} là cái bàn. Đặt cốc lên bàn.",
+      "note": "桌子 bàn · 杯子 cốc"
+     },
+     "write": {
+      "ch": "桌",
+      "hv": "trác",
+      "say": "Phần dưới chữ {桌} là chữ mộc. Bàn làm bằng gỗ mà.",
+      "tip": "木 gỗ ở dưới, 10 nét"
+     }
+    },
+    {
+     "zh": "茶",
+     "py": [
+      "chá"
+     ],
+     "vi": "trà",
+     "en": "Tea",
+     "teach": [
+      {
+       "say": "{茶}. Trà."
+      },
+      {
+       "say": "Chữ ch là zh thêm hơi. Cong lưỡi rồi bật ra, tờ giấy hôm trước phải bay.",
+       "note": "ch = zh + hơi"
+      },
+      {
+       "say": "Hán Việt là trà. Người miền Nam đọc đúng chữ tr là gần rồi đấy."
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Khách đến nhà, bạn rót {茶}. Đó là gì?",
+      "q": "茶",
+      "opts": [
+       {
+        "t": "Trà"
+       },
+       {
+        "t": "Nước lọc"
+       }
+      ],
+      "ans": 0,
+      "why": "{茶} là trà. Nước là {水}.",
+      "note": "茶 chá trà · 水 shuǐ nước"
+     },
+     "write": {
+      "ch": "茶",
+      "hv": "trà",
+      "say": "Trên đầu chữ {茶} là bộ cỏ, vì trà là lá cây.",
+      "tip": "艹 cỏ ở trên, 9 nét"
+     }
+    },
+    {
+     "zh": "车",
+     "py": [
+      "chē"
+     ],
+     "vi": "xe",
+     "en": "Car, vehicle",
+     "teach": [
+      {
+       "say": "{车}. Xe."
+      },
+      {
+       "say": "Cũng là ch, có hơi. Miệng hơi nhếch ngang.",
+       "note": "车 chē: xe nói chung"
+      },
+      {
+       "say": "Từ ô tô tới xe đạp đều là {车}."
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Nghe hai chữ. Chữ một, {茶}. Chữ hai, {车}. Chữ nào chạy được ngoài đường?",
+      "q": "Chữ nào chạy ngoài đường?",
+      "opts": [
+       {
+        "t": "Chữ 1"
+       },
+       {
+        "t": "Chữ 2"
+       }
+      ],
+      "ans": 1,
+      "why": "{车} là xe. {茶} là trà.",
+      "note": "车 chē xe · 茶 chá trà",
+      "hear": true
+     },
+     "write": {
+      "ch": "车",
+      "hv": "xa",
+      "say": "Chữ {车} ngày xưa vẽ cỗ xe có hai bánh. Giờ viết gọn còn bốn nét.",
+      "tip": "4 nét, 车 xa"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Lưỡi thẳng: z c s",
+   "intro": "Phần ba. Giờ hạ lưỡi, để thẳng ra sát răng. Hai con số lúc đầu nằm ở đây.",
+   "phrases": [
+    {
+     "zh": "四",
+     "py": [
+      "sì"
+     ],
+     "vi": "số bốn",
+     "en": "Four",
+     "teach": [
+      {
+       "say": "{四}. Bốn."
+      },
+      {
+       "say": "Chữ s để lưỡi thẳng, như xờ của người Hà Nội. Giọng rơi xuống.",
+       "note": "四 sì: lưỡi thẳng, giọng rơi"
+      },
+      {
+       "say": "Chữ i ở đây đọc như ư. Sư, không phải si.",
+       "note": "sì đọc gần \"xư\""
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Chữ s, i, bạn đọc gần với tiếng nào?",
+      "q": "sì đọc gần với…",
+      "opts": [
+       {
+        "t": "xi"
+       },
+       {
+        "t": "xư"
+       }
+      ],
+      "ans": 1,
+      "why": "Gần như xư. Sau z, c, s, chữ i đọc thành ư.",
+      "note": "zi ci si: i đọc như \"ư\""
+     },
+     "write": {
+      "ch": "四",
+      "hv": "tứ",
+      "say": "Chữ {四} là cái khung, bên trong có hai nét như hai chân.",
+      "tip": "5 nét, 四 tứ"
+     }
+    },
+    {
+     "zh": "十",
+     "py": [
+      "shí"
+     ],
+     "vi": "số mười",
+     "en": "Ten",
+     "teach": [
+      {
+       "say": "{十}. Mười."
+      },
+      {
+       "say": "Chữ sh thì cong lưỡi, giọng đi lên.",
+       "note": "十 shí: cong lưỡi, giọng lên"
+      },
+      {
+       "say": "Lưỡi thẳng và rơi là bốn. Lưỡi cong và lên là mười.",
+       "note": "四 thẳng, rơi · 十 cong, lên"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn nghe người bán nói {四}. Bốn hay mười?",
+      "q": "Bốn hay mười?",
+      "opts": [
+       {
+        "t": "4"
+       },
+       {
+        "t": "10"
+       }
+      ],
+      "ans": 0,
+      "why": "{四}, lưỡi thẳng, giọng rơi. Là bốn.",
+      "note": "四 sì 4 · 十 shí 10",
+      "hear": true
+     },
+     "write": {
+      "ch": "十",
+      "hv": "thập",
+      "say": "Chữ {十} giống dấu cộng. Ngang trước, sổ sau.",
+      "tip": "2 nét: ngang, sổ"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Lưỡi hạ xuống: j q x",
+   "intro": "Phần bốn. Nhóm cuối. Đầu lưỡi chạm răng dưới, miệng cười ngang ra.",
+   "phrases": [
+    {
+     "zh": "去",
+     "py": [
+      "qù"
+     ],
+     "vi": "đi",
+     "en": "To go",
+     "teach": [
+      {
+       "say": "{去}. Đi."
+      },
+      {
+       "say": "Chữ q đọc gần như ch có hơi, miệng mỏng. Không phải quờ.",
+       "note": "q: gần \"ch\" + hơi, không phải \"qu\""
+      },
+      {
+       "say": "Chữ u sau q đọc là uy, môi tròn. Sau j, q, x đều vậy.",
+       "note": "ju qu xu: u đọc như \"uy\""
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Chữ q, u. Đọc sao mới đúng?",
+      "q": "qù đọc gần với…",
+      "opts": [
+       {
+        "t": "chuy, có hơi"
+       },
+       {
+        "t": "quy"
+       }
+      ],
+      "ans": 0,
+      "why": "Gần như chuy có hơi. {去}.",
+      "note": "qù: \"chuy\" có hơi"
+     }
+    },
+    {
+     "zh": "学生",
+     "py": [
+      "xué",
+      "sheng"
+     ],
+     "vi": "học sinh",
+     "en": "Student",
+     "teach": [
+      {
+       "say": "{学生}. Học sinh."
+      },
+      {
+       "say": "Chữ x như xờ, nhưng miệng cười ra. Chữ sh thì cong lưỡi. Một từ có đủ hai kiểu.",
+       "note": "x cười ngang · sh cong lưỡi"
+      },
+      {
+       "say": "Hán Việt là học sinh, đọc lên là hiểu."
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "{学生去买书}. Ai đi mua sách?",
+      "q": "学生去买书",
+      "opts": [
+       {
+        "t": "Học sinh"
+       },
+       {
+        "t": "Mẹ"
+       }
+      ],
+      "ans": 0,
+      "why": "{学生} là học sinh. {去买书} là đi mua sách.",
+      "note": "去买书: đi mua sách",
+      "hear": true
+     }
+    }
+   ]
+  },
+  {
+   "title": "Tai nghe, lưỡi đoán",
+   "intro": "Phần năm. Bạn đi chợ một mình. Nghe nhầm là tốn tiền đấy.",
+   "digits": {
+    "title": "Nghe số, viết ra giấy",
+    "q": "Mấy cái?",
+    "say": "Mỗi lần nghe hai giọng đọc. Viết con số ra giấy trước khi đáp án hiện.",
+    "items": [
+     "四|sì|bốn|4",
+     "十|shí|mười|10",
+     "十四|shí sì|mười bốn|14",
+     "四十|sì shí|bốn mươi|40",
+     "四十四|sì shí sì|bốn mươi tư|44"
+    ]
+   },
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Nghe này, {知}, {资}. Chữ nào cong lưỡi?",
+     "q": "Chữ nào cong lưỡi?",
+     "opts": [
+      {
+       "t": "Chữ 1"
+      },
+      {
+       "t": "Chữ 2"
+      }
+     ],
+     "ans": 0,
+     "why": "Chữ một. {知} là zh, cong lưỡi. {资} là z, lưỡi thẳng.",
+     "note": "zh cong · z thẳng",
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "{七} là bảy, {吃} là ăn. Người này nói {吃}. Họ nói gì?",
+     "q": "吃 hay 七?",
+     "opts": [
+      {
+       "t": "Bảy"
+      },
+      {
+       "t": "Ăn"
+      }
+     ],
+     "ans": 1,
+     "why": "{吃} cong lưỡi, là ăn. {七} thì miệng cười ngang, là bảy.",
+     "note": "吃 chī ăn · 七 qī bảy",
+     "hear": true
+    },
+    {
+     "kind": "order",
+     "ask": "Bạn báo là học sinh đi mua trà. Xếp giúp mình.",
+     "goal": "Học sinh đi mua trà",
+     "tiles": [
+      "去",
+      "学生",
+      "买茶"
+     ],
+     "ans": [
+      1,
+      0,
+      2
+     ],
+     "why": "{学生去买茶}. Đi rồi mới tới việc cần làm.",
+     "note": "去 + việc: đi làm gì"
+    }
+   ],
+   "talk": {
+    "place": "Quán trà",
+    "say": "Khách vào quán trà. Nghe xem họ mua mấy cốc.",
+    "again": "role",
+    "lines": [
+     {
+      "who": "b",
+      "zh": "买茶吗？",
+      "py": [
+       "mǎi",
+       "chá",
+       "ma"
+      ],
+      "vi": "Mua trà không?"
+     },
+     {
+      "who": "a",
+      "zh": "买！四杯。",
+      "py": [
+       "mǎi",
+       "sì",
+       "bēi"
+      ],
+      "vi": "Mua! Bốn cốc."
+     },
+     {
+      "who": "b",
+      "zh": "十杯？",
+      "py": [
+       "shí",
+       "bēi"
+      ],
+      "vi": "Mười cốc à?"
+     },
+     {
+      "who": "a",
+      "zh": "四杯！",
+      "py": [
+       "sì",
+       "bēi"
+      ],
+      "vi": "Bốn cốc!"
+     }
+    ],
+    "role": "a",
+    "turn": "Giờ bạn là khách. Nói cho rõ, không là phải uống mười cốc đấy."
+   },
+   "recall": [
+    {
+     "words": [
+      "妈妈|mā ma|mẹ|ma ma|👩",
+      "买|mǎi|mua|mãi|🛒",
+      "卖|mài|bán|mại|🏷️",
+      "水|shuǐ|nước|thủy|💧",
+      "热|rè|nóng|nhiệt|🥵"
+     ],
+     "kind": "find",
+     "say": "Nghe rồi tìm hình. Cẩn thận mua với bán.",
+     "ask": [
+      3,
+      2,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Cong hay thẳng?",
+   "intro": "Phần sáu. Nghe âm đầu, rồi ghi ra giấy: lưỡi cong, hay lưỡi thẳng.",
+   "digits": {
+    "title": "Lưỡi cong hay thẳng?",
+    "q": "Cong hay thẳng?",
+    "say": "zh, ch, sh là cong. z, c, s là thẳng.",
+    "items": [
+     "茶|chá|trà|cong",
+     "四|sì|bốn|thẳng",
+     "车|chē|xe|cong",
+     "书|shū|sách|cong",
+     "三|sān|ba|thẳng"
+    ]
+   },
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Chữ một, {西}. Chữ hai, {狮}. Chữ nào miệng cười ngang ra?",
+     "q": "Chữ nào là x?",
+     "opts": [
+      {
+       "t": "Chữ 1",
+       "s": "xī"
+      },
+      {
+       "t": "Chữ 2",
+       "s": "shī"
+      }
+     ],
+     "ans": 0,
+     "why": "{西} là phía tây, âm x, miệng cười. {狮} là sư tử, cong lưỡi.",
+     "note": "西 xī · 狮 shī",
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "Chữ một, {去}. Chữ hai, {出}. Chữ nào là đi?",
+     "q": "Chữ nào là đi?",
+     "opts": [
+      {
+       "t": "Chữ 1",
+       "s": "qù"
+      },
+      {
+       "t": "Chữ 2",
+       "s": "chū"
+      }
+     ],
+     "ans": 0,
+     "why": "{去}, môi tròn, giọng rơi. {出} là ra.",
+     "note": "去 qù đi · 出 chū ra",
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "Chữ một, {日}. Chữ hai, {四}. Chữ nào là r, cong lưỡi mà rung?",
+     "q": "Chữ nào là r?",
+     "opts": [
+      {
+       "t": "Chữ 1",
+       "s": "rì"
+      },
+      {
+       "t": "Chữ 2",
+       "s": "sì"
+      }
+     ],
+     "ans": 0,
+     "why": "{日} là mặt trời. Đừng đọc thành di hay gi.",
+     "note": "日 rì mặt trời",
+     "hear": true
+    }
+   ]
+  },
+  {
+   "title": "Vào quán gọi trà",
+   "intro": "Phần bảy. Bốn câu ngắn, câu nào cũng có một âm vừa học.",
+   "phrases": [
+    {
+     "zh": "热茶",
+     "py": [
+      "rè",
+      "chá"
+     ],
+     "vi": "trà nóng",
+     "en": "Hot tea",
+     "teach": [
+      {
+       "say": "{热茶}. Trà nóng."
+      },
+      {
+       "say": "Hai chữ đều cong lưỡi. Chữ r đừng đọc thành dờ.",
+       "note": "r và ch: đều cong lưỡi"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Trà nóng, trà đứng sau. Vậy nước nóng là gì?",
+      "q": "Nước nóng",
+      "opts": [
+       {
+        "t": "热水",
+        "s": "rè shuǐ"
+       },
+       {
+        "t": "热书",
+        "s": "rè shū"
+       }
+      ],
+      "ans": 0,
+      "why": "{热水}. {热书} là sách nóng, nghe hơi lạ.",
+      "note": "热茶 trà nóng · 热水 nước nóng"
+     }
+    },
+    {
+     "zh": "四杯茶",
+     "py": [
+      "sì",
+      "bēi",
+      "chá"
+     ],
+     "vi": "bốn cốc trà",
+     "en": "Four cups of tea",
+     "teach": [
+      {
+       "say": "{四杯茶}. Bốn cốc trà."
+      },
+      {
+       "say": "Đếm trà thì đếm bằng cốc. Bỏ chữ {子}, chỉ nói {杯}.",
+       "note": "số + 杯 + đồ uống"
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Gọi mười cốc nước. Xếp nhé.",
+      "goal": "Mười cốc nước",
+      "tiles": [
+       "水",
+       "十",
+       "杯"
+      ],
+      "ans": [
+       1,
+       2,
+       0
+      ],
+      "why": "{十杯水}.",
+      "note": "十杯水 mười cốc nước"
+     }
+    },
+    {
+     "zh": "去买茶",
+     "py": [
+      "qù",
+      "mǎi",
+      "chá"
+     ],
+     "vi": "đi mua trà",
+     "en": "Go buy tea",
+     "teach": [
+      {
+       "say": "{去买茶}. Đi mua trà."
+      },
+      {
+       "say": "{去} rồi tới việc. Giống hệt tiếng Việt, đi mua trà.",
+       "note": "去 + việc"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "{妈妈去买车。} Mẹ đi mua gì?",
+      "q": "妈妈去买车",
+      "opts": [
+       {
+        "t": "Trà"
+       },
+       {
+        "t": "Xe"
+       }
+      ],
+      "ans": 1,
+      "why": "{车} là xe. Mẹ chơi lớn thật.",
+      "note": "买车 mua xe · 买茶 mua trà",
+      "hear": true
+     }
+    },
+    {
+     "zh": "去学车",
+     "py": [
+      "qù",
+      "xué",
+      "chē"
+     ],
+     "vi": "đi học lái xe",
+     "en": "Go learn to drive",
+     "teach": [
+      {
+       "say": "{去学车}. Đi học lái xe."
+      },
+      {
+       "say": "Hai chữ đầu hạ lưỡi, miệng cười. Chữ cuối cong lưỡi lên.",
+       "note": "q, x: hạ lưỡi · ch: cong lưỡi"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "{妈妈去学车。} Mẹ đi học gì?",
+      "q": "妈妈去学车",
+      "opts": [
+       {
+        "t": "Lái xe"
+       },
+       {
+        "t": "Pha trà"
+       }
+      ],
+      "ans": 0,
+      "why": "{学车} là học lái xe.",
+      "note": "学车 học lái xe",
+      "hear": true
+     }
+    }
+   ],
+   "talk": {
+    "place": "Bốn hay bốn mươi?",
+    "say": "Một người đi mua trà, một người dặn. Mua mấy cốc?",
+    "again": "nosub",
+    "lines": [
+     {
+      "who": "a",
+      "zh": "买茶吗？",
+      "py": [
+       "mǎi",
+       "chá",
+       "ma"
+      ],
+      "vi": "Mua trà không?"
+     },
+     {
+      "who": "b",
+      "zh": "买！四杯热茶。",
+      "py": [
+       "mǎi",
+       "sì",
+       "bēi",
+       "rè",
+       "chá"
+      ],
+      "vi": "Mua! Bốn cốc trà nóng."
+     },
+     {
+      "who": "a",
+      "zh": "四十杯？",
+      "py": [
+       "sì",
+       "shí",
+       "bēi"
+      ],
+      "vi": "Bốn mươi cốc à?"
+     },
+     {
+      "who": "b",
+      "zh": "四杯！四杯！",
+      "py": [
+       "sì",
+       "bēi",
+       "sì",
+       "bēi"
+      ],
+      "vi": "Bốn cốc! Bốn cốc!"
+     }
+    ]
+   }
+  }
+ ],
+ "quick": {
+  "title": "Thử thách cuối",
+  "say": "Mười câu cuối. Chỉ nghe, rồi nói nghĩa.",
+  "q": "Nghĩa là gì?",
+  "ids": [
+   5,
+   3,
+   1,
+   6,
+   4,
+   7,
+   2,
+   8,
+   9,
+   10
+  ]
+ },
+ "score": [
+  [
+   "34–43",
+   "Đi chợ một mình được rồi!"
+  ],
+  [
+   "22–33",
+   "Tập lại 四 và 十 nhé"
+  ],
+  [
+   "Dưới 22",
+   "Xem lại từng nhóm lưỡi nhé"
+  ]
+ ],
+ "end": [
+  {
+   "say": "Bạn được bao nhiêu điểm trên bốn mươi ba? Thử đọc nhanh ba lần nhé. {四是四，十是十}. Bốn là bốn, mười là mười."
+  },
+  {
+   "say": "Còn chữ {你好} mà ai cũng biết, sách ghi hai thanh ba. Nhưng người Trung không đọc vậy. Bài bốn mình xem vì sao."
+  }
+ ],
+ "youtube": "4 (sì) hay 10 (shí)? Phát âm zh ch sh, z c s, j q x cho người Việt | HSK 1 · Bài 3\n\n四 là 4, 十 là 10, và người Việt mới học rất hay nhầm. Bài này chỉ cho bạn đặt lưỡi ở đâu để đọc đúng ba nhóm âm khó nhất của pinyin: cong lưỡi, lưỡi thẳng và lưỡi hạ xuống.\n\nHọc theo thứ tự trong playlist Tiếng Trung từ số 0. Tiếp theo là Bài 4: vì sao 你好 không đọc là nǐ hǎo.\n\nMỗi câu trả lời đúng được 1 điểm, tổng cộng 43 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- zh ch sh, z c s, j q x, và cách đọc i thành \"ư\", u thành \"uy\"\n- Từ mới: 桌子, 茶, 车, 去, 学生 và 四, 十\n- Nghe số rồi viết ra giấy: 4, 10, 14, 40, 44\n- 2 đoạn hội thoại, một đoạn bạn đóng vai khách ở quán trà\n- Cách viết 5 chữ Hán theo từng nét\n\nTừ mới của khóa lấy theo danh sách HSK 1 chuẩn mới (300 từ). Kết quả tùy thời gian bạn học và ôn. Trước khi đăng ký thi, hãy hỏi điểm thi đang dùng bản nào.\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #hsk1 #tiengtrungchonguoimoibatdau"
+}

@@ -1,0 +1,1151 @@
+{
+ "slug": "hsk1-21-bac-kinh",
+ "title": "北京|Ngày đầu tiên",
+ "sub": "Ôn cả HSK 1 trong một câu chuyện",
+ "unit": "Câu",
+ "next": "Bài 22: Thi thử",
+ "cover": {
+  "big": [
+   "Ngày đầu",
+   "ở Bắc Kinh"
+  ],
+  "sub": "HSK 1 · Bài 21",
+  "part": [
+   21,
+   22
+  ],
+  "size": 180,
+  "words": [
+   "飞机|fēijī|✈️",
+   "出租车|chūzūchē|🚕",
+   "饭店|fàndiàn|🍽️"
+  ]
+ },
+ "open": [
+  {
+   "say": "Chín giờ sáng. Máy bay vừa hạ cánh. Điện thoại bạn còn đúng mười phần trăm pin."
+  },
+  {
+   "say": "{北京，你好！}",
+   "flash": true
+  },
+  {
+   "say": "{北京} là Bắc Kinh. Từ giờ tới tối, bạn phải tìm xe, tìm chỗ ở, ăn một bữa và làm quen một người."
+  },
+  {
+   "say": "Bài này không có từ mới. Hai mươi bài vừa rồi là đủ dùng cho cả ngày."
+  },
+  {
+   "say": "Cả bài có bốn mươi hai điểm. Xuống máy bay thôi."
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Kiểm tra hành lý",
+   "intro": "Phần một. Trước khi ra cửa, xem bạn còn nhớ mấy từ này không.",
+   "recall": [
+    {
+     "words": [
+      "飞机|fēi jī|máy bay|phi cơ|✈️",
+      "出租车|chū zū chē|taxi|xuất tô xa|🚕",
+      "钱|qián|tiền|tiền|💰",
+      "手机|shǒu jī|điện thoại|thủ cơ|📱",
+      "衣服|yī fu|quần áo|y phục|👕"
+     ],
+     "kind": "say",
+     "say": "Nhìn hình, nói tiếng Trung.",
+     "ask": [
+      2,
+      4,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ra khỏi sân bay",
+   "intro": "Phần hai. Chín giờ rưỡi. Trời lạnh hơn bạn tưởng, và bạn chưa biết đi lối nào.",
+   "phrases": [
+    {
+     "zh": "今天非常冷",
+     "py": [
+      "jīn",
+      "tiān",
+      "fēi",
+      "cháng",
+      "lěng"
+     ],
+     "vi": "Hôm nay lạnh quá!",
+     "en": "It's freezing today!",
+     "teach": [
+      {
+       "say": "{今天非常冷！} Hôm nay lạnh quá!"
+      },
+      {
+       "say": "Tả trời thì không có {是}. {非常} mạnh hơn {很}.",
+       "note": "今天 + 很 / 非常 + 冷"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Lúc ở nhà trời nóng, xuống đây thì lạnh. Báo tin cho mẹ, câu nào đúng?",
+      "q": "Trời lạnh rồi mẹ ạ",
+      "opts": [
+       {
+        "t": "天气冷了",
+        "s": "tiānqì lěng le"
+       },
+       {
+        "t": "天气是冷",
+        "s": "tiānqì shì lěng"
+       }
+      ],
+      "ans": 0,
+      "why": "{天气冷了}. Có {了} là trời vừa đổi.",
+      "note": "câu + 了: có thay đổi"
+     },
+     "write": {
+      "ch": "冷",
+      "hv": "lãnh",
+      "say": "Bên trái chữ {冷} là hai chấm băng.",
+      "tip": "冫 băng + 令, 7 nét"
+     },
+     "first": true
+    },
+    {
+     "zh": "请问，出租车在哪儿？",
+     "py": [
+      "qǐng",
+      "wèn",
+      "chū",
+      "zū",
+      "chē",
+      "zài",
+      "nǎ",
+      "r"
+     ],
+     "vi": "Xin hỏi, taxi ở đâu ạ?",
+     "en": "Excuse me, where are the taxis?",
+     "teach": [
+      {
+       "say": "{请问，出租车在哪儿？} Xin hỏi, taxi ở đâu ạ?"
+      },
+      {
+       "say": "Tìm một thứ thì hỏi thứ đó trước, rồi {在哪儿}.",
+       "note": "thứ cần tìm + 在哪儿？"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Có người chỉ cho bạn: {在外边，超市前边。} Taxi ở chỗ nào?",
+      "q": "在外边，超市前边",
+      "opts": [
+       {
+        "t": "Bên trong, sau siêu thị"
+       },
+       {
+        "t": "Bên ngoài, trước siêu thị"
+       }
+      ],
+      "ans": 1,
+      "why": "{外边} là bên ngoài, {前边} là phía trước.",
+      "note": "外边 ngoài · 前边 trước",
+      "hear": true
+     },
+     "write": {
+      "ch": "请",
+      "hv": "thỉnh",
+      "say": "Bên trái chữ {请} là lời nói. Nhờ ai thì phải nói.",
+      "tip": "讠 lời nói + 青, 10 nét"
+     }
+    },
+    {
+     "zh": "我没听见，请再说一下",
+     "py": [
+      "wǒ",
+      "méi",
+      "tīng",
+      "jiàn",
+      "qǐng",
+      "zài",
+      "shuō",
+      "yí",
+      "xià"
+     ],
+     "vi": "Tôi không nghe thấy, nói lại giúp tôi",
+     "en": "I didn't hear, please say it again",
+     "teach": [
+      {
+       "say": "{我没听见，请再说一下}. Tôi không nghe thấy, nói lại giúp tôi."
+      },
+      {
+       "say": "Câu này cứu bạn suốt cả ngày. Chỉ cần nhớ {请再说一下} cũng được.",
+       "note": "请再说一下: xin nói lại"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Người ta nói nhanh quá, bạn không hiểu. Phản ứng nào hay hơn?",
+      "q": "Nghe không kịp",
+      "opts": [
+       {
+        "t": "Nói 请再说一下"
+       },
+       {
+        "t": "Gật đầu rồi đi luôn"
+       }
+      ],
+      "ans": 0,
+      "why": "{请再说一下}. Gật bừa thì lát nữa lạc thật đấy.",
+      "note": "再说一下 nói lại một chút"
+     },
+     "write": {
+      "ch": "再",
+      "hv": "tái",
+      "say": "Chữ {再} có nghĩa là thêm lần nữa, giống trong {再见}.",
+      "tip": "6 nét, 再 tái"
+     }
+    }
+   ],
+   "talk": {
+    "place": "Hỏi người ở sân bay",
+    "say": "Nghe xem taxi ở đâu, và người ta khuyên gì.",
+    "again": "role",
+    "lines": [
+     {
+      "who": "b",
+      "zh": "请问，出租车在哪儿？",
+      "py": [
+       "qǐng",
+       "wèn",
+       "chū",
+       "zū",
+       "chē",
+       "zài",
+       "nǎ",
+       "r"
+      ],
+      "vi": "Xin hỏi, taxi ở đâu ạ?"
+     },
+     {
+      "who": "a",
+      "zh": "在外边。您会说汉语！",
+      "py": [
+       "zài",
+       "wài",
+       "bian",
+       "nín",
+       "huì",
+       "shuō",
+       "hàn",
+       "yǔ"
+      ],
+      "vi": "Ở bên ngoài. Anh biết nói tiếng Trung!"
+     },
+     {
+      "who": "b",
+      "zh": "我会说一点儿。",
+      "py": [
+       "wǒ",
+       "huì",
+       "shuō",
+       "yì",
+       "diǎn",
+       "r"
+      ],
+      "vi": "Tôi biết nói một chút."
+     },
+     {
+      "who": "a",
+      "zh": "今天很冷，多穿衣服吧。",
+      "py": [
+       "jīn",
+       "tiān",
+       "hěn",
+       "lěng",
+       "duō",
+       "chuān",
+       "yī",
+       "fu",
+       "ba"
+      ],
+      "vi": "Hôm nay lạnh, anh mặc thêm áo vào."
+     },
+     {
+      "who": "b",
+      "zh": "好，谢谢您！",
+      "py": [
+       "hǎo",
+       "xiè",
+       "xie",
+       "nín"
+      ],
+      "vi": "Vâng, cảm ơn chị!"
+     }
+    ],
+    "role": "b",
+    "turn": "Giờ bạn là người vừa xuống máy bay."
+   }
+  },
+  {
+   "title": "Trên xe vào thành phố",
+   "intro": "Phần ba. Bạn tìm được taxi rồi. Bác tài hay nói chuyện, mà nói toàn số.",
+   "phrases": [
+    {
+     "zh": "去北京大学，要多少钱？",
+     "py": [
+      "qù",
+      "běi",
+      "jīng",
+      "dà",
+      "xué",
+      "yào",
+      "duō",
+      "shao",
+      "qián"
+     ],
+     "vi": "Tới Đại học Bắc Kinh, hết bao nhiêu tiền?",
+     "en": "How much to Peking University?",
+     "teach": [
+      {
+       "say": "{去北京大学，要多少钱？} Tới Đại học Bắc Kinh, hết bao nhiêu tiền?"
+      },
+      {
+       "say": "Hỏi giá trước khi xe chạy. Ở đâu cũng vậy.",
+       "note": "去 + nơi，要多少钱？"
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Hỏi bác tài: tới đó mất mấy phút? Xếp nhé.",
+      "goal": "Tới đó mất mấy phút?",
+      "tiles": [
+       "几分钟？",
+       "去那儿",
+       "要"
+      ],
+      "ans": [
+       1,
+       2,
+       0
+      ],
+      "why": "{去那儿要几分钟？}",
+      "note": "要 + tiền / thời gian"
+     },
+     "write": {
+      "ch": "京",
+      "hv": "kinh",
+      "say": "Chữ {京} vẽ một ngôi nhà cao trên nền cao, chỗ vua ở.",
+      "tip": "8 nét, 京 kinh"
+     }
+    },
+    {
+     "zh": "我在北京有一个朋友",
+     "py": [
+      "wǒ",
+      "zài",
+      "běi",
+      "jīng",
+      "yǒu",
+      "yí",
+      "gè",
+      "péng",
+      "you"
+     ],
+     "vi": "Mình có một người bạn ở Bắc Kinh",
+     "en": "I have a friend in Beijing",
+     "teach": [
+      {
+       "say": "{我在北京有一个朋友}. Mình có một người bạn ở Bắc Kinh."
+      },
+      {
+       "say": "Chỗ nói trước, có gì nói sau.",
+       "note": "在 + nơi + 有 + ai, cái gì"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bác tài hỏi {你朋友做什么工作？} Bác hỏi chuyện gì?",
+      "q": "你朋友做什么工作？",
+      "opts": [
+       {
+        "t": "Bạn của bạn làm nghề gì"
+       },
+       {
+        "t": "Bạn của bạn ở đâu"
+       }
+      ],
+      "ans": 0,
+      "why": "{做什么工作}, làm nghề gì.",
+      "note": "做什么工作？ làm nghề gì?",
+      "hear": true
+     },
+     "write": {
+      "ch": "友",
+      "hv": "hữu",
+      "say": "Chữ {友} vẽ hai bàn tay nắm cùng một hướng. Bạn bè là vậy.",
+      "tip": "4 nét, 友 hữu"
+     }
+    }
+   ],
+   "digits": {
+    "title": "Nghe số, viết ra giấy",
+    "q": "Số mấy?",
+    "say": "Năm con số bạn gặp trong buổi sáng nay. Nghe rồi viết ra giấy.",
+    "items": [
+     "四十分钟|sì shí fēn zhōng|bốn mươi phút|40",
+     "一百二十块|yì bǎi èr shí kuài|một trăm hai mươi tệ|120",
+     "十点半|shí diǎn bàn|mười giờ rưỡi|10:30",
+     "三零六|sān líng liù|phòng ba không sáu|306",
+     "一月十四号|yī yuè shí sì hào|ngày mười bốn tháng một|14/1"
+    ]
+   },
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Bác tài nói {你的汉语很好！} Bạn khiêm tốn đáp sao?",
+     "q": "你的汉语很好！",
+     "opts": [
+      {
+       "t": "哪里，哪里！",
+       "s": "nǎli, nǎli"
+      },
+      {
+       "t": "我在哪里？",
+       "s": "wǒ zài nǎlǐ"
+      }
+     ],
+     "ans": 0,
+     "why": "{哪里，哪里！} nghĩa là đâu có, đâu có. Câu kia là tôi đang ở đâu, bác tài sẽ lo lắm.",
+     "note": "哪里哪里: đâu có, đâu có"
+    }
+   ]
+  },
+  {
+   "title": "Nhận phòng",
+   "intro": "Phần bốn. Tới nơi rồi. Quầy lễ tân có một chị đang nghe điện thoại.",
+   "phrases": [
+    {
+     "zh": "我住三天",
+     "py": [
+      "wǒ",
+      "zhù",
+      "sān",
+      "tiān"
+     ],
+     "vi": "Tôi ở ba ngày",
+     "en": "I'm staying three days",
+     "teach": [
+      {
+       "say": "{我住三天}. Tôi ở ba ngày."
+      },
+      {
+       "say": "Bao lâu thì nói sau việc. Lúc nào thì nói trước việc.",
+       "note": "住三天 ở ba ngày · 三点去 ba giờ đi"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn học hai tiếng. Nói câu nào?",
+      "q": "Học hai tiếng",
+      "opts": [
+       {
+        "t": "我学习两个小时",
+        "s": "wǒ xuéxí liǎng gè xiǎoshí"
+       },
+       {
+        "t": "我两点学习",
+        "s": "wǒ liǎng diǎn xuéxí"
+       }
+      ],
+      "ans": 0,
+      "why": "{我学习两个小时}. Câu kia là hai giờ thì học.",
+      "note": "两个小时 hai tiếng · 两点 hai giờ"
+     },
+     "write": {
+      "ch": "住",
+      "hv": "trú",
+      "say": "Bên trái chữ {住} là người đứng.",
+      "tip": "亻 người + 主, 7 nét"
+     }
+    },
+    {
+     "zh": "房间里有热水吗？",
+     "py": [
+      "fáng",
+      "jiān",
+      "lǐ",
+      "yǒu",
+      "rè",
+      "shuǐ",
+      "ma"
+     ],
+     "vi": "Trong phòng có nước nóng không?",
+     "en": "Is there hot water in the room?",
+     "teach": [
+      {
+       "say": "{房间里有热水吗？} Trong phòng có nước nóng không?"
+      },
+      {
+       "say": "Chỗ trước, {有}, rồi tới đồ.",
+       "note": "chỗ + 有 + đồ + 吗？"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Chị lễ tân đáp {有，也有茶}. Trong phòng có mấy thứ?",
+      "q": "有，也有茶",
+      "opts": [
+       {
+        "t": "Chỉ có nước nóng"
+       },
+       {
+        "t": "Có cả nước nóng và trà"
+       }
+      ],
+      "ans": 1,
+      "why": "{也有茶}, cũng có trà.",
+      "note": "也 cũng",
+      "hear": true
+     },
+     "write": {
+      "ch": "热",
+      "hv": "nhiệt",
+      "say": "Bốn chấm dưới chữ {热} là lửa đang cháy.",
+      "tip": "灬 lửa ở dưới, 10 nét"
+     }
+    },
+    {
+     "zh": "我可以在这儿坐一下吗？",
+     "py": [
+      "wǒ",
+      "kě",
+      "yǐ",
+      "zài",
+      "zhè",
+      "r",
+      "zuò",
+      "yí",
+      "xià",
+      "ma"
+     ],
+     "vi": "Tôi ngồi đây một chút được không?",
+     "en": "May I sit here for a bit?",
+     "teach": [
+      {
+       "say": "{我可以在这儿坐一下吗？} Tôi ngồi đây một chút được không?"
+      },
+      {
+       "say": "Xin phép là {可以}. {一下} làm câu nói nhẹ đi.",
+       "note": "可以 + việc + 一下 + 吗？"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn biết lái xe, nhưng mệt quá, hôm nay không lái được. Chọn chữ nào cho chỗ trống: 今天我＿＿开车?",
+      "q": "今天我＿＿开车",
+      "opts": [
+       {
+        "t": "不会",
+        "s": "bú huì"
+       },
+       {
+        "t": "不能",
+        "s": "bù néng"
+       }
+      ],
+      "ans": 1,
+      "why": "{今天我不能开车}. Biết lái mà lúc này không được thì là {不能}.",
+      "note": "会 đã học · 能 lúc này · 可以 được phép"
+     },
+     "write": {
+      "ch": "以",
+      "hv": "dĩ",
+      "say": "Chữ {以} đi với {可} thành {可以}. Viết từ trái sang phải.",
+      "tip": "4 nét, 以 dĩ"
+     }
+    }
+   ],
+   "talk": {
+    "place": "Ở quầy lễ tân",
+    "say": "Nghe xem phòng nào, và khách hỏi thêm gì.",
+    "again": "nosub",
+    "lines": [
+     {
+      "who": "a",
+      "zh": "您好！您住几天？",
+      "py": [
+       "nín",
+       "hǎo",
+       "nín",
+       "zhù",
+       "jǐ",
+       "tiān"
+      ],
+      "vi": "Chào anh! Anh ở mấy ngày?"
+     },
+     {
+      "who": "b",
+      "zh": "三天。房间里有热水吗？",
+      "py": [
+       "sān",
+       "tiān",
+       "fáng",
+       "jiān",
+       "lǐ",
+       "yǒu",
+       "rè",
+       "shuǐ",
+       "ma"
+      ],
+      "vi": "Ba ngày. Trong phòng có nước nóng không?"
+     },
+     {
+      "who": "a",
+      "zh": "有。您的房间是三零六。",
+      "py": [
+       "yǒu",
+       "nín",
+       "de",
+       "fáng",
+       "jiān",
+       "shì",
+       "sān",
+       "líng",
+       "liù"
+      ],
+      "vi": "Có ạ. Phòng của anh là ba không sáu."
+     },
+     {
+      "who": "b",
+      "zh": "谢谢。请问，饭店在哪儿？",
+      "py": [
+       "xiè",
+       "xie",
+       "qǐng",
+       "wèn",
+       "fàn",
+       "diàn",
+       "zài",
+       "nǎ",
+       "r"
+      ],
+      "vi": "Cảm ơn. Cho hỏi, nhà hàng ở đâu?"
+     },
+     {
+      "who": "a",
+      "zh": "在书店后边，很好吃！",
+      "py": [
+       "zài",
+       "shū",
+       "diàn",
+       "hòu",
+       "bian",
+       "hěn",
+       "hǎo",
+       "chī"
+      ],
+      "vi": "Ở sau hiệu sách, ngon lắm!"
+     }
+    ]
+   }
+  },
+  {
+   "title": "Bữa tối và một người bạn",
+   "intro": "Phần năm. Bảy giờ tối. Quán đông kín, chỉ còn một ghế trống, cạnh một cô gái.",
+   "phrases": [
+    {
+     "zh": "这儿有人吗？",
+     "py": [
+      "zhè",
+      "r",
+      "yǒu",
+      "rén",
+      "ma"
+     ],
+     "vi": "Chỗ này có ai ngồi chưa?",
+     "en": "Is this seat taken?",
+     "teach": [
+      {
+       "say": "{这儿有人吗？} Chỗ này có ai ngồi chưa?"
+      },
+      {
+       "say": "Cô ấy đáp {没有，请坐}. Vậy là ngồi được rồi.",
+       "note": "没有，请坐: chưa có ai, mời ngồi"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn muốn gọi một bát mì và một cốc trà. Câu nào chốt món?",
+      "q": "Gọi mì và trà",
+      "opts": [
+       {
+        "t": "我想面条儿和茶",
+        "s": "wǒ xiǎng miàntiáor hé chá"
+       },
+       {
+        "t": "我要面条儿和茶",
+        "s": "wǒ yào miàntiáor hé chá"
+       }
+      ],
+      "ans": 1,
+      "why": "{我要}. Gọi món là chốt, nên dùng {要}.",
+      "note": "gọi món: 我要 + món"
+     },
+     "write": {
+      "ch": "人",
+      "hv": "nhân",
+      "say": "Chữ {人} vẽ một người đang bước đi.",
+      "tip": "2 nét: phẩy, mác"
+     }
+    },
+    {
+     "zh": "我昨天没睡觉，今天很忙",
+     "py": [
+      "wǒ",
+      "zuó",
+      "tiān",
+      "méi",
+      "shuì",
+      "jiào",
+      "jīn",
+      "tiān",
+      "hěn",
+      "máng"
+     ],
+     "vi": "Hôm qua mình không ngủ, hôm nay lại bận",
+     "en": "I didn't sleep yesterday and today is busy",
+     "teach": [
+      {
+       "say": "{我昨天没睡觉，今天很忙}. Hôm qua mình không ngủ, hôm nay lại bận."
+      },
+      {
+       "say": "Việc hôm qua đã không làm thì dùng {没}, và không có {了}.",
+       "note": "没 + việc, bỏ 了"
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Kể: hôm nay mình đi taxi tới đây. Xếp nhé.",
+      "goal": "Hôm nay mình đi taxi tới đây",
+      "tiles": [
+       "来这儿",
+       "坐出租车",
+       "我今天"
+      ],
+      "ans": [
+       2,
+       1,
+       0
+      ],
+      "why": "{我今天坐出租车来这儿}. Đi bằng gì nói trước, tới đâu nói sau.",
+      "note": "坐 + xe + 来 + nơi"
+     },
+     "write": {
+      "ch": "睡",
+      "hv": "thụy",
+      "say": "Bên trái chữ {睡} là con mắt. Mắt sụp xuống là buồn ngủ.",
+      "tip": "目 mắt + 垂, 13 nét"
+     }
+    },
+    {
+     "zh": "明天我们一起去玩儿吧",
+     "py": [
+      "míng",
+      "tiān",
+      "wǒ",
+      "men",
+      "yì",
+      "qǐ",
+      "qù",
+      "wán",
+      "r",
+      "ba"
+     ],
+     "vi": "Mai mình đi chơi cùng nhau nhé",
+     "en": "Let's hang out tomorrow",
+     "teach": [
+      {
+       "say": "{明天我们一起去玩儿吧}. Mai mình đi chơi cùng nhau nhé."
+      },
+      {
+       "say": "Rủ thì thêm {吧} ở cuối.",
+       "note": "rủ: … 吧"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Cô ấy đáp {明天我没有时间，后天可以吗？} Cô ấy có muốn đi không?",
+      "q": "明天我没有时间，后天可以吗？",
+      "opts": [
+       {
+        "t": "Không muốn"
+       },
+       {
+        "t": "Muốn, nhưng ngày kia"
+       }
+      ],
+      "ans": 1,
+      "why": "Mai bận, ngày kia được không. Vậy là có hẹn rồi nhé.",
+      "note": "后天 ngày kia",
+      "hear": true
+     },
+     "write": {
+      "ch": "明",
+      "hv": "minh",
+      "say": "Chữ {明} là mặt trời đứng cạnh mặt trăng.",
+      "tip": "日 mặt trời + 月 mặt trăng, 8 nét"
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Bữa ăn hết tám mươi lăm tệ. Bạn đưa một trăm. Người ta nói {找你十五块}. {找} ở đây là gì?",
+     "q": "找你十五块",
+     "opts": [
+      {
+       "t": "Thối lại cho bạn"
+      },
+      {
+       "t": "Đi tìm bạn"
+      }
+     ],
+     "ans": 0,
+     "why": "Thối lại mười lăm tệ. {找} còn nghĩa là tìm, nhưng lúc trả tiền thì là thối tiền.",
+     "note": "找钱 thối tiền",
+     "hear": true
+    }
+   ],
+   "talk": {
+    "place": "Cô gái ở quán",
+    "say": "Nghe hết đoạn này mà không cần nhìn chữ, bạn đã xong cấp một.",
+    "again": "role",
+    "lines": [
+     {
+      "who": "b",
+      "zh": "请问，这儿有人吗？",
+      "py": [
+       "qǐng",
+       "wèn",
+       "zhè",
+       "r",
+       "yǒu",
+       "rén",
+       "ma"
+      ],
+      "vi": "Xin hỏi, chỗ này có ai ngồi chưa?"
+     },
+     {
+      "who": "a",
+      "zh": "没有，请坐。你是哪国人？",
+      "py": [
+       "méi",
+       "yǒu",
+       "qǐng",
+       "zuò",
+       "nǐ",
+       "shì",
+       "nǎ",
+       "guó",
+       "rén"
+      ],
+      "vi": "Chưa, mời ngồi. Bạn là người nước nào?"
+     },
+     {
+      "who": "b",
+      "zh": "我是越南人，今天来北京的。",
+      "py": [
+       "wǒ",
+       "shì",
+       "yuè",
+       "nán",
+       "rén",
+       "jīn",
+       "tiān",
+       "lái",
+       "běi",
+       "jīng",
+       "de"
+      ],
+      "vi": "Mình là người Việt Nam, hôm nay mới tới Bắc Kinh."
+     },
+     {
+      "who": "a",
+      "zh": "你的中文很好！你怎么学的？",
+      "py": [
+       "nǐ",
+       "de",
+       "zhōng",
+       "wén",
+       "hěn",
+       "hǎo",
+       "nǐ",
+       "zěn",
+       "me",
+       "xué",
+       "de"
+      ],
+      "vi": "Tiếng Trung của bạn tốt quá! Bạn học thế nào thế?"
+     },
+     {
+      "who": "b",
+      "zh": "哪里，哪里！我学了二十一课。",
+      "py": [
+       "nǎ",
+       "li",
+       "nǎ",
+       "li",
+       "wǒ",
+       "xué",
+       "le",
+       "èr",
+       "shí",
+       "yī",
+       "kè"
+      ],
+      "vi": "Đâu có! Mình học hai mươi mốt bài rồi."
+     }
+    ],
+    "role": "b",
+    "turn": "Lần này bạn là bạn. Nói về chính mình."
+   },
+   "recall": [
+    {
+     "words": [
+      "请问|qǐng wèn|xin hỏi|thỉnh vấn|🙏",
+      "哪儿|nǎ r|ở đâu|na nhi|❓ 📍*.8",
+      "知道|zhī dào|biết|tri đạo|💡",
+      "可以|kě yǐ|được, có thể|khả dĩ|👌",
+      "冷|lěng|lạnh|lãnh|🥶"
+     ],
+     "kind": "read",
+     "say": "Nhìn chữ, nói nghĩa.",
+     "ask": [
+      1,
+      5,
+      4
+     ]
+    },
+    {
+     "words": [
+      "今天|jīn tiān|hôm nay|kim thiên|📅",
+      "昨天|zuó tiān|hôm qua|tạc thiên|📅 ⬅️*.8",
+      "现在|xiàn zài|bây giờ|hiện tại|⏰",
+      "晚上|wǎn shang|buổi tối|vãn thượng|🌙",
+      "明年|míng nián|năm sau|minh niên|🗓️ ➡️*.8"
+     ],
+     "kind": "read",
+     "say": "Năm từ chỉ thời gian. Nhìn chữ, nói nghĩa.",
+     "ask": [
+      2,
+      5,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tin nhắn cho mẹ",
+   "intro": "Phần sáu. Mười một giờ đêm. Mẹ nhắn tin hỏi. Nghe xem bạn kể gì với mẹ.",
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Mẹ hỏi {你吃饭了吗？} Bạn ăn rồi. Đáp sao?",
+     "q": "你吃饭了吗？",
+     "opts": [
+      {
+       "t": "吃了！",
+       "s": "chī le"
+      },
+      {
+       "t": "不吃！",
+       "s": "bù chī"
+      }
+     ],
+     "ans": 0,
+     "why": "{吃了}. Ăn rồi mẹ ơi.",
+     "note": "吃了 ăn rồi · 不吃 không ăn đâu"
+    },
+    {
+     "kind": "pick",
+     "ask": "{今天我认识了一个新朋友，她是大学生。} Bạn vừa quen ai?",
+     "q": "Bạn vừa quen ai?",
+     "opts": [
+      {
+       "t": "Một cô giáo"
+      },
+      {
+       "t": "Một cô sinh viên"
+      }
+     ],
+     "ans": 1,
+     "why": "{大学生} là sinh viên.",
+     "note": "大学生 sinh viên",
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "{我觉得北京很大，也很漂亮。} Bạn thấy Bắc Kinh thế nào?",
+     "q": "Bạn thấy Bắc Kinh thế nào?",
+     "opts": [
+      {
+       "t": "Rộng và đẹp"
+      },
+      {
+       "t": "Nhỏ mà đẹp"
+      }
+     ],
+     "ans": 0,
+     "why": "{很大，也很漂亮}. Rộng, và cũng đẹp.",
+     "note": "我觉得 + ý kiến",
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "{妈妈，我不冷，我买了一件新衣服。} Mẹ lo chuyện gì?",
+     "q": "Mẹ lo chuyện gì?",
+     "opts": [
+      {
+       "t": "Con bị lạnh"
+      },
+      {
+       "t": "Con hết tiền"
+      }
+     ],
+     "ans": 0,
+     "why": "{我不冷}, con không lạnh. Mẹ nào mà chẳng hỏi câu đó.",
+     "note": "买了一件新衣服",
+     "hear": true
+    }
+   ],
+   "talk": {
+    "place": "Mẹ gọi",
+    "say": "Đoạn cuối của ngày đầu tiên.",
+    "again": "nosub",
+    "lines": [
+     {
+      "who": "a",
+      "zh": "喂，你现在在哪儿？",
+      "py": [
+       "wéi",
+       "nǐ",
+       "xiàn",
+       "zài",
+       "zài",
+       "nǎ",
+       "r"
+      ],
+      "vi": "A lô, giờ con ở đâu?"
+     },
+     {
+      "who": "b",
+      "zh": "妈妈，我在房间里。",
+      "py": [
+       "mā",
+       "ma",
+       "wǒ",
+       "zài",
+       "fáng",
+       "jiān",
+       "lǐ"
+      ],
+      "vi": "Mẹ ơi, con ở trong phòng."
+     },
+     {
+      "who": "a",
+      "zh": "北京冷吗？你吃饭了吗？",
+      "py": [
+       "běi",
+       "jīng",
+       "lěng",
+       "ma",
+       "nǐ",
+       "chī",
+       "fàn",
+       "le",
+       "ma"
+      ],
+      "vi": "Bắc Kinh lạnh không? Con ăn chưa?"
+     },
+     {
+      "who": "b",
+      "zh": "吃了，饺子很好吃。北京有点儿冷。",
+      "py": [
+       "chī",
+       "le",
+       "jiǎo",
+       "zi",
+       "hěn",
+       "hǎo",
+       "chī",
+       "běi",
+       "jīng",
+       "yǒu",
+       "diǎn",
+       "r",
+       "lěng"
+      ],
+      "vi": "Con ăn rồi, sủi cảo ngon lắm. Bắc Kinh hơi lạnh."
+     },
+     {
+      "who": "a",
+      "zh": "早点儿睡觉。明天见！",
+      "py": [
+       "zǎo",
+       "diǎn",
+       "r",
+       "shuì",
+       "jiào",
+       "míng",
+       "tiān",
+       "jiàn"
+      ],
+      "vi": "Ngủ sớm đi con. Mai gặp nhé!"
+     }
+    ]
+   }
+  }
+ ],
+ "quick": {
+  "title": "Thử thách cuối",
+  "say": "Mười một câu của ngày hôm nay. Chỉ nghe, rồi nói nghĩa.",
+  "q": "Nghĩa là gì?",
+  "ids": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ]
+ },
+ "score": [
+  [
+   "34–42",
+   "Bạn tự đi Bắc Kinh được rồi!"
+  ],
+  [
+   "21–33",
+   "Nghe lại phần 3 và phần 4 nhé"
+  ],
+  [
+   "Dưới 21",
+   "Xem lại bài 15 tới bài 20 nhé"
+  ]
+ ],
+ "end": [
+  {
+   "say": "Bạn được bao nhiêu điểm trên bốn mươi hai? Viết vào bình luận: ngày đầu ở Bắc Kinh, bạn muốn đi đâu trước?"
+  },
+  {
+   "say": "Còn một bài nữa là hết cấp một. Bài sau có đồng hồ, có đề, và không ai nhắc bài cho bạn. Ngủ sớm nhé."
+  }
+ ],
+ "youtube": "Ôn cả HSK 1 trong một câu chuyện: ngày đầu ở Bắc Kinh | Trọn bộ HSK 1 · Bài 21\n\nBạn xuống máy bay ở Bắc Kinh, một mình, từ chín giờ sáng tới mười một giờ đêm: hỏi đường, đi taxi, nhận phòng, ăn tối và làm quen một người. Không có từ mới, chỉ dùng những gì đã học trong 20 bài.\n\nHọc theo thứ tự trong playlist Tiếng Trung từ số 0. Tiếp theo là Bài 22: thi thử HSK 1.\n\nMỗi câu trả lời đúng được 1 điểm, tổng cộng 42 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- Ôn 了, 没, 在, 有, 会 / 能 / 可以, 想 / 要\n- Nghe 5 con số trong ngày và viết ra giấy\n- Câu cứu nguy: 请再说一下\n- 4 đoạn hội thoại, hai đoạn bạn đóng vai\n- Cách viết 11 chữ Hán theo từng nét\n\nTừ mới của khóa lấy theo danh sách HSK 1 chuẩn mới (300 từ). Kết quả tùy thời gian bạn học và ôn. Trước khi đăng ký thi, hãy hỏi điểm thi đang dùng bản nào.\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #hsk1 #tiengtrungchonguoimoibatdau"
+}

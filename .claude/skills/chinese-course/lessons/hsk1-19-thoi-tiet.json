@@ -1,0 +1,1111 @@
+{
+ "slug": "hsk1-19-thoi-tiet",
+ "title": "冷了！|Lạnh rồi!",
+ "sub": "Thời tiết, bị ốm và chữ 了",
+ "unit": "Từ",
+ "next": "Bài 20: Hôm qua làm gì?",
+ "cover": {
+  "big": [
+   "Lạnh rồi!"
+  ],
+  "sub": "HSK 1 · Bài 19",
+  "part": [
+   19,
+   22
+  ],
+  "words": [
+   "冷了|lěng le|🥶",
+   "下雨|xiàyǔ|🌧️",
+   "生病|shēngbìng|🤒"
+  ]
+ },
+ "open": [
+  {
+   "say": "Hôm qua còn mặc áo cộc tay. Sáng nay mở cửa ra, bạn nói gì?"
+  },
+  {
+   "say": "{冷了！}",
+   "flash": true
+  },
+  {
+   "say": "Chỉ thêm một chữ {了}, người nghe biết ngay là trời vừa đổi."
+  },
+  {
+   "say": "Bài này có thời tiết, quần áo, và cách xin nghỉ khi bị ốm."
+  },
+  {
+   "say": "Cả bài có sáu mươi hai điểm. Mặc thêm áo rồi mình bắt đầu."
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Gọi lại từ cũ",
+   "intro": "Phần một. Ba câu hỏi nhanh. Mới vào xem thì cứ đoán, sai không sao.",
+   "recall": [
+    {
+     "words": [
+      "热|rè|nóng|nhiệt|🥵",
+      "衣服|yī fu|quần áo|y phục|👕",
+      "今天|jīn tiān|hôm nay|kim thiên|📅",
+      "医生|yī shēng|bác sĩ|y sinh|👨‍⚕️",
+      "没事|méi shì|không sao|một sự|👌"
+     ],
+     "kind": "read",
+     "say": "Nhìn chữ, nói nghĩa.",
+     "ask": [
+      1,
+      5,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Trời đổi rồi",
+   "intro": "Phần hai. Hai câu gần giống nhau, chỉ khác chữ {了}. Đoán xem khác gì.",
+   "phrases": [
+    {
+     "zh": "天气冷了",
+     "py": [
+      "tiān",
+      "qì",
+      "lěng",
+      "le"
+     ],
+     "vi": "Trời lạnh rồi",
+     "en": "It's getting cold",
+     "teach": [
+      {
+       "say": "{天气冷了}. Trời lạnh rồi."
+      },
+      {
+       "say": "{了} ở cuối câu báo tin có thay đổi. Trước chưa lạnh, giờ lạnh.",
+       "note": "câu + 了: giờ khác trước rồi"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn thổi bát canh mãi. Giờ nó hết nóng. Bạn nói câu nào?",
+      "q": "Canh hết nóng rồi",
+      "opts": [
+       {
+        "t": "不热了",
+        "s": "bú rè le"
+       },
+       {
+        "t": "不热",
+        "s": "bú rè"
+       }
+      ],
+      "ans": 0,
+      "why": "{不热了}. Trước nóng, giờ hết nóng.",
+      "note": "不热了: hết nóng rồi"
+     },
+     "write": {
+      "ch": "冷",
+      "hv": "lãnh",
+      "say": "Bên trái chữ {冷} là hai chấm băng. Ba chấm là nước, hai chấm là băng.",
+      "tip": "冫 băng + 令, 7 nét"
+     },
+     "first": true
+    },
+    {
+     "zh": "今天很冷",
+     "py": [
+      "jīn",
+      "tiān",
+      "hěn",
+      "lěng"
+     ],
+     "vi": "Hôm nay lạnh",
+     "en": "It's cold today",
+     "teach": [
+      {
+       "say": "{今天很冷}. Hôm nay lạnh."
+      },
+      {
+       "say": "Tả trời, tả người thì không dùng {是}. Để chữ {很} vào chỗ đó.",
+       "note": "今天很冷, không nói 今天是冷"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Hôm nay nóng. Câu nào đúng?",
+      "q": "Hôm nay nóng",
+      "opts": [
+       {
+        "t": "今天是热",
+        "s": "jīntiān shì rè"
+       },
+       {
+        "t": "今天很热",
+        "s": "jīntiān hěn rè"
+       }
+      ],
+      "ans": 1,
+      "why": "{今天很热}. Không có {是}.",
+      "note": "ai / cái gì + 很 + nóng, lạnh, đẹp…"
+     },
+     "write": {
+      "ch": "天",
+      "hv": "thiên",
+      "say": "Chữ {天} là chữ đại, thêm một nét ngang ở trên đầu. Trên đầu người là trời.",
+      "tip": "一 + 大, 4 nét"
+     }
+    },
+    {
+     "zh": "下雨了！",
+     "py": [
+      "xià",
+      "yǔ",
+      "le"
+     ],
+     "vi": "Mưa rồi!",
+     "en": "It's raining!",
+     "teach": [
+      {
+       "say": "{下雨了！} Mưa rồi!"
+      },
+      {
+       "say": "{下} là rơi xuống. {下雨} là mưa rơi, {下雪} là tuyết rơi.",
+       "note": "下雨 mưa · 下雪 tuyết rơi"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Mẹ bạn nhìn ra cửa sổ, kêu {下雨了！} Mẹ muốn bạn làm gì?",
+      "q": "下雨了！",
+      "opts": [
+       {
+        "t": "Cất quần áo vào"
+       },
+       {
+        "t": "Mang quần áo ra phơi"
+       }
+      ],
+      "ans": 0,
+      "why": "Mưa rồi, chạy ra cất quần áo thôi. Mẹ nào cũng thế.",
+      "note": "下雨了！ Mưa rồi!",
+      "hear": true
+     },
+     "write": {
+      "ch": "雨",
+      "hv": "vũ",
+      "say": "Chữ {雨} vẽ bầu trời, có bốn hạt mưa đang rơi.",
+      "tip": "4 chấm là hạt mưa, 8 nét"
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Nghe hai câu. Một, {他很忙。} Hai, {他忙了。} Câu nào báo là có thay đổi?",
+     "q": "Câu nào có thay đổi?",
+     "opts": [
+      {
+       "t": "Câu 1"
+      },
+      {
+       "t": "Câu 2"
+      }
+     ],
+     "ans": 1,
+     "why": "Câu hai có {了}. Trước rảnh, giờ bận rồi.",
+     "note": "他很忙 anh ấy bận · 他忙了 anh ấy bận rồi",
+     "hear": true
+    }
+   ]
+  },
+  {
+   "title": "Trời và người",
+   "intro": "Phần ba. Mười từ: trời thế nào, và người thế nào.",
+   "groups": [
+    {
+     "words": [
+      "天气|tiān qì|thời tiết|thiên khí|🌤️ 🌡️*.8",
+      "冷|lěng|lạnh|lãnh|🥶",
+      "雨|yǔ|mưa|vũ|🌧️",
+      "下雨|xià yǔ|trời mưa|hạ vũ|☔",
+      "雪|xuě|tuyết|tuyết|❄️"
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Nghe rồi tìm hình.",
+      "ask": [
+       2,
+       5,
+       1
+      ]
+     }
+    },
+    {
+     "words": [
+      "穿|chuān|mặc|xuyên|👕 🧍*.8",
+      "病|bìng|bệnh|bệnh|🦠",
+      "生病|shēng bìng|bị ốm|sinh bệnh|🤒",
+      "看病|kàn bìng|đi khám bệnh|khán bệnh|🩺",
+      "药|yào|thuốc|dược|💊"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Nhìn chữ, nói nghĩa.",
+      "ask": [
+       4,
+       1,
+       3
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "{看} là nhìn, {病} là bệnh. {看病} là ai làm?",
+     "q": "看病",
+     "opts": [
+      {
+       "t": "Người ốm đi khám"
+      },
+      {
+       "t": "Người ta tới thăm người ốm"
+      }
+     ],
+     "ans": 0,
+     "why": "{看病} là đi khám bệnh.",
+     "note": "看病 đi khám bệnh"
+    },
+    {
+     "kind": "pick",
+     "ask": "Chữ {药} nghe rất giống chữ {要}. Cô bán thuốc hỏi {你要什么药？} Cô ấy hỏi gì?",
+     "q": "你要什么药？",
+     "opts": [
+      {
+       "t": "Anh cần thuốc gì"
+      },
+      {
+       "t": "Anh cần gì nữa"
+      }
+     ],
+     "ans": 0,
+     "why": "Chữ đầu là cần, chữ cuối là thuốc.",
+     "note": "要 cần · 药 thuốc, cùng đọc yào",
+     "hear": true
+    }
+   ],
+   "write": {
+    "ch": "病",
+    "hv": "bệnh",
+    "say": "Chữ {病} có bộ nạch, vẽ người nằm trên giường. Chữ nào có bộ này đều dính tới đau ốm.",
+    "tip": "疒 giường bệnh + 丙, 10 nét"
+   }
+  },
+  {
+   "title": "Cái nào, mấy cái, hơi hơi",
+   "intro": "Phần bốn. Toàn chữ nhỏ, nhưng câu nào cũng cần.",
+   "groups": [
+    {
+     "words": [
+      "哪个|nǎ ge|cái nào|na cá|🤔 ❓*.8",
+      "哪些|nǎ xiē|những cái nào|na ta|❓ ❓ ❓",
+      "那个|nà ge|cái kia|na cá|👉 📦*.8",
+      "那些|nà xiē|những cái kia|na ta|👉 📦*.7 📦*.7",
+      "伞|sǎn|cái ô, cái dù|tản|☂️"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Nhìn chữ, nói nghĩa.",
+      "ask": [
+       3,
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "words": [
+      "有点儿|yǒu diǎn r|hơi hơi|hữu điểm nhi|🤏",
+      "一些|yì xiē|một ít, vài|nhất ta|🍎 🍎*.8",
+      "有些|yǒu xiē|có vài|hữu ta|👥",
+      "有的|yǒu de|có cái, có người|hữu đích|☝️ 👤*.8",
+      "下雪|xià xuě|tuyết rơi|hạ tuyết|🌨️"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Nhìn chữ, nói nghĩa.",
+      "ask": [
+       5,
+       1,
+       2
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "{有点儿} thường để than, còn {一点儿} để xin thêm một chút. Áo hơi đắt, bạn nói gì?",
+     "q": "Áo hơi đắt",
+     "opts": [
+      {
+       "t": "有点儿贵",
+       "s": "yǒudiǎnr guì"
+      },
+      {
+       "t": "一点儿贵",
+       "s": "yìdiǎnr guì"
+      }
+     ],
+     "ans": 0,
+     "why": "{有点儿贵}. Chữ {有点儿} đứng trước nóng, lạnh, đắt.",
+     "note": "有点儿 + 贵 / 冷 / 热"
+    },
+    {
+     "kind": "pick",
+     "ask": "Trên bàn có nhiều bánh. Bạn mời khách chọn. Hỏi sao?",
+     "q": "Mời khách chọn",
+     "opts": [
+      {
+       "t": "你要哪些？",
+       "s": "nǐ yào nǎxiē"
+      },
+      {
+       "t": "你要那些。",
+       "s": "nǐ yào nàxiē"
+      }
+     ],
+     "ans": 0,
+     "why": "{你要哪些？} Bạn lấy những cái nào.",
+     "note": "哪些？ hỏi · 那些 chỉ"
+    }
+   ],
+   "write": {
+    "ch": "气",
+    "hv": "khí",
+    "say": "Chữ {气} vẽ hơi nước đang bay lên.",
+    "tip": "4 nét, 气 khí"
+   }
+  },
+  {
+   "title": "Xin nghỉ ở nhà",
+   "intro": "Phần năm. Bạn hắt hơi từ sáng. Ba câu này đủ để xin nghỉ.",
+   "phrases": [
+    {
+     "zh": "我有点儿冷",
+     "py": [
+      "wǒ",
+      "yǒu",
+      "diǎn",
+      "r",
+      "lěng"
+     ],
+     "vi": "Mình hơi lạnh",
+     "en": "I'm a bit cold",
+     "teach": [
+      {
+       "say": "{我有点儿冷}. Mình hơi lạnh."
+      },
+      {
+       "say": "Có {有点儿} rồi thì bỏ {很}.",
+       "note": "ai + 有点儿 + thấy thế nào"
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Hôm nay mình hơi bận. Xếp nhé.",
+      "goal": "Hôm nay mình hơi bận",
+      "tiles": [
+       "有点儿",
+       "忙",
+       "今天我"
+      ],
+      "ans": [
+       2,
+       0,
+       1
+      ],
+      "why": "{今天我有点儿忙}.",
+      "note": "今天 + ai + 有点儿 + 忙"
+     },
+     "write": {
+      "ch": "有",
+      "hv": "hữu",
+      "say": "Phía trên chữ {有} là bàn tay, phía dưới là miếng thịt. Cầm trong tay là có.",
+      "tip": "ナ tay + 月 thịt, 6 nét"
+     }
+    },
+    {
+     "zh": "我病了，不能上班",
+     "py": [
+      "wǒ",
+      "bìng",
+      "le",
+      "bù",
+      "néng",
+      "shàng",
+      "bān"
+     ],
+     "vi": "Tôi ốm rồi, không đi làm được",
+     "en": "I'm sick and can't work",
+     "teach": [
+      {
+       "say": "{我病了，不能上班}. Tôi ốm rồi, không đi làm được."
+      },
+      {
+       "say": "Bài mười tám có {不能}: tình hình không cho làm.",
+       "note": "我病了，不能 + việc"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Con bạn ốm, không đi học được. Bạn nhắn cô giáo sao?",
+      "q": "Con ốm, xin nghỉ học",
+      "opts": [
+       {
+        "t": "孩子病了，不能上学",
+        "s": "háizi bìng le, bù néng shàngxué"
+       },
+       {
+        "t": "孩子病了，不会上学",
+        "s": "háizi bìng le, bú huì shàngxué"
+       }
+      ],
+      "ans": 0,
+      "why": "{不能}. Ốm nên không đi được, chứ có phải không biết đi đâu.",
+      "note": "ốm, bận = 不能"
+     },
+     "write": {
+      "ch": "上",
+      "hv": "thượng",
+      "say": "Chữ {上} có một nét ngắn nằm trên vạch ngang.",
+      "tip": "3 nét, 上 thượng"
+     }
+    },
+    {
+     "zh": "你去看病了吗？",
+     "py": [
+      "nǐ",
+      "qù",
+      "kàn",
+      "bìng",
+      "le",
+      "ma"
+     ],
+     "vi": "Bạn đi khám chưa?",
+     "en": "Did you see a doctor?",
+     "teach": [
+      {
+       "say": "{你去看病了吗？} Bạn đi khám chưa?"
+      },
+      {
+       "say": "Đi rồi thì đáp {去了}. Chưa đi thì đáp {没有}.",
+       "note": "去了 đi rồi · 没有 chưa"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "{我没去看病，我在家休息。} Người này đã đi khám chưa?",
+      "q": "Đã đi khám chưa?",
+      "opts": [
+       {
+        "t": "Rồi"
+       },
+       {
+        "t": "Chưa"
+       }
+      ],
+      "ans": 1,
+      "why": "{没去}, chưa đi, đang nghỉ ở nhà.",
+      "note": "没去 chưa đi",
+      "hear": true
+     },
+     "write": {
+      "ch": "看",
+      "hv": "khán",
+      "say": "Phía trên chữ {看} là bàn tay, phía dưới là con mắt.",
+      "tip": "手 tay + 目 mắt, 9 nét"
+     }
+    }
+   ],
+   "talk": {
+    "place": "Đi khám bệnh",
+    "say": "Ở phòng khám. Nghe xem bệnh nhân bị gì.",
+    "again": "role",
+    "lines": [
+     {
+      "who": "a",
+      "zh": "您怎么了？",
+      "py": [
+       "nín",
+       "zěn",
+       "me",
+       "le"
+      ],
+      "vi": "Anh bị sao vậy?"
+     },
+     {
+      "who": "b",
+      "zh": "医生，我有点儿冷。",
+      "py": [
+       "yī",
+       "shēng",
+       "wǒ",
+       "yǒu",
+       "diǎn",
+       "r",
+       "lěng"
+      ],
+      "vi": "Bác sĩ ơi, tôi hơi lạnh."
+     },
+     {
+      "who": "a",
+      "zh": "没事，多穿衣服，多喝水。",
+      "py": [
+       "méi",
+       "shì",
+       "duō",
+       "chuān",
+       "yī",
+       "fu",
+       "duō",
+       "hē",
+       "shuǐ"
+      ],
+      "vi": "Không sao, mặc thêm áo, uống nhiều nước."
+     },
+     {
+      "who": "b",
+      "zh": "我可以上班吗？",
+      "py": [
+       "wǒ",
+       "kě",
+       "yǐ",
+       "shàng",
+       "bān",
+       "ma"
+      ],
+      "vi": "Tôi đi làm được không ạ?"
+     },
+     {
+      "who": "a",
+      "zh": "不可以，在家休息吧。",
+      "py": [
+       "bù",
+       "kě",
+       "yǐ",
+       "zài",
+       "jiā",
+       "xiū",
+       "xi",
+       "ba"
+      ],
+      "vi": "Không được, nghỉ ở nhà đi."
+     }
+    ],
+    "role": "b",
+    "turn": "Giờ bạn là người bị ốm."
+   },
+   "recall": [
+    {
+     "words": [
+      "天气|tiān qì|thời tiết|thiên khí|🌤️ 🌡️*.8",
+      "冷|lěng|lạnh|lãnh|🥶",
+      "雨|yǔ|mưa|vũ|🌧️",
+      "下雨|xià yǔ|trời mưa|hạ vũ|☔",
+      "雪|xuě|tuyết|tuyết|❄️"
+     ],
+     "kind": "say",
+     "say": "Xem lại thời tiết. Lần này bạn nói.",
+     "ask": [
+      1,
+      3,
+      5,
+      2
+     ]
+    },
+    {
+     "words": [
+      "医院|yī yuàn|bệnh viện|y viện|🏥",
+      "休息|xiū xi|nghỉ ngơi|hưu tức|🛋️",
+      "水|shuǐ|nước|thủy|💧",
+      "上班|shàng bān|đi làm|thượng ban|💼",
+      "外边|wài bian|bên ngoài|ngoại biên|🌳"
+     ],
+     "kind": "say",
+     "say": "Nhìn hình, nói tiếng Trung.",
+     "ask": [
+      2,
+      4,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ra phố ngày lạnh",
+   "intro": "Phần sáu. Khỏi ốm rồi. Mình ra phố mua cái áo ấm, tiện thể nói chuyện trời đất.",
+   "phrases": [
+    {
+     "zh": "多穿一些衣服",
+     "py": [
+      "duō",
+      "chuān",
+      "yì",
+      "xiē",
+      "yī",
+      "fu"
+     ],
+     "vi": "Mặc thêm áo vào",
+     "en": "Put on more clothes",
+     "teach": [
+      {
+       "say": "{多穿一些衣服}. Mặc thêm áo vào."
+      },
+      {
+       "say": "{多} đứng trước việc là làm nhiều hơn. {多喝水} là uống nhiều nước vào.",
+       "note": "多 + việc: … nhiều vào"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bác sĩ dặn {多喝水，多休息}. Bác sĩ dặn mấy việc?",
+      "q": "多喝水，多休息",
+      "opts": [
+       {
+        "t": "Hai việc"
+       },
+       {
+        "t": "Một việc"
+       }
+      ],
+      "ans": 0,
+      "why": "Uống nhiều nước và nghỉ nhiều.",
+      "note": "多喝水 · 多休息",
+      "hear": true
+     },
+     "write": {
+      "ch": "穿",
+      "hv": "xuyên",
+      "say": "Phía trên chữ {穿} là cái hang, phía dưới là cái răng. Mặc áo là chui qua cái lỗ.",
+      "tip": "穴 hang + 牙 răng, 9 nét"
+     }
+    },
+    {
+     "zh": "你要哪个？",
+     "py": [
+      "nǐ",
+      "yào",
+      "nǎ",
+      "ge"
+     ],
+     "vi": "Bạn lấy cái nào?",
+     "en": "Which one do you want?",
+     "teach": [
+      {
+       "say": "{你要哪个？} Bạn lấy cái nào?"
+      },
+      {
+       "say": "{哪个} trầm xuống là cái nào. {那个} rơi mạnh là cái kia.",
+       "note": "哪个 nǎge cái nào · 那个 nàge cái kia"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Nghe nhé. {我要那个。} Người này đang hỏi hay đang chỉ?",
+      "q": "我要那个",
+      "opts": [
+       {
+        "t": "Đang chỉ cái kia"
+       },
+       {
+        "t": "Đang hỏi cái nào"
+       }
+      ],
+      "ans": 0,
+      "why": "{那个}, giọng rơi mạnh, là cái kia.",
+      "note": "那个 cái kia",
+      "hear": true
+     },
+     "write": {
+      "ch": "哪",
+      "hv": "na",
+      "say": "Chữ {哪} là chữ {那} thêm cái miệng ở trước. Có miệng là để hỏi.",
+      "tip": "口 miệng + 那, 9 nét"
+     }
+    },
+    {
+     "zh": "那些衣服很便宜",
+     "py": [
+      "nà",
+      "xiē",
+      "yī",
+      "fu",
+      "hěn",
+      "pián",
+      "yi"
+     ],
+     "vi": "Mấy cái áo kia rẻ lắm",
+     "en": "Those clothes are cheap",
+     "teach": [
+      {
+       "say": "{那些衣服很便宜}. Mấy cái áo kia rẻ lắm."
+      },
+      {
+       "say": "{些} là vài cái, mấy cái. Có {些} rồi thì thôi {个}.",
+       "note": "这些 mấy cái này · 那些 mấy cái kia"
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Mấy quyển sách này rất hay. Xếp nhé.",
+      "goal": "Mấy quyển sách này rất hay",
+      "tiles": [
+       "很好看",
+       "这些",
+       "书"
+      ],
+      "ans": [
+       1,
+       2,
+       0
+      ],
+      "why": "{这些书很好看}. Nhìn hay đọc thấy hay đều là {好看}.",
+      "note": "这些 + đồ vật"
+     },
+     "write": {
+      "ch": "衣",
+      "hv": "y",
+      "say": "Chữ {衣} vẽ một cái áo, có cổ và hai tay áo.",
+      "tip": "6 nét, 衣 y"
+     }
+    },
+    {
+     "zh": "有的人喜欢下雪",
+     "py": [
+      "yǒu",
+      "de",
+      "rén",
+      "xǐ",
+      "huan",
+      "xià",
+      "xuě"
+     ],
+     "vi": "Có người thích tuyết rơi",
+     "en": "Some people like snow",
+     "teach": [
+      {
+       "say": "{有的人喜欢下雪}. Có người thích tuyết rơi."
+      },
+      {
+       "say": "{有的} hay đi thành cặp: có người thế này, có người thế kia.",
+       "note": "有的人… 有的人…"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "{有的人喜欢喝茶，有的人喜欢喝牛奶。} Mọi người có thích giống nhau không?",
+      "q": "Thích giống nhau không?",
+      "opts": [
+       {
+        "t": "Giống nhau"
+       },
+       {
+        "t": "Mỗi người một kiểu"
+       }
+      ],
+      "ans": 1,
+      "why": "Người thích trà, người thích sữa.",
+      "note": "有的人…，有的人…",
+      "hear": true
+     },
+     "write": {
+      "ch": "雪",
+      "hv": "tuyết",
+      "say": "Phía trên chữ {雪} là mưa, phía dưới giống bàn tay. Tuyết là thứ mưa cầm được trên tay.",
+      "tip": "雨 mưa + 彐 tay, 11 nét"
+     }
+    },
+    {
+     "zh": "不下雨了",
+     "py": [
+      "bú",
+      "xià",
+      "yǔ",
+      "le"
+     ],
+     "vi": "Hết mưa rồi",
+     "en": "It stopped raining",
+     "teach": [
+      {
+       "say": "{不下雨了}. Hết mưa rồi."
+      },
+      {
+       "say": "{不…了} là trước có, giờ thôi rồi.",
+       "note": "不…了: không… nữa"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn mình nói {我不喝了}. Bạn ấy muốn nói gì?",
+      "q": "我不喝了",
+      "opts": [
+       {
+        "t": "Mình không uống nữa"
+       },
+       {
+        "t": "Mình chưa uống"
+       }
+      ],
+      "ans": 0,
+      "why": "{不喝了}. Nãy uống rồi, giờ thôi.",
+      "note": "不喝了 không uống nữa",
+      "hear": true
+     },
+     "write": {
+      "ch": "下",
+      "hv": "hạ",
+      "say": "Chữ {下} có một nét chấm nằm dưới vạch ngang.",
+      "tip": "3 nét, 下 hạ"
+     }
+    }
+   ],
+   "recall": [
+    {
+     "words": [
+      "穿|chuān|mặc|xuyên|👕 🧍*.8",
+      "病|bìng|bệnh|bệnh|🦠",
+      "生病|shēng bìng|bị ốm|sinh bệnh|🤒",
+      "看病|kàn bìng|đi khám bệnh|khán bệnh|🩺",
+      "药|yào|thuốc|dược|💊"
+     ],
+     "kind": "find",
+     "say": "Nghe rồi tìm hình.",
+     "ask": [
+      3,
+      1,
+      5,
+      4
+     ]
+    },
+    {
+     "words": [
+      "哪个|nǎ ge|cái nào|na cá|🤔 ❓*.8",
+      "哪些|nǎ xiē|những cái nào|na ta|❓ ❓ ❓",
+      "那个|nà ge|cái kia|na cá|👉 📦*.8",
+      "那些|nà xiē|những cái kia|na ta|👉 📦*.7 📦*.7",
+      "伞|sǎn|cái ô, cái dù|tản|☂️"
+     ],
+     "kind": "read",
+     "say": "{哪} là nào, {那} là kia. Nhìn cho kỹ.",
+     "ask": [
+      2,
+      3,
+      1,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tiểu Lan xin nghỉ",
+   "intro": "Phần bảy. Trời trở lạnh, Tiểu Lan không ra khỏi nhà. Có thật là cô ấy ốm không?",
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "{晚上下雪了，今天非常冷。} Tối qua trời thế nào?",
+     "q": "Buổi tối trời thế nào?",
+     "opts": [
+      {
+       "t": "Mưa"
+      },
+      {
+       "t": "Tuyết rơi"
+      }
+     ],
+     "ans": 1,
+     "why": "{下雪了}, tuyết rơi rồi.",
+     "note": "下雪了 tuyết rơi rồi",
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "{小兰没有生病，也没有去上班。外边太冷了。} Tiểu Lan có ốm không?",
+     "q": "Tiểu Lan có ốm không?",
+     "opts": [
+      {
+       "t": "Có"
+      },
+      {
+       "t": "Không"
+      }
+     ],
+     "ans": 1,
+     "why": "{没有生病}, không ốm. Cô ấy chỉ sợ lạnh thôi.",
+     "note": "没有生病 không ốm",
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "{小兰想吃面条儿。} Cô ấy muốn làm gì?",
+     "q": "Tiểu Lan muốn làm gì?",
+     "opts": [
+      {
+       "t": "Ăn mì"
+      },
+      {
+       "t": "Đi khám bệnh"
+      }
+     ],
+     "ans": 0,
+     "why": "{吃面条儿}. Trời lạnh ăn bát mì nóng thì còn gì bằng.",
+     "note": "吃面条儿 ăn mì",
+     "hear": true
+    }
+   ],
+   "talk": {
+    "place": "A lô, em ốm rồi",
+    "say": "Giờ nghe cả đoạn. Sếp phát hiện ra lúc nào?",
+    "again": "nosub",
+    "lines": [
+     {
+      "who": "a",
+      "zh": "喂，您好。我病了，今天不能上班。",
+      "py": [
+       "wéi",
+       "nín",
+       "hǎo",
+       "wǒ",
+       "bìng",
+       "le",
+       "jīn",
+       "tiān",
+       "bù",
+       "néng",
+       "shàng",
+       "bān"
+      ],
+      "vi": "A lô, chào anh. Em ốm rồi, hôm nay không đi làm được."
+     },
+     {
+      "who": "b",
+      "zh": "你去看病了吗？",
+      "py": [
+       "nǐ",
+       "qù",
+       "kàn",
+       "bìng",
+       "le",
+       "ma"
+      ],
+      "vi": "Em đi khám chưa?"
+     },
+     {
+      "who": "a",
+      "zh": "没有，我在家休息。",
+      "py": [
+       "méi",
+       "yǒu",
+       "wǒ",
+       "zài",
+       "jiā",
+       "xiū",
+       "xi"
+      ],
+      "vi": "Chưa ạ, em nghỉ ở nhà."
+     },
+     {
+      "who": "b",
+      "zh": "好，多喝水。你在吃什么？",
+      "py": [
+       "hǎo",
+       "duō",
+       "hē",
+       "shuǐ",
+       "nǐ",
+       "zài",
+       "chī",
+       "shén",
+       "me"
+      ],
+      "vi": "Ừ, uống nhiều nước nhé. Em đang ăn gì đấy?"
+     },
+     {
+      "who": "a",
+      "zh": "面条儿，非常好吃！还有饺子……",
+      "py": [
+       "miàn",
+       "tiáo",
+       "r",
+       "fēi",
+       "cháng",
+       "hǎo",
+       "chī",
+       "hái",
+       "yǒu",
+       "jiǎo",
+       "zi"
+      ],
+      "vi": "Mì ạ, ngon lắm! Có cả sủi cảo nữa…"
+     }
+    ]
+   },
+   "recall": [
+    {
+     "words": [
+      "有点儿|yǒu diǎn r|hơi hơi|hữu điểm nhi|🤏",
+      "一些|yì xiē|một ít, vài|nhất ta|🍎 🍎*.8",
+      "有些|yǒu xiē|có vài|hữu ta|👥",
+      "有的|yǒu de|có cái, có người|hữu đích|☝️ 👤*.8",
+      "下雪|xià xuě|tuyết rơi|hạ tuyết|🌨️"
+     ],
+     "kind": "read",
+     "say": "Nhìn chữ, nói nghĩa.",
+     "ask": [
+      1,
+      4,
+      3
+     ]
+    }
+   ]
+  }
+ ],
+ "quick": {
+  "title": "Thử thách cuối",
+  "say": "Mười câu cuối. Chỉ nghe, rồi nói nghĩa.",
+  "q": "Nghĩa là gì?",
+  "ids": [
+   1,
+   3,
+   5,
+   9,
+   12,
+   13,
+   10,
+   24,
+   26,
+   18
+  ]
+ },
+ "score": [
+  [
+   "50–62",
+   "Trời đổi kiểu gì bạn cũng nói được!"
+  ],
+  [
+   "31–49",
+   "Nghe lại phần 2 nhé"
+  ],
+  [
+   "Dưới 31",
+   "Xem lại từng nhóm từ nhé"
+  ]
+ ],
+ "end": [
+  {
+   "say": "Bạn được bao nhiêu điểm trên sáu mươi hai? Viết vào bình luận: chỗ bạn hôm nay trời thế nào? Nhớ là không có {是} nhé."
+  },
+  {
+   "say": "Bài này {了} báo tin có thay đổi. Nhưng khi người ta hỏi hôm qua bạn làm gì, chữ {了} lại nhảy sang chỗ khác. Bài sau mình tìm nó."
+  }
+ ],
+ "youtube": "Nói về thời tiết và khi bị ốm: chữ 了 cho biết điều gì đã đổi | Trọn bộ HSK 1 · Bài 19\n\nSáng mở cửa, trời bỗng lạnh. Người Trung nói 冷了, chỉ thêm một chữ 了. Bài này có thời tiết, quần áo, đi khám bệnh và cách gọi điện xin nghỉ khi bị ốm.\n\nHọc theo thứ tự trong playlist Tiếng Trung từ số 0. Tiếp theo là Bài 20: kể chuyện hôm qua.\n\nMỗi câu trả lời đúng được 1 điểm, tổng cộng 62 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- 20 từ: 天气, 冷, 下雨, 雪, 穿, 生病, 看病, 有点儿…\n- 了 cuối câu báo thay đổi; 今天很冷, không nói 今天是冷\n- 哪个 và 那个, 有点儿 và 一点儿, 不…了\n- 3 đoạn hội thoại, một đoạn bạn làm bệnh nhân\n- Cách viết 13 chữ Hán theo từng nét\n\nTừ mới của khóa lấy theo danh sách HSK 1 chuẩn mới (300 từ). Kết quả tùy thời gian bạn học và ôn. Trước khi đăng ký thi, hãy hỏi điểm thi đang dùng bản nào.\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #hsk1 #tiengtrungchonguoimoibatdau"
+}

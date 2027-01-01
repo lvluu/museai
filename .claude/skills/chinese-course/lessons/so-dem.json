@@ -1,0 +1,211 @@
+{
+  "slug": "so-dem",
+  "title": "Số đếm 1–100|và hỏi giá",
+  "sub": "Nghe, đếm theo, viết số, trả tiền",
+  "unit": "Mục",
+  "next": "Bài sau: Tự giới thiệu 30 giây",
+  "cover": {"big": ["Số đếm", "1–100"], "sub": "Kèm cách hỏi giá", "words": ["六|liù|🤙", "多少钱|duōshao qián|💰", "三块五|sān kuài wǔ|🍎"]},
+  "open": [
+    {"say": "Bạn mua trái cây ở Trung Quốc. Cân xong, người bán nói nhanh một câu."},
+    {"say": "{三十八块五。}", "flash": true},
+    {"say": "Bạn phải trả bao nhiêu? Cuối bài bạn sẽ gặp lại đúng câu này, và lần đó bạn trả tiền được luôn."},
+    {"say": "Lấy giấy bút nhé, vì có chỗ phải viết số. Mỗi câu đúng bạn tự cộng một điểm, cả bài có sáu mươi điểm."}
+  ],
+  "chapters": [
+    {
+      "title": "Từ 1 đến 10",
+      "intro": "Phần một. Mười số đầu tiên. Nghe chậm, nghe tốc độ thường, rồi nói theo.",
+      "groups": [
+        {"words": ["一|yī|một|nhất|1", "二|èr|hai|nhị|2", "三|sān|ba|tam|3", "四|sì|bốn|tứ|4", "五|wǔ|năm|ngũ|5"],
+         "drill": {"kind": "find", "say": "Nghe số rồi chỉ vào ô đúng.", "ask": [4, 2, 5]}},
+        {"words": ["六|liù|sáu|lục|6", "七|qī|bảy|thất|7", "八|bā|tám|bát|8", "九|jiǔ|chín|cửu|9", "十|shí|mười|thập|10"],
+         "drill": {"kind": "find", "say": "Năm số này dễ lẫn hơn. Nghe kỹ rồi chỉ vào ô đúng.", "ask": [4, 1, 3]}}
+      ],
+      "games": [
+        {"kind": "pick", "pic": "🤙", "ask": "Chợ ồn quá, người bán không nói nữa mà giơ tay thế này. Theo bạn, đó là số mấy?", "q": "Bàn tay này là số mấy?",
+         "opts": [{"t": "六", "s": "liù · số 6"}, {"t": "八", "s": "bā · số 8"}], "ans": 0,
+         "why": "Đó là {六}, số sáu. Người Trung Quốc đếm từ một đến mười chỉ bằng một bàn tay.", "note": "Ngón cái và ngón út: 六 liù"},
+        {"kind": "pick", "hear": true, "ask": "Hai số dễ nghe nhầm nhất đây. {十}. Đó là bốn hay mười?", "q": "Bạn vừa nghe số nào?",
+         "opts": [{"t": "四", "s": "sì"}, {"t": "十", "s": "shí"}], "ans": 1,
+         "why": "{十} thì cong lưỡi, giọng đi lên. {四} thì thẳng lưỡi, giọng rơi mạnh xuống.", "note": "十 shí đi lên · 四 sì rơi xuống"}
+      ],
+      "write": {"ch": "四", "hv": "tứ", "say": "Viết theo chữ {四} nhé. Viết khung trước, hai nét bên trong, rồi mới đóng khung lại.", "tip": "5 nét, đóng khung sau cùng"},
+      "digits": {"say": "Giờ thì cần giấy bút. Nghe số, viết ra giấy, rồi xem đáp án.",
+                 "items": ["六|liù|sáu|6", "十|shí|mười|10", "九|jiǔ|chín|9", "四|sì|bốn|4", "七|qī|bảy|7"]}
+    },
+    {
+      "title": "Từ 11 đến 99",
+      "intro": "Phần hai. Từ mười một đến chín mươi chín, bạn không phải học thêm chữ nào. Chỉ ghép mười số vừa học lại với nhau.",
+      "groups": [
+        {"words": ["十一|shí yī|mười một|thập nhất|11", "十五|shí wǔ|mười lăm|thập ngũ|15", "二十|èr shí|hai mươi|nhị thập|20", "二十一|èr shí yī|hai mươi mốt||21", "九十九|jiǔ shí jiǔ|chín mươi chín||99"],
+         "drill": {"kind": "say", "say": "Bây giờ nhìn số, bạn nói bằng tiếng Trung trước giọng đọc.", "ask": [2, 4, 5]}}
+      ],
+      "board": {"say": "Đếm theo từ một đến một trăm nhé. Chỗ nào giọng đọc dừng lại, bạn đọc to số đó.", "you": [24, 40, 44, 56, 69, 77, 83, 100]},
+      "games": [
+        {"kind": "order", "ask": "Xếp ba chữ này thành số bốn mươi bảy.", "goal": "47", "tiles": ["七", "四", "十"], "ans": [1, 2, 0],
+         "why": "{四十七}. Bốn, mười, bảy.", "note": "四 bốn · 十 mười · 七 bảy"},
+        {"kind": "pick", "hear": true, "ask": "{九十}. Bạn vừa nghe sáu mươi hay chín mươi?", "q": "Bạn vừa nghe số nào?",
+         "opts": [{"t": "60"}, {"t": "90"}], "ans": 1,
+         "why": "{九十} là chín mươi. Còn sáu mươi là {六十}, bắt đầu bằng âm lờ.", "note": "九十 90 · 六十 60"}
+      ],
+      "write": {"ch": "九", "hv": "cửu", "say": "Chữ {九} chỉ có hai nét. Nét phẩy viết trước, nét thứ hai kết thúc bằng một cái móc.", "tip": "2 nét, nét sau có móc"},
+      "digits": {"say": "Năm số nữa, khó hơn một chút. Nghe rồi viết ra giấy.",
+                 "items": ["十六|shí liù|mười sáu|16", "三十四|sān shí sì|ba mươi tư|34", "九十六|jiǔ shí liù|chín mươi sáu|96", "六十九|liù shí jiǔ|sáu mươi chín|69", "八十五|bā shí wǔ|tám mươi lăm|85"]}
+    },
+    {
+      "title": "Ba chỗ hay nhầm",
+      "intro": "Phần ba. Đếm được rồi, nhưng có ba chỗ người Việt hay nhầm.",
+      "phrases": [
+        {"zh": "一百", "py": ["yì", "bǎi"], "vi": "một trăm", "en": "one hundred", "hv": "nhất bách",
+         "teach": [{"say": "{一百}. Một trăm."},
+                   {"say": "Phải có chữ {一} đứng trước, giống như mình nói một trăm chứ không nói trống là trăm.", "note": "一百: phải có 一 đứng trước"}],
+         "game": {"kind": "pick", "ask": "{一百二}. Theo bạn, đây là một trăm linh hai hay một trăm hai mươi?", "q": "一百二 là số nào?",
+                  "opts": [{"t": "102"}, {"t": "120"}], "ans": 1,
+                  "why": "{一百二} là một trăm hai mươi, y như mình nói trăm hai. Một trăm linh hai phải có số không: {一百零二}.", "note": "一百二 120 · 一百零二 102"},
+         "write": {"ch": "百", "hv": "bách", "say": "Chữ {百} có một nét ngang ở trên, phía dưới là chữ bạch.", "tip": "一 + 白, 6 nét"}},
+        {"zh": "两个", "py": ["liǎng", "ge"], "vi": "hai cái", "en": "two (of something)", "hv": "lưỡng cá",
+         "teach": [{"say": "{两个}. Hai cái."},
+                   {"say": "Đếm số thì nói {二}. Nhưng hai cái, hai người, hai tệ thì đổi sang {两}.", "note": "二 để đếm · 两 để nói hai cái, hai người"}],
+         "game": {"kind": "pick", "ask": "Bạn muốn mua hai quả táo. Chọn câu nào?", "q": "Hai quả táo",
+                  "opts": [{"t": "二个苹果"}, {"t": "两个苹果"}], "ans": 1,
+                  "why": "{两个苹果}. Phía sau có chữ {个}, nên phía trước dùng {两}.", "note": "两个苹果: hai quả táo"},
+         "write": {"ch": "两", "hv": "lưỡng", "say": "Nhìn vào bên trong chữ {两}, bạn sẽ thấy hai người đứng cạnh nhau.", "tip": "Bên trong: 人 và 人"}},
+        {"zh": "四是四，十是十", "py": ["sì", "shì", "sì", "shí", "shì", "shí"], "vi": "bốn là bốn, mười là mười", "en": "four is four, ten is ten",
+         "teach": [{"say": "{四是四，十是十}. Bốn là bốn, mười là mười."},
+                   {"say": "Đây là câu luyện lưỡi nổi tiếng của người Trung Quốc. Chính họ đọc nhanh cũng vấp.", "note": "Câu luyện lưỡi: sì thẳng lưỡi, shí cong lưỡi"}],
+         "game": {"kind": "pick", "hear": true, "ask": "Thử tai nhé. {四十四}. Đây là số mấy?", "q": "Bạn vừa nghe số nào?",
+                  "opts": [{"t": "44"}, {"t": "14"}], "ans": 0,
+                  "why": "{四十四} là bốn mươi tư. Mười bốn chỉ có hai tiếng thôi: {十四}.", "note": "四十四 44 · 十四 14"},
+         "write": {"ch": "是", "hv": "thị", "say": "Chữ {是} có mặt trời ở trên. Viết chữ nhật trước, rồi đến nét ngang dài.", "tip": "日 ở trên, 9 nét"}}
+      ]
+    },
+    {
+      "title": "Hỏi giá",
+      "intro": "Phần bốn. Biết số rồi thì đi chợ. Bốn câu để hỏi giá.",
+      "phrases": [
+        {"zh": "多少钱？", "py": ["duō", "shao", "qián"], "vi": "Bao nhiêu tiền?", "en": "How much is it?", "hv": "đa thiểu tiền", "first": true,
+         "teach": [{"say": "{多少钱？} Bao nhiêu tiền?"},
+                   {"say": "Chỉ tay vào món hàng, nói ba chữ này là đủ. Quên hết các câu khác thì nhớ câu này.", "note": "Chỉ vào món hàng + 多少钱？"}],
+         "game": {"kind": "pick", "ask": "{多} là nhiều, {少} là ít, {钱} là tiền. Ghép lại, {多少钱} nghĩa là gì?", "q": "多少钱 nghĩa là gì?",
+                  "opts": [{"t": "Bao nhiêu tiền?"}, {"t": "Rất nhiều tiền"}], "ans": 0,
+                  "why": "Nhiều ít tiền, tức là bao nhiêu tiền.", "note": "多 nhiều + 少 ít = bao nhiêu"},
+         "write": {"ch": "钱", "hv": "tiền", "say": "Bên trái chữ {钱} là bộ kim, nghĩa là kim loại, vì ngày xưa tiền đúc bằng đồng.", "tip": "钅 kim loại, 10 nét"}},
+        {"zh": "这个多少钱？", "py": ["zhè", "ge", "duō", "shao", "qián"], "vi": "Cái này bao nhiêu tiền?", "en": "How much is this one?",
+         "teach": [{"say": "{这个多少钱？} Cái này bao nhiêu tiền?"},
+                   {"say": "{这个} là cái này, ở gần bạn. {那个} là cái kia, ở xa hơn.", "note": "这个 cái này · 那个 cái kia"}],
+         "game": {"kind": "order", "ask": "Món bạn thích nằm trên kệ cao. Xếp thành câu: cái kia bao nhiêu tiền?", "goal": "Cái kia bao nhiêu tiền?",
+                  "tiles": ["钱", "那个", "多少"], "ans": [1, 2, 0], "why": "{那个多少钱？} Món hàng đứng trước, câu hỏi đứng sau.", "note": "Món hàng + 多少钱？"},
+         "write": {"ch": "个", "hv": "cá", "say": "Chữ {个} có ba nét, trông như một cái ô.", "tip": "3 nét, giống cái ô"}},
+        {"zh": "苹果怎么卖？", "py": ["píng", "guǒ", "zěn", "me", "mài"], "vi": "Táo bán thế nào?", "en": "How do you sell the apples?",
+         "teach": [{"say": "{苹果怎么卖？} Táo bán thế nào?"},
+                   {"say": "Rau, trái cây, thịt cá, những thứ phải đặt lên cân, thì hỏi câu này.", "note": "…怎么卖？ dùng cho hàng bán theo cân nặng"},
+                   {"say": "Người bán sẽ nói giá của một {斤}. Cẩn thận nhé, một {斤} chỉ bằng nửa ký.", "note": "一斤 = 0,5 kg"}],
+         "game": {"kind": "pick", "ask": "Táo giá sáu tệ một {斤}. Bạn mua một ký thì trả bao nhiêu?", "q": "1 kg táo giá bao nhiêu?", "qs": "6 tệ / 斤",
+                  "opts": [{"t": "6 tệ"}, {"t": "12 tệ"}], "ans": 1,
+                  "why": "Một ký là {两斤}, nên bạn trả mười hai tệ.", "note": "1 kg = 两斤"},
+         "write": {"ch": "卖", "hv": "mại", "say": "Chữ này thú vị. Bỏ phần trên đi, còn lại là chữ mua. Thêm vào thì thành bán.", "tip": "买 mua · 卖 bán"}},
+        {"zh": "一共多少钱？", "py": ["yí", "gòng", "duō", "shao", "qián"], "vi": "Tổng cộng bao nhiêu tiền?", "en": "How much is it altogether?",
+         "teach": [{"say": "{一共多少钱？} Tổng cộng bao nhiêu tiền?"},
+                   {"say": "{一共} là tất cả cộng lại. Mua mấy món thì hỏi câu này trước khi trả tiền.", "note": "一共: tổng cộng"}],
+         "game": {"kind": "pick", "ask": "Bạn đã lấy táo, chuối và một chai nước. Hỏi câu nào?", "q": "Mua ba món, hỏi câu nào?",
+                  "opts": [{"t": "这个多少钱？"}, {"t": "一共多少钱？"}], "ans": 1,
+                  "why": "{一共多少钱？} Câu kia chỉ hỏi giá một món.", "note": "这个 một món · 一共 cả ba món"},
+         "write": {"ch": "共", "hv": "cộng", "say": "Chữ {共} có sáu nét. Hai nét dưới cùng xòe ra như hai cái chân.", "tip": "6 nét, dưới có hai chân"}}
+      ],
+      "talk": {"place": "Ở sạp trái cây", "say": "Ở sạp trái cây có một chữ mới, là chữ {块}. Nghe xem nó nghĩa là gì nhé.", "again": "nosub",
+        "lines": [
+          {"who": "a", "zh": "你好，苹果怎么卖？", "py": ["nǐ", "hǎo", "píng", "guǒ", "zěn", "me", "mài"], "vi": "Chào anh, táo bán thế nào?"},
+          {"who": "b", "zh": "六块钱一斤。", "py": ["liù", "kuài", "qián", "yì", "jīn"], "vi": "Sáu tệ nửa ký."},
+          {"who": "a", "zh": "我要两斤。", "py": ["wǒ", "yào", "liǎng", "jīn"], "vi": "Tôi lấy một ký."},
+          {"who": "b", "zh": "好，一共十二块。", "py": ["hǎo", "yí", "gòng", "shí", "èr", "kuài"], "vi": "Được, tổng cộng mười hai tệ."}
+        ]}
+    },
+    {
+      "title": "Nghe giá và trả tiền",
+      "intro": "Phần năm. Hỏi được rồi, nhưng người bán trả lời thì phải nghe ra.",
+      "phrases": [
+        {"zh": "十块", "py": ["shí", "kuài"], "vi": "mười tệ", "en": "ten yuan",
+         "teach": [{"say": "{十块}. Mười tệ."},
+                   {"say": "Trên bảng giá bạn thấy chữ {元}. Nhưng khi nói, người ta dùng {块}.", "note": "Viết: 元 · Nói: 块"}],
+         "game": {"kind": "pick", "ask": "Bảng giá ghi ba mươi {元}. Người bán đọc thế nào?", "q": "Bảng giá ghi: 30 元",
+                  "opts": [{"t": "十三块"}, {"t": "三十块"}], "ans": 1,
+                  "why": "{三十块}. Còn {十三块} là mười ba tệ thôi.", "note": "三十块 30 tệ · 十三块 13 tệ"},
+         "write": {"ch": "块", "hv": "khối", "say": "Chữ {块} là khối, là miếng. Bên trái là đất.", "tip": "土 đất bên trái, 7 nét"}},
+        {"zh": "三块五", "py": ["sān", "kuài", "wǔ"], "vi": "ba tệ rưỡi", "en": "three and a half yuan",
+         "teach": [{"say": "{三块五}. Ba tệ rưỡi."},
+                   {"say": "Số đứng sau {块} là hào. Mười hào bằng một tệ, nên năm hào là nửa tệ.", "note": "三块五 = 3,5 tệ"},
+                   {"say": "Nói đủ thì phải là {三块五毛}, nhưng chữ cuối thường được bỏ đi.", "note": "Nói đủ: 三块五毛"}],
+         "game": {"kind": "pick", "hear": true, "ask": "{十二块八}. Bạn phải trả bao nhiêu?", "q": "Bạn phải trả bao nhiêu?",
+                  "opts": [{"t": "12,8 tệ"}, {"t": "128 tệ"}], "ans": 0,
+                  "why": "Mười hai tệ tám hào. Nghe thấy {块} ở giữa thì phần sau là tiền lẻ.", "note": "十二块八 = 12,8 tệ"},
+         "write": {"ch": "五", "hv": "ngũ", "say": "Chữ {五} có bốn nét, nét ngang dưới cùng dài nhất.", "tip": "4 nét, nét cuối dài nhất"}},
+        {"zh": "找你二十块", "py": ["zhǎo", "nǐ", "èr", "shí", "kuài"], "vi": "Trả lại bạn hai mươi tệ", "en": "Here is your 20 yuan change",
+         "teach": [{"say": "{找你二十块}. Trả lại bạn hai mươi tệ."},
+                   {"say": "{找} bình thường là tìm. Ở quầy tính tiền thì nó là trả lại tiền thừa.", "note": "找: tìm, trả lại tiền thừa"}],
+         "game": {"kind": "pick", "ask": "Bạn đưa một trăm tệ. Người bán nói {找你十五块}. Món hàng giá bao nhiêu?", "q": "Món hàng giá bao nhiêu?", "qs": "Bạn đưa 100 tệ · 找你十五块",
+                  "opts": [{"t": "85 tệ"}, {"t": "115 tệ"}], "ans": 0,
+                  "why": "Một trăm trừ mười lăm, còn {八十五块}.", "note": "100 − 15 = 85: 八十五块"},
+         "write": {"ch": "找", "hv": "trảo", "say": "Bên trái chữ {找} là bàn tay, vì đi tìm thì phải dùng tay.", "tip": "扌 bàn tay, 7 nét"}},
+        {"zh": "可以扫码吗？", "py": ["kě", "yǐ", "sǎo", "mǎ", "ma"], "vi": "Quét mã được không?", "en": "Can I pay by QR code?",
+         "teach": [{"say": "{可以扫码吗？} Quét mã được không?"},
+                   {"say": "Ở Trung Quốc, sạp rau cũng có mã để quét. {扫码} là quét mã.", "note": "扫码 quét mã · 可以…吗？ …được không?"}],
+         "game": {"kind": "reply", "ask": "Đến lượt bạn. Người bán hỏi bạn trả tiền bằng gì.",
+                  "a": {"zh": "您怎么付钱？", "vi": "Anh chị trả tiền thế nào ạ?"}, "hint": "Quét mã được không?", "help": "được không = 可以…吗？",
+                  "b": {"zh": "可以扫码吗？", "vi": "Quét mã được không?"}},
+         "write": {"ch": "码", "hv": "mã", "say": "Chữ {码} ghép từ đá và ngựa. Phần con ngựa cho biết cách đọc.", "tip": "石 đá + 马 mǎ, 8 nét"}}
+      ],
+      "digits": {"title": "Nghe giá, viết số tiền", "q": "Bao nhiêu tệ?", "say": "Lấy lại giấy bút nhé. Nghe giá, rồi viết số tiền bạn phải trả.",
+                 "items": ["十五块|shí wǔ kuài|mười lăm tệ|15", "四十二块|sì shí èr kuài|bốn mươi hai tệ|42", "六块五|liù kuài wǔ|sáu tệ rưỡi|6,5", "一百二|yì bǎi èr|một trăm hai mươi|120", "九十九块九|jiǔ shí jiǔ kuài jiǔ|chín mươi chín tệ chín hào|99,9"]},
+      "talk": {"place": "Trả tiền", "say": "Bạn nhớ câu ở đầu bài không? Người bán vừa cân xong. Lần này nghe xem phải trả bao nhiêu.", "again": "role", "role": "a",
+        "turn": "Bây giờ bạn là người mua. Trả lời người bán thành tiếng nhé.",
+        "lines": [
+          {"who": "b", "zh": "一共三十八块五。", "py": ["yí", "gòng", "sān", "shí", "bā", "kuài", "wǔ"], "vi": "Tổng cộng ba mươi tám tệ rưỡi."},
+          {"who": "a", "zh": "可以扫码吗？", "py": ["kě", "yǐ", "sǎo", "mǎ", "ma"], "vi": "Quét mã được không?"},
+          {"who": "b", "zh": "可以，扫这里。", "py": ["kě", "yǐ", "sǎo", "zhè", "lǐ"], "vi": "Được, quét ở đây."},
+          {"who": "a", "zh": "好了，谢谢！", "py": ["hǎo", "le", "xiè", "xie"], "vi": "Xong rồi, cảm ơn anh!"}
+        ]}
+    },
+    {
+      "title": "Số trong đời sống",
+      "intro": "Phần sáu. Ba con số bạn sẽ gặp ngay cả khi không mua gì.",
+      "phrases": [
+        {"zh": "我的手机号是…", "read": "我的手机号是", "py": ["wǒ", "de", "shǒu", "jī", "hào", "shì"], "vi": "Số điện thoại của tôi là…", "en": "My phone number is…",
+         "teach": [{"say": "{我的手机号是}. Số điện thoại của tôi là."},
+                   {"say": "Số điện thoại thì đọc từng số một. Riêng số một đọc là {幺}, để khỏi nghe nhầm với số bảy.", "note": "Trong số điện thoại: 1 = 幺 yāo"}],
+         "game": {"kind": "pick", "ask": "Ở Trung Quốc, gọi công an thì bấm một một không. Đọc thế nào?", "q": "Gọi công an: 110",
+                  "opts": [{"t": "一百一十"}, {"t": "幺幺零"}], "ans": 1,
+                  "why": "{幺幺零}. Đọc từng số, và số một là {幺}.", "note": "110 = 幺幺零 yāo yāo líng"},
+         "write": {"ch": "号", "hv": "hiệu", "say": "Chữ {号} có cái miệng ở trên, vì ngày xưa hiệu lệnh phải hô to.", "tip": "口 miệng ở trên, 5 nét"}},
+        {"zh": "五二零", "py": ["wǔ", "èr", "líng"], "vi": "520: anh yêu em, em yêu anh", "en": "520, slang for “I love you”", "first": true,
+         "teach": [{"say": "{五二零}. Năm hai không."},
+                   {"say": "Nhắn ba con số này cho một người, tức là bạn vừa tỏ tình rồi đó.", "note": "520 = 我爱你"}],
+         "game": {"kind": "pick", "ask": "Ngày hai mươi tháng năm, rất nhiều người Trung Quốc tỏ tình. Theo bạn, vì sao?", "q": "Vì sao tỏ tình vào ngày 20/5?",
+                  "opts": [{"t": "Số 520 nghe giống 我爱你"}, {"t": "Đó là lễ Thất Tịch"}], "ans": 0,
+                  "why": "{五二零}. {我爱你}. Đọc nhanh lên thì hơi giống nhau.", "note": "wǔ èr líng · wǒ ài nǐ"},
+         "write": {"ch": "零", "hv": "linh", "say": "Chữ {零} có mưa ở trên. Mười ba nét, nên ngoài đời hay viết là một vòng tròn.", "tip": "雨 mưa, 13 nét. Cũng viết là 〇"}},
+        {"zh": "我住八楼", "py": ["wǒ", "zhù", "bā", "lóu"], "vi": "Tôi ở tầng tám", "en": "I live on the eighth floor",
+         "teach": [{"say": "{我住八楼}. Tôi ở tầng tám."},
+                   {"say": "Tầng hai thì nói {二楼}, không dùng {两}, vì đây là số thứ tự.", "note": "二楼 tầng hai: số thứ tự dùng 二"}],
+         "game": {"kind": "pick", "ask": "Có hai biển số xe. Ở Trung Quốc, biển nào nhiều người muốn mua hơn?", "q": "Biển số nào được thích hơn?",
+                  "opts": [{"t": "4444"}, {"t": "8888"}], "ans": 1,
+                  "why": "{八} gần giống {发}, là phát tài. Còn {四} gần giống {死}, là chết, nên nhiều tòa nhà bỏ luôn tầng bốn.", "note": "八 bā gần 发 fā · 四 sì gần 死 sǐ"},
+         "write": {"ch": "楼", "hv": "lâu", "say": "Bên trái chữ {楼} là cây, vì ngày xưa nhà tầng làm bằng gỗ.", "tip": "木 cây, 13 nét"}}
+      ],
+      "talk": {"place": "Quầy lễ tân khách sạn", "say": "Ở quầy lễ tân khách sạn. Trong đoạn này có ba con số, bạn nghe ra đủ không?", "again": "nosub",
+        "lines": [
+          {"who": "b", "zh": "您好，您住几号房？", "py": ["nín", "hǎo", "nín", "zhù", "jǐ", "hào", "fáng"], "vi": "Xin chào, chị ở phòng số mấy ạ?"},
+          {"who": "a", "zh": "我住幺零八。", "py": ["wǒ", "zhù", "yāo", "líng", "bā"], "vi": "Tôi ở phòng 108."},
+          {"who": "b", "zh": "早餐在二楼，七点开始。", "py": ["zǎo", "cān", "zài", "èr", "lóu", "qī", "diǎn", "kāi", "shǐ"], "vi": "Bữa sáng ở tầng hai, bắt đầu lúc bảy giờ."},
+          {"who": "a", "zh": "好的，谢谢！", "py": ["hǎo", "de", "xiè", "xie"], "vi": "Vâng, cảm ơn anh!"}
+        ]}
+    }
+  ],
+  "quick": {"title": "Thử thách cuối", "say": "Mười câu cuối. Không nhìn chữ, chỉ nghe, và nói nghĩa trước khi hết giờ.", "q": "Nghĩa là gì?", "ids": [9, 13, 24, 15, 19, 25, 17, 22, 26, 29]},
+  "score": [["50–60", "Đi chợ một mình được rồi!"], ["30–49", "Nghe lại phần giá tiền nhé"], ["Dưới 30", "Đếm lại bảng 1–100 vài lần"]],
+  "end": [
+    {"say": "Bạn được bao nhiêu điểm trên sáu mươi? Viết vào bình luận nhé, viết bằng chữ Hán thì càng hay."},
+    {"say": "Lần tới đi chợ, bạn thử đọc thầm giá từng món bằng tiếng Trung. Vài hôm là quen tai."},
+    {"say": "Bài sau cất giấy đi. Trên tàu, bạn ngồi cạnh một cô gái Trung Quốc, và có ba mươi giây để tự giới thiệu. {再见！}"}
+  ],
+  "youtube": "Trọn bộ số đếm tiếng Trung 1–100 và cách hỏi giá (kèm cách viết)\n\nĐếm từ 1 đến 100 bằng tiếng Trung, hỏi giá, nghe giá và trả tiền. Đây là bài học tương tác: bạn nghe số rồi viết ra giấy, đếm theo bảng 100 số, chọn giá đúng, viết theo từng nét và đóng vai người mua hàng.\n\nChuẩn bị giấy và bút. Mỗi câu trả lời đúng được 1 điểm, tổng cộng 60 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- Số 1–100 với chữ Hán, pinyin có màu theo thanh điệu và âm Hán Việt\n- Ba chỗ người Việt hay nhầm: 二 và 两, 四 và 十, 一百二 là 120 chứ không phải 102\n- 4 câu hỏi giá, cách nghe giá có tiền lẻ, cách hỏi quét mã\n- Vì sao một 斤 chỉ bằng nửa ký, vì sao 520 là lời tỏ tình và vì sao số 8 được thích\n- 3 đoạn hội thoại: mua trái cây, trả tiền, ở khách sạn\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #sodemtiengtrung #tiengtrunggiaotiep"
+}

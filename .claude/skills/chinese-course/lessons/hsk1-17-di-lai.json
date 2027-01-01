@@ -1,0 +1,1120 @@
+{
+ "slug": "hsk1-17-di-lai",
+ "title": "去哪儿？|Đi đâu?",
+ "sub": "Taxi, xe buýt và 10 nơi hay đi",
+ "unit": "Từ",
+ "next": "Bài 18: Ba chữ \"có thể\"",
+ "cover": {
+  "big": [
+   "Tài xế hỏi:",
+   "đi đâu?"
+  ],
+  "sub": "HSK 1 · Bài 17",
+  "part": [
+   17,
+   22
+  ],
+  "size": 205,
+  "words": [
+   "去哪儿|qù nǎr|🚕",
+   "医院|yīyuàn|🏥",
+   "火车|huǒchē|🚆"
+  ]
+ },
+ "open": [
+  {
+   "say": "Tài xế hỏi {去哪儿？} Bạn có ba giây trước khi đèn xanh."
+  },
+  {
+   "say": "{师傅，去医院！}",
+   "flash": true
+  },
+  {
+   "say": "Nói được chữ {去} và tên một nơi là xe chạy. Nhưng nhầm bệnh viện với trường học thì hơi mệt."
+  },
+  {
+   "say": "Bài này có hai mươi từ: xe cộ, những nơi hay đi, và cách hỏi đường lên xe."
+  },
+  {
+   "say": "Cả bài có sáu mươi bốn điểm. Thắt dây an toàn nhé."
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Gọi lại từ cũ",
+   "intro": "Phần một. Vài từ của bài mười lăm. Mới vào xem thì cứ đoán, sai không sao.",
+   "recall": [
+    {
+     "words": [
+      "哪儿|nǎ r|ở đâu|nả nhi|❓ 📍*.8",
+      "外边|wài bian|bên ngoài|ngoại biên|🌳",
+      "前|qián|phía trước|tiền|🚶 🏠*.8",
+      "知道|zhī dào|biết|tri đạo|💡",
+      "东西|dōng xi|đồ, đồ đạc|đông tây|📦"
+     ],
+     "kind": "read",
+     "say": "Nhìn chữ, nói nghĩa.",
+     "ask": [
+      1,
+      4,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Đi bằng gì?",
+   "intro": "Phần hai. Bốn loại xe, và mấy từ dùng trên đường.",
+   "groups": [
+    {
+     "words": [
+      "出租车|chū zū chē|taxi|xuất tô xa|🚕",
+      "火车|huǒ chē|tàu hỏa|hỏa xa|🚆",
+      "飞机|fēi jī|máy bay|phi cơ|✈️",
+      "开车|kāi chē|lái xe|khai xa|🚗 🧑*.8",
+      "打电话|dǎ diàn huà|gọi điện|đả điện thoại|📞"
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Nghe rồi tìm hình.",
+      "ask": [
+       3,
+       1,
+       4
+      ]
+     }
+    },
+    {
+     "words": [
+      "先生|xiān sheng|ông, anh|tiên sinh|🤵",
+      "女士|nǚ shì|bà, chị|nữ sĩ|👩‍💼",
+      "请问|qǐng wèn|xin hỏi|thỉnh vấn|🙏",
+      "喂|wéi|a lô|uy|📱 👂*.8",
+      "开|kāi|mở, lái|khai|🔓"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Nhìn chữ, nói nghĩa.",
+      "ask": [
+       3,
+       1,
+       5
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "{火} là lửa. {火车} là xe chạy bằng lửa. Đó là xe gì?",
+     "q": "火车",
+     "opts": [
+      {
+       "t": "Xe cứu hỏa"
+      },
+      {
+       "t": "Tàu hỏa"
+      }
+     ],
+     "ans": 1,
+     "why": "{火车} là tàu hỏa. Ngày xưa tàu đốt than mà chạy.",
+     "note": "火车 tàu hỏa"
+    },
+    {
+     "kind": "pick",
+     "ask": "Sách ghi chữ {喂} là thanh bốn. Nhưng nghe điện thoại, bạn nghe thấy gì? {喂？}",
+     "q": "Nghe điện thoại: 喂？",
+     "opts": [
+      {
+       "t": "Giọng đi lên"
+      },
+      {
+       "t": "Giọng rơi xuống"
+      }
+     ],
+     "ans": 0,
+     "why": "Gọi điện thì giọng đi lên, như hỏi a lô. {喂？}",
+     "note": "喂？ wéi: a lô?",
+     "hear": true
+    }
+   ],
+   "write": {
+    "ch": "火",
+    "hv": "hỏa",
+    "say": "Chữ {火} vẽ ngọn lửa, hai bên có hai tàn lửa bắn ra.",
+    "tip": "4 nét, 火 hỏa"
+   }
+  },
+  {
+   "title": "Mười nơi hay đi",
+   "intro": "Phần ba. Chữ {店} ở cuối là cửa hàng. Bán gì thì để chữ đó lên trước.",
+   "groups": [
+    {
+     "words": [
+      "店|diàn|tiệm|điếm|🏪",
+      "书店|shū diàn|hiệu sách|thư điếm|📚 🏪*.7",
+      "饭店|fàn diàn|nhà hàng|phạn điếm|🍽️",
+      "商店|shāng diàn|cửa hàng|thương điếm|🛍️",
+      "超市|chāo shì|siêu thị|siêu thị|🛒"
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Nghe rồi tìm nơi đó.",
+      "ask": [
+       2,
+       5,
+       3
+      ]
+     }
+    },
+    {
+     "words": [
+      "医院|yī yuàn|bệnh viện|y viện|🏥",
+      "大学|dà xué|trường đại học|đại học|🎓",
+      "公司|gōng sī|công ty|công ty|🏢",
+      "分钟|fēn zhōng|phút|phân chung|⏱️",
+      "元|yuán|đồng tệ|nguyên|💴"
+     ],
+     "drill": {
+      "kind": "say",
+      "say": "Nhìn hình, nói tiếng Trung.",
+      "ask": [
+       1,
+       3,
+       2
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "{花} là hoa. Vậy tiệm hoa gọi là gì?",
+     "q": "Tiệm hoa",
+     "opts": [
+      {
+       "t": "花店",
+       "s": "huā diàn"
+      },
+      {
+       "t": "店花",
+       "s": "diàn huā"
+      }
+     ],
+     "ans": 0,
+     "why": "{花店}. Thứ bán đứng trước, chữ {店} đứng sau.",
+     "note": "花店 tiệm hoa · 书店 hiệu sách"
+    },
+    {
+     "kind": "pick",
+     "ask": "Biển giá ghi {20元}, còn miệng thì nói {二十块}. Hai cái này khác tiền không?",
+     "q": "20元 và 二十块",
+     "opts": [
+      {
+       "t": "Bằng nhau"
+      },
+      {
+       "t": "元 đắt hơn"
+      }
+     ],
+     "ans": 0,
+     "why": "Bằng nhau. {元} để viết, {块} để nói.",
+     "note": "元 viết · 块 nói"
+    }
+   ],
+   "write": {
+    "ch": "医",
+    "hv": "y",
+    "say": "Trong chữ {医} có mũi tên nằm trong hộp. Ngày xưa thầy thuốc chữa vết tên bắn.",
+    "tip": "矢 mũi tên trong 匚, 7 nét"
+   },
+   "recall": [
+    {
+     "words": [
+      "出租车|chū zū chē|taxi|xuất tô xa|🚕",
+      "火车|huǒ chē|tàu hỏa|hỏa xa|🚆",
+      "飞机|fēi jī|máy bay|phi cơ|✈️",
+      "开车|kāi chē|lái xe|khai xa|🚗 🧑*.8",
+      "打电话|dǎ diàn huà|gọi điện|đả điện thoại|📞"
+     ],
+     "kind": "say",
+     "say": "Xem lại năm từ lúc nãy. Lần này bạn nói.",
+     "ask": [
+      1,
+      3,
+      5,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Lên xe",
+   "intro": "Phần bốn. Giờ ghép thành câu. Bốn câu này đủ để bạn đi khắp thành phố.",
+   "phrases": [
+    {
+     "zh": "你去哪儿？",
+     "py": [
+      "nǐ",
+      "qù",
+      "nǎ",
+      "r"
+     ],
+     "vi": "Bạn đi đâu?",
+     "en": "Where are you going?",
+     "teach": [
+      {
+       "say": "{你去哪儿？} Bạn đi đâu?"
+      },
+      {
+       "say": "Tài xế thường chỉ nói {去哪儿？} Bạn đáp {去} rồi tới tên nơi.",
+       "note": "去 + nơi: đi tới…"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn cần tới bệnh viện. Đáp tài xế câu nào?",
+      "q": "Tới bệnh viện",
+      "opts": [
+       {
+        "t": "去医院",
+        "s": "qù yīyuàn"
+       },
+       {
+        "t": "去学校",
+        "s": "qù xuéxiào"
+       }
+      ],
+      "ans": 0,
+      "why": "{去医院}. Câu kia là tới trường.",
+      "note": "医院 bệnh viện · 学校 trường học"
+     },
+     "write": {
+      "ch": "去",
+      "hv": "khứ",
+      "say": "Chữ {去} có chữ thổ ở trên, nghĩa là đất. Đi thì bước trên đất.",
+      "tip": "土 đất + 厶, 5 nét"
+     },
+     "first": true
+    },
+    {
+     "zh": "我坐出租车去公司",
+     "py": [
+      "wǒ",
+      "zuò",
+      "chū",
+      "zū",
+      "chē",
+      "qù",
+      "gōng",
+      "sī"
+     ],
+     "vi": "Mình đi taxi tới công ty",
+     "en": "I take a taxi to the office",
+     "teach": [
+      {
+       "say": "{我坐出租车去公司}. Mình đi taxi tới công ty."
+      },
+      {
+       "say": "{坐} là ngồi. Ngồi xe gì nói trước, đi đâu nói sau.",
+       "note": "坐 + xe + 去 + nơi"
+      },
+      {
+       "say": "Tự lái thì nói {开车去}.",
+       "note": "开车去: tự lái xe đi"
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Bạn đi máy bay tới Trung Quốc. Xếp nhé.",
+      "goal": "Mình đi máy bay tới Trung Quốc",
+      "tiles": [
+       "去中国",
+       "我",
+       "坐飞机"
+      ],
+      "ans": [
+       1,
+       2,
+       0
+      ],
+      "why": "{我坐飞机去中国}. Phương tiện trước, nơi tới sau.",
+      "note": "坐飞机去 + nơi"
+     },
+     "write": {
+      "ch": "坐",
+      "hv": "tọa",
+      "say": "Chữ {坐} vẽ hai người ngồi trên mặt đất.",
+      "tip": "人 + 人 + 土 đất, 7 nét"
+     }
+    },
+    {
+     "zh": "请问，去火车站怎么走？",
+     "py": [
+      "qǐng",
+      "wèn",
+      "qù",
+      "huǒ",
+      "chē",
+      "zhàn",
+      "zěn",
+      "me",
+      "zǒu"
+     ],
+     "vi": "Xin hỏi, đi ga tàu đường nào?",
+     "en": "Excuse me, how do I get to the station?",
+     "teach": [
+      {
+       "say": "{请问，去火车站怎么走？} Xin hỏi, đi ga tàu đường nào?"
+      },
+      {
+       "say": "{怎么} đứng trước một việc là hỏi cách làm. {怎么走} là đi thế nào.",
+       "note": "去 + nơi + 怎么走？"
+      },
+      {
+       "say": "{站} là ga, là bến. {火车站} là ga tàu.",
+       "note": "火车站: ga tàu"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Hỏi đường tới siêu thị, câu nào đúng?",
+      "q": "Hỏi đường tới siêu thị",
+      "opts": [
+       {
+        "t": "去超市怎么走？",
+        "s": "qù chāoshì zěnme zǒu"
+       },
+       {
+        "t": "超市怎么样？",
+        "s": "chāoshì zěnmeyàng"
+       }
+      ],
+      "ans": 0,
+      "why": "{怎么走} hỏi đường. {怎么样} là hỏi thấy thế nào.",
+      "note": "怎么走 đi sao · 怎么样 thế nào"
+     },
+     "write": {
+      "ch": "走",
+      "hv": "tẩu",
+      "say": "Phía trên chữ {走} là chữ thổ. Phía dưới giống bàn chân đang bước.",
+      "tip": "土 + bàn chân, 7 nét"
+     }
+    },
+    {
+     "zh": "要二十分钟",
+     "py": [
+      "yào",
+      "èr",
+      "shí",
+      "fēn",
+      "zhōng"
+     ],
+     "vi": "Mất hai mươi phút",
+     "en": "It takes twenty minutes",
+     "teach": [
+      {
+       "say": "{要二十分钟}. Mất hai mươi phút."
+      },
+      {
+       "say": "{要} ở đây là cần, là mất bao lâu.",
+       "note": "要 + thời gian: mất bao lâu"
+      },
+      {
+       "say": "{二十分} là mấy giờ hai mươi. {二十分钟} mới là khoảng hai mươi phút.",
+       "note": "分: giờ trên đồng hồ · 分钟: bao nhiêu phút"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "{坐车要十分钟，开车要四分钟。} Cách nào nhanh hơn?",
+      "q": "Cách nào nhanh hơn?",
+      "opts": [
+       {
+        "t": "Đi xe buýt"
+       },
+       {
+        "t": "Tự lái xe"
+       }
+      ],
+      "ans": 1,
+      "why": "Tự lái, {四分钟}. Đi xe thì mười phút.",
+      "note": "十分钟 10 phút · 四分钟 4 phút",
+      "hear": true
+     },
+     "write": {
+      "ch": "分",
+      "hv": "phân",
+      "say": "Phía dưới chữ {分} là con dao. Dùng dao chia ra thành phần.",
+      "tip": "八 + 刀 dao, 4 nét"
+     }
+    }
+   ],
+   "talk": {
+    "place": "Trên taxi",
+    "say": "Khách vừa lên xe. Nghe xem khách đi đâu, mất bao lâu.",
+    "again": "role",
+    "lines": [
+     {
+      "who": "b",
+      "zh": "您好，去哪儿？",
+      "py": [
+       "nín",
+       "hǎo",
+       "qù",
+       "nǎ",
+       "r"
+      ],
+      "vi": "Chào chị, đi đâu ạ?"
+     },
+     {
+      "who": "a",
+      "zh": "您好，去大学。",
+      "py": [
+       "nín",
+       "hǎo",
+       "qù",
+       "dà",
+       "xué"
+      ],
+      "vi": "Chào anh, tới trường đại học."
+     },
+     {
+      "who": "b",
+      "zh": "好，要二十分钟。",
+      "py": [
+       "hǎo",
+       "yào",
+       "èr",
+       "shí",
+       "fēn",
+       "zhōng"
+      ],
+      "vi": "Vâng, mất hai mươi phút."
+     },
+     {
+      "who": "a",
+      "zh": "多少钱？",
+      "py": [
+       "duō",
+       "shao",
+       "qián"
+      ],
+      "vi": "Bao nhiêu tiền?"
+     },
+     {
+      "who": "b",
+      "zh": "三十块。",
+      "py": [
+       "sān",
+       "shí",
+       "kuài"
+      ],
+      "vi": "Ba mươi tệ."
+     }
+    ],
+    "role": "a",
+    "turn": "Đèn xanh rồi. Bạn là khách, nói đi."
+   },
+   "recall": [
+    {
+     "words": [
+      "先生|xiān sheng|ông, anh|tiên sinh|🤵",
+      "女士|nǚ shì|bà, chị|nữ sĩ|👩‍💼",
+      "请问|qǐng wèn|xin hỏi|thỉnh vấn|🙏",
+      "喂|wéi|a lô|uy|📱 👂*.8",
+      "开|kāi|mở, lái|khai|🔓"
+     ],
+     "kind": "find",
+     "say": "Phần hai còn năm từ nữa. Nghe rồi tìm.",
+     "ask": [
+      2,
+      3,
+      5,
+      1
+     ]
+    },
+    {
+     "words": [
+      "店|diàn|tiệm|điếm|🏪",
+      "书店|shū diàn|hiệu sách|thư điếm|📚 🏪*.7",
+      "饭店|fàn diàn|nhà hàng|phạn điếm|🍽️",
+      "商店|shāng diàn|cửa hàng|thương điếm|🛍️",
+      "超市|chāo shì|siêu thị|siêu thị|🛒"
+     ],
+     "kind": "read",
+     "say": "Đọc biển hiệu. Đây là tiệm gì?",
+     "ask": [
+      2,
+      3,
+      5,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tài xế nghe được không?",
+   "intro": "Phần năm. Nghe người ta đi lại trong thành phố.",
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "{喂，先生，您的车在书店前。} Xe đang đợi ở đâu?",
+     "q": "Xe đợi ở đâu?",
+     "opts": [
+      {
+       "t": "Trước hiệu sách"
+      },
+      {
+       "t": "Sau nhà hàng"
+      }
+     ],
+     "ans": 0,
+     "why": "{书店前}, trước hiệu sách.",
+     "note": "书店前: trước hiệu sách",
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "{妈妈开车去超市买东西。} Mẹ đi siêu thị bằng gì?",
+     "q": "Mẹ đi bằng gì?",
+     "opts": [
+      {
+       "t": "Taxi"
+      },
+      {
+       "t": "Tự lái xe"
+      }
+     ],
+     "ans": 1,
+     "why": "{开车去}, mẹ tự lái.",
+     "note": "开车 lái xe · 坐车 ngồi xe",
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "Bạn gọi một phụ nữ lạ, muốn hỏi đường. Mở lời sao cho lịch sự?",
+     "q": "Hỏi đường một chị",
+     "opts": [
+      {
+       "t": "女士，请问…",
+       "s": "nǚshì, qǐngwèn"
+      },
+      {
+       "t": "喂！",
+       "s": "wéi"
+      }
+     ],
+     "ans": 0,
+     "why": "{女士，请问}. Gọi {喂} giữa đường là bất lịch sự.",
+     "note": "先生 / 女士 + 请问"
+    },
+    {
+     "kind": "order",
+     "ask": "Bạn đi tàu hỏa về nhà. Xếp nhé.",
+     "goal": "Mình đi tàu về nhà",
+     "tiles": [
+      "回家",
+      "坐火车",
+      "我"
+     ],
+     "ans": [
+      2,
+      1,
+      0
+     ],
+     "why": "{我坐火车回家}.",
+     "note": "坐火车 + 回家"
+    }
+   ],
+   "talk": {
+    "place": "A lô, bạn đang ở đâu?",
+    "say": "Hai người hẹn nhau ở nhà hàng, một người chưa tới.",
+    "again": "nosub",
+    "lines": [
+     {
+      "who": "a",
+      "zh": "喂，你在哪儿？",
+      "py": [
+       "wéi",
+       "nǐ",
+       "zài",
+       "nǎ",
+       "r"
+      ],
+      "vi": "A lô, bạn đang ở đâu?"
+     },
+     {
+      "who": "b",
+      "zh": "我在出租车里！",
+      "py": [
+       "wǒ",
+       "zài",
+       "chū",
+       "zū",
+       "chē",
+       "lǐ"
+      ],
+      "vi": "Mình đang trên taxi!"
+     },
+     {
+      "who": "a",
+      "zh": "几分钟？",
+      "py": [
+       "jǐ",
+       "fēn",
+       "zhōng"
+      ],
+      "vi": "Mấy phút nữa?"
+     },
+     {
+      "who": "b",
+      "zh": "五分钟！饭店前见。",
+      "py": [
+       "wǔ",
+       "fēn",
+       "zhōng",
+       "fàn",
+       "diàn",
+       "qián",
+       "jiàn"
+      ],
+      "vi": "Năm phút! Gặp trước nhà hàng nhé."
+     }
+    ]
+   },
+   "recall": [
+    {
+     "words": [
+      "医院|yī yuàn|bệnh viện|y viện|🏥",
+      "大学|dà xué|trường đại học|đại học|🎓",
+      "公司|gōng sī|công ty|công ty|🏢",
+      "分钟|fēn zhōng|phút|phân chung|⏱️",
+      "元|yuán|đồng tệ|nguyên|💴"
+     ],
+     "kind": "find",
+     "say": "Nghe rồi tìm đúng nơi.",
+     "ask": [
+      1,
+      3,
+      2,
+      4
+     ]
+    },
+    {
+     "words": [
+      "车|chē|xe|xa|🚗",
+      "学校|xué xiào|trường học|học hiệu|🏫",
+      "电影院|diàn yǐng yuàn|rạp phim|điện ảnh viện|🎬 🏢*.8",
+      "电话|diàn huà|điện thoại|điện thoại|☎️",
+      "钱|qián|tiền|tiền|💰"
+     ],
+     "kind": "say",
+     "say": "Nhìn hình, nói tiếng Trung.",
+     "ask": [
+      2,
+      4,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Nói chuyện với tài xế",
+   "intro": "Phần sáu. Xe chạy rồi. Năm câu để ngồi trên xe không bị im lặng.",
+   "phrases": [
+    {
+     "zh": "师傅，请开慢一点儿",
+     "py": [
+      "shī",
+      "fu",
+      "qǐng",
+      "kāi",
+      "màn",
+      "yì",
+      "diǎn",
+      "r"
+     ],
+     "vi": "Bác tài, chạy chậm một chút ạ",
+     "en": "Please drive slower",
+     "teach": [
+      {
+       "say": "{师傅，请开慢一点儿}. Bác tài, chạy chậm một chút ạ."
+      },
+      {
+       "say": "{师傅} là bác tài, bác thợ. {慢} là chậm.",
+       "note": "慢一点儿 chậm một chút · 快一点儿 nhanh lên"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn sắp trễ tàu. Nói câu nào?",
+      "q": "Nhanh lên một chút",
+      "opts": [
+       {
+        "t": "快一点儿！",
+        "s": "kuài yìdiǎnr"
+       },
+       {
+        "t": "慢一点儿！",
+        "s": "màn yìdiǎnr"
+       }
+      ],
+      "ans": 0,
+      "why": "{快} là nhanh. {慢} là chậm.",
+      "note": "快 nhanh · 慢 chậm"
+     },
+     "write": {
+      "ch": "开",
+      "hv": "khai",
+      "say": "Chữ {开} vẽ hai tay đẩy cửa ra.",
+      "tip": "4 nét, 开 khai"
+     }
+    },
+    {
+     "zh": "到了，在这儿下车",
+     "py": [
+      "dào",
+      "le",
+      "zài",
+      "zhè",
+      "r",
+      "xià",
+      "chē"
+     ],
+     "vi": "Tới rồi, xuống xe ở đây",
+     "en": "Here we are, get off here",
+     "teach": [
+      {
+       "say": "{到了，在这儿下车}. Tới rồi, xuống xe ở đây."
+      },
+      {
+       "say": "{上车} là lên xe, {下车} là xuống xe.",
+       "note": "上车 lên xe · 下车 xuống xe"
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Xuống xe ở trước siêu thị. Xếp nhé.",
+      "goal": "Xuống xe trước siêu thị",
+      "tiles": [
+       "下车",
+       "超市前边",
+       "在"
+      ],
+      "ans": [
+       2,
+       1,
+       0
+      ],
+      "why": "{在超市前边下车}. Chỗ trước, việc sau.",
+      "note": "在 + chỗ + 下车"
+     },
+     "write": {
+      "ch": "车",
+      "hv": "xa",
+      "say": "Chữ {车} ngày xưa vẽ cỗ xe có hai bánh.",
+      "tip": "4 nét, 车 xa"
+     }
+    },
+    {
+     "zh": "你怎么去上班？",
+     "py": [
+      "nǐ",
+      "zěn",
+      "me",
+      "qù",
+      "shàng",
+      "bān"
+     ],
+     "vi": "Bạn đi làm bằng gì?",
+     "en": "How do you get to work?",
+     "teach": [
+      {
+       "say": "{你怎么去上班？} Bạn đi làm bằng gì?"
+      },
+      {
+       "say": "Đáp bằng loại xe: {我开车去}, {我坐火车去}.",
+       "note": "怎么去？ đi bằng gì?"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "{我开车去公司，要半个小时。} Người này đi làm mất bao lâu?",
+      "q": "Đi làm mất bao lâu?",
+      "opts": [
+       {
+        "t": "Nửa tiếng"
+       },
+       {
+        "t": "Một tiếng"
+       }
+      ],
+      "ans": 0,
+      "why": "{半个小时} là nửa tiếng.",
+      "note": "半个小时 nửa tiếng",
+      "hear": true
+     },
+     "write": {
+      "ch": "班",
+      "hv": "ban",
+      "say": "Giữa chữ {班} là con dao, chia hai viên ngọc ra làm hai.",
+      "tip": "王 + 王, 10 nét"
+     }
+    },
+    {
+     "zh": "医院在书店后边",
+     "py": [
+      "yī",
+      "yuàn",
+      "zài",
+      "shū",
+      "diàn",
+      "hòu",
+      "bian"
+     ],
+     "vi": "Bệnh viện ở sau hiệu sách",
+     "en": "The hospital is behind the bookstore",
+     "teach": [
+      {
+       "say": "{医院在书店后边}. Bệnh viện ở sau hiệu sách."
+      },
+      {
+       "say": "Mẫu này học ở bài mười lăm rồi, giờ chỉ thay tên nơi vào.",
+       "note": "nơi A + 在 + nơi B + 后边"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "{公司在饭店前边。} Đứng ở nhà hàng, công ty ở phía nào?",
+      "q": "公司在饭店前边",
+      "opts": [
+       {
+        "t": "Phía trước"
+       },
+       {
+        "t": "Phía sau"
+       }
+      ],
+      "ans": 0,
+      "why": "{前边}, phía trước.",
+      "note": "前边 trước · 后边 sau",
+      "hear": true
+     },
+     "write": {
+      "ch": "店",
+      "hv": "điếm",
+      "say": "Phía trên chữ {店} là mái che, tiệm nào cũng có mái.",
+      "tip": "广 mái che + 占, 8 nét"
+     }
+    },
+    {
+     "zh": "我五分钟后到",
+     "py": [
+      "wǒ",
+      "wǔ",
+      "fēn",
+      "zhōng",
+      "hòu",
+      "dào"
+     ],
+     "vi": "Năm phút nữa mình tới",
+     "en": "I will be there in five minutes",
+     "teach": [
+      {
+       "say": "{我五分钟后到}. Năm phút nữa mình tới."
+      },
+      {
+       "say": "Khoảng thời gian rồi tới {后}: sau năm phút.",
+       "note": "… phút + 后: … phút nữa"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn mình nhắn {我十分钟后到}. Bạn ấy tới chưa?",
+      "q": "我十分钟后到",
+      "opts": [
+       {
+        "t": "Tới rồi"
+       },
+       {
+        "t": "10 phút nữa mới tới"
+       }
+      ],
+      "ans": 1,
+      "why": "{十分钟后}, mười phút nữa. Thường là hai mươi.",
+      "note": "十分钟后: 10 phút nữa"
+     },
+     "write": {
+      "ch": "五",
+      "hv": "ngũ",
+      "say": "Chữ {五} là số năm, có bốn nét.",
+      "tip": "4 nét, 五 ngũ"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Chuyến xe của Tiểu Minh",
+   "intro": "Phần bảy. Tiểu Minh ra sân bay. Nghe xem có kịp không.",
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "{小明九点的飞机。} Máy bay lúc mấy giờ?",
+     "q": "Máy bay lúc mấy giờ?",
+     "opts": [
+      {
+       "t": "9 giờ"
+      },
+      {
+       "t": "6 giờ"
+      }
+     ],
+     "ans": 0,
+     "why": "{九点的飞机}, chuyến chín giờ.",
+     "note": "九点的飞机",
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "{现在八点，坐出租车要四十分钟。} Mấy giờ cậu ấy tới nơi?",
+     "q": "Mấy giờ tới nơi?",
+     "opts": [
+      {
+       "t": "8 giờ 14"
+      },
+      {
+       "t": "8 giờ 40"
+      }
+     ],
+     "ans": 1,
+     "why": "{四十分钟}, bốn mươi phút.",
+     "note": "四十分钟 40 phút",
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "{喂，妈妈，我的手机在出租车里！} Tiểu Minh để quên gì?",
+     "q": "Để quên gì?",
+     "opts": [
+      {
+       "t": "Điện thoại"
+      },
+      {
+       "t": "Quần áo"
+      }
+     ],
+     "ans": 0,
+     "why": "{手机}. Nhưng khoan, vậy cậu ấy đang gọi bằng gì?",
+     "note": "手机在车里",
+     "hear": true
+    }
+   ],
+   "talk": {
+    "place": "Có kịp không?",
+    "say": "Giờ nghe cả đoạn. Tới câu cuối, bạn có thấy lạ không?",
+    "again": "nosub",
+    "lines": [
+     {
+      "who": "a",
+      "zh": "先生，您去哪儿？",
+      "py": [
+       "xiān",
+       "sheng",
+       "nín",
+       "qù",
+       "nǎ",
+       "r"
+      ],
+      "vi": "Anh ơi, anh đi đâu?"
+     },
+     {
+      "who": "b",
+      "zh": "去坐飞机！快一点儿！",
+      "py": [
+       "qù",
+       "zuò",
+       "fēi",
+       "jī",
+       "kuài",
+       "yì",
+       "diǎn",
+       "r"
+      ],
+      "vi": "Đi máy bay! Nhanh lên một chút!"
+     },
+     {
+      "who": "a",
+      "zh": "好，要四十分钟。",
+      "py": [
+       "hǎo",
+       "yào",
+       "sì",
+       "shí",
+       "fēn",
+       "zhōng"
+      ],
+      "vi": "Vâng, mất bốn mươi phút."
+     },
+     {
+      "who": "b",
+      "zh": "喂？妈妈，我的手机在哪儿？",
+      "py": [
+       "wéi",
+       "mā",
+       "ma",
+       "wǒ",
+       "de",
+       "shǒu",
+       "jī",
+       "zài",
+       "nǎ",
+       "r"
+      ],
+      "vi": "A lô? Mẹ ơi, điện thoại của con đâu rồi?"
+     }
+    ]
+   }
+  }
+ ],
+ "quick": {
+  "title": "Thử thách cuối",
+  "say": "Mười câu cuối. Chỉ nghe, rồi nói nghĩa.",
+  "q": "Nghĩa là gì?",
+  "ids": [
+   2,
+   8,
+   15,
+   16,
+   18,
+   13,
+   21,
+   22,
+   5,
+   24
+  ]
+ },
+ "score": [
+  [
+   "51–64",
+   "Đi đâu cũng tới nơi!"
+  ],
+  [
+   "32–50",
+   "Nghe lại phần 4 nhé"
+  ],
+  [
+   "Dưới 32",
+   "Xem lại từng nhóm từ nhé"
+  ]
+ ],
+ "end": [
+  {
+   "say": "Bạn được bao nhiêu điểm trên sáu mươi bốn? Viết vào bình luận: sáng nay bạn đi đâu, đi bằng gì."
+  },
+  {
+   "say": "Tài xế hỏi {你会开车吗？} Rồi hỏi tiếp {你能开车吗？} Hai câu này khác nhau đấy. Bài sau mình gỡ ra."
+  }
+ ],
+ "youtube": "Bắt taxi, đi xe buýt bằng tiếng Trung: tới đúng nơi | Trọn bộ HSK 1 · Bài 17\n\nTài xế hỏi 去哪儿? và bạn có ba giây để trả lời. Bài này có xe cộ, những nơi hay đi và những câu đủ để bạn bắt taxi, hỏi đường và hẹn gặp bằng tiếng Trung.\n\nHọc theo thứ tự trong playlist Tiếng Trung từ số 0. Tiếp theo là Bài 18: 会, 能, 可以.\n\nMỗi câu trả lời đúng được 1 điểm, tổng cộng 64 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- 20 từ mới: 出租车, 火车, 飞机, 医院, 公司, 超市, 书店…\n- 去 + nơi, 坐 + xe + 去 + nơi, 怎么走, 分 và 分钟\n- 元 để viết, 块 để nói; vì sao nghe điện thoại 喂 lại lên giọng\n- 3 đoạn hội thoại, một đoạn bạn làm khách đi taxi\n- Cách viết 11 chữ Hán theo từng nét\n\nTừ mới của khóa lấy theo danh sách HSK 1 chuẩn mới (300 từ). Kết quả tùy thời gian bạn học và ôn. Trước khi đăng ký thi, hãy hỏi điểm thi đang dùng bản nào.\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #hsk1 #tiengtrungchonguoimoibatdau"
+}

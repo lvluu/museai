@@ -1,0 +1,1068 @@
+{
+ "slug": "hsk1-15-o-dau",
+ "title": "Điện thoại|đâu rồi?",
+ "sub": "在 và 有: đồ vật ở đâu",
+ "unit": "Từ",
+ "next": "Bài 16: Một buổi đi chợ",
+ "cover": {
+  "big": [
+   "Điện thoại",
+   "đâu rồi?"
+  ],
+  "sub": "HSK 1 · Bài 15",
+  "part": [
+   15,
+   22
+  ],
+  "size": 196,
+  "words": [
+   "手机|shǒujī|📱",
+   "哪儿|nǎr|❓",
+   "椅子|yǐzi|🪑"
+  ]
+ },
+ "open": [
+  {
+   "say": "Điện thoại đang reo mà không thấy đâu. Trên ghế, dưới ghế, hay trong túi?"
+  },
+  {
+   "say": "{手机在哪儿？}",
+   "flash": true
+  },
+  {
+   "say": "Đi tìm một món đồ thì dùng {在}. {手机在椅子上}. Điện thoại ở trên ghế."
+  },
+  {
+   "say": "Còn kể trên ghế có gì thì dùng {有}. {椅子上有手机}. Trên ghế có điện thoại. Bài này có hai mươi từ, và một căn phòng cho bạn tìm đồ."
+  },
+  {
+   "say": "Cả bài có sáu mươi bốn điểm."
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Gọi lại từ cũ",
+   "intro": "Phần một. Vài món đồ trong nhà. Mới vào xem thì cứ đoán, sai không sao.",
+   "recall": [
+    {
+     "words": [
+      "桌子|zhuō zi|cái bàn|trác tử|svg:table",
+      "杯子|bēi zi|cái cốc|bôi tử|🥛",
+      "手机|shǒu jī|điện thoại|thủ cơ|📱",
+      "书|shū|sách|thư|📖",
+      "猫|māo|con mèo|miêu|🐱"
+     ],
+     "kind": "say",
+     "say": "Nhìn hình, nói tiếng Trung.",
+     "ask": [
+      3,
+      1,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Đồ đạc trong phòng",
+   "intro": "Phần hai. Vào phòng trước đã, rồi mới tìm điện thoại.",
+   "groups": [
+    {
+     "words": [
+      "房间|fáng jiān|căn phòng|phòng gian|🛏️",
+      "椅子|yǐ zi|cái ghế|ỷ tử|🪑",
+      "电脑|diàn nǎo|máy tính|điện não|💻",
+      "电话|diàn huà|điện thoại|điện thoại|☎️",
+      "衣服|yī fu|quần áo|y phục|👕"
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Nghe rồi tìm đồ.",
+      "ask": [
+       4,
+       2,
+       5
+      ]
+     }
+    },
+    {
+     "words": [
+      "东西|dōng xi|đồ, đồ đạc|đông tây|📦",
+      "它|tā|nó (đồ, vật)|tha|🐾",
+      "没有|méi yǒu|không có|một hữu|🚫",
+      "知道|zhī dào|biết|tri đạo|💡",
+      "看见|kàn jiàn|nhìn thấy|khán kiến|👀"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Nhìn chữ, nói nghĩa.",
+      "ask": [
+       1,
+       5,
+       4
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "{电} là điện, {脑} là não. {电脑} là bộ não chạy bằng điện. Vậy {电视} là gì?",
+     "q": "电视",
+     "opts": [
+      {
+       "t": "Ti vi"
+      },
+      {
+       "t": "Tủ lạnh"
+      }
+     ],
+     "ans": 0,
+     "why": "{视} là nhìn. {电视} là ti vi.",
+     "note": "电脑 máy tính · 电视 ti vi · 电话 điện thoại"
+    },
+    {
+     "kind": "pick",
+     "ask": "{东} là phía đông, {西} là phía tây. {东西} là gì?",
+     "q": "东西",
+     "opts": [
+      {
+       "t": "Đồ đạc"
+      },
+      {
+       "t": "La bàn"
+      }
+     ],
+     "ans": 0,
+     "why": "{东西} là đồ, là thứ này thứ kia. Chữ {西} thả nhẹ.",
+     "note": "买东西: mua đồ"
+    }
+   ],
+   "write": {
+    "ch": "见",
+    "hv": "kiến",
+    "say": "Chữ {见} ngày xưa vẽ một con mắt trên đôi chân.",
+    "tip": "4 nét, 见 kiến"
+   }
+  },
+  {
+   "title": "Đây, kia, và đâu",
+   "intro": "Phần ba. Người miền Bắc Trung Quốc hay thêm chữ {儿}, nghe cong lưỡi ở cuối.",
+   "groups": [
+    {
+     "words": [
+      "这儿|zhè r|ở đây|giá nhi|👇",
+      "那儿|nà r|ở đó|na nhi|👉",
+      "哪儿|nǎ r|ở đâu|nả nhi|❓ 📍*.8",
+      "这边|zhè biān|bên này|giá biên|⬅️",
+      "那边|nà biān|bên kia|na biên|➡️"
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Nghe rồi tìm hình. Cẩn thận, {那儿} và {哪儿} chỉ khác cái dấu.",
+      "ask": [
+       3,
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "words": [
+      "那里|nà lǐ|chỗ đó|na lý|🫱 📍*.8",
+      "前|qián|phía trước|tiền|🚶 🏠*.8",
+      "后|hòu|phía sau|hậu|🏠 🚶*.8",
+      "外边|wài bian|bên ngoài|ngoại biên|🌳",
+      "边|biān|bên, cạnh|biên|↔️"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Nhìn chữ, nói nghĩa.",
+      "ask": [
+       2,
+       4,
+       3
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Nghe cái dấu. {哪儿？} Người này đang hỏi hay đang chỉ?",
+     "q": "Đang hỏi hay đang chỉ?",
+     "opts": [
+      {
+       "t": "Hỏi: ở đâu?",
+       "s": "nǎr"
+      },
+      {
+       "t": "Chỉ: ở đó",
+       "s": "nàr"
+      }
+     ],
+     "ans": 0,
+     "why": "{哪儿} trầm, là hỏi. {那儿} rơi mạnh, là chỉ.",
+     "note": "哪儿 nǎr ở đâu · 那儿 nàr ở đó",
+     "hear": true
+    }
+   ],
+   "write": {
+    "ch": "那",
+    "hv": "na",
+    "say": "Bên phải chữ {那} là bộ ấp, giống cái tai. Bên trái viết trước.",
+    "tip": "阝 bên phải, 6 nét"
+   },
+   "recall": [
+    {
+     "words": [
+      "房间|fáng jiān|căn phòng|phòng gian|🛏️",
+      "椅子|yǐ zi|cái ghế|ỷ tử|🪑",
+      "电脑|diàn nǎo|máy tính|điện não|💻",
+      "电话|diàn huà|điện thoại|điện thoại|☎️",
+      "衣服|yī fu|quần áo|y phục|👕"
+     ],
+     "kind": "say",
+     "say": "Xem lại năm món đồ. Lần này bạn nói.",
+     "ask": [
+      1,
+      3,
+      5,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "title": "在 và 有",
+   "intro": "Phần bốn. Hai chữ quan trọng nhất hôm nay. Một chữ đi tìm đồ, một chữ kể xem có gì.",
+   "phrases": [
+    {
+     "zh": "手机在哪儿？",
+     "py": [
+      "shǒu",
+      "jī",
+      "zài",
+      "nǎ",
+      "r"
+     ],
+     "vi": "Điện thoại ở đâu?",
+     "en": "Where is the phone?",
+     "teach": [
+      {
+       "say": "{手机在哪儿？} Điện thoại ở đâu?"
+      },
+      {
+       "say": "Món đồ đứng trước, {在} đứng giữa, chỗ đứng sau.",
+       "note": "món đồ + 在 + chỗ"
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Hỏi mẹ xem quần áo của mình ở đâu.",
+      "goal": "Quần áo của con ở đâu?",
+      "tiles": [
+       "在哪儿",
+       "衣服",
+       "我的"
+      ],
+      "ans": [
+       2,
+       1,
+       0
+      ],
+      "why": "{我的衣服在哪儿？}",
+      "note": "…在哪儿？ ở đâu?"
+     },
+     "write": {
+      "ch": "在",
+      "hv": "tại",
+      "say": "Chữ {在} có chữ thổ ở góc dưới, nghĩa là đất. Ở đâu thì cũng phải đứng trên đất.",
+      "tip": "土 đất, 6 nét"
+     },
+     "first": true
+    },
+    {
+     "zh": "书在桌子上",
+     "py": [
+      "shū",
+      "zài",
+      "zhuō",
+      "zi",
+      "shàng"
+     ],
+     "vi": "Sách ở trên bàn",
+     "en": "The book is on the table",
+     "teach": [
+      {
+       "say": "{书在桌子上}. Sách ở trên bàn."
+      },
+      {
+       "say": "Tiếng Việt nói trên bàn. Tiếng Trung nói ngược lại, bàn trên.",
+       "note": "桌子上: trên bàn"
+      },
+      {
+       "say": "Tương tự: {椅子下} là dưới ghế, {房间里} là trong phòng.",
+       "note": "上 trên · 下 dưới · 里 trong"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Con mèo nằm dưới ghế. Câu nào đúng?",
+      "q": "Mèo ở dưới ghế",
+      "opts": [
+       {
+        "t": "猫在椅子下",
+        "s": "māo zài yǐzi xià"
+       },
+       {
+        "t": "猫在下椅子",
+        "s": "māo zài xià yǐzi"
+       }
+      ],
+      "ans": 0,
+      "why": "{猫在椅子下}. Cái ghế trước, chữ dưới sau.",
+      "note": "đồ vật + 上 / 下 / 里"
+     },
+     "write": {
+      "ch": "上",
+      "hv": "thượng",
+      "say": "Chữ {上} là một vạch đất, có cái gì đó nhô lên phía trên.",
+      "tip": "3 nét, 上 thượng"
+     }
+    },
+    {
+     "zh": "桌子上有一本书",
+     "py": [
+      "zhuō",
+      "zi",
+      "shàng",
+      "yǒu",
+      "yì",
+      "běn",
+      "shū"
+     ],
+     "vi": "Trên bàn có một quyển sách",
+     "en": "There is a book on the table",
+     "teach": [
+      {
+       "say": "{桌子上有一本书}. Trên bàn có một quyển sách."
+      },
+      {
+       "say": "Giờ thì chỗ đứng trước, đồ đứng sau. Dùng khi kể cho người ta biết ở đó có gì.",
+       "note": "chỗ + 有 + món đồ"
+      },
+      {
+       "say": "Đi tìm đồ thì {在}. Kể xem có gì thì {有}.",
+       "note": "在 tìm đồ · 有 kể có gì"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn mở cửa phòng, kể cho mẹ: trong phòng có con mèo. Nói sao?",
+      "q": "Trong phòng có mèo",
+      "opts": [
+       {
+        "t": "房间里在一只猫",
+        "s": "fángjiān lǐ zài yì zhī māo"
+       },
+       {
+        "t": "房间里有一只猫",
+        "s": "fángjiān lǐ yǒu yì zhī māo"
+       }
+      ],
+      "ans": 1,
+      "why": "{房间里有一只猫}. Kể có gì thì dùng {有}. Chữ {只} đọc ngang là để đếm con vật.",
+      "note": "chỗ + 有 + đồ · 只 zhī: con"
+     },
+     "write": {
+      "ch": "子",
+      "hv": "tử",
+      "say": "Chữ {子} vẽ một đứa bé quấn tã, chỉ thò đầu và hai tay.",
+      "tip": "3 nét, hình đứa bé"
+     }
+    },
+    {
+     "zh": "我不知道",
+     "py": [
+      "wǒ",
+      "bù",
+      "zhī",
+      "dào"
+     ],
+     "vi": "Mình không biết",
+     "en": "I don't know",
+     "teach": [
+      {
+       "say": "{我不知道}. Mình không biết."
+      },
+      {
+       "say": "Mẹ hỏi đồ ở đâu, cả nhà đều đáp câu này.",
+       "note": "不知道: không biết"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "{你看见我的手机了吗？} Người ta hỏi bạn điều gì?",
+      "q": "你看见我的手机了吗？",
+      "opts": [
+       {
+        "t": "Có thấy điện thoại không"
+       },
+       {
+        "t": "Đã mua điện thoại chưa"
+       }
+      ],
+      "ans": 0,
+      "why": "{看见} là nhìn thấy. Không thấy thì đáp {没看见}.",
+      "note": "看见 thấy · 没看见 không thấy",
+      "hear": true
+     },
+     "write": {
+      "ch": "知",
+      "hv": "tri",
+      "say": "Bên trái chữ {知} là mũi tên, bên phải là cái miệng. Biết thì nói trúng như tên bắn.",
+      "tip": "矢 mũi tên + 口 miệng, 8 nét"
+     }
+    }
+   ],
+   "talk": {
+    "place": "Mẹ ơi, đồ của con đâu?",
+    "say": "Sắp muộn học rồi. Nghe xem điện thoại nằm ở đâu.",
+    "again": "role",
+    "lines": [
+     {
+      "who": "b",
+      "zh": "妈妈，我的手机在哪儿？",
+      "py": [
+       "mā",
+       "ma",
+       "wǒ",
+       "de",
+       "shǒu",
+       "jī",
+       "zài",
+       "nǎ",
+       "r"
+      ],
+      "vi": "Mẹ ơi, điện thoại của con đâu?"
+     },
+     {
+      "who": "a",
+      "zh": "在桌子上吗？",
+      "py": [
+       "zài",
+       "zhuō",
+       "zi",
+       "shàng",
+       "ma"
+      ],
+      "vi": "Trên bàn hả?"
+     },
+     {
+      "who": "b",
+      "zh": "没有！桌子上只有电脑。",
+      "py": [
+       "méi",
+       "yǒu",
+       "zhuō",
+       "zi",
+       "shàng",
+       "zhǐ",
+       "yǒu",
+       "diàn",
+       "nǎo"
+      ],
+      "vi": "Không có! Trên bàn chỉ có máy tính."
+     },
+     {
+      "who": "a",
+      "zh": "我看见了，它在你的衣服里！",
+      "py": [
+       "wǒ",
+       "kàn",
+       "jiàn",
+       "le",
+       "tā",
+       "zài",
+       "nǐ",
+       "de",
+       "yī",
+       "fu",
+       "lǐ"
+      ],
+      "vi": "Mẹ thấy rồi, nó ở trong áo con!"
+     }
+    ],
+    "role": "b",
+    "turn": "Giờ bạn là người đang cuống lên tìm đồ."
+   },
+   "recall": [
+    {
+     "words": [
+      "东西|dōng xi|đồ, đồ đạc|đông tây|📦",
+      "它|tā|nó (đồ, vật)|tha|🐾",
+      "没有|méi yǒu|không có|một hữu|🚫",
+      "知道|zhī dào|biết|tri đạo|💡",
+      "看见|kàn jiàn|nhìn thấy|khán kiến|👀"
+     ],
+     "kind": "find",
+     "say": "Phần hai còn năm từ nữa. Nghe rồi tìm.",
+     "ask": [
+      2,
+      3,
+      1,
+      4
+     ]
+    },
+    {
+     "words": [
+      "这儿|zhè r|ở đây|giá nhi|👇",
+      "那儿|nà r|ở đó|na nhi|👉",
+      "哪儿|nǎ r|ở đâu|nả nhi|❓ 📍*.8",
+      "这边|zhè biān|bên này|giá biên|⬅️",
+      "那边|nà biān|bên kia|na biên|➡️"
+     ],
+     "kind": "read",
+     "say": "Giờ đọc chữ. {那} với {哪}, nhìn cho kỹ.",
+     "ask": [
+      2,
+      3,
+      1,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Tìm đồ trong phòng",
+   "intro": "Phần năm. Đây là căn phòng của bạn. Nghe xem món đồ nằm ở đâu.",
+   "room": {
+    "say": "Mỗi câu nghe hai lần. Tìm đúng chỗ, món đồ sẽ hiện ra ở đó.",
+    "spots": [
+     "桌子|cái bàn|svg:table",
+     "椅子|cái ghế|🪑",
+     "床|cái giường|🛏️",
+     "门|cái cửa|🚪",
+     "电视|ti vi|📺",
+     "包|cái túi|🎒"
+    ],
+    "asks": [
+     {
+      "who": "a",
+      "zh": "手机在椅子上。",
+      "py": [
+       "shǒu",
+       "jī",
+       "zài",
+       "yǐ",
+       "zi",
+       "shàng"
+      ],
+      "vi": "Điện thoại ở trên ghế.",
+      "ans": "椅子",
+      "item": "📱"
+     },
+     {
+      "who": "b",
+      "zh": "猫在床下。",
+      "py": [
+       "māo",
+       "zài",
+       "chuáng",
+       "xià"
+      ],
+      "vi": "Con mèo ở dưới giường.",
+      "ans": "床",
+      "item": "🐱"
+     },
+     {
+      "who": "a",
+      "zh": "书在包里。",
+      "py": [
+       "shū",
+       "zài",
+       "bāo",
+       "lǐ"
+      ],
+      "vi": "Quyển sách ở trong túi.",
+      "ans": "包",
+      "item": "📖"
+     },
+     {
+      "who": "b",
+      "zh": "狗在门后。",
+      "py": [
+       "gǒu",
+       "zài",
+       "mén",
+       "hòu"
+      ],
+      "vi": "Con chó ở sau cửa.",
+      "ans": "门",
+      "item": "🐶"
+     },
+     {
+      "who": "a",
+      "zh": "杯子在桌子上。",
+      "py": [
+       "bēi",
+       "zi",
+       "zài",
+       "zhuō",
+       "zi",
+       "shàng"
+      ],
+      "vi": "Cái cốc ở trên bàn.",
+      "ans": "桌子",
+      "item": "🥛"
+     },
+     {
+      "who": "b",
+      "zh": "衣服在电视前。",
+      "py": [
+       "yī",
+       "fu",
+       "zài",
+       "diàn",
+       "shì",
+       "qián"
+      ],
+      "vi": "Quần áo ở trước ti vi.",
+      "ans": "电视",
+      "item": "👕"
+     }
+    ]
+   },
+   "recall": [
+    {
+     "words": [
+      "那里|nà lǐ|chỗ đó|na lý|🫱 📍*.8",
+      "前|qián|phía trước|tiền|🚶 🏠*.8",
+      "后|hòu|phía sau|hậu|🏠 🚶*.8",
+      "外边|wài bian|bên ngoài|ngoại biên|🌳",
+      "边|biān|bên, cạnh|biên|↔️"
+     ],
+     "kind": "say",
+     "say": "Nhìn hình, nói chỗ. Trước, sau, hay bên ngoài?",
+     "ask": [
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "words": [
+      "喝|hē|uống|hát|🥤",
+      "好吃|hǎo chī|ngon|hảo ngật|😋",
+      "觉得|jué de|thấy, cho là|giác đắc|🤔",
+      "玩|wán|chơi|ngoạn|🎮",
+      "非常|fēi cháng|rất, vô cùng|phi thường|💯"
+     ],
+     "kind": "read",
+     "say": "Nhìn chữ, nói nghĩa.",
+     "ask": [
+      5,
+      3,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hỏi chỗ ngoài đường",
+   "intro": "Phần sáu. Trong nhà xong rồi, giờ ra ngoài. Năm câu hỏi chỗ.",
+   "phrases": [
+    {
+     "zh": "你家在哪儿？",
+     "py": [
+      "nǐ",
+      "jiā",
+      "zài",
+      "nǎ",
+      "r"
+     ],
+     "vi": "Nhà bạn ở đâu?",
+     "en": "Where is your home?",
+     "teach": [
+      {
+       "say": "{你家在哪儿？} Nhà bạn ở đâu?"
+      },
+      {
+       "say": "Đồ vật, ngôi nhà hay con người đều hỏi được bằng {在哪儿}.",
+       "note": "ai / cái gì + 在哪儿？"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "{妈妈在哪儿？妈妈在外边。} Mẹ đang ở đâu?",
+      "q": "妈妈在哪儿？",
+      "opts": [
+       {
+        "t": "Trong phòng"
+       },
+       {
+        "t": "Ở bên ngoài"
+       }
+      ],
+      "ans": 1,
+      "why": "{外边} là bên ngoài.",
+      "note": "外边 bên ngoài",
+      "hear": true
+     },
+     "write": {
+      "ch": "家",
+      "hv": "gia",
+      "say": "Phía trên chữ {家} là mái nhà, phía dưới là con lợn.",
+      "tip": "宀 mái nhà + 豕 lợn, 10 nét"
+     }
+    },
+    {
+     "zh": "学校在我家后边",
+     "py": [
+      "xué",
+      "xiào",
+      "zài",
+      "wǒ",
+      "jiā",
+      "hòu",
+      "bian"
+     ],
+     "vi": "Trường ở sau nhà mình",
+     "en": "The school is behind my home",
+     "teach": [
+      {
+       "say": "{学校在我家后边}. Trường ở sau nhà mình."
+      },
+      {
+       "say": "{前}, {后} hay đi với {边}: {前边}, {后边}.",
+       "note": "前边 phía trước · 后边 phía sau"
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Xe ở trước trường. Xếp nhé.",
+      "goal": "Xe ở trước trường",
+      "tiles": [
+       "前边",
+       "车在",
+       "学校"
+      ],
+      "ans": [
+       1,
+       2,
+       0
+      ],
+      "why": "{车在学校前边}.",
+      "note": "nơi + 前边"
+     },
+     "write": {
+      "ch": "后",
+      "hv": "hậu",
+      "say": "Chữ {后} có cái miệng ở góc dưới.",
+      "tip": "口 ở dưới, 6 nét"
+     }
+    },
+    {
+     "zh": "这儿有人吗？",
+     "py": [
+      "zhè",
+      "r",
+      "yǒu",
+      "rén",
+      "ma"
+     ],
+     "vi": "Chỗ này có ai ngồi chưa?",
+     "en": "Is anyone sitting here?",
+     "teach": [
+      {
+       "say": "{这儿有人吗？} Chỗ này có ai ngồi chưa?"
+      },
+      {
+       "say": "Vào quán đông, lên tàu, chỉ cái ghế trống rồi hỏi câu này.",
+       "note": "hỏi ghế trống: 这儿有人吗？"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Ghế bên cạnh bạn trống. Có người hỏi {这儿有人吗？} Bạn đáp sao?",
+      "q": "Ghế còn trống",
+      "opts": [
+       {
+        "t": "没有，请坐",
+        "s": "méiyǒu, qǐng zuò"
+       },
+       {
+        "t": "有，谢谢",
+        "s": "yǒu, xièxie"
+       }
+      ],
+      "ans": 0,
+      "why": "{没有，请坐}. Chưa có ai, mời ngồi.",
+      "note": "请坐 mời ngồi"
+     },
+     "write": {
+      "ch": "人",
+      "hv": "nhân",
+      "say": "Chữ {人} vẽ một người đang bước đi.",
+      "tip": "2 nét: phẩy, mác"
+     }
+    },
+    {
+     "zh": "桌子上没有东西",
+     "py": [
+      "zhuō",
+      "zi",
+      "shàng",
+      "méi",
+      "yǒu",
+      "dōng",
+      "xi"
+     ],
+     "vi": "Trên bàn không có gì",
+     "en": "There is nothing on the table",
+     "teach": [
+      {
+       "say": "{桌子上没有东西}. Trên bàn không có gì."
+      },
+      {
+       "say": "Kể không có gì thì dùng {没有}, không dùng {不在}.",
+       "note": "chỗ + 没有 + đồ"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Trong phòng không có ti vi. Câu nào đúng?",
+      "q": "Phòng không có ti vi",
+      "opts": [
+       {
+        "t": "房间里没有电视",
+        "s": "fángjiān lǐ méiyǒu diànshì"
+       },
+       {
+        "t": "房间里不有电视",
+        "s": "fángjiān lǐ bù yǒu diànshì"
+       }
+      ],
+      "ans": 0,
+      "why": "{没有}. Không bao giờ nói {不有}.",
+      "note": "没有, không nói 不有"
+     },
+     "write": {
+      "ch": "东",
+      "hv": "đông",
+      "say": "Chữ {东} có năm nét. Ngày xưa nó vẽ một cái bao buộc hai đầu.",
+      "tip": "5 nét, 东 đông"
+     }
+    },
+    {
+     "zh": "我看见他了",
+     "py": [
+      "wǒ",
+      "kàn",
+      "jiàn",
+      "tā",
+      "le"
+     ],
+     "vi": "Mình thấy anh ấy rồi",
+     "en": "I saw him",
+     "teach": [
+      {
+       "say": "{我看见他了}. Mình thấy anh ấy rồi."
+      },
+      {
+       "say": "{看} là nhìn. {看见} là nhìn và thấy.",
+       "note": "看 nhìn · 看见 thấy"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "{我看了，没看见。} Người này có thấy không?",
+      "q": "我看了，没看见",
+      "opts": [
+       {
+        "t": "Nhìn mà không thấy"
+       },
+       {
+        "t": "Thấy rồi"
+       }
+      ],
+      "ans": 0,
+      "why": "{看了} là đã nhìn, {没看见} là không thấy.",
+      "note": "没看见 không thấy",
+      "hear": true
+     },
+     "write": {
+      "ch": "看",
+      "hv": "khán",
+      "say": "Phía trên chữ {看} là bàn tay, phía dưới là con mắt. Đưa tay che nắng mà nhìn.",
+      "tip": "手 tay + 目 mắt, 9 nét"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Con mèo trốn ở đâu?",
+   "intro": "Phần bảy. Con mèo nhà Tiểu Lan trốn mất rồi. Nghe từng câu, tìm nó giúp cô ấy.",
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "{猫不在房间里。} Con mèo có trong phòng không?",
+     "q": "猫不在房间里",
+     "opts": [
+      {
+       "t": "Có"
+      },
+      {
+       "t": "Không"
+      }
+     ],
+     "ans": 1,
+     "why": "{不在} là không ở đó.",
+     "note": "不在 không ở",
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "{椅子上有衣服，没有猫。} Trên ghế có gì?",
+     "q": "Trên ghế có gì?",
+     "opts": [
+      {
+       "t": "Quần áo"
+      },
+      {
+       "t": "Con mèo"
+      }
+     ],
+     "ans": 0,
+     "why": "Chỉ có {衣服}.",
+     "note": "椅子上有衣服",
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "{它在外边，在车下！} Con mèo ở đâu?",
+     "q": "Con mèo ở đâu?",
+     "opts": [
+      {
+       "t": "Trong xe"
+      },
+      {
+       "t": "Dưới gầm xe"
+      }
+     ],
+     "ans": 1,
+     "why": "{车下}, dưới xe.",
+     "note": "车下 dưới xe",
+     "hear": true
+    }
+   ],
+   "talk": {
+    "place": "Mèo ơi!",
+    "say": "Giờ nghe cả đoạn.",
+    "again": "nosub",
+    "lines": [
+     {
+      "who": "a",
+      "zh": "你看见我的猫了吗？",
+      "py": [
+       "nǐ",
+       "kàn",
+       "jiàn",
+       "wǒ",
+       "de",
+       "māo",
+       "le",
+       "ma"
+      ],
+      "vi": "Bạn thấy mèo của mình không?"
+     },
+     {
+      "who": "b",
+      "zh": "没看见。它在房间里吗？",
+      "py": [
+       "méi",
+       "kàn",
+       "jiàn",
+       "tā",
+       "zài",
+       "fáng",
+       "jiān",
+       "lǐ",
+       "ma"
+      ],
+      "vi": "Không thấy. Nó trong phòng không?"
+     },
+     {
+      "who": "a",
+      "zh": "不在，外边也没有。",
+      "py": [
+       "bú",
+       "zài",
+       "wài",
+       "bian",
+       "yě",
+       "méi",
+       "yǒu"
+      ],
+      "vi": "Không, bên ngoài cũng không có."
+     },
+     {
+      "who": "b",
+      "zh": "我知道了，它在车下！",
+      "py": [
+       "wǒ",
+       "zhī",
+       "dào",
+       "le",
+       "tā",
+       "zài",
+       "chē",
+       "xià"
+      ],
+      "vi": "Mình biết rồi, nó ở dưới xe!"
+     }
+    ]
+   }
+  }
+ ],
+ "quick": {
+  "title": "Thử thách cuối",
+  "say": "Mười câu cuối. Chỉ nghe, rồi nói nghĩa.",
+  "q": "Nghĩa là gì?",
+  "ids": [
+   3,
+   6,
+   10,
+   13,
+   17,
+   19,
+   21,
+   22,
+   9,
+   24
+  ]
+ },
+ "score": [
+  [
+   "51–64",
+   "Mất gì cũng tìm ra!"
+  ],
+  [
+   "32–50",
+   "Nghe lại phần 4 nhé"
+  ],
+  [
+   "Dưới 32",
+   "Xem lại từng nhóm từ nhé"
+  ]
+ ],
+ "end": [
+  {
+   "say": "Bạn được bao nhiêu điểm trên sáu mươi bốn? Nhìn quanh phòng, viết một câu vào bình luận: trên bàn bạn có gì?"
+  },
+  {
+   "say": "Bài sau không có từ mới. Bạn có năm mươi tệ, một danh sách đi chợ, và không được nói tiếng Việt câu nào."
+  }
+ ],
+ "youtube": "Hỏi “ở đâu” bằng tiếng Trung: 在哪儿? Khi nào dùng 在, khi nào 有 | HSK 1 · Bài 15\n\nĐiện thoại đang reo mà không thấy đâu? Bài này giúp bạn hỏi và chỉ chỗ bằng tiếng Trung, phân biệt 在 (đi tìm đồ) với 有 (kể ở đó có gì), rồi tự tìm 6 món đồ trong một căn phòng.\n\nHọc theo thứ tự trong playlist Tiếng Trung từ số 0. Tiếp theo là Bài 16: đi chợ với 50 tệ.\n\nMỗi câu trả lời đúng được 1 điểm, tổng cộng 64 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- 20 từ mới: 房间, 椅子, 电脑, 电话, 衣服, 这儿, 那儿, 哪儿…\n- 在 và 有; 上, 下, 里, 前, 后 đứng sau đồ vật\n- Phân biệt 哪儿 nǎr (ở đâu) và 那儿 nàr (ở đó)\n- Trò chơi tìm đồ và 2 đoạn hội thoại, một đoạn bạn đóng vai\n- Cách viết 11 chữ Hán theo từng nét\n\nTừ mới của khóa lấy theo danh sách HSK 1 chuẩn mới (300 từ). Kết quả tùy thời gian bạn học và ôn. Trước khi đăng ký thi, hãy hỏi điểm thi đang dùng bản nào.\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #hsk1 #tiengtrungchonguoimoibatdau"
+}

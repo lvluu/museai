@@ -1,0 +1,862 @@
+{
+ "slug": "hsk1-04-bien-dieu",
+ "title": "你好 không đọc|là nǐ hǎo",
+ "sub": "Biến điệu và 8 nét chữ Hán",
+ "unit": "Mục",
+ "next": "Bài 5: 20 câu chào hỏi",
+ "cover": {
+  "big": [
+   "Đừng đọc",
+   "“nǐ hǎo”"
+  ],
+  "sub": "HSK 1 · Bài 4",
+  "part": [
+   4,
+   22
+  ],
+  "size": 212,
+  "zh": "你好",
+  "py": "ní hǎo"
+ },
+ "open": [
+  {
+   "say": "Sách nào cũng ghi {你好} là hai thanh ba. Nhưng nghe người Trung nói mà xem."
+  },
+  {
+   "say": "{你好！}",
+   "flash": true
+  },
+  {
+   "say": "Chữ đầu nghe đi lên, thành thanh hai mất rồi. Không ai đọc sai đâu, đó là luật."
+  },
+  {
+   "say": "Bài này có ba luật đổi dấu, và tám nét để viết mọi chữ Hán. Cuối bài, bạn tự viết được chữ {你}."
+  },
+  {
+   "say": "Lấy giấy bút nhé. Cả bài có ba mươi bốn điểm."
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Gọi lại từ cũ",
+   "intro": "Phần một. Vài từ của bài ba, xem còn lại bao nhiêu. Mới vào xem thì cứ đoán, sai không sao.",
+   "recall": [
+    {
+     "words": [
+      "茶|chá|trà|trà|🍵",
+      "车|chē|xe|xa|🚗",
+      "去|qù|đi|khứ|🚶",
+      "学生|xué sheng|học sinh|học sinh|🎒",
+      "桌子|zhuō zi|cái bàn|trác tử|svg:table"
+     ],
+     "kind": "say",
+     "say": "Nhìn hình, nói tiếng Trung.",
+     "ask": [
+      4,
+      1,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Hai thanh ba gặp nhau",
+   "intro": "Phần hai. Luật thứ nhất. Hai thanh ba đứng cạnh nhau thì chữ trước đổi thành thanh hai.",
+   "phrases": [
+    {
+     "zh": "你好",
+     "py": [
+      "nǐ",
+      "hǎo"
+     ],
+     "vi": "xin chào",
+     "en": "Hello",
+     "teach": [
+      {
+       "say": "{你好}. Xin chào."
+      },
+      {
+       "say": "Trầm hai lần liền thì mỏi giọng, nên người ta nhấc chữ đầu lên.",
+       "note": "3 + 3 đọc thành 2 + 3"
+      },
+      {
+       "say": "Trên giấy vẫn ghi thanh ba. Chỉ khi đọc mới đổi.",
+       "note": "Viết nǐ hǎo, đọc ní hǎo"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "{水果} là hoa quả, cả hai chữ đều thanh ba. Chữ {水} ở đây đọc thế nào?",
+      "q": "水果: 水 đọc sao?",
+      "opts": [
+       {
+        "t": "Đi lên, như thanh 2"
+       },
+       {
+        "t": "Vẫn trầm"
+       }
+      ],
+      "ans": 0,
+      "why": "{水果}. Hai thanh ba gặp nhau, chữ trước đi lên.",
+      "note": "水果 shuǐguǒ hoa quả",
+      "hear": true
+     },
+     "write": {
+      "ch": "好",
+      "hv": "hảo",
+      "say": "Chữ {好} là chữ nữ đứng cạnh chữ tử. Mẹ bên con thì tốt đẹp.",
+      "tip": "女 nữ + 子 con, 6 nét"
+     }
+    },
+    {
+     "zh": "你们",
+     "py": [
+      "nǐ",
+      "men"
+     ],
+     "vi": "các bạn",
+     "en": "You (plural)",
+     "teach": [
+      {
+       "say": "{你们}. Các bạn."
+      },
+      {
+       "say": "{你} là bạn. Thêm {们} là thành nhiều người.",
+       "note": "们: nhiều người"
+      },
+      {
+       "say": "Chữ {们} là thanh nhẹ, nên {你} vẫn trầm, không đổi."
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Vào lớp, thầy chào cả lớp. Thầy nói câu nào?",
+      "q": "Chào cả lớp",
+      "opts": [
+       {
+        "t": "你好！",
+        "s": "nǐ hǎo"
+       },
+       {
+        "t": "你们好！",
+        "s": "nǐmen hǎo"
+       }
+      ],
+      "ans": 1,
+      "why": "{你们好！} Nhiều người thì dùng {你们}.",
+      "note": "你们好: chào các bạn"
+     },
+     "write": {
+      "ch": "们",
+      "hv": "môn",
+      "say": "Bên trái chữ {们} là người đứng, bên phải là cái cửa.",
+      "tip": "亻 người + 门 cửa, 5 nét"
+     }
+    },
+    {
+     "zh": "他们",
+     "py": [
+      "tā",
+      "men"
+     ],
+     "vi": "họ, các anh ấy",
+     "en": "They",
+     "teach": [
+      {
+       "say": "{他们}. Họ, các anh ấy."
+      },
+      {
+       "say": "{他} là anh ấy, thêm {们} là họ. Dễ như vậy thôi.",
+       "note": "你 你们 · 他 他们"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "{他们去买车}. Có mấy người đi?",
+      "q": "他们去买车",
+      "opts": [
+       {
+        "t": "Một người"
+       },
+       {
+        "t": "Nhiều người"
+       }
+      ],
+      "ans": 1,
+      "why": "Có {们} là nhiều người. Họ đi mua xe.",
+      "note": "他们: họ",
+      "hear": true
+     },
+     "write": {
+      "ch": "他",
+      "hv": "tha",
+      "say": "Bên trái chữ {他} cũng là bộ người đứng, y như trong {们}.",
+      "tip": "亻 người + 也, 5 nét"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Luật của 不 và 一",
+   "intro": "Phần ba. Hai chữ này hay đổi dấu nhất. Bạn gặp chúng mỗi ngày.",
+   "phrases": [
+    {
+     "zh": "不热",
+     "py": [
+      "bú",
+      "rè"
+     ],
+     "vi": "không nóng",
+     "en": "Not hot",
+     "teach": [
+      {
+       "say": "{不热}. Không nóng."
+      },
+      {
+       "say": "{不} nghĩa là không, vốn là thanh bốn. Gặp thêm một thanh bốn nữa thì nó đi lên.",
+       "note": "不 + thanh 4: đọc bú"
+      },
+      {
+       "say": "{不买}, không mua. Chữ {买} thanh ba, nên {不} vẫn rơi.",
+       "note": "不买 bù mǎi · 不卖 bú mài"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Chữ {去} là thanh bốn. Vậy không đi thì {不} đọc thế nào?",
+      "q": "不去",
+      "opts": [
+       {
+        "t": "bú",
+        "s": "đi lên"
+       },
+       {
+        "t": "bù",
+        "s": "rơi xuống"
+       }
+      ],
+      "ans": 0,
+      "why": "{不去}. Hai thanh bốn gặp nhau, {不} đi lên.",
+      "note": "不去 bú qù: không đi"
+     },
+     "write": {
+      "ch": "不",
+      "hv": "bất",
+      "say": "Chữ {不} có bốn nét. Nét ngang trước, dấu chấm viết sau cùng.",
+      "tip": "4 nét, 不 bất"
+     }
+    },
+    {
+     "zh": "一本书",
+     "py": [
+      "yì",
+      "běn",
+      "shū"
+     ],
+     "vi": "một quyển sách",
+     "en": "One book",
+     "teach": [
+      {
+       "say": "{一本书}. Một quyển sách."
+      },
+      {
+       "say": "Đếm sách thì phải có chữ {本} ở giữa, như chữ quyển của mình.",
+       "note": "一本书: một quyển sách"
+      },
+      {
+       "say": "{一} đứng một mình đọc ngang. Trước thanh một, hai, ba thì nó rơi xuống.",
+       "note": "一 + thanh 1 2 3: đọc yì"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn mua bốn quyển sách. Nói sao?",
+      "q": "Bốn quyển sách",
+      "opts": [
+       {
+        "t": "四书",
+        "s": "sì shū"
+       },
+       {
+        "t": "四本书",
+        "s": "sì běn shū"
+       }
+      ],
+      "ans": 1,
+      "why": "{四本书}. Đếm sách phải có {本}.",
+      "note": "số + 本 + 书"
+     },
+     "write": {
+      "ch": "本",
+      "hv": "bản",
+      "say": "Chữ {本} là cái cây có thêm một vạch ở gốc, nên nghĩa gốc là gốc rễ.",
+      "tip": "木 cây + 一, 5 nét"
+     }
+    },
+    {
+     "zh": "一半",
+     "py": [
+      "yí",
+      "bàn"
+     ],
+     "vi": "một nửa",
+     "en": "Half",
+     "teach": [
+      {
+       "say": "{一半}. Một nửa."
+      },
+      {
+       "say": "{半} là thanh bốn. Trước thanh bốn, {一} đi lên, giống hệt {不}.",
+       "note": "一 + thanh 4: đọc yí"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "{一半} và {一本}. Chỗ nào chữ {一} đi lên?",
+      "q": "一 đi lên ở đâu?",
+      "opts": [
+       {
+        "t": "一半",
+        "s": "một nửa"
+       },
+       {
+        "t": "一本",
+        "s": "một quyển"
+       }
+      ],
+      "ans": 0,
+      "why": "{一半}, vì {半} là thanh bốn. {一本} thì {一} rơi xuống.",
+      "note": "一半 yí bàn · 一本 yì běn",
+      "hear": true
+     },
+     "write": {
+      "ch": "半",
+      "hv": "bán",
+      "say": "Chữ {半} bị nét sổ chẻ ra làm hai phần đều nhau.",
+      "tip": "5 nét, chẻ đôi"
+     }
+    }
+   ]
+  },
+  {
+   "title": "8 nét và chữ 你",
+   "intro": "Phần bốn. Chữ Hán nào cũng ghép từ tám nét. Bạn viết theo nhé.",
+   "phrases": [
+    {
+     "zh": "永",
+     "py": [
+      "yǒng"
+     ],
+     "vi": "mãi mãi",
+     "en": "Forever",
+     "teach": [
+      {
+       "say": "{永}. Mãi mãi. Bạn chưa cần nhớ nghĩa."
+      },
+      {
+       "say": "Người ta tập chữ này vì nó có đủ tám nét: chấm, ngang, sổ, móc, hất, phẩy ngắn, phẩy dài và mác.",
+       "note": "chấm, ngang, sổ, móc"
+      },
+      {
+       "say": "Viết từ trên xuống, từ trái sang phải. Ngang trước, sổ sau.",
+       "note": "trên xuống dưới, trái sang phải"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Chữ {十} có một nét ngang và một nét sổ. Viết nét nào trước?",
+      "q": "十: nét nào trước?",
+      "opts": [
+       {
+        "t": "Nét sổ"
+       },
+       {
+        "t": "Nét ngang"
+       }
+      ],
+      "ans": 1,
+      "why": "Ngang trước, sổ sau.",
+      "note": "Ngang trước, sổ sau",
+      "pic": "✍️"
+     },
+     "write": {
+      "ch": "永",
+      "hv": "vĩnh",
+      "say": "Viết chậm thôi. Dấu chấm trên cùng trước, nét mác bên phải sau cùng.",
+      "tip": "永 đủ tám nét cơ bản"
+     }
+    },
+    {
+     "zh": "中国",
+     "py": [
+      "zhōng",
+      "guó"
+     ],
+     "vi": "Trung Quốc",
+     "en": "China",
+     "teach": [
+      {
+       "say": "{中国}. Trung Quốc."
+      },
+      {
+       "say": "{中} là ở giữa, {国} là đất nước.",
+       "note": "中 giữa · 国 nước"
+      },
+      {
+       "say": "Chữ {国} có khung bao quanh: viết khung trước, ruột sau, đóng cửa sau cùng.",
+       "note": "vào nhà rồi mới đóng cửa"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Viết chữ {国}. Nét đáy của cái khung viết lúc nào?",
+      "q": "国: nét đáy",
+      "opts": [
+       {
+        "t": "Viết đầu tiên"
+       },
+       {
+        "t": "Viết sau cùng"
+       }
+      ],
+      "ans": 1,
+      "why": "Sau cùng. Vào nhà hết rồi mới đóng cửa.",
+      "note": "ruột trước, đóng khung sau"
+     },
+     "write": {
+      "ch": "国",
+      "hv": "quốc",
+      "say": "Trong khung chữ {国} là chữ ngọc. Đất nước quý như ngọc.",
+      "tip": "囗 khung + 玉 ngọc, 8 nét"
+     }
+    },
+    {
+     "zh": "你",
+     "py": [
+      "nǐ"
+     ],
+     "vi": "bạn",
+     "en": "You",
+     "teach": [
+      {
+       "say": "{你}. Bạn."
+      },
+      {
+       "say": "Đây là chữ mình đã hẹn. Bên trái là người đứng, y như trong {他} và {们}.",
+       "note": "亻 trong 你, 他, 们"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Ba chữ {你}, {他}, {们} có chung phần nào?",
+      "q": "你 他 们",
+      "opts": [
+       {
+        "t": "Phần bên trái"
+       },
+       {
+        "t": "Phần bên phải"
+       }
+      ],
+      "ans": 0,
+      "why": "Chung bộ người đứng ở bên trái. Thấy nó là biết nói về người.",
+      "note": "亻 = người"
+     },
+     "write": {
+      "ch": "你",
+      "hv": "nhĩ",
+      "say": "Bộ người đứng viết trước, hai nét. Rồi mới tới bên phải.",
+      "tip": "亻 người + 尔, 7 nét"
+     }
+    }
+   ],
+   "talk": {
+    "place": "Cửa lớp học",
+    "say": "Ngày đầu đi học. Nghe họ chào nhau, để ý chữ {你} và chữ {不}.",
+    "again": "role",
+    "lines": [
+     {
+      "who": "b",
+      "zh": "你们好！",
+      "py": [
+       "nǐ",
+       "men",
+       "hǎo"
+      ],
+      "vi": "Chào các bạn!"
+     },
+     {
+      "who": "a",
+      "zh": "你好！",
+      "py": [
+       "nǐ",
+       "hǎo"
+      ],
+      "vi": "Chào bạn!"
+     },
+     {
+      "who": "b",
+      "zh": "你去买书吗？",
+      "py": [
+       "nǐ",
+       "qù",
+       "mǎi",
+       "shū",
+       "ma"
+      ],
+      "vi": "Bạn đi mua sách à?"
+     },
+     {
+      "who": "a",
+      "zh": "不去。他们去。",
+      "py": [
+       "bú",
+       "qù",
+       "tā",
+       "men",
+       "qù"
+      ],
+      "vi": "Không đi. Họ đi."
+     }
+    ],
+    "role": "a",
+    "turn": "Giờ bạn là người trả lời. Nhớ nhấc chữ {不} lên nhé."
+   }
+  },
+  {
+   "title": "bú hay bù?",
+   "intro": "Phần năm. Nghe rồi ghi ra giấy: chữ {不} đi lên, hay rơi xuống.",
+   "digits": {
+    "title": "不 lên hay rơi?",
+    "q": "Lên hay rơi?",
+    "say": "Gặp thanh bốn thì {不} đi lên. Gặp thanh khác thì rơi.",
+    "items": [
+     "不去|bú qù|không đi|lên",
+     "不买|bù mǎi|không mua|rơi",
+     "不大|bú dà|không to|lên",
+     "不好|bù hǎo|không tốt|rơi",
+     "不热|bú rè|không nóng|lên"
+    ]
+   },
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Chữ {一} trong {一杯}. {杯} là thanh một. Vậy {一} đi lên hay rơi xuống?",
+     "q": "一杯: 一 đọc sao?",
+     "opts": [
+      {
+       "t": "Đi lên",
+       "s": "yí"
+      },
+      {
+       "t": "Rơi xuống",
+       "s": "yì"
+      }
+     ],
+     "ans": 1,
+     "why": "{一杯}. Trước thanh một, hai, ba thì {一} rơi.",
+     "note": "一杯 yì bēi",
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "{你买水}. Ba chữ đều thanh ba. Người ta đọc trầm cả ba không?",
+     "q": "你买水",
+     "opts": [
+      {
+       "t": "Có, trầm cả ba"
+      },
+      {
+       "t": "Không, mấy chữ đầu lên"
+      }
+     ],
+     "ans": 1,
+     "why": "Chỉ chữ cuối giữ thật trầm. {你买水}.",
+     "note": "3 3 3: chữ cuối mới trầm",
+     "hear": true
+    }
+   ],
+   "recall": [
+    {
+     "words": [
+      "书|shū|sách|thư|📖",
+      "猫|māo|con mèo|miêu|🐱",
+      "朋友|péng you|bạn bè|bằng hữu|🧑‍🤝‍🧑",
+      "杯子|bēi zi|cái cốc|bôi tử|🥛",
+      "课|kè|tiết học|khóa|🧑‍🏫"
+     ],
+     "kind": "read",
+     "say": "Giờ chỉ nhìn chữ, nói nghĩa.",
+     "ask": [
+      3,
+      1,
+      5
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Nói không cho khéo",
+   "intro": "Phần sáu. Giờ dùng {不} và {一} trong câu thật.",
+   "phrases": [
+    {
+     "zh": "不大",
+     "py": [
+      "bú",
+      "dà"
+     ],
+     "vi": "không to",
+     "en": "Not big",
+     "teach": [
+      {
+       "say": "{不大}. Không to."
+      },
+      {
+       "say": "Muốn nói ngược lại thì thêm {不} ở trước. Đi được với mọi chữ tả.",
+       "note": "不 + chữ tả"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Áo này không đẹp. Nói sao?",
+      "q": "Không đẹp",
+      "opts": [
+       {
+        "t": "不漂亮",
+        "s": "bú piàoliang"
+       },
+       {
+        "t": "漂亮不",
+        "s": "piàoliang bù"
+       }
+      ],
+      "ans": 0,
+      "why": "{不漂亮}. {漂} là thanh bốn nên {不} đi lên.",
+      "note": "不 đứng trước"
+     },
+     "write": {
+      "ch": "大",
+      "hv": "đại",
+      "say": "Chữ {大} vẽ một người dang hai tay ra.",
+      "tip": "人 + 一, 3 nét"
+     }
+    },
+    {
+     "zh": "他们不去",
+     "py": [
+      "tā",
+      "men",
+      "bú",
+      "qù"
+     ],
+     "vi": "Họ không đi",
+     "en": "They are not going",
+     "teach": [
+      {
+       "say": "{他们不去}. Họ không đi."
+      },
+      {
+       "say": "{不} đứng ngay trước việc, giống chữ không của mình.",
+       "note": "ai + 不 + việc"
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Mình không mua sách. {我} là mình. Xếp nhé.",
+      "goal": "Mình không mua sách",
+      "tiles": [
+       "买书",
+       "我",
+       "不"
+      ],
+      "ans": [
+       1,
+       2,
+       0
+      ],
+      "why": "{我不买书}. {买} thanh ba nên {不} rơi.",
+      "note": "ai + 不 + việc"
+     },
+     "write": {
+      "ch": "去",
+      "hv": "khứ",
+      "say": "Chữ {去} có chữ thổ ở trên, nghĩa là đất.",
+      "tip": "土 đất + 厶, 5 nét"
+     }
+    },
+    {
+     "zh": "一杯茶",
+     "py": [
+      "yì",
+      "bēi",
+      "chá"
+     ],
+     "vi": "một cốc trà",
+     "en": "A cup of tea",
+     "teach": [
+      {
+       "say": "{一杯茶}. Một cốc trà."
+      },
+      {
+       "say": "Chữ {一} rơi xuống vì {杯} là thanh một.",
+       "note": "一杯茶 yì bēi chá"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn bè rủ, bạn gọi hai cốc. Trong tiếng Trung, hai cốc là {两杯}. Vậy đây là mấy cốc? {四杯茶}.",
+      "q": "四杯茶",
+      "opts": [
+       {
+        "t": "Bốn cốc"
+       },
+       {
+        "t": "Mười cốc"
+       }
+      ],
+      "ans": 0,
+      "why": "{四杯}, lưỡi thẳng, giọng rơi.",
+      "note": "四杯茶 bốn cốc trà",
+      "hear": true
+     },
+     "write": {
+      "ch": "茶",
+      "hv": "trà",
+      "say": "Trên đầu chữ {茶} là bộ cỏ, vì trà là lá cây.",
+      "tip": "艹 cỏ ở trên, 9 nét"
+     }
+    },
+    {
+     "zh": "你们去吗？",
+     "py": [
+      "nǐ",
+      "men",
+      "qù",
+      "ma"
+     ],
+     "vi": "Các bạn đi không?",
+     "en": "Are you all going?",
+     "teach": [
+      {
+       "say": "{你们去吗？} Các bạn đi không?"
+      },
+      {
+       "say": "Muốn trả lời không thì nói {不去}. Chữ {去} là thanh bốn, nên {不} đi lên.",
+       "note": "不去 bú qù"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "{我去，他们不去。} Ai ở nhà?",
+      "q": "我去，他们不去",
+      "opts": [
+       {
+        "t": "Mình"
+       },
+       {
+        "t": "Họ"
+       }
+      ],
+      "ans": 1,
+      "why": "{他们不去}, họ không đi.",
+      "note": "他们不去: họ không đi",
+      "hear": true
+     }
+    }
+   ],
+   "talk": {
+    "place": "Đi Trung Quốc không?",
+    "say": "Hai người bạn nói chuyện. Ai đi, ai ở nhà?",
+    "again": "nosub",
+    "lines": [
+     {
+      "who": "a",
+      "zh": "你去中国吗？",
+      "py": [
+       "nǐ",
+       "qù",
+       "zhōng",
+       "guó",
+       "ma"
+      ],
+      "vi": "Bạn đi Trung Quốc không?"
+     },
+     {
+      "who": "b",
+      "zh": "不去。你们去吗？",
+      "py": [
+       "bú",
+       "qù",
+       "nǐ",
+       "men",
+       "qù",
+       "ma"
+      ],
+      "vi": "Không đi. Các bạn đi à?"
+     },
+     {
+      "who": "a",
+      "zh": "去！去买茶。",
+      "py": [
+       "qù",
+       "qù",
+       "mǎi",
+       "chá"
+      ],
+      "vi": "Đi! Đi mua trà."
+     },
+     {
+      "who": "b",
+      "zh": "好！买一本书！",
+      "py": [
+       "hǎo",
+       "mǎi",
+       "yì",
+       "běn",
+       "shū"
+      ],
+      "vi": "Hay đấy! Mua một quyển sách nhé!"
+     }
+    ]
+   }
+  }
+ ],
+ "quick": {
+  "title": "Thử thách cuối",
+  "say": "Tám câu cuối. Chỉ nghe, rồi nói nghĩa.",
+  "q": "Nghĩa là gì?",
+  "ids": [
+   3,
+   5,
+   8,
+   1,
+   6,
+   2,
+   4,
+   9
+  ]
+ },
+ "score": [
+  [
+   "27–34",
+   "Nghe như người Trung rồi đấy!"
+  ],
+  [
+   "17–26",
+   "Nghe lại 不 và 一 nhé"
+  ],
+  [
+   "Dưới 17",
+   "Xem lại từng luật nhé"
+  ]
+ ],
+ "end": [
+  {
+   "say": "Bạn được bao nhiêu điểm trên ba mươi bốn? Chụp chữ {你} bạn vừa viết, giữ lại. Ba tháng nữa mở ra xem."
+  },
+  {
+   "say": "Xong phần phát âm rồi. Từ bài năm, mình nói chuyện với người thật. Câu đầu tiên người ta hỏi bạn, bạn đáp gì đây?"
+  }
+ ],
+ "youtube": "Vì sao 你好 không đọc là nǐ hǎo? Biến điệu và 8 nét chữ Hán | Trọn bộ HSK 1 · Bài 4\n\nSách ghi nǐ hǎo, nhưng người Trung đọc ní hǎo. Bài này có ba luật đổi dấu bạn gặp mỗi ngày (hai thanh 3 liền nhau, 不 và 一), tám nét cơ bản và thứ tự viết chữ Hán.\n\nHọc theo thứ tự trong playlist Tiếng Trung từ số 0. Tiếp theo là Bài 5: chào hỏi.\n\nMỗi câu trả lời đúng được 1 điểm, tổng cộng 34 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- Biến điệu của thanh 3, của 不 và của 一\n- 8 nét cơ bản trong chữ 永 và 3 quy tắc thứ tự nét\n- Từ mới: 你们, 他们, 本, 一半, 中国\n- 2 đoạn hội thoại, một đoạn bạn đóng vai\n- Cách viết 12 chữ Hán theo từng nét\n\nTừ mới của khóa lấy theo danh sách HSK 1 chuẩn mới (300 từ). Kết quả tùy thời gian bạn học và ôn. Trước khi đăng ký thi, hãy hỏi điểm thi đang dùng bản nào.\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #hsk1 #tiengtrungchonguoimoibatdau"
+}

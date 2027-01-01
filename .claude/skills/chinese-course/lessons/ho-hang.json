@@ -1,0 +1,811 @@
+{
+ "slug": "ho-hang",
+ "title": "Gọi tên|cả họ hàng",
+ "sub": "30 cách gọi: chú, bác, cô, dì, cậu, mợ",
+ "unit": "Mục",
+ "next": "Bài sau: Số đếm 1–100",
+ "cover": {
+  "big": [
+   "Họ hàng",
+   "gọi sao?"
+  ],
+  "sub": "30 cách gọi, kèm viết",
+  "words": [
+   "叔叔|shū shu|👱‍♂️",
+   "舅舅|jiù jiu|👨‍🦱",
+   "表姐|biǎo jiě|👧"
+  ]
+ },
+ "open": [
+  {
+   "say": "Tết này cả họ về đông đủ. Bạn dẫn một người bạn Trung Quốc về ăn cơm."
+  },
+  {
+   "say": "{他是谁？她是谁？}",
+   "flash": true
+  },
+  {
+   "say": "Bố mẹ thì bạn giới thiệu được. Còn chú, bác, cô, dì, cậu, mợ thì đứng hình."
+  },
+  {
+   "say": "Bài này có ba mươi cách gọi người nhà và bốn câu giới thiệu. Cuối bài có một cây gia đình để bạn tự tìm từng người."
+  },
+  {
+   "say": "Mỗi câu đúng bạn tự cộng một điểm. Cả bài có bốn mươi bốn điểm."
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Ông bà, bố mẹ",
+   "intro": "Phần một. Bắt đầu từ người lớn nhất. Bên nội và bên ngoại gọi khác nhau.",
+   "groups": [
+    {
+     "words": [
+      "爷爷|yé ye|ông nội|gia gia|👴",
+      "奶奶|nǎi nai|bà nội|nãi nãi|👵",
+      "外公|wài gōng|ông ngoại|ngoại công|👨‍🦳 👩*.5",
+      "外婆|wài pó|bà ngoại|ngoại bà|👩‍🦳 👩*.5",
+      "父母|fù mǔ|bố mẹ|phụ mẫu|👨 👩"
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Nghe rồi tìm đúng người. Có mặt mẹ nhỏ xíu bên cạnh là bên ngoại.",
+      "ask": [
+       3,
+       1,
+       4
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Hai ông đây. Ai là bố của mẹ bạn?",
+     "q": "Ai là bố của mẹ?",
+     "opts": [
+      {
+       "t": "爷爷"
+      },
+      {
+       "t": "外公"
+      }
+     ],
+     "ans": 1,
+     "why": "Có chữ {外}, nghĩa là ngoài, là người bên ngoại. {外公}, {外婆}.",
+     "note": "外 = bên ngoại"
+    }
+   ],
+   "write": {
+    "ch": "外",
+    "hv": "ngoại",
+    "say": "Bên trái chữ {外} là buổi tối, bên phải là chữ bốc, nghĩa là xem bói.",
+    "tip": "夕 + 卜, 5 nét"
+   }
+  },
+  {
+   "title": "Anh chị em",
+   "intro": "Phần hai. Mặt cười là bạn. Ai to hơn bạn trong hình là lớn tuổi hơn.",
+   "groups": [
+    {
+     "words": [
+      "哥哥|gē ge|anh trai|ca ca|👦 🙂*.5",
+      "姐姐|jiě jie|chị gái|tỷ tỷ|👧 🙂*.5",
+      "弟弟|dì di|em trai|đệ đệ|👦*.5 🙂",
+      "妹妹|mèi mei|em gái|muội muội|👧*.5 🙂",
+      "兄弟姐妹|xiōng dì jiě mèi|anh chị em|huynh đệ tỷ muội|👦 👧 👦*.6 👧*.6"
+     ],
+     "drill": {
+      "kind": "say",
+      "say": "Đổi lại nhé. Nhìn hình, nói tiếng Trung trước khi hết giờ.",
+      "ask": [
+       2,
+       3,
+       1
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "order",
+     "ask": "Đếm người trong nhà thì dùng {个}. Xếp thành câu nhé.",
+     "goal": "Tôi có hai chị gái",
+     "tiles": [
+      "姐姐",
+      "我有",
+      "两个"
+     ],
+     "ans": [
+      1,
+      2,
+      0
+     ],
+     "why": "{我有两个姐姐}. Hai người thì nói {两个}.",
+     "note": "我有 + số + 个 + người"
+    }
+   ],
+   "write": {
+    "ch": "兄",
+    "hv": "huynh",
+    "say": "Chữ {兄} là cái miệng đặt trên hai cái chân. Người anh là người hay lên tiếng.",
+    "tip": "口 miệng + 儿 chân, 5 nét"
+   }
+  },
+  {
+   "title": "Họ hàng bên bố",
+   "intro": "Phần ba. Bên bố chia theo tuổi. Anh của bố một kiểu, em của bố một kiểu.",
+   "groups": [
+    {
+     "words": [
+      "伯伯|bó bo|bác, anh của bố|bá bá|🧔 👨*.55",
+      "伯母|bó mǔ|bác gái, vợ của bác|bá mẫu|👩‍🦱 🧔*.55",
+      "叔叔|shū shu|chú, em của bố|thúc thúc|👱‍♂️*.6 👨",
+      "婶婶|shěn shen|thím, vợ của chú|thẩm thẩm|👩‍🦰 👱‍♂️*.55",
+      "姑姑|gū gu|cô, chị em của bố|cô cô|👱‍♀️ 👨*.55"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Giờ chỉ nhìn chữ. Bạn nói xem đó là ai.",
+      "ask": [
+       3,
+       1,
+       5
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Bố bạn có một người anh. Vợ của bác ấy thì bạn gọi là gì?",
+     "q": "Vợ của anh trai bố",
+     "opts": [
+      {
+       "t": "伯母"
+      },
+      {
+       "t": "婶婶"
+      }
+     ],
+     "ans": 0,
+     "why": "{伯伯} đi với {伯母}, {叔叔} đi với {婶婶}.",
+     "note": "伯伯 + 伯母 · 叔叔 + 婶婶"
+    }
+   ],
+   "write": {
+    "ch": "叔",
+    "hv": "thúc",
+    "say": "Chữ {叔} hay gặp trong phim cổ trang, thúc thúc. Bên phải là chữ hựu, vẽ một bàn tay.",
+    "tip": "又 bàn tay, 8 nét"
+   }
+  },
+  {
+   "title": "Họ hàng bên mẹ",
+   "intro": "Phần bốn. Bên mẹ thì cậu nào cũng gọi như nhau, lớn hơn hay nhỏ hơn mẹ cũng vậy.",
+   "groups": [
+    {
+     "words": [
+      "姨妈|yí mā|dì, chị của mẹ|di ma|👩‍🏫 👩*.55",
+      "姨父|yí fu|dượng, chồng của dì|di phụ|👨‍🦲 👩‍🏫*.55",
+      "阿姨|ā yí|dì, em của mẹ|a di|👩‍💼*.6 👩",
+      "舅舅|jiù jiu|cậu, anh em của mẹ|cữu cữu|👨‍🦱 👩*.55",
+      "舅妈|jiù mā|mợ, vợ của cậu|cữu ma|👩‍🍳 👨‍🦱*.55"
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Nghe rồi tìm đúng người. Mặt nhỏ bên cạnh cho biết đó là ai của ai.",
+      "ask": [
+       4,
+       1,
+       5
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Ra đường, bạn hỏi thăm một cô bán rau lớn tuổi. Theo bạn, gọi cô ấy là {阿姨} có được không?",
+     "q": "Gọi người lạ là 阿姨?",
+     "opts": [
+      {
+       "t": "Không, chỉ gọi dì ruột"
+      },
+      {
+       "t": "Được, rất lịch sự"
+      }
+     ],
+     "ans": 1,
+     "why": "Phụ nữ cỡ tuổi mẹ mình đều gọi {阿姨} được. Đàn ông thì gọi {叔叔}.",
+     "note": "阿姨, 叔叔: gọi người lạ cũng được"
+    }
+   ],
+   "write": {
+    "ch": "舅",
+    "hv": "cữu",
+    "say": "Dưới chữ {舅} là chữ nam, nghĩa là đàn ông. Nhìn vậy là biết cậu chứ không phải mợ.",
+    "tip": "男 đàn ông ở dưới, 13 nét"
+   }
+  },
+  {
+   "title": "Vợ chồng, con cái",
+   "intro": "Phần năm. Từ nhà bố mẹ sang nhà của mình.",
+   "groups": [
+    {
+     "words": [
+      "老公|lǎo gōng|chồng|lão công|🤵",
+      "老婆|lǎo pó|vợ|lão bà|👰",
+      "儿子|ér zi|con trai|nhi tử|👦*.6 👨 👩",
+      "女儿|nǚ ér|con gái|nữ nhi|👧*.6 👨 👩",
+      "孙子|sūn zi|cháu trai, cháu của ông bà|tôn tử|👶*.6 👴 👵"
+     ],
+     "drill": {
+      "kind": "say",
+      "say": "Nhìn hình, nói tiếng Trung. Nhanh lên một chút nhé.",
+      "ask": [
+       4,
+       2,
+       3
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "{老} là già. Vợ mới cưới, hai mươi tuổi, gọi là {老婆} thì sao?",
+     "q": "老婆 và cô vợ 20 tuổi",
+     "opts": [
+      {
+       "t": "Vẫn đúng, nghe thân mật"
+      },
+      {
+       "t": "Sai, phải đợi già"
+      }
+     ],
+     "ans": 0,
+     "why": "{老} ở đây là thân quen, không phải già. Mới cưới hôm qua cũng gọi được.",
+     "note": "老婆, 老公: gọi thân mật"
+    }
+   ],
+   "write": {
+    "ch": "女",
+    "hv": "nữ",
+    "say": "Chữ {女} chỉ có ba nét. Ngày xưa nó vẽ một người đang quỳ, hai tay đặt trước người.",
+    "tip": "女 con gái, 3 nét"
+   }
+  },
+  {
+   "title": "Anh em họ, dâu rể",
+   "intro": "Phần sáu. Năm từ cuối. Đây là chỗ người học tiếng Trung hay bỏ cuộc, nhưng chỉ có một quy tắc thôi.",
+   "groups": [
+    {
+     "words": [
+      "堂哥|táng gē|anh họ, con của bác hay chú|đường ca|👦 🧔*.6",
+      "表姐|biǎo jiě|chị họ, con của cô, dì, cậu|biểu tỷ|👧 👨‍🦱*.6",
+      "嫂子|sǎo zi|chị dâu|tẩu tử|👰 👦*.6",
+      "姐夫|jiě fu|anh rể|tỷ phu|🤵 👧*.6",
+      "亲戚|qīn qi|họ hàng|thân thích|👴 👩 👨 👧*.6"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Nhìn chữ, nói xem đó là ai.",
+      "ask": [
+       1,
+       4,
+       2
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Quy tắc đây. Con của bác trai và chú thì có chữ {堂}, còn lại đều là {表}. Vậy con gái của cậu, lớn hơn bạn, là ai?",
+     "q": "Con gái của cậu, lớn hơn bạn",
+     "opts": [
+      {
+       "t": "堂姐"
+      },
+      {
+       "t": "表姐"
+      }
+     ],
+     "ans": 1,
+     "why": "Cậu là bên mẹ, nên dùng {表}. Con của cô cũng là {表}, dù cô là bên bố.",
+     "note": "堂: con của bác, chú · 表: còn lại"
+    }
+   ],
+   "write": {
+    "ch": "亲",
+    "hv": "thân",
+    "say": "Phần trên chữ {亲} là chữ lập, phần dưới gần giống chữ mộc. Người thân như cây cùng một gốc.",
+    "tip": "亲 thân, 9 nét"
+   }
+  },
+  {
+   "title": "Giới thiệu người nhà",
+   "intro": "Phần bảy. Có tên gọi rồi, giờ ghép vào câu để giới thiệu cả nhà.",
+   "phrases": [
+    {
+     "zh": "这是我叔叔",
+     "py": [
+      "zhè",
+      "shì",
+      "wǒ",
+      "shū",
+      "shu"
+     ],
+     "vi": "Đây là chú tôi",
+     "en": "This is my uncle",
+     "teach": [
+      {
+       "say": "{这是我叔叔}. Đây là chú tôi."
+      },
+      {
+       "say": "Người nhà thì nói {我叔叔}, {我妈妈}, không cần chữ {的} ở giữa.",
+       "note": "我 + người nhà, bỏ 的"
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Giờ giới thiệu bà ngoại nhé. Xếp thành câu.",
+      "goal": "Đây là bà ngoại tôi",
+      "tiles": [
+       "外婆",
+       "这是",
+       "我"
+      ],
+      "ans": [
+       1,
+       2,
+       0
+      ],
+      "why": "{这是我外婆}. Tôi trước, bà ngoại sau.",
+      "note": "这是我 + người nhà"
+     },
+     "write": {
+      "ch": "这",
+      "hv": "giá",
+      "say": "Chữ {这} có chữ văn ngồi trên bộ bước đi. Viết chữ văn trước.",
+      "tip": "文 + 辶, 7 nét"
+     }
+    },
+    {
+     "zh": "他是我爸爸的哥哥",
+     "py": [
+      "tā",
+      "shì",
+      "wǒ",
+      "bà",
+      "ba",
+      "de",
+      "gē",
+      "ge"
+     ],
+     "vi": "Ông ấy là anh trai của bố tôi",
+     "en": "He is my dad's older brother",
+     "teach": [
+      {
+       "say": "{他是我爸爸的哥哥}. Ông ấy là anh trai của bố tôi."
+      },
+      {
+       "say": "Lỡ quên cách gọi thì nói vòng như vậy, ai cũng hiểu.",
+       "note": "A 的 B: B của A"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Người đó là anh trai của bố. Vậy bạn chào ông ấy thế nào?",
+      "q": "他是我爸爸的哥哥",
+      "opts": [
+       {
+        "t": "叔叔好！"
+       },
+       {
+        "t": "伯伯好！"
+       }
+      ],
+      "ans": 1,
+      "why": "Anh của bố là {伯伯}. Gọi nhầm thành {叔叔} là làm ông ấy trẻ ra đấy.",
+      "note": "anh của bố: 伯伯"
+     },
+     "write": {
+      "ch": "他",
+      "hv": "tha",
+      "say": "Bên trái chữ {他} là bộ nhân đứng. Nghe {他} thì chưa biết nam hay nữ, phải nhìn chữ mới rõ.",
+      "tip": "亻 người, 5 nét"
+     }
+    },
+    {
+     "zh": "你有兄弟姐妹吗？",
+     "py": [
+      "nǐ",
+      "yǒu",
+      "xiōng",
+      "dì",
+      "jiě",
+      "mèi",
+      "ma"
+     ],
+     "vi": "Bạn có anh chị em không?",
+     "en": "Do you have any siblings?",
+     "teach": [
+      {
+       "say": "{你有兄弟姐妹吗？} Bạn có anh chị em không?"
+      },
+      {
+       "say": "Có thì đáp {我有一个弟弟}. Không có ai thì {我是独生子}, con gái là {独生女}.",
+       "note": "独生子 · 独生女: con một"
+      }
+     ],
+     "game": {
+      "kind": "reply",
+      "ask": "Đến lượt bạn. Người mới quen vừa khoe với bạn.",
+      "a": {
+       "zh": "我家人很多！",
+       "vi": "Nhà tôi đông người lắm!"
+      },
+      "hint": "Bạn có anh chị em không?",
+      "help": "anh chị em = 兄弟姐妹",
+      "b": {
+       "zh": "你有兄弟姐妹吗？",
+       "vi": "Bạn có anh chị em không?"
+      }
+     },
+     "write": {
+      "ch": "有",
+      "hv": "hữu",
+      "say": "Chữ {有} vẽ một bàn tay cầm miếng thịt. Trong tay có gì thì là có.",
+      "tip": "月 ở đây là thịt, 6 nét"
+     }
+    },
+    {
+     "zh": "我是家里的老大",
+     "py": [
+      "wǒ",
+      "shì",
+      "jiā",
+      "lǐ",
+      "de",
+      "lǎo",
+      "dà"
+     ],
+     "vi": "Tôi là con cả trong nhà",
+     "en": "I'm the oldest child",
+     "first": true,
+     "teach": [
+      {
+       "say": "{我是家里的老大}. Tôi là con cả trong nhà."
+      },
+      {
+       "say": "Con thứ hai là {老二}, con thứ ba là {老三}.",
+       "note": "老大 cả · 老二 hai · 老三 ba"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Có người ưỡn ngực nói {我是家里的老大}. Theo bạn, người đó là ai?",
+      "q": "我是家里的老大",
+      "opts": [
+       {
+        "t": "Con cả trong nhà"
+       },
+       {
+        "t": "Trùm trong nhà"
+       }
+      ],
+      "ans": 0,
+      "why": "{老大} đúng là còn nghĩa đại ca. Nhưng nói về nhà mình thì đó là con cả.",
+      "note": "老大: con cả, cũng là đại ca"
+     },
+     "write": {
+      "ch": "里",
+      "hv": "lý",
+      "say": "Chữ {里} có ruộng ở trên, đất ở dưới. Có ruộng có đất thì thành làng.",
+      "tip": "田 ruộng + 土 đất, 7 nét"
+     }
+    }
+   ],
+   "talk": {
+    "place": "Xem ảnh gia đình",
+    "say": "Hai người bạn xem chung một tấm ảnh chụp ngày Tết.",
+    "again": "role",
+    "role": "a",
+    "turn": "Giờ bạn là chủ tấm ảnh. Nói bằng tiếng Trung nhé.",
+    "lines": [
+     {
+      "who": "b",
+      "zh": "照片里这个人是谁？",
+      "py": [
+       "zhào",
+       "piàn",
+       "lǐ",
+       "zhè",
+       "ge",
+       "rén",
+       "shì",
+       "shéi"
+      ],
+      "vi": "Người trong ảnh này là ai?"
+     },
+     {
+      "who": "a",
+      "zh": "这是我叔叔。",
+      "py": [
+       "zhè",
+       "shì",
+       "wǒ",
+       "shū",
+       "shu"
+      ],
+      "vi": "Đây là chú tôi.",
+      "you": "Đây là chú tôi."
+     },
+     {
+      "who": "b",
+      "zh": "他是你爸爸的弟弟，对吗？",
+      "py": [
+       "tā",
+       "shì",
+       "nǐ",
+       "bà",
+       "ba",
+       "de",
+       "dì",
+       "di",
+       "duì",
+       "ma"
+      ],
+      "vi": "Là em trai của bố bạn, đúng không?"
+     },
+     {
+      "who": "a",
+      "zh": "对，这是我婶婶。",
+      "py": [
+       "duì",
+       "zhè",
+       "shì",
+       "wǒ",
+       "shěn",
+       "shen"
+      ],
+      "vi": "Đúng rồi, còn đây là thím tôi.",
+      "you": "Đúng rồi, còn đây là thím tôi."
+     },
+     {
+      "who": "b",
+      "zh": "你家人真多！",
+      "py": [
+       "nǐ",
+       "jiā",
+       "rén",
+       "zhēn",
+       "duō"
+      ],
+      "vi": "Nhà bạn đông thật!"
+     }
+    ]
+   }
+  },
+  {
+   "title": "Cây gia đình",
+   "intro": "Phần tám. Cả nhà đứng chung một bức hình. Bạn tìm từng người nhé.",
+   "tree": {
+    "say": "Ô viền cam là bạn. Chữ lớn là lớn tuổi hơn bố hoặc mẹ, chữ nhỏ là nhỏ tuổi hơn. Mỗi câu nghe hai lần, tìm người đó và nói cách gọi.",
+    "people": [
+     "爷爷|yé ye|ông nội|👴|1|0",
+     "奶奶|nǎi nai|bà nội|👵|2|0",
+     "外公|wài gōng|ông ngoại|👨‍🦳|5|0",
+     "外婆|wài pó|bà ngoại|👩‍🦳|6|0",
+     "伯伯|bó bo|bác|🧔|0|1|lớn",
+     "姑姑|gū gu|cô|👱‍♀️|1|1",
+     "叔叔|shū shu|chú|👱‍♂️|2|1|nhỏ",
+     "爸爸|bà ba|bố|👨|3|1||known",
+     "妈妈|mā ma|mẹ|👩|4|1||known",
+     "姨妈|yí mā|dì|👩‍🏫|5|1|lớn",
+     "阿姨|ā yí|dì|👩‍💼|6|1|nhỏ",
+     "舅舅|jiù jiu|cậu|👨‍🦱|7|1",
+     "堂哥|táng gē|anh họ|👦|0|2",
+     "哥哥|gē ge|anh trai|👨‍🎓|2.5|2",
+     "我|wǒ|tôi|🙂|3.5|2||known",
+     "表姐|biǎo jiě|chị họ|👧|5|2"
+    ],
+    "links": [
+     [
+      "爷爷",
+      "奶奶",
+      [
+       "伯伯",
+       "姑姑",
+       "叔叔",
+       "爸爸"
+      ]
+     ],
+     [
+      "外公",
+      "外婆",
+      [
+       "妈妈",
+       "姨妈",
+       "阿姨",
+       "舅舅"
+      ]
+     ],
+     [
+      "爸爸",
+      "妈妈",
+      [
+       "哥哥",
+       "我"
+      ]
+     ],
+     [
+      "伯伯",
+      null,
+      [
+       "堂哥"
+      ]
+     ],
+     [
+      "姨妈",
+      null,
+      [
+       "表姐"
+      ]
+     ]
+    ],
+    "asks": [
+     {
+      "who": "a",
+      "zh": "他是我爸爸的弟弟。",
+      "py": [
+       "tā",
+       "shì",
+       "wǒ",
+       "bà",
+       "ba",
+       "de",
+       "dì",
+       "di"
+      ],
+      "vi": "Em trai của bố tôi.",
+      "ans": "叔叔"
+     },
+     {
+      "who": "b",
+      "zh": "她是我妈妈的姐姐。",
+      "py": [
+       "tā",
+       "shì",
+       "wǒ",
+       "mā",
+       "ma",
+       "de",
+       "jiě",
+       "jie"
+      ],
+      "vi": "Chị gái của mẹ tôi.",
+      "ans": "姨妈"
+     },
+     {
+      "who": "a",
+      "zh": "他是我妈妈的爸爸。",
+      "py": [
+       "tā",
+       "shì",
+       "wǒ",
+       "mā",
+       "ma",
+       "de",
+       "bà",
+       "ba"
+      ],
+      "vi": "Bố của mẹ tôi.",
+      "ans": "外公"
+     },
+     {
+      "who": "b",
+      "zh": "她是我爸爸的妹妹。",
+      "py": [
+       "tā",
+       "shì",
+       "wǒ",
+       "bà",
+       "ba",
+       "de",
+       "mèi",
+       "mei"
+      ],
+      "vi": "Em gái của bố tôi.",
+      "ans": "姑姑",
+      "why": "Chị của bố hay em gái của bố đều là {姑姑}, nên ô này không ghi lớn hay nhỏ."
+     },
+     {
+      "who": "a",
+      "zh": "他是我伯伯的儿子，比我大。",
+      "py": [
+       "tā",
+       "shì",
+       "wǒ",
+       "bó",
+       "bo",
+       "de",
+       "ér",
+       "zi",
+       "bǐ",
+       "wǒ",
+       "dà"
+      ],
+      "vi": "Con trai của bác tôi, lớn hơn tôi.",
+      "ans": "堂哥"
+     },
+     {
+      "who": "b",
+      "zh": "她是我姨妈的女儿，比我大。",
+      "py": [
+       "tā",
+       "shì",
+       "wǒ",
+       "yí",
+       "mā",
+       "de",
+       "nǚ",
+       "ér",
+       "bǐ",
+       "wǒ",
+       "dà"
+      ],
+      "vi": "Con gái của dì tôi, lớn hơn tôi.",
+      "ans": "表姐",
+      "why": "Con của dì là bên mẹ, nên có chữ {表}."
+     }
+    ]
+   }
+  }
+ ],
+ "quick": {
+  "title": "Thử thách cuối",
+  "say": "Mười câu cuối. Không nhìn chữ, chỉ nghe, và nói nghĩa trước khi hết giờ.",
+  "q": "Nghĩa là gì?",
+  "ids": [
+   19,
+   13,
+   4,
+   24,
+   29,
+   11,
+   31,
+   20,
+   34,
+   28
+  ]
+ },
+ "score": [
+  [
+   "36–44",
+   "Ra mắt họ hàng được rồi!"
+  ],
+  [
+   "22–35",
+   "Nghe lại bên bố, bên mẹ nhé"
+  ],
+  [
+   "Dưới 22",
+   "Xem lại từng phần nhé"
+  ]
+ ],
+ "end": [
+  {
+   "say": "Bạn được bao nhiêu điểm trên bốn mươi bốn? Viết vào bình luận nhé."
+  },
+  {
+   "say": "Kể luôn nhà bạn có mấy {叔叔}, mấy {阿姨}. Mình đoán là đông lắm."
+  },
+  {
+   "say": "Nhà đông thì phải biết đếm. Số hai là {二}, mà hai người lại nói {两}. Vì sao? Bài sau mình học. {再见！}"
+  }
+ ],
+ "youtube": "Trọn bộ 30 cách gọi họ hàng, gia đình bằng tiếng Trung (kèm cách viết)\n\nTết này bạn dẫn một người bạn Trung Quốc về ăn cơm. Bố mẹ thì giới thiệu được, còn chú, bác, cô, dì, cậu, mợ thì sao? Bài học này có 30 cách gọi người nhà bằng tiếng Trung và 4 câu để giới thiệu cả nhà.\n\nĐây là bài học tương tác: bạn nghe rồi tìm đúng người, nhìn hình nói tiếng Trung, viết theo từng nét và tìm 6 người trên một cây gia đình. Mỗi câu trả lời đúng được 1 điểm, tổng cộng 44 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- 30 từ với chữ Hán, pinyin có màu theo thanh điệu, âm Hán Việt và nghĩa tiếng Việt\n- Bên nội, bên ngoại: 爷爷, 奶奶 và 外公, 外婆\n- Anh em họ: khi nào dùng 堂, khi nào dùng 表\n- Gọi người lạ là 阿姨, 叔叔 có được không\n- Một đoạn hội thoại khi xem ảnh gia đình\n- Cách viết 10 chữ Hán theo từng nét, kèm mẹo nhớ\n\nMỗi vùng ở Trung Quốc gọi họ hàng hơi khác nhau. Bài này dùng cách gọi phổ biến. Mẹo nhớ chữ chỉ để dễ nhớ, không phải lúc nào cũng là nguồn gốc của chữ.\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #tiengtrunggiaotiep #giadinhtiengtrung"
+}

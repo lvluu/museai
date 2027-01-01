@@ -1,0 +1,309 @@
+{
+ "slug": "nghe-ngu-200",
+ "kind": "listen",
+ "minutes": 60,
+ "title": "Tiếng Trung|nghe khi ngủ",
+ "sub": "200 câu ngắn, đọc chậm",
+ "cover": {
+  "big": [
+   "Nghe",
+   "khi ngủ"
+  ],
+  "sub": "200 câu · 60 phút",
+  "words": [
+   "月亮|yuèliang|🌙",
+   "晚安|wǎn'ān|😴",
+   "星星|xīngxing|⭐"
+  ]
+ },
+ "open": [
+  {
+   "say": "{天亮了。} {慢慢来。} {晚安！}",
+   "flash": true
+  },
+  {
+   "say": "Hai trăm câu tiếng Trung ngắn, đọc thật chậm."
+  },
+  {
+   "say": "Mỗi câu bạn nghe ba lần, kèm nghĩa tiếng Việt."
+  },
+  {
+   "say": "Bạn nằm thoải mái, nhắm mắt lại và nghe thôi."
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Buổi sáng",
+   "intro": "Phần một. Buổi sáng.",
+   "lines": [
+    "天亮了。|tiān liàng le|Trời sáng rồi.|It's light outside.",
+    "我起床了。|wǒ qǐ chuáng le|Tôi dậy rồi.|I'm up.",
+    "你醒了吗？|nǐ xǐng le ma|Bạn tỉnh giấc chưa?|Are you awake?",
+    "昨晚睡得好吗？|zuó wǎn shuì de hǎo ma|Tối qua ngủ ngon không?|Did you sleep well last night?",
+    "我睡得很好。|wǒ shuì de hěn hǎo|Tôi ngủ rất ngon.|I slept very well.",
+    "我还想睡。|wǒ hái xiǎng shuì|Tôi vẫn muốn ngủ.|I still want to sleep.",
+    "再睡五分钟。|zài shuì wǔ fēn zhōng|Ngủ thêm năm phút nữa.|Five more minutes.",
+    "现在几点？|xiàn zài jǐ diǎn|Bây giờ mấy giờ?|What time is it now?",
+    "现在七点半。|xiàn zài qī diǎn bàn|Bây giờ là bảy giờ rưỡi.|It's half past seven.",
+    "我去洗脸。|wǒ qù xǐ liǎn|Tôi đi rửa mặt.|I'm going to wash my face.",
+    "我在刷牙。|wǒ zài shuā yá|Tôi đang đánh răng.|I'm brushing my teeth.",
+    "打开窗户吧。|dǎ kāi chuāng hu ba|Mở cửa sổ ra đi.|Let's open the window.",
+    "今天星期几？|jīn tiān xīng qī jǐ|Hôm nay thứ mấy?|What day is it today?",
+    "今天星期六。|jīn tiān xīng qī liù|Hôm nay là thứ Bảy.|Today is Saturday.",
+    "今天不上班。|jīn tiān bú shàng bān|Hôm nay không đi làm.|No work today.",
+    "早饭做好了。|zǎo fàn zuò hǎo le|Bữa sáng nấu xong rồi.|Breakfast is ready.",
+    "我喝一杯水。|wǒ hē yì bēi shuǐ|Tôi uống một cốc nước.|I drink a glass of water.",
+    "穿这件衣服吧。|chuān zhè jiàn yī fu ba|Mặc chiếc áo này đi.|Wear this one.",
+    "我准备好了。|wǒ zhǔn bèi hǎo le|Tôi chuẩn bị xong rồi.|I'm ready.",
+    "我们出门吧。|wǒ men chū mén ba|Chúng ta ra ngoài thôi.|Let's head out."
+   ]
+  },
+  {
+   "title": "Ăn uống",
+   "intro": "Phần hai. Ăn uống.",
+   "lines": [
+    "我饿了。|wǒ è le|Tôi đói rồi.|I'm hungry.",
+    "你想吃什么？|nǐ xiǎng chī shén me|Bạn muốn ăn gì?|What do you want to eat?",
+    "我想吃面条。|wǒ xiǎng chī miàn tiáo|Tôi muốn ăn mì.|I'd like noodles.",
+    "我们吃米饭吧。|wǒ men chī mǐ fàn ba|Chúng ta ăn cơm nhé.|Let's have rice.",
+    "这个菜很好吃。|zhè ge cài hěn hǎo chī|Món này rất ngon.|This dish is delicious.",
+    "有点辣。|yǒu diǎn là|Hơi cay.|It's a bit spicy.",
+    "我不吃辣。|wǒ bù chī là|Tôi không ăn cay.|I don't eat spicy food.",
+    "多吃一点。|duō chī yì diǎn|Ăn thêm một chút đi.|Have some more.",
+    "我吃饱了。|wǒ chī bǎo le|Tôi ăn no rồi.|I'm full.",
+    "你喝茶还是咖啡？|nǐ hē chá hái shì kā fēi|Bạn uống trà hay cà phê?|Tea or coffee?",
+    "我喝热水。|wǒ hē rè shuǐ|Tôi uống nước nóng.|I'll have hot water.",
+    "汤很热，小心。|tāng hěn rè xiǎo xīn|Canh nóng lắm, cẩn thận.|The soup is hot, careful.",
+    "请给我菜单。|qǐng gěi wǒ cài dān|Cho tôi xin thực đơn.|The menu, please.",
+    "来一碗牛肉面。|lái yì wǎn niú ròu miàn|Cho tôi một bát mì bò.|A bowl of beef noodles, please.",
+    "不要放糖。|bú yào fàng táng|Đừng cho đường.|No sugar, please.",
+    "味道怎么样？|wèi dào zěn me yàng|Mùi vị thế nào?|How does it taste?",
+    "水果很新鲜。|shuǐ guǒ hěn xīn xiān|Trái cây rất tươi.|The fruit is fresh.",
+    "我会做饭。|wǒ huì zuò fàn|Tôi biết nấu ăn.|I can cook.",
+    "今天我请客。|jīn tiān wǒ qǐng kè|Hôm nay tôi mời.|It's my treat today.",
+    "慢慢吃。|màn màn chī|Ăn từ từ nhé.|Take your time and enjoy."
+   ]
+  },
+  {
+   "title": "Gia đình",
+   "intro": "Phần ba. Gia đình.",
+   "lines": [
+    "我爱我的家。|wǒ ài wǒ de jiā|Tôi yêu gia đình mình.|I love my family.",
+    "我家有四口人。|wǒ jiā yǒu sì kǒu rén|Nhà tôi có bốn người.|There are four people in my family.",
+    "妈妈在做饭。|mā ma zài zuò fàn|Mẹ đang nấu cơm.|Mom is cooking.",
+    "爸爸在看电视。|bà ba zài kàn diàn shì|Bố đang xem ti vi.|Dad is watching TV.",
+    "我有一个妹妹。|wǒ yǒu yí ge mèi mei|Tôi có một em gái.|I have a younger sister.",
+    "弟弟在上大学。|dì di zài shàng dà xué|Em trai đang học đại học.|My younger brother is in college.",
+    "姐姐住在北京。|jiě jie zhù zài běi jīng|Chị gái sống ở Bắc Kinh.|My older sister lives in Beijing.",
+    "奶奶身体很好。|nǎi nai shēn tǐ hěn hǎo|Bà nội rất khỏe.|Grandma is in good health.",
+    "爷爷喜欢喝茶。|yé ye xǐ huan hē chá|Ông nội thích uống trà.|Grandpa likes tea.",
+    "孩子睡着了。|hái zi shuì zháo le|Em bé ngủ rồi.|The child has fallen asleep.",
+    "你有孩子吗？|nǐ yǒu hái zi ma|Bạn có con chưa?|Do you have children?",
+    "她今年五岁。|tā jīn nián wǔ suì|Năm nay cô bé năm tuổi.|She is five this year.",
+    "他长得像爸爸。|tā zhǎng de xiàng bà ba|Cậu bé trông giống bố.|He looks like his dad.",
+    "你家在哪里？|nǐ jiā zài nǎ lǐ|Nhà bạn ở đâu?|Where is your home?",
+    "我想家了。|wǒ xiǎng jiā le|Tôi nhớ nhà rồi.|I miss home.",
+    "给妈妈打电话。|gěi mā ma dǎ diàn huà|Gọi điện cho mẹ.|Call Mom.",
+    "周末我回家。|zhōu mò wǒ huí jiā|Cuối tuần tôi về nhà.|I'm going home this weekend.",
+    "门没锁，进来吧。|mén méi suǒ jìn lái ba|Cửa không khóa, vào đi.|The door is open, come in.",
+    "我来洗碗。|wǒ lái xǐ wǎn|Để tôi rửa bát.|I'll do the dishes.",
+    "一家人在一起真好。|yì jiā rén zài yì qǐ zhēn hǎo|Cả nhà ở bên nhau thật vui.|It's so good to be together."
+   ]
+  },
+  {
+   "title": "Bạn bè",
+   "intro": "Phần bốn. Bạn bè.",
+   "lines": [
+    "他是我的好朋友。|tā shì wǒ de hǎo péng you|Cậu ấy là bạn thân của tôi.|He is my good friend.",
+    "我们认识十年了。|wǒ men rèn shi shí nián le|Chúng tôi quen nhau mười năm rồi.|We've known each other for ten years.",
+    "你周末有空吗？|nǐ zhōu mò yǒu kòng ma|Cuối tuần bạn rảnh không?|Are you free this weekend?",
+    "一起去看电影吧。|yì qǐ qù kàn diàn yǐng ba|Cùng đi xem phim nhé.|Let's go see a movie.",
+    "我在门口等你。|wǒ zài mén kǒu děng nǐ|Tôi đợi bạn ở cửa.|I'll wait for you at the door.",
+    "我马上到。|wǒ mǎ shàng dào|Tôi đến ngay đây.|I'll be right there.",
+    "你到了吗？|nǐ dào le ma|Bạn đến nơi chưa?|Are you there yet?",
+    "路上小心。|lù shang xiǎo xīn|Đi đường cẩn thận.|Take care on the way.",
+    "好久没见你了。|hǎo jiǔ méi jiàn nǐ le|Lâu rồi không gặp bạn.|I haven't seen you for ages.",
+    "你一点都没变。|nǐ yì diǎn dōu méi biàn|Bạn chẳng thay đổi chút nào.|You haven't changed at all.",
+    "我给你发消息。|wǒ gěi nǐ fā xiāo xi|Tôi nhắn tin cho bạn.|I'll text you.",
+    "你说得对。|nǐ shuō de duì|Bạn nói đúng.|You're right.",
+    "我同意。|wǒ tóng yì|Tôi đồng ý.|I agree.",
+    "别担心，有我呢。|bié dān xīn yǒu wǒ ne|Đừng lo, có tôi đây.|Don't worry, I'm here.",
+    "需要帮忙吗？|xū yào bāng máng ma|Bạn cần giúp không?|Need any help?",
+    "谢谢你陪我。|xiè xie nǐ péi wǒ|Cảm ơn bạn đã ở bên tôi.|Thanks for keeping me company.",
+    "祝你生日快乐。|zhù nǐ shēng rì kuài lè|Chúc bạn sinh nhật vui vẻ.|Happy birthday to you.",
+    "这是送给你的。|zhè shì sòng gěi nǐ de|Cái này tặng bạn.|This is for you.",
+    "跟你聊天很开心。|gēn nǐ liáo tiān hěn kāi xīn|Nói chuyện với bạn rất vui.|It's fun talking with you.",
+    "下次再聊。|xià cì zài liáo|Lần sau nói chuyện tiếp nhé.|Let's talk again next time."
+   ]
+  },
+  {
+   "title": "Đi lại",
+   "intro": "Phần năm. Đi lại.",
+   "lines": [
+    "车站在哪里？|chē zhàn zài nǎ lǐ|Bến xe ở đâu?|Where is the station?",
+    "离这里远吗？|lí zhè lǐ yuǎn ma|Có xa đây không?|Is it far from here?",
+    "不远，走路五分钟。|bù yuǎn zǒu lù wǔ fēn zhōng|Không xa, đi bộ năm phút.|Not far, five minutes on foot.",
+    "往前走。|wǎng qián zǒu|Đi thẳng về phía trước.|Go straight ahead.",
+    "前面左转。|qián miàn zuǒ zhuǎn|Phía trước rẽ trái.|Turn left up ahead.",
+    "在这里下车。|zài zhè lǐ xià chē|Xuống xe ở đây.|Get off here.",
+    "我坐地铁去。|wǒ zuò dì tiě qù|Tôi đi bằng tàu điện ngầm.|I'll take the subway.",
+    "这路车到机场吗？|zhè lù chē dào jī chǎng ma|Xe này có đến sân bay không?|Does this bus go to the airport?",
+    "我迷路了。|wǒ mí lù le|Tôi bị lạc đường.|I'm lost.",
+    "请问，洗手间在哪里？|qǐng wèn xǐ shǒu jiān zài nǎ lǐ|Xin hỏi, nhà vệ sinh ở đâu?|Excuse me, where is the restroom?",
+    "我买两张票。|wǒ mǎi liǎng zhāng piào|Tôi mua hai vé.|Two tickets, please.",
+    "火车几点开？|huǒ chē jǐ diǎn kāi|Mấy giờ tàu chạy?|What time does the train leave?",
+    "还有十分钟。|hái yǒu shí fēn zhōng|Còn mười phút nữa.|Ten more minutes.",
+    "路上有点堵。|lù shang yǒu diǎn dǔ|Đường hơi tắc.|Traffic is a bit heavy.",
+    "我订了房间。|wǒ dìng le fáng jiān|Tôi đặt phòng rồi.|I've booked a room.",
+    "房间在三楼。|fáng jiān zài sān lóu|Phòng ở tầng ba.|The room is on the third floor.",
+    "这里风景真美。|zhè lǐ fēng jǐng zhēn měi|Phong cảnh ở đây đẹp thật.|The view here is beautiful.",
+    "帮我拍张照，好吗？|bāng wǒ pāi zhāng zhào hǎo ma|Chụp giúp tôi một tấm nhé?|Could you take a photo of me?",
+    "我第一次来中国。|wǒ dì yī cì lái zhōng guó|Lần đầu tôi đến Trung Quốc.|It's my first time in China.",
+    "我很喜欢旅行。|wǒ hěn xǐ huan lǚ xíng|Tôi rất thích đi du lịch.|I love traveling."
+   ]
+  },
+  {
+   "title": "Mua sắm",
+   "intro": "Phần sáu. Mua sắm.",
+   "lines": [
+    "我随便看看。|wǒ suí biàn kàn kan|Tôi xem thôi.|I'm just looking.",
+    "这个怎么卖？|zhè ge zěn me mài|Cái này bán thế nào?|How much is this?",
+    "太贵了。|tài guì le|Đắt quá.|Too expensive.",
+    "便宜一点吧。|pián yi yì diǎn ba|Bớt một chút đi.|A little cheaper, please.",
+    "有没有大一点的？|yǒu méi yǒu dà yì diǎn de|Có cái nào lớn hơn không?|Do you have a bigger one?",
+    "我可以试试吗？|wǒ kě yǐ shì shi ma|Tôi thử được không?|Can I try it on?",
+    "这个颜色很好看。|zhè ge yán sè hěn hǎo kàn|Màu này rất đẹp.|This color looks nice.",
+    "我喜欢红色的。|wǒ xǐ huan hóng sè de|Tôi thích cái màu đỏ.|I like the red one.",
+    "有别的颜色吗？|yǒu bié de yán sè ma|Có màu khác không?|Any other colors?",
+    "这双鞋很舒服。|zhè shuāng xié hěn shū fu|Đôi giày này rất êm chân.|These shoes are comfortable.",
+    "我要这个。|wǒ yào zhè ge|Tôi lấy cái này.|I'll take this one.",
+    "一共多少钱？|yí gòng duō shao qián|Tổng cộng bao nhiêu tiền?|How much altogether?",
+    "可以刷卡吗？|kě yǐ shuā kǎ ma|Quẹt thẻ được không?|Can I pay by card?",
+    "我用手机付钱。|wǒ yòng shǒu jī fù qián|Tôi trả tiền bằng điện thoại.|I'll pay with my phone.",
+    "请给我一个袋子。|qǐng gěi wǒ yí ge dài zi|Cho tôi xin một cái túi.|A bag, please.",
+    "今天打八折。|jīn tiān dǎ bā zhé|Hôm nay giảm hai mươi phần trăm.|Twenty percent off today.",
+    "苹果一斤五块。|píng guǒ yì jīn wǔ kuài|Táo năm tệ nửa cân.|Apples are five yuan per half kilo.",
+    "买一送一。|mǎi yī sòng yī|Mua một tặng một.|Buy one, get one free.",
+    "我再想想。|wǒ zài xiǎng xiang|Để tôi nghĩ thêm.|Let me think about it.",
+    "你穿这件很好看。|nǐ chuān zhè jiàn hěn hǎo kàn|Bạn mặc chiếc này rất đẹp.|This one looks good on you."
+   ]
+  },
+  {
+   "title": "Học và làm việc",
+   "intro": "Phần bảy. Học và làm việc.",
+   "lines": [
+    "我在学中文。|wǒ zài xué zhōng wén|Tôi đang học tiếng Trung.|I'm learning Chinese.",
+    "你学了多久了？|nǐ xué le duō jiǔ le|Bạn học bao lâu rồi?|How long have you been learning?",
+    "我学了三个月。|wǒ xué le sān ge yuè|Tôi học được ba tháng.|I've studied for three months.",
+    "请再说一遍。|qǐng zài shuō yí biàn|Xin nói lại một lần nữa.|Please say it again.",
+    "请说慢一点。|qǐng shuō màn yì diǎn|Xin nói chậm một chút.|Please speak more slowly.",
+    "我听懂了。|wǒ tīng dǒng le|Tôi nghe hiểu rồi.|I understood.",
+    "这个字怎么写？|zhè ge zì zěn me xiě|Chữ này viết thế nào?|How do you write this character?",
+    "这是什么意思？|zhè shì shén me yì si|Cái này nghĩa là gì?|What does this mean?",
+    "汉字很有意思。|hàn zì hěn yǒu yì si|Chữ Hán rất thú vị.|Chinese characters are interesting.",
+    "每天学一点。|měi tiān xué yì diǎn|Mỗi ngày học một chút.|Learn a little every day.",
+    "我在公司上班。|wǒ zài gōng sī shàng bān|Tôi làm ở công ty.|I work at a company.",
+    "你做什么工作？|nǐ zuò shén me gōng zuò|Bạn làm nghề gì?|What do you do?",
+    "我是医生。|wǒ shì yī shēng|Tôi là bác sĩ.|I'm a doctor.",
+    "九点开会。|jiǔ diǎn kāi huì|Chín giờ họp.|The meeting is at nine.",
+    "我有点忙。|wǒ yǒu diǎn máng|Tôi hơi bận.|I'm a bit busy.",
+    "等我一下。|děng wǒ yí xià|Đợi tôi một chút.|Wait for me a moment.",
+    "我做完了。|wǒ zuò wán le|Tôi làm xong rồi.|I'm done.",
+    "你辛苦了。|nǐ xīn kǔ le|Bạn vất vả rồi.|Thank you for your hard work.",
+    "你几点下班？|nǐ jǐ diǎn xià bān|Mấy giờ bạn tan làm?|What time do you get off work?",
+    "休息一下吧。|xiū xi yí xià ba|Nghỉ một chút đi.|Take a break."
+   ]
+  },
+  {
+   "title": "Thời tiết và sức khỏe",
+   "intro": "Phần tám. Thời tiết và sức khỏe.",
+   "lines": [
+    "今天天气很好。|jīn tiān tiān qì hěn hǎo|Hôm nay thời tiết rất đẹp.|The weather is lovely today.",
+    "外面下雨了。|wài miàn xià yǔ le|Bên ngoài mưa rồi.|It's raining outside.",
+    "别忘了带伞。|bié wàng le dài sǎn|Đừng quên mang ô.|Don't forget your umbrella.",
+    "雨停了。|yǔ tíng le|Mưa tạnh rồi.|The rain has stopped.",
+    "今天有点冷。|jīn tiān yǒu diǎn lěng|Hôm nay hơi lạnh.|It's a bit cold today.",
+    "多穿一点。|duō chuān yì diǎn|Mặc thêm áo vào nhé.|Dress warmly.",
+    "夏天很热。|xià tiān hěn rè|Mùa hè rất nóng.|Summer is hot.",
+    "春天来了。|chūn tiān lái le|Mùa xuân đến rồi.|Spring is here.",
+    "风很大。|fēng hěn dà|Gió to lắm.|It's very windy.",
+    "我喜欢下雪天。|wǒ xǐ huan xià xuě tiān|Tôi thích ngày tuyết rơi.|I like snowy days.",
+    "我有点不舒服。|wǒ yǒu diǎn bù shū fu|Tôi hơi khó chịu trong người.|I don't feel very well.",
+    "我头疼。|wǒ tóu téng|Tôi đau đầu.|I have a headache.",
+    "你感冒了吗？|nǐ gǎn mào le ma|Bạn bị cảm à?|Did you catch a cold?",
+    "去看医生吧。|qù kàn yī shēng ba|Đi khám bác sĩ đi.|Go see a doctor.",
+    "记得吃药。|jì de chī yào|Nhớ uống thuốc nhé.|Remember to take your medicine.",
+    "多喝水，多休息。|duō hē shuǐ duō xiū xi|Uống nhiều nước, nghỉ ngơi nhiều.|Drink water and get some rest.",
+    "我好多了。|wǒ hǎo duō le|Tôi đỡ nhiều rồi.|I feel much better.",
+    "我每天走路。|wǒ měi tiān zǒu lù|Ngày nào tôi cũng đi bộ.|I walk every day.",
+    "跑步对身体好。|pǎo bù duì shēn tǐ hǎo|Chạy bộ tốt cho sức khỏe.|Running is good for you.",
+    "身体最重要。|shēn tǐ zuì zhòng yào|Sức khỏe là quan trọng nhất.|Health comes first."
+   ]
+  },
+  {
+   "title": "Cảm xúc",
+   "intro": "Phần chín. Cảm xúc.",
+   "lines": [
+    "我今天很开心。|wǒ jīn tiān hěn kāi xīn|Hôm nay tôi rất vui.|I'm very happy today.",
+    "你怎么了？|nǐ zěn me le|Bạn sao thế?|What's wrong?",
+    "我有点累。|wǒ yǒu diǎn lèi|Tôi hơi mệt.|I'm a little tired.",
+    "没事，慢慢来。|méi shì màn màn lái|Không sao, cứ từ từ.|It's okay, take your time.",
+    "别着急。|bié zháo jí|Đừng sốt ruột.|Don't rush.",
+    "我很想你。|wǒ hěn xiǎng nǐ|Tôi rất nhớ bạn.|I miss you.",
+    "我相信你。|wǒ xiāng xìn nǐ|Tôi tin bạn.|I believe in you.",
+    "你做得很好。|nǐ zuò de hěn hǎo|Bạn làm rất tốt.|You did well.",
+    "不要放弃。|bú yào fàng qì|Đừng bỏ cuộc.|Don't give up.",
+    "一切都会好的。|yí qiè dōu huì hǎo de|Mọi chuyện rồi sẽ ổn.|Everything will be fine.",
+    "别难过。|bié nán guò|Đừng buồn.|Don't be sad.",
+    "我有点紧张。|wǒ yǒu diǎn jǐn zhāng|Tôi hơi hồi hộp.|I'm a little nervous.",
+    "深呼吸。|shēn hū xī|Hít thở sâu.|Take a deep breath.",
+    "放松一下。|fàng sōng yí xià|Thả lỏng một chút.|Relax a little.",
+    "笑一笑。|xiào yi xiào|Cười lên nào.|Give me a smile.",
+    "我懂你的感受。|wǒ dǒng nǐ de gǎn shòu|Tôi hiểu cảm giác của bạn.|I know how you feel.",
+    "听到你的声音真好。|tīng dào nǐ de shēng yīn zhēn hǎo|Nghe được giọng bạn thật vui.|It's so good to hear your voice.",
+    "生活很简单。|shēng huó hěn jiǎn dān|Cuộc sống rất đơn giản.|Life is simple.",
+    "今天也要加油。|jīn tiān yě yào jiā yóu|Hôm nay cũng cố gắng nhé.|Do your best today too.",
+    "谢谢你一直都在。|xiè xie nǐ yì zhí dōu zài|Cảm ơn bạn luôn ở đây.|Thank you for always being there."
+   ]
+  },
+  {
+   "title": "Buổi tối",
+   "intro": "Phần mười. Buổi tối.",
+   "lines": [
+    "天黑了。|tiān hēi le|Trời tối rồi.|It's dark now.",
+    "我到家了。|wǒ dào jiā le|Tôi về đến nhà rồi.|I'm home.",
+    "今天过得怎么样？|jīn tiān guò de zěn me yàng|Hôm nay của bạn thế nào?|How was your day?",
+    "今天很充实。|jīn tiān hěn chōng shí|Hôm nay thật trọn vẹn.|It was a full day.",
+    "我先去洗澡。|wǒ xiān qù xǐ zǎo|Tôi đi tắm trước.|I'll take a shower first.",
+    "我在听音乐。|wǒ zài tīng yīn yuè|Tôi đang nghe nhạc.|I'm listening to music.",
+    "我想早点睡。|wǒ xiǎng zǎo diǎn shuì|Tôi muốn ngủ sớm.|I want to go to bed early.",
+    "你困了吗？|nǐ kùn le ma|Bạn buồn ngủ chưa?|Are you sleepy?",
+    "我困了。|wǒ kùn le|Tôi buồn ngủ rồi.|I'm sleepy.",
+    "把灯关了吧。|bǎ dēng guān le ba|Tắt đèn đi.|Turn off the light.",
+    "别玩手机了。|bié wán shǒu jī le|Đừng nghịch điện thoại nữa.|Put your phone away.",
+    "手机放在桌子上。|shǒu jī fàng zài zhuō zi shang|Điện thoại để trên bàn.|The phone is on the table.",
+    "被子很暖和。|bèi zi hěn nuǎn huo|Chăn rất ấm.|The blanket is warm.",
+    "窗外有月亮。|chuāng wài yǒu yuè liang|Ngoài cửa sổ có trăng.|The moon is outside the window.",
+    "星星很亮。|xīng xing hěn liàng|Sao rất sáng.|The stars are bright.",
+    "外面很安静。|wài miàn hěn ān jìng|Bên ngoài rất yên tĩnh.|It's quiet outside.",
+    "闭上眼睛。|bì shàng yǎn jing|Nhắm mắt lại.|Close your eyes.",
+    "好好睡一觉。|hǎo hǎo shuì yí jiào|Ngủ một giấc thật ngon.|Get a good night's sleep.",
+    "做个好梦。|zuò ge hǎo mèng|Mơ đẹp nhé.|Sweet dreams.",
+    "晚安，明天见。|wǎn ān míng tiān jiàn|Chúc ngủ ngon, mai gặp lại.|Good night, see you tomorrow."
+   ]
+  }
+ ],
+ "end": [
+  {
+   "say": "Hết hai trăm câu rồi. Cảm ơn bạn đã nghe."
+  },
+  {
+   "say": "Nếu bạn còn thức, hít thở sâu và nghỉ nhé. {晚安。}"
+  }
+ ],
+ "bye": [
+  "Chúc bạn ngủ ngon",
+  "Tối mai mình nghe tiếp nhé."
+ ],
+ "youtube": "Trọn bộ 200 câu nghe tiếng Trung khi ngủ, đọc chậm (60 phút)\n\n200 câu tiếng Trung ngắn, đọc thật chậm, để bạn nghe trước khi ngủ, lúc nghỉ hoặc khi làm việc nhà. Mỗi câu nghe ba lần: đọc chậm, nghĩa tiếng Việt, đọc chậm lại, rồi đọc tốc độ thường bằng giọng khác. Sau mỗi lần có khoảng lặng để bạn nhẩm theo.\n\nBạn không cần nhìn màn hình. Khi muốn xem, trên màn hình có chữ Hán, pinyin có màu theo thanh điệu, nghĩa tiếng Việt và tiếng Anh.\n\nMục lục\n%%CHAPTERS%%\n\nTrong video có\n- 200 câu ngắn cho người mới, chia 10 chủ đề, mỗi chủ đề 20 câu\n- Hai giọng tiếng Trung: một nữ, một nam\n- Tiếng nước chảy rất nhỏ, không có âm thanh lớn đột ngột\n\n200 short, slow Chinese sentences for relaxed listening, with pinyin, Vietnamese and English text.\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #nghetiengtrung #tiengtrunggiaotiep"
+}

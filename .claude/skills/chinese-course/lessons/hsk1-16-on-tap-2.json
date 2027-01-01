@@ -1,0 +1,1047 @@
+{
+ "slug": "hsk1-16-on-tap-2",
+ "title": "Đi chợ chỉ nói|tiếng Trung",
+ "sub": "Ôn bài 10–15",
+ "unit": "Câu",
+ "next": "Bài 17: Bắt taxi",
+ "cover": {
+  "big": [
+   "50 tệ",
+   "đi chợ"
+  ],
+  "sub": "HSK 1 · Bài 16",
+  "part": [
+   16,
+   22
+  ],
+  "words": [
+   "鸡蛋|jīdàn|🥚",
+   "苹果|píngguǒ|🍎",
+   "钱|qián|💰"
+  ]
+ },
+ "open": [
+  {
+   "say": "Bạn có năm mươi tệ và một danh sách đi chợ. Từ giờ tới lúc về nhà, không nói tiếng Việt với ai."
+  },
+  {
+   "say": "{多少钱？}",
+   "flash": true
+  },
+  {
+   "say": "Bài này không có từ mới. Bạn dùng lại giờ giấc, đồ ăn, giá tiền và chỗ này chỗ kia của sáu bài vừa rồi."
+  },
+  {
+   "say": "Danh sách của mẹ: trứng, táo, sữa. Và một thứ mẹ quên ghi."
+  },
+  {
+   "say": "Cả bài có bốn mươi hai điểm. Đi thôi."
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Trước khi ra cửa",
+   "intro": "Phần một. Kiểm tra túi đồ, ôn mấy món đồ ăn.",
+   "recall": [
+    {
+     "words": [
+      "鸡蛋|jī dàn|trứng gà|kê đản|🥚",
+      "苹果|píng guǒ|quả táo|bình quả|🍎",
+      "牛奶|niú nǎi|sữa bò|ngưu nãi|🐮 🥛*.9",
+      "面包|miàn bāo|bánh mì|miến bao|🍞",
+      "米饭|mǐ fàn|cơm trắng|mễ phạn|🍚"
+     ],
+     "kind": "find",
+     "say": "Nghe rồi tìm đồ ăn.",
+     "ask": [
+      3,
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Mẹ dặn",
+   "intro": "Phần hai. Tám giờ sáng. Mẹ đứng ở cửa, dặn liền mấy câu.",
+   "phrases": [
+    {
+     "zh": "你几点去？",
+     "py": [
+      "nǐ",
+      "jǐ",
+      "diǎn",
+      "qù"
+     ],
+     "vi": "Mấy giờ con đi?",
+     "en": "What time are you going?",
+     "teach": [
+      {
+       "say": "{你几点去？} Mấy giờ con đi?"
+      },
+      {
+       "say": "Giờ đứng trước việc, câu hỏi cũng vậy.",
+       "note": "ai + mấy giờ + làm gì"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn định đi lúc chín giờ. Đáp câu nào?",
+      "q": "Con đi lúc 9 giờ",
+      "opts": [
+       {
+        "t": "我去九点",
+        "s": "wǒ qù jiǔ diǎn"
+       },
+       {
+        "t": "我九点去",
+        "s": "wǒ jiǔ diǎn qù"
+       }
+      ],
+      "ans": 1,
+      "why": "{我九点去}. Giờ trước, đi sau.",
+      "note": "giờ đứng trước 去"
+     },
+     "write": {
+      "ch": "点",
+      "hv": "điểm",
+      "say": "Bốn chấm dưới chữ {点} giống hệt trong chữ {热}.",
+      "tip": "灬 ở dưới, 9 nét"
+     },
+     "first": true
+    },
+    {
+     "zh": "我们没有鸡蛋了",
+     "py": [
+      "wǒ",
+      "men",
+      "méi",
+      "yǒu",
+      "jī",
+      "dàn",
+      "le"
+     ],
+     "vi": "Nhà mình hết trứng rồi",
+     "en": "We are out of eggs",
+     "teach": [
+      {
+       "say": "{我们没有鸡蛋了}. Nhà mình hết trứng rồi."
+      },
+      {
+       "say": "{没有} là không có. Thêm {了} ở cuối là trước thì có, giờ hết rồi.",
+       "note": "没有…了: hết rồi"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn mở tủ lạnh, hết sữa. Báo mẹ sao?",
+      "q": "Hết sữa rồi",
+      "opts": [
+       {
+        "t": "没有牛奶了",
+        "s": "méiyǒu niúnǎi le"
+       },
+       {
+        "t": "不要牛奶了",
+        "s": "búyào niúnǎi le"
+       }
+      ],
+      "ans": 0,
+      "why": "{没有牛奶了}. Câu kia là không lấy sữa nữa.",
+      "note": "没有…了 hết rồi · 不要…了 không lấy nữa"
+     },
+     "write": {
+      "ch": "没",
+      "hv": "một",
+      "say": "Bên trái chữ {没} là ba chấm nước.",
+      "tip": "氵 nước, 7 nét"
+     }
+    },
+    {
+     "zh": "钱在桌子上",
+     "py": [
+      "qián",
+      "zài",
+      "zhuō",
+      "zi",
+      "shàng"
+     ],
+     "vi": "Tiền ở trên bàn",
+     "en": "The money is on the table",
+     "teach": [
+      {
+       "say": "{钱在桌子上}. Tiền ở trên bàn."
+      },
+      {
+       "say": "Đi tìm thì dùng {在}. Cái bàn trước, chữ trên sau.",
+       "note": "món đồ + 在 + chỗ"
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Kể cho mẹ: trên bàn có năm mươi tệ. Xếp nhé.",
+      "goal": "Trên bàn có 50 tệ",
+      "tiles": [
+       "有",
+       "五十块钱",
+       "桌子上"
+      ],
+      "ans": [
+       2,
+       0,
+       1
+      ],
+      "why": "{桌子上有五十块钱}. Kể có gì thì dùng {有}.",
+      "note": "chỗ + 有 + đồ"
+     },
+     "write": {
+      "ch": "钱",
+      "hv": "tiền",
+      "say": "Bên trái chữ {钱} là bộ kim, nghĩa là kim loại. Tiền xưa đúc bằng đồng.",
+      "tip": "钅 kim loại, 10 nét"
+     }
+    }
+   ],
+   "talk": {
+    "place": "Ở cửa nhà",
+    "say": "Nghe mẹ dặn. Mẹ muốn mua mấy thứ?",
+    "again": "role",
+    "lines": [
+     {
+      "who": "a",
+      "zh": "你几点去？",
+      "py": [
+       "nǐ",
+       "jǐ",
+       "diǎn",
+       "qù"
+      ],
+      "vi": "Mấy giờ con đi?"
+     },
+     {
+      "who": "b",
+      "zh": "我九点去。我们要什么？",
+      "py": [
+       "wǒ",
+       "jiǔ",
+       "diǎn",
+       "qù",
+       "wǒ",
+       "men",
+       "yào",
+       "shén",
+       "me"
+      ],
+      "vi": "Chín giờ con đi. Nhà mình cần gì ạ?"
+     },
+     {
+      "who": "a",
+      "zh": "没有鸡蛋了，也没有牛奶了。",
+      "py": [
+       "méi",
+       "yǒu",
+       "jī",
+       "dàn",
+       "le",
+       "yě",
+       "méi",
+       "yǒu",
+       "niú",
+       "nǎi",
+       "le"
+      ],
+      "vi": "Hết trứng rồi, cũng hết sữa rồi."
+     },
+     {
+      "who": "b",
+      "zh": "好，我知道了！",
+      "py": [
+       "hǎo",
+       "wǒ",
+       "zhī",
+       "dào",
+       "le"
+      ],
+      "vi": "Vâng, con biết rồi!"
+     }
+    ],
+    "role": "b",
+    "turn": "Giờ bạn là người sắp đi chợ."
+   }
+  },
+  {
+   "title": "Ngoài chợ",
+   "intro": "Phần ba. Tới chợ rồi. Hỏi giá, chọn đồ, trả giá.",
+   "phrases": [
+    {
+     "zh": "苹果怎么卖？",
+     "py": [
+      "píng",
+      "guǒ",
+      "zěn",
+      "me",
+      "mài"
+     ],
+     "vi": "Táo bán thế nào?",
+     "en": "How much are the apples?",
+     "teach": [
+      {
+       "say": "{苹果怎么卖？} Táo bán thế nào?"
+      },
+      {
+       "say": "Ra chợ thì hỏi câu này. {多少钱} dùng ở đâu cũng được.",
+       "note": "怎么卖？ hỏi giá ngoài chợ"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Nghe lại nhé. {苹果怎么卖？} Chữ cuối là mua hay bán?",
+      "q": "Chữ cuối: mua hay bán?",
+      "opts": [
+       {
+        "t": "Mua"
+       },
+       {
+        "t": "Bán"
+       }
+      ],
+      "ans": 1,
+      "why": "{卖} rơi mạnh, là bán. Bài một mình học rồi.",
+      "note": "卖 mài bán",
+      "hear": true
+     },
+     "write": {
+      "ch": "果",
+      "hv": "quả",
+      "say": "Chữ {果} vẽ một cái cây có quả tròn trên ngọn.",
+      "tip": "木 cây có quả, 8 nét"
+     }
+    },
+    {
+     "zh": "我要六个鸡蛋",
+     "py": [
+      "wǒ",
+      "yào",
+      "liù",
+      "gè",
+      "jī",
+      "dàn"
+     ],
+     "vi": "Cho tôi sáu quả trứng",
+     "en": "I'd like six eggs",
+     "teach": [
+      {
+       "say": "{我要六个鸡蛋}. Cho tôi sáu quả trứng."
+      },
+      {
+       "say": "Mua thì chốt, nên dùng {要}.",
+       "note": "我要 + số + 个 + món"
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Bạn muốn mua hai quả táo. Xếp nhé.",
+      "goal": "Cho tôi hai quả táo",
+      "tiles": [
+       "苹果",
+       "两个",
+       "我要"
+      ],
+      "ans": [
+       2,
+       1,
+       0
+      ],
+      "why": "{我要两个苹果}. Hai cái là {两}, không phải {二}.",
+      "note": "hai cái = 两个"
+     },
+     "write": {
+      "ch": "个",
+      "hv": "cá",
+      "say": "Chữ {个} chỉ có ba nét. Trên là chữ nhân, dưới là một nét sổ.",
+      "tip": "人 + 丨, 3 nét"
+     }
+    },
+    {
+     "zh": "太贵了，便宜一点儿吧",
+     "py": [
+      "tài",
+      "guì",
+      "le",
+      "pián",
+      "yi",
+      "yì",
+      "diǎn",
+      "r",
+      "ba"
+     ],
+     "vi": "Đắt quá, bớt chút đi",
+     "en": "Too expensive, a bit cheaper please",
+     "teach": [
+      {
+       "say": "{太贵了，便宜一点儿吧}. Đắt quá, bớt chút đi."
+      },
+      {
+       "say": "{太…了} là quá. Thêm {吧} ở cuối thì nghe mềm hơn.",
+       "note": "太贵了 đắt quá · 吧 nghe mềm hơn"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Trứng giá mười hai tệ, bạn thấy đắt. Nói gì trước?",
+      "q": "Trứng 12 tệ, đắt quá!",
+      "opts": [
+       {
+        "t": "太好了！",
+        "s": "tài hǎo le"
+       },
+       {
+        "t": "太贵了！",
+        "s": "tài guì le"
+       }
+      ],
+      "ans": 1,
+      "why": "{太贵了！} Câu kia là tuyệt quá, nói ra là hết trả giá.",
+      "note": "太贵了 đắt quá · 太好了 tuyệt quá"
+     },
+     "write": {
+      "ch": "贵",
+      "hv": "quý",
+      "say": "Phần dưới chữ {贵} là chữ bối, vỏ sò. Ngày xưa vỏ sò là tiền.",
+      "tip": "贝 vỏ sò ở dưới, 9 nét"
+     }
+    }
+   ],
+   "digits": {
+    "title": "Nghe giá, viết ra giấy",
+    "q": "Giá bao nhiêu?",
+    "say": "Năm món, năm giá. Nghe rồi viết ra giấy.",
+    "items": [
+     "六块|liù kuài|sáu tệ|6",
+     "十四块|shí sì kuài|mười bốn tệ|14",
+     "四块五|sì kuài wǔ|bốn tệ rưỡi|4,5",
+     "二十块|èr shí kuài|hai mươi tệ|20",
+     "十一块|shí yī kuài|mười một tệ|11"
+    ]
+   },
+   "deal": {
+    "item": "🥚",
+    "name": "6 quả trứng",
+    "purse": "Trong tay bạn có 10 tệ",
+    "say": "Trả giá nhé. Trong tay bạn còn mười tệ, mà trứng thì mười hai.",
+    "rounds": [
+     {
+      "price": 12,
+      "b": {
+       "zh": "鸡蛋十二块。",
+       "py": [
+        "jī",
+        "dàn",
+        "shí",
+        "èr",
+        "kuài"
+       ],
+       "vi": "Trứng mười hai tệ."
+      },
+      "opts": [
+       {
+        "t": "太贵了！",
+        "s": "tài guì le"
+       },
+       {
+        "t": "太好了！",
+        "s": "tài hǎo le"
+       }
+      ],
+      "ans": 0,
+      "why": "Kêu đắt trước đã.",
+      "note": "Bước 1: kêu đắt"
+     },
+     {
+      "b": {
+       "zh": "十一块，怎么样？",
+       "py": [
+        "shí",
+        "yī",
+        "kuài",
+        "zěn",
+        "me",
+        "yàng"
+       ],
+       "vi": "Mười một tệ, được không?"
+      },
+      "price": 11,
+      "opts": [
+       {
+        "t": "我要十一个。",
+        "s": "wǒ yào shíyī gè"
+       },
+       {
+        "t": "便宜一点儿吧。",
+        "s": "piányi yìdiǎnr ba"
+       }
+      ],
+      "ans": 1,
+      "why": "Xin bớt thêm chút nữa. Câu kia là lấy tới mười một quả.",
+      "note": "Bước 2: xin bớt"
+     },
+     {
+      "b": {
+       "zh": "好，十块！",
+       "py": [
+        "hǎo",
+        "shí",
+        "kuài"
+       ],
+       "vi": "Được, mười tệ!"
+      },
+      "price": 10,
+      "opts": [
+       {
+        "t": "好，谢谢！",
+        "s": "hǎo, xièxie"
+       },
+       {
+        "t": "我不知道。",
+        "s": "wǒ bù zhīdào"
+       }
+      ],
+      "ans": 0,
+      "why": "Vừa đúng tiền trong tay. Cảm ơn rồi lấy thôi.",
+      "note": "Bước 3: chốt"
+     }
+    ],
+    "done": "Mua được trứng rồi, vừa đúng mười tệ.",
+    "won": "10 tệ!"
+   }
+  },
+  {
+   "title": "Về tới nhà",
+   "intro": "Phần bốn. Về nhà, mẹ mở túi ra xem. Còn một thứ mẹ quên dặn.",
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Mẹ hỏi {牛奶在哪儿？} Mẹ đang tìm gì?",
+     "q": "牛奶在哪儿？",
+     "opts": [
+      {
+       "t": "Sữa"
+      },
+      {
+       "t": "Bánh mì"
+      }
+     ],
+     "ans": 0,
+     "why": "{牛奶} là sữa.",
+     "note": "牛奶在哪儿？ Sữa đâu?",
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "Bạn đáp {牛奶在鸡蛋下！} Trong túi, thứ nào nằm trên?",
+     "q": "牛奶在鸡蛋下: thứ nào ở trên?",
+     "opts": [
+      {
+       "t": "Sữa"
+      },
+      {
+       "t": "Trứng"
+      }
+     ],
+     "ans": 1,
+     "why": "Sữa ở dưới trứng, vậy trứng nằm trên. May quá, không quả nào vỡ.",
+     "note": "A 在 B 下: A ở dưới B"
+    },
+    {
+     "kind": "pick",
+     "ask": "Mẹ nói {我还想喝茶}. Thứ mẹ quên ghi là gì?",
+     "q": "Mẹ quên ghi gì?",
+     "opts": [
+      {
+       "t": "Trà"
+      },
+      {
+       "t": "Nước"
+      }
+     ],
+     "ans": 0,
+     "why": "{茶}. Mẹ còn muốn uống trà, mà bạn hết tiền rồi.",
+     "note": "还: còn, vẫn còn",
+     "hear": true
+    }
+   ],
+   "talk": {
+    "place": "Mẹ mở túi đồ",
+    "say": "Nghe hết đoạn này mà hiểu, là bạn đã nắm sáu bài vừa rồi.",
+    "again": "nosub",
+    "lines": [
+     {
+      "who": "a",
+      "zh": "你买了什么？",
+      "py": [
+       "nǐ",
+       "mǎi",
+       "le",
+       "shén",
+       "me"
+      ],
+      "vi": "Con mua gì rồi?"
+     },
+     {
+      "who": "b",
+      "zh": "鸡蛋、苹果和牛奶。",
+      "py": [
+       "jī",
+       "dàn",
+       "píng",
+       "guǒ",
+       "hé",
+       "niú",
+       "nǎi"
+      ],
+      "vi": "Trứng, táo và sữa ạ."
+     },
+     {
+      "who": "a",
+      "zh": "多少钱？",
+      "py": [
+       "duō",
+       "shao",
+       "qián"
+      ],
+      "vi": "Bao nhiêu tiền?"
+     },
+     {
+      "who": "b",
+      "zh": "四十块。鸡蛋很便宜！",
+      "py": [
+       "sì",
+       "shí",
+       "kuài",
+       "jī",
+       "dàn",
+       "hěn",
+       "pián",
+       "yi"
+      ],
+      "vi": "Bốn mươi tệ. Trứng rẻ lắm!"
+     },
+     {
+      "who": "a",
+      "zh": "非常好！我们喝茶吧。",
+      "py": [
+       "fēi",
+       "cháng",
+       "hǎo",
+       "wǒ",
+       "men",
+       "hē",
+       "chá",
+       "ba"
+      ],
+      "vi": "Giỏi lắm! Mình uống trà đi."
+     }
+    ]
+   }
+  },
+  {
+   "title": "Rủ bạn đi cùng",
+   "intro": "Phần năm. Hôm sau bạn rủ thêm Tiểu Lan. Hẹn giờ, chọn chỗ, rồi đi ăn.",
+   "phrases": [
+    {
+     "zh": "明天下午你忙吗？",
+     "py": [
+      "míng",
+      "tiān",
+      "xià",
+      "wǔ",
+      "nǐ",
+      "máng",
+      "ma"
+     ],
+     "vi": "Chiều mai bạn bận không?",
+     "en": "Are you busy tomorrow afternoon?",
+     "teach": [
+      {
+       "say": "{明天下午你忙吗？} Chiều mai bạn bận không?"
+      },
+      {
+       "say": "Lớn trước, nhỏ sau: ngày mai rồi mới tới buổi chiều.",
+       "note": "明天 + 下午: ngày trước, buổi sau"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Tám giờ sáng mai. Nói thứ tự nào?",
+      "q": "8 giờ sáng mai",
+      "opts": [
+       {
+        "t": "明天上午八点",
+        "s": "míngtiān shàngwǔ bā diǎn"
+       },
+       {
+        "t": "八点上午明天",
+        "s": "bā diǎn shàngwǔ míngtiān"
+       }
+      ],
+      "ans": 0,
+      "why": "{明天上午八点}. Ngày, buổi, rồi giờ.",
+      "note": "ngày rồi buổi rồi giờ"
+     },
+     "write": {
+      "ch": "明",
+      "hv": "minh",
+      "say": "Chữ {明} là mặt trời đứng cạnh mặt trăng. Sáng quá rồi còn gì.",
+      "tip": "日 mặt trời + 月 mặt trăng, 8 nét"
+     }
+    },
+    {
+     "zh": "我想去那边看看",
+     "py": [
+      "wǒ",
+      "xiǎng",
+      "qù",
+      "nà",
+      "biān",
+      "kàn",
+      "kan"
+     ],
+     "vi": "Mình muốn qua bên kia xem",
+     "en": "I want to look over there",
+     "teach": [
+      {
+       "say": "{我想去那边看看}. Mình muốn qua bên kia xem."
+      },
+      {
+       "say": "Nói {看看} hai lần là xem một chút, nghe nhẹ hơn {看}.",
+       "note": "看看: xem một chút"
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Bạn muốn uống trà ở đây. Xếp nhé.",
+      "goal": "Mình muốn uống trà ở đây",
+      "tiles": [
+       "喝茶",
+       "在这儿",
+       "我想"
+      ],
+      "ans": [
+       2,
+       1,
+       0
+      ],
+      "why": "{我想在这儿喝茶}. Chỗ đứng trước việc.",
+      "note": "想 + 在 chỗ + việc"
+     },
+     "write": {
+      "ch": "边",
+      "hv": "biên",
+      "say": "Chữ {边} có bộ bước đi, viết sau cùng.",
+      "tip": "力 + 辶, 5 nét"
+     }
+    },
+    {
+     "zh": "我觉得这个很好吃",
+     "py": [
+      "wǒ",
+      "jué",
+      "de",
+      "zhè",
+      "ge",
+      "hěn",
+      "hǎo",
+      "chī"
+     ],
+     "vi": "Mình thấy cái này rất ngon",
+     "en": "I think this is delicious",
+     "teach": [
+      {
+       "say": "{我觉得这个很好吃}. Mình thấy cái này rất ngon."
+      },
+      {
+       "say": "Muốn nêu ý kiến thì mở đầu bằng {我觉得}. Chê thì đổi {很} thành {不}.",
+       "note": "我觉得 + ý kiến"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "{这个苹果五块，那个苹果四块。} Táo nào rẻ hơn?",
+      "q": "Táo nào rẻ hơn?",
+      "opts": [
+       {
+        "t": "Cái này"
+       },
+       {
+        "t": "Cái kia"
+       }
+      ],
+      "ans": 1,
+      "why": "{那个}, cái kia, bốn tệ.",
+      "note": "这个 5 块 · 那个 4 块",
+      "hear": true
+     },
+     "write": {
+      "ch": "好",
+      "hv": "hảo",
+      "say": "Chữ {好} là chữ nữ đứng cạnh chữ tử.",
+      "tip": "女 nữ + 子 con, 6 nét"
+     }
+    },
+    {
+     "zh": "我请你喝茶",
+     "py": [
+      "wǒ",
+      "qǐng",
+      "nǐ",
+      "hē",
+      "chá"
+     ],
+     "vi": "Mình mời bạn uống trà",
+     "en": "Tea is on me",
+     "teach": [
+      {
+       "say": "{我请你喝茶}. Mình mời bạn uống trà."
+      },
+      {
+       "say": "{请} ở đây là mời, tức là mình trả tiền đấy.",
+       "note": "我请你 + ăn, uống"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn mình nói {今天我请你吃饭}. Ai trả tiền?",
+      "q": "今天我请你吃饭",
+      "opts": [
+       {
+        "t": "Bạn mình"
+       },
+       {
+        "t": "Mình"
+       }
+      ],
+      "ans": 0,
+      "why": "{我请你} là người nói trả tiền.",
+      "note": "我请你: tôi mời",
+      "hear": true
+     },
+     "write": {
+      "ch": "请",
+      "hv": "thỉnh",
+      "say": "Bên trái chữ {请} là lời nói. Mời thì phải nói.",
+      "tip": "讠 lời nói + 青, 10 nét"
+     }
+    }
+   ],
+   "recall": [
+    {
+     "words": [
+      "上午|shàng wǔ|buổi sáng|thượng ngọ|🌤️",
+      "下课|xià kè|tan học|hạ khóa|🔔",
+      "忙|máng|bận|mang|😵‍💫",
+      "也|yě|cũng|dã|🙋 🙋‍♂️",
+      "回|huí|về|hồi|↩️ 🏠"
+     ],
+     "kind": "read",
+     "say": "Nhìn chữ, nói nghĩa.",
+     "ask": [
+      4,
+      1,
+      5
+     ]
+    },
+    {
+     "words": [
+      "电脑|diàn nǎo|máy tính|điện não|💻",
+      "衣服|yī fu|quần áo|y phục|👕",
+      "椅子|yǐ zi|cái ghế|ỷ tử|🪑",
+      "房间|fáng jiān|căn phòng|phòng gian|🛏️",
+      "外边|wài bian|bên ngoài|ngoại biên|🌳"
+     ],
+     "kind": "say",
+     "say": "Nhìn hình, nói tiếng Trung.",
+     "ask": [
+      2,
+      3,
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Nghe chuyện đi chợ",
+   "intro": "Phần sáu. Tiểu Lan kể lại buổi đi chợ. Bạn nghe xem cô ấy tiêu hết bao nhiêu.",
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "{我和朋友九点去买东西。} Mấy giờ họ đi?",
+     "q": "Mấy giờ họ đi?",
+     "opts": [
+      {
+       "t": "9 giờ"
+      },
+      {
+       "t": "6 giờ"
+      }
+     ],
+     "ans": 0,
+     "why": "{九点}, chín giờ.",
+     "note": "九点 9 giờ",
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "{苹果十块，鸡蛋十四块。} Món nào đắt hơn?",
+     "q": "Món nào đắt hơn?",
+     "opts": [
+      {
+       "t": "Táo"
+      },
+      {
+       "t": "Trứng"
+      }
+     ],
+     "ans": 1,
+     "why": "{十四块}, mười bốn tệ.",
+     "note": "十块 · 十四块",
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "{朋友请我喝茶，我没有钱了。} Vì sao bạn phải mời cô ấy?",
+     "q": "Vì sao bạn mời?",
+     "opts": [
+      {
+       "t": "Cô ấy hết tiền"
+      },
+      {
+       "t": "Cô ấy không khát"
+      }
+     ],
+     "ans": 0,
+     "why": "{没有钱了}, hết tiền rồi.",
+     "note": "没有钱了 hết tiền rồi",
+     "hear": true
+    }
+   ],
+   "talk": {
+    "place": "Hết tiền rồi!",
+    "say": "Giờ nghe cả đoạn.",
+    "again": "nosub",
+    "lines": [
+     {
+      "who": "b",
+      "zh": "小兰，你买了什么？",
+      "py": [
+       "xiǎo",
+       "lán",
+       "nǐ",
+       "mǎi",
+       "le",
+       "shén",
+       "me"
+      ],
+      "vi": "Tiểu Lan, bạn mua gì rồi?"
+     },
+     {
+      "who": "a",
+      "zh": "苹果、鸡蛋，还有一件衣服。",
+      "py": [
+       "píng",
+       "guǒ",
+       "jī",
+       "dàn",
+       "hái",
+       "yǒu",
+       "yí",
+       "jiàn",
+       "yī",
+       "fu"
+      ],
+      "vi": "Táo, trứng, còn có một cái áo."
+     },
+     {
+      "who": "b",
+      "zh": "你还想喝茶吗？",
+      "py": [
+       "nǐ",
+       "hái",
+       "xiǎng",
+       "hē",
+       "chá",
+       "ma"
+      ],
+      "vi": "Bạn còn muốn uống trà không?"
+     },
+     {
+      "who": "a",
+      "zh": "想，可是我没有钱了！",
+      "py": [
+       "xiǎng",
+       "kě",
+       "shì",
+       "wǒ",
+       "méi",
+       "yǒu",
+       "qián",
+       "le"
+      ],
+      "vi": "Muốn, nhưng mình hết tiền rồi!"
+     },
+     {
+      "who": "b",
+      "zh": "没关系，我请你！",
+      "py": [
+       "méi",
+       "guān",
+       "xi",
+       "wǒ",
+       "qǐng",
+       "nǐ"
+      ],
+      "vi": "Không sao, mình mời!"
+     }
+    ]
+   }
+  }
+ ],
+ "quick": {
+  "title": "Thử thách cuối",
+  "say": "Chín câu cuối. Chỉ nghe, rồi nói nghĩa.",
+  "q": "Nghĩa là gì?",
+  "ids": [
+   3,
+   5,
+   1,
+   6,
+   2,
+   4,
+   7,
+   8,
+   10
+  ]
+ },
+ "score": [
+  [
+   "34–42",
+   "Mẹ giao tiền chợ được rồi!"
+  ],
+  [
+   "21–33",
+   "Nghe lại phần 3 nhé"
+  ],
+  [
+   "Dưới 21",
+   "Ôn lại bài 10 tới bài 15 nhé"
+  ]
+ ],
+ "end": [
+  {
+   "say": "Bạn được bao nhiêu điểm trên bốn mươi hai? Viết danh sách đi chợ của bạn bằng tiếng Trung vào bình luận nhé, ba món thôi."
+  },
+  {
+   "say": "Bài sau bạn ngồi trên taxi. Tài xế quay lại hỏi {去哪儿？}, còn bạn cầm tờ giấy ghi địa chỉ. Nói sao đây?"
+  }
+ ],
+ "youtube": "Đi chợ Trung Quốc với 50 tệ: hỏi giá, trả giá, ôn bài 10–15 | HSK 1 · Bài 16\n\nBài ôn không có từ mới. Bạn có 50 tệ và danh sách của mẹ: hẹn giờ đi, hỏi giá, trả giá, mua trứng, rồi về nhà trả lời mẹ, tất cả bằng tiếng Trung.\n\nHọc theo thứ tự trong playlist Tiếng Trung từ số 0. Tiếp theo là Bài 17: bắt taxi.\n\nMỗi câu trả lời đúng được 1 điểm, tổng cộng 42 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- Ôn giờ, 想 và 要, 太…了, 在 và 有, 没有…了\n- Nghe 5 giá tiền và viết ra giấy\n- Trả giá 6 quả trứng từ 12 tệ xuống 10 tệ\n- 3 đoạn hội thoại, một đoạn bạn đóng vai\n- Cách viết 10 chữ Hán theo từng nét\n\nTừ mới của khóa lấy theo danh sách HSK 1 chuẩn mới (300 từ). Kết quả tùy thời gian bạn học và ôn. Trước khi đăng ký thi, hãy hỏi điểm thi đang dùng bản nào.\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #hsk1 #tiengtrungchonguoimoibatdau"
+}

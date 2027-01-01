@@ -1,0 +1,1135 @@
+{
+ "slug": "hsk1-18-hui-neng",
+ "title": "会 · 能 · 可以|Ba chữ có thể",
+ "sub": "Biết làm, làm được, được phép",
+ "unit": "Từ",
+ "next": "Bài 19: Trời lạnh rồi",
+ "cover": {
+  "big": [
+   "3 chữ",
+   "\"có thể\""
+  ],
+  "sub": "HSK 1 · Bài 18",
+  "part": [
+   18,
+   22
+  ],
+  "words": [
+   "会|huì|🎓",
+   "能|néng|💪",
+   "可以|kěyǐ|👌"
+  ]
+ },
+ "open": [
+  {
+   "say": "Bạn có bằng lái, nhưng tối nay buồn ngủ quá. Vậy bạn có thể lái xe không?"
+  },
+  {
+   "say": "{会，可是不能。}",
+   "flash": true
+  },
+  {
+   "say": "Biết lái, mà không lái được. Tiếng Việt dùng một chữ có thể, tiếng Trung tách ra ba chữ."
+  },
+  {
+   "say": "Hết phần hai là bạn chọn đúng cả ba. Sau đó mình vào lớp, xin phép cô giáo vài chuyện."
+  },
+  {
+   "say": "Cả bài có sáu mươi hai điểm. Vào học thôi."
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Gọi lại từ cũ",
+   "intro": "Phần một. Ba câu hỏi nhanh về xe cộ của bài mười bảy. Mới vào xem thì cứ đoán, sai không sao.",
+   "recall": [
+    {
+     "words": [
+      "开车|kāi chē|lái xe|khai xa|🚗 🧑*.8",
+      "打电话|dǎ diàn huà|gọi điện|đả điện thoại|📞",
+      "医院|yī yuàn|bệnh viện|y viện|🏥",
+      "大学|dà xué|trường đại học|đại học|🎓",
+      "问|wèn|hỏi|vấn|❓"
+     ],
+     "kind": "read",
+     "say": "Nhìn chữ, nói nghĩa.",
+     "ask": [
+      1,
+      2,
+      4
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Ba chữ, ba chuyện",
+   "intro": "Phần hai. Một chiếc xe, một người, ba câu. Nghe xem khác nhau chỗ nào.",
+   "phrases": [
+    {
+     "zh": "我会开车",
+     "py": [
+      "wǒ",
+      "huì",
+      "kāi",
+      "chē"
+     ],
+     "vi": "Mình biết lái xe",
+     "en": "I know how to drive",
+     "teach": [
+      {
+       "say": "{我会开车}. Mình biết lái xe."
+      },
+      {
+       "say": "{会} là biết làm, vì đã học.",
+       "note": "会 = đã học nên biết làm"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn học lái xe ba tháng và có bằng rồi. Bạn khoe câu nào?",
+      "q": "Có bằng lái rồi!",
+      "opts": [
+       {
+        "t": "我会开车",
+        "s": "wǒ huì kāichē"
+       },
+       {
+        "t": "我可以开车吗",
+        "s": "wǒ kěyǐ kāichē ma"
+       }
+      ],
+      "ans": 0,
+      "why": "{我会开车}. Học rồi thì là {会}.",
+      "note": "học rồi = 会"
+     },
+     "write": {
+      "ch": "会",
+      "hv": "hội",
+      "say": "Phía trên chữ {会} là chữ nhân, một mái đầu người.",
+      "tip": "人 + 云, 6 nét"
+     },
+     "first": true
+    },
+    {
+     "zh": "今天我不能开车",
+     "py": [
+      "jīn",
+      "tiān",
+      "wǒ",
+      "bù",
+      "néng",
+      "kāi",
+      "chē"
+     ],
+     "vi": "Hôm nay mình không lái xe được",
+     "en": "I can't drive today",
+     "teach": [
+      {
+       "say": "{今天我不能开车}. Hôm nay mình không lái xe được."
+      },
+      {
+       "say": "{能} là làm được hay không, tùy tình hình. Buồn ngủ, bận, xe hỏng đều là {不能}.",
+       "note": "能 = lúc này làm được"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn biết nấu ăn, nhưng hôm nay bận quá, không nấu được. Chọn câu nào?",
+      "q": "Bận quá, không nấu được",
+      "opts": [
+       {
+        "t": "我不会做饭",
+        "s": "wǒ bú huì zuòfàn"
+       },
+       {
+        "t": "我不能做饭",
+        "s": "wǒ bù néng zuòfàn"
+       }
+      ],
+      "ans": 1,
+      "why": "{我不能做饭}. Câu kia nghĩa là không biết nấu.",
+      "note": "不会 không biết · 不能 không được"
+     },
+     "write": {
+      "ch": "能",
+      "hv": "năng",
+      "say": "Chữ {能} ngày xưa vẽ một con gấu. Gấu thì khỏe, việc gì cũng làm được.",
+      "tip": "10 nét, 能 năng"
+     }
+    },
+    {
+     "zh": "我可以坐这儿吗？",
+     "py": [
+      "wǒ",
+      "kě",
+      "yǐ",
+      "zuò",
+      "zhè",
+      "r",
+      "ma"
+     ],
+     "vi": "Mình ngồi đây được không?",
+     "en": "May I sit here?",
+     "teach": [
+      {
+       "say": "{我可以坐这儿吗？} Mình ngồi đây được không?"
+      },
+      {
+       "say": "{可以} là được phép. Xin ai điều gì thì dùng chữ này.",
+       "note": "可以…吗？ xin phép"
+      },
+      {
+       "say": "Người ta đồng ý thì đáp {可以}.",
+       "note": "Đáp: 可以！"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn muốn xem điện thoại trong lớp. Xin phép câu nào?",
+      "q": "Xin xem điện thoại",
+      "opts": [
+       {
+        "t": "我会看手机吗？",
+        "s": "wǒ huì kàn shǒujī ma"
+       },
+       {
+        "t": "我可以看手机吗？",
+        "s": "wǒ kěyǐ kàn shǒujī ma"
+       }
+      ],
+      "ans": 1,
+      "why": "Xin phép là {可以}. Còn cô giáo có cho hay không thì chưa chắc.",
+      "note": "xin phép = 可以…吗？"
+     },
+     "write": {
+      "ch": "可",
+      "hv": "khả",
+      "say": "Trong chữ {可} có cái miệng. Muốn được phép thì mở miệng ra xin.",
+      "tip": "口 miệng + 丁, 5 nét"
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "{你会说中文吗？} Chữ {会} ở đây hỏi điều gì?",
+     "q": "你会说中文吗？",
+     "opts": [
+      {
+       "t": "Đã học, biết nói chưa"
+      },
+      {
+       "t": "Bây giờ có rảnh không"
+      }
+     ],
+     "ans": 0,
+     "why": "Hỏi bạn đã biết nói chưa. Tới bài này thì bạn đáp {会} được rồi.",
+     "note": "会说中文: biết nói tiếng Trung",
+     "hear": true
+    }
+   ]
+  },
+  {
+   "title": "Trong lớp có ai?",
+   "intro": "Phần ba. Chữ {学生} thêm một chữ ở trước là biết học cấp nào.",
+   "groups": [
+    {
+     "words": [
+      "汉语|hàn yǔ|tiếng Trung|Hán ngữ|🗣️ 🇨🇳",
+      "汉字|hàn zì|chữ Hán|Hán tự|🀄",
+      "写|xiě|viết|tả|✍️",
+      "说话|shuō huà|nói chuyện|thuyết thoại|💬",
+      "听见|tīng jiàn|nghe thấy|thính kiến|👂"
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Nghe rồi tìm hình.",
+      "ask": [
+       3,
+       2,
+       5
+      ]
+     }
+    },
+    {
+     "words": [
+      "同学|tóng xué|bạn học|đồng học|🧑‍🎓 🧑‍🎓*.8",
+      "大学生|dà xué shēng|sinh viên|đại học sinh|🎓",
+      "中学生|zhōng xué shēng|học sinh cấp hai|trung học sinh|🏫 🧑*.8",
+      "小学生|xiǎo xué shēng|học sinh tiểu học|tiểu học sinh|🎒",
+      "小朋友|xiǎo péng you|bạn nhỏ, em bé|tiểu bằng hữu|🧒"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Nhìn chữ, nói nghĩa.",
+      "ask": [
+       4,
+       1,
+       2
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "{小} là nhỏ, {小学} là trường tiểu học. Vậy {中学} là trường nào?",
+     "q": "中学",
+     "opts": [
+      {
+       "t": "Trường trung học"
+      },
+      {
+       "t": "Trường đại học"
+      }
+     ],
+     "ans": 0,
+     "why": "{中} là giữa. Trường ở giữa là trung học, gồm cấp hai và cấp ba.",
+     "note": "小学 tiểu học · 中学 trung học · 大学 đại học"
+    },
+    {
+     "kind": "pick",
+     "ask": "Tiếng Trung nói là {汉语}, cũng nói là {中文}. Trong bài này, chữ Hán gọi là gì?",
+     "q": "Chữ Hán",
+     "opts": [
+      {
+       "t": "汉语",
+       "s": "Hànyǔ"
+      },
+      {
+       "t": "汉字",
+       "s": "Hànzì"
+      }
+     ],
+     "ans": 1,
+     "why": "{字} là chữ, nên {汉字} là chữ Hán.",
+     "note": "汉语 tiếng Trung · 汉字 chữ Hán"
+    }
+   ],
+   "write": {
+    "ch": "汉",
+    "hv": "Hán",
+    "say": "Bên trái chữ {汉} là ba chấm nước. Hán vốn là tên một con sông.",
+    "tip": "氵 nước + 又, 5 nét"
+   }
+  },
+  {
+   "title": "Ai và chuyện gì",
+   "intro": "Phần bốn. Chữ {事} là việc, là chuyện. Người Trung nói chữ này suốt ngày.",
+   "groups": [
+    {
+     "words": [
+      "中学|zhōng xué|trường trung học|trung học|🏫",
+      "小学|xiǎo xué|trường tiểu học|tiểu học|🏫 🎒*.8",
+      "孩子|hái zi|đứa trẻ, con|hài tử|👶",
+      "医生|yī shēng|bác sĩ|y sinh|👨‍⚕️",
+      "谁|shéi|ai|thùy|👤 ❓*.8"
+     ],
+     "drill": {
+      "kind": "say",
+      "say": "Nhìn hình, nói tiếng Trung.",
+      "ask": [
+       4,
+       3,
+       5
+      ]
+     }
+    },
+    {
+     "words": [
+      "问题|wèn tí|câu hỏi, vấn đề|vấn đề|❓ 📝*.8",
+      "事|shì|việc, chuyện|sự|📋",
+      "没事|méi shì|không sao|một sự|👌",
+      "会|huì|biết làm|hội|🎓",
+      "能|néng|làm được|năng|💪"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Nhìn chữ, nói nghĩa.",
+      "ask": [
+       3,
+       1,
+       4
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Có người giẫm vào chân bạn rồi xin lỗi. Bạn đáp sao cho nhẹ nhàng?",
+     "q": "Người ta xin lỗi bạn",
+     "opts": [
+      {
+       "t": "没事！",
+       "s": "méi shì"
+      },
+      {
+       "t": "有事！",
+       "s": "yǒu shì"
+      }
+     ],
+     "ans": 0,
+     "why": "{没事！} Không sao. Còn {有事} là có chuyện đấy, nghe hơi căng.",
+     "note": "没事 không sao · 有事 có việc"
+    },
+    {
+     "kind": "pick",
+     "ask": "Bạn gọi điện, người kia nói {我现在有事}. Người đó đang thế nào?",
+     "q": "我现在有事",
+     "opts": [
+      {
+       "t": "Đang rảnh"
+      },
+      {
+       "t": "Đang bận việc"
+      }
+     ],
+     "ans": 1,
+     "why": "{有事} là có việc. Lát nữa gọi lại nhé.",
+     "note": "有事: có việc, đang bận",
+     "hear": true
+    }
+   ],
+   "write": {
+    "ch": "事",
+    "hv": "sự",
+    "say": "Chữ {事} ngày xưa vẽ bàn tay cầm một dụng cụ. Có tay cầm đồ là có việc.",
+    "tip": "8 nét, 事 sự"
+   }
+  },
+  {
+   "title": "Xin phép cô giáo",
+   "intro": "Phần năm. Vào lớp rồi. Ba câu này học sinh nào cũng cần.",
+   "phrases": [
+    {
+     "zh": "我可以问一个问题吗？",
+     "py": [
+      "wǒ",
+      "kě",
+      "yǐ",
+      "wèn",
+      "yí",
+      "gè",
+      "wèn",
+      "tí",
+      "ma"
+     ],
+     "vi": "Em hỏi một câu được không ạ?",
+     "en": "May I ask a question?",
+     "teach": [
+      {
+       "say": "{我可以问一个问题吗？} Em hỏi một câu được không ạ?"
+      },
+      {
+       "say": "{问} là hỏi, {问题} là câu hỏi. Hai chữ {问} trong cùng một câu.",
+       "note": "问 hỏi · 问题 câu hỏi"
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Xin uống nước trong lớp. Xếp nhé.",
+      "goal": "Em uống nước được không ạ?",
+      "tiles": [
+       "喝水",
+       "吗？",
+       "我可以"
+      ],
+      "ans": [
+       2,
+       0,
+       1
+      ],
+      "why": "{我可以喝水吗？}",
+      "note": "我可以 + việc + 吗？"
+     },
+     "write": {
+      "ch": "问",
+      "hv": "vấn",
+      "say": "Chữ {问} là cái miệng nằm trong cánh cửa. Đứng ở cửa mà hỏi vào.",
+      "tip": "门 cửa + 口 miệng, 6 nét"
+     }
+    },
+    {
+     "zh": "上课不能打电话",
+     "py": [
+      "shàng",
+      "kè",
+      "bù",
+      "néng",
+      "dǎ",
+      "diàn",
+      "huà"
+     ],
+     "vi": "Trong giờ học không được gọi điện",
+     "en": "No phone calls in class",
+     "teach": [
+      {
+       "say": "{上课不能打电话}. Trong giờ học không được gọi điện."
+      },
+      {
+       "say": "Cấm thì nói {不能} hoặc {不可以}. Hai chữ này đều dùng được.",
+       "note": "cấm: 不能 = 不可以"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Trên cửa có biển {不可以吃东西}. Bạn đang cầm cái bánh. Làm gì?",
+      "q": "不可以吃东西",
+      "opts": [
+       {
+        "t": "Cứ ăn thoải mái"
+       },
+       {
+        "t": "Cất bánh đi"
+       }
+      ],
+      "ans": 1,
+      "why": "{不可以吃东西}, không được ăn. Cất bánh đi, ra ngoài ăn tiếp.",
+      "note": "不可以: không được phép"
+     },
+     "write": {
+      "ch": "打",
+      "hv": "đả",
+      "say": "Bên trái chữ {打} là bàn tay. Gọi điện thì tay phải bấm.",
+      "tip": "扌 tay + 丁, 5 nét"
+     }
+    },
+    {
+     "zh": "没事，你说吧",
+     "py": [
+      "méi",
+      "shì",
+      "nǐ",
+      "shuō",
+      "ba"
+     ],
+     "vi": "Không sao, bạn nói đi",
+     "en": "It's fine, go ahead",
+     "teach": [
+      {
+       "say": "{没事，你说吧}. Không sao, bạn nói đi."
+      },
+      {
+       "say": "{吧} đứng cuối là mời, là giục nhẹ. {坐吧} là ngồi đi.",
+       "note": "việc + 吧: … đi"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn của bạn ngại, không dám hỏi. Bạn nói gì cho bạn ấy mạnh dạn?",
+      "q": "Mời bạn hỏi đi",
+      "opts": [
+       {
+        "t": "没事，你问吧",
+        "s": "méi shì, nǐ wèn ba"
+       },
+       {
+        "t": "你不可以问",
+        "s": "nǐ bù kěyǐ wèn"
+       }
+      ],
+      "ans": 0,
+      "why": "{没事，你问吧}. Không sao, cứ hỏi đi.",
+      "note": "你问吧: bạn hỏi đi"
+     },
+     "write": {
+      "ch": "没",
+      "hv": "một",
+      "say": "Bên trái chữ {没} là ba chấm nước.",
+      "tip": "氵 nước, 7 nét"
+     }
+    }
+   ],
+   "talk": {
+    "place": "Em có câu hỏi",
+    "say": "Trong giờ học, một bạn giơ tay. Nghe xem bạn ấy muốn gì.",
+    "again": "role",
+    "lines": [
+     {
+      "who": "b",
+      "zh": "老师，我可以问一个问题吗？",
+      "py": [
+       "lǎo",
+       "shī",
+       "wǒ",
+       "kě",
+       "yǐ",
+       "wèn",
+       "yí",
+       "gè",
+       "wèn",
+       "tí",
+       "ma"
+      ],
+      "vi": "Cô ơi, em hỏi một câu được không ạ?"
+     },
+     {
+      "who": "a",
+      "zh": "可以，你说吧。",
+      "py": [
+       "kě",
+       "yǐ",
+       "nǐ",
+       "shuō",
+       "ba"
+      ],
+      "vi": "Được, em nói đi."
+     },
+     {
+      "who": "b",
+      "zh": "这个字怎么写？",
+      "py": [
+       "zhè",
+       "ge",
+       "zì",
+       "zěn",
+       "me",
+       "xiě"
+      ],
+      "vi": "Chữ này viết thế nào ạ?"
+     },
+     {
+      "who": "a",
+      "zh": "你看，我写。你会了吗？",
+      "py": [
+       "nǐ",
+       "kàn",
+       "wǒ",
+       "xiě",
+       "nǐ",
+       "huì",
+       "le",
+       "ma"
+      ],
+      "vi": "Em nhìn này, cô viết. Em biết chưa?"
+     },
+     {
+      "who": "b",
+      "zh": "会了，谢谢老师！",
+      "py": [
+       "huì",
+       "le",
+       "xiè",
+       "xie",
+       "lǎo",
+       "shī"
+      ],
+      "vi": "Em biết rồi, em cảm ơn cô!"
+     }
+    ],
+    "role": "b",
+    "turn": "Giờ bạn giơ tay hỏi cô giáo nhé."
+   },
+   "recall": [
+    {
+     "words": [
+      "汉语|hàn yǔ|tiếng Trung|Hán ngữ|🗣️ 🇨🇳",
+      "汉字|hàn zì|chữ Hán|Hán tự|🀄",
+      "写|xiě|viết|tả|✍️",
+      "说话|shuō huà|nói chuyện|thuyết thoại|💬",
+      "听见|tīng jiàn|nghe thấy|thính kiến|👂"
+     ],
+     "kind": "say",
+     "say": "Xem lại năm từ lúc nãy. Lần này bạn nói.",
+     "ask": [
+      1,
+      3,
+      5,
+      2
+     ]
+    },
+    {
+     "words": [
+      "老师|lǎo shī|thầy cô giáo|lão sư|👩‍🏫",
+      "上课|shàng kè|vào học|thượng khóa|🔔",
+      "坐|zuò|ngồi|tọa|🪑",
+      "桌子|zhuō zi|cái bàn|trác tử|svg:table",
+      "朋友|péng you|bạn bè|bằng hữu|🧑‍🤝‍🧑"
+     ],
+     "kind": "find",
+     "say": "Trước khi vào lớp, nghe rồi tìm hình.",
+     "ask": [
+      3,
+      1,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Nói được mà không viết được",
+   "intro": "Phần sáu. Năm câu để kể với người ta là bạn học tới đâu rồi.",
+   "phrases": [
+    {
+     "zh": "你会写汉字吗？",
+     "py": [
+      "nǐ",
+      "huì",
+      "xiě",
+      "hàn",
+      "zì",
+      "ma"
+     ],
+     "vi": "Bạn biết viết chữ Hán không?",
+     "en": "Can you write Chinese characters?",
+     "teach": [
+      {
+       "say": "{你会写汉字吗？} Bạn biết viết chữ Hán không?"
+      },
+      {
+       "say": "Viết chữ phải học mới làm được, nên hỏi bằng {会}.",
+       "note": "会 + việc phải học"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bơi cũng phải học. Hỏi bạn có biết bơi không thì dùng chữ nào?",
+      "q": "Bạn biết bơi không?",
+      "opts": [
+       {
+        "t": "会",
+        "s": "huì"
+       },
+       {
+        "t": "可以",
+        "s": "kěyǐ"
+       }
+      ],
+      "ans": 0,
+      "why": "{会}. Bơi, lái xe, nấu ăn, nói tiếng Trung đều phải học.",
+      "note": "bơi, lái xe, nấu ăn: 会"
+     },
+     "write": {
+      "ch": "写",
+      "hv": "tả",
+      "say": "Phía trên chữ {写} giống cái nắp đậy. Cả chữ chỉ có năm nét.",
+      "tip": "冖 + 与, 5 nét"
+     }
+    },
+    {
+     "zh": "我会说，不会写",
+     "py": [
+      "wǒ",
+      "huì",
+      "shuō",
+      "bú",
+      "huì",
+      "xiě"
+     ],
+     "vi": "Mình biết nói, không biết viết",
+     "en": "I can speak but not write",
+     "teach": [
+      {
+       "say": "{我会说，不会写}. Mình biết nói, không biết viết."
+      },
+      {
+       "say": "Chữ {不} đứng trước {会} đọc thành thanh hai: {不会}.",
+       "note": "不会 đọc là bú huì"
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Nói thật nhé: mình không biết nấu ăn. Xếp giúp mình.",
+      "goal": "Mình không biết nấu ăn",
+      "tiles": [
+       "做饭",
+       "我",
+       "不会"
+      ],
+      "ans": [
+       1,
+       2,
+       0
+      ],
+      "why": "{我不会做饭}.",
+      "note": "ai + 不会 + việc"
+     },
+     "write": {
+      "ch": "说",
+      "hv": "thuyết",
+      "say": "Bên trái chữ {说} là bộ ngôn, nghĩa là lời nói.",
+      "tip": "讠 lời nói + 兑, 9 nét"
+     }
+    },
+    {
+     "zh": "那个人是谁？",
+     "py": [
+      "nà",
+      "ge",
+      "rén",
+      "shì",
+      "shéi"
+     ],
+     "vi": "Người kia là ai?",
+     "en": "Who is that person?",
+     "teach": [
+      {
+       "say": "{那个人是谁？} Người kia là ai?"
+      },
+      {
+       "say": "{谁} nằm đúng chỗ của câu trả lời: {是谁？} Đáp {是老师}.",
+       "note": "是谁？ Đáp: 是 + người đó"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "{谁会说汉语？} Người ta đang hỏi gì?",
+      "q": "谁会说汉语？",
+      "opts": [
+       {
+        "t": "Ai biết nói tiếng Trung"
+       },
+       {
+        "t": "Bạn nói tiếng Trung với ai"
+       }
+      ],
+      "ans": 0,
+      "why": "{谁} đứng đầu câu, vậy là hỏi ai làm việc đó.",
+      "note": "谁 + việc: ai làm?",
+      "hear": true
+     },
+     "write": {
+      "ch": "谁",
+      "hv": "thùy",
+      "say": "Chữ {谁} cũng có bộ ngôn bên trái. Muốn biết là ai thì phải hỏi.",
+      "tip": "讠 lời nói + 隹, 10 nét"
+     }
+    },
+    {
+     "zh": "对不起，我没听见",
+     "py": [
+      "duì",
+      "bu",
+      "qǐ",
+      "wǒ",
+      "méi",
+      "tīng",
+      "jiàn"
+     ],
+     "vi": "Xin lỗi, mình không nghe thấy",
+     "en": "Sorry, I didn't hear you",
+     "teach": [
+      {
+       "say": "{对不起，我没听见}. Xin lỗi, mình không nghe thấy."
+      },
+      {
+       "say": "Giống {看见} của bài mười lăm: {听} là nghe, {听见} là nghe thấy.",
+       "note": "听 nghe · 听见 nghe thấy"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Lớp ồn quá, cô giáo nói gì đó mà bạn không nghe được. Nói câu nào?",
+      "q": "Lớp ồn, không nghe được",
+      "opts": [
+       {
+        "t": "我没听见",
+        "s": "wǒ méi tīngjiàn"
+       },
+       {
+        "t": "我不听",
+        "s": "wǒ bù tīng"
+       }
+      ],
+      "ans": 0,
+      "why": "{我没听见}. Còn {我不听} là tôi không thèm nghe. Cô giáo sẽ buồn lắm.",
+      "note": "没听见 không nghe thấy · 不听 không chịu nghe"
+     },
+     "write": {
+      "ch": "听",
+      "hv": "thính",
+      "say": "Bên trái chữ {听} là cái miệng. Nghe thì cần người ta mở miệng trước.",
+      "tip": "口 miệng + 斤, 7 nét"
+     }
+    },
+    {
+     "zh": "我的孩子想做医生",
+     "py": [
+      "wǒ",
+      "de",
+      "hái",
+      "zi",
+      "xiǎng",
+      "zuò",
+      "yī",
+      "shēng"
+     ],
+     "vi": "Con mình muốn làm bác sĩ",
+     "en": "My child wants to be a doctor",
+     "teach": [
+      {
+       "say": "{我的孩子想做医生}. Con mình muốn làm bác sĩ."
+      },
+      {
+       "say": "{做} với tên nghề là làm nghề đó.",
+       "note": "做 + nghề: 做医生, 做老师"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "{小朋友，你想做什么工作？} Câu này hỏi ai?",
+      "q": "Câu này hỏi ai?",
+      "opts": [
+       {
+        "t": "Một em bé"
+       },
+       {
+        "t": "Một bác sĩ"
+       }
+      ],
+      "ans": 0,
+      "why": "{小朋友} là bạn nhỏ, để gọi trẻ con.",
+      "note": "小朋友: bạn nhỏ, em bé",
+      "hear": true
+     },
+     "write": {
+      "ch": "孩",
+      "hv": "hài",
+      "say": "Bên trái chữ {孩} là chữ tử, nghĩa là con.",
+      "tip": "子 con + 亥, 9 nét"
+     }
+    }
+   ],
+   "recall": [
+    {
+     "words": [
+      "同学|tóng xué|bạn học|đồng học|🧑‍🎓 🧑‍🎓*.8",
+      "大学生|dà xué shēng|sinh viên|đại học sinh|🎓",
+      "中学生|zhōng xué shēng|học sinh cấp hai|trung học sinh|🏫 🧑*.8",
+      "小学生|xiǎo xué shēng|học sinh tiểu học|tiểu học sinh|🎒",
+      "小朋友|xiǎo péng you|bạn nhỏ, em bé|tiểu bằng hữu|🧒"
+     ],
+     "kind": "read",
+     "say": "Đọc chữ. Ai đang học ở đâu?",
+     "ask": [
+      2,
+      4,
+      3,
+      5
+     ]
+    },
+    {
+     "words": [
+      "中学|zhōng xué|trường trung học|trung học|🏫",
+      "小学|xiǎo xué|trường tiểu học|tiểu học|🏫 🎒*.8",
+      "孩子|hái zi|đứa trẻ, con|hài tử|👶",
+      "医生|yī shēng|bác sĩ|y sinh|👨‍⚕️",
+      "谁|shéi|ai|thùy|👤 ❓*.8"
+     ],
+     "kind": "find",
+     "say": "Nghe rồi tìm hình.",
+     "ask": [
+      4,
+      1,
+      2,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Một buổi học của Tiểu Minh",
+   "intro": "Phần bảy. Tiểu Minh đi học muộn. Nghe xem hôm nay cậu ấy gặp chuyện gì.",
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "{小明是大学生，他学汉语。} Tiểu Minh học ở đâu?",
+     "q": "Tiểu Minh học ở đâu?",
+     "opts": [
+      {
+       "t": "Trường cấp hai"
+      },
+      {
+       "t": "Đại học"
+      }
+     ],
+     "ans": 1,
+     "why": "{大学生} là sinh viên đại học.",
+     "note": "大学生 sinh viên",
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "{他会写很多汉字，不会说。} Cậu ấy giỏi phần nào?",
+     "q": "Giỏi phần nào?",
+     "opts": [
+      {
+       "t": "Nói"
+      },
+      {
+       "t": "Viết"
+      }
+     ],
+     "ans": 1,
+     "why": "{会写，不会说}. Biết viết, không biết nói.",
+     "note": "会写，不会说",
+     "hear": true
+    },
+    {
+     "kind": "pick",
+     "ask": "{老师问：“谁没有书？”} Cô giáo hỏi gì?",
+     "q": "Cô giáo hỏi gì?",
+     "opts": [
+      {
+       "t": "Ai không có sách"
+      },
+      {
+       "t": "Sách của ai"
+      }
+     ],
+     "ans": 0,
+     "why": "{谁没有书}, ai không có sách.",
+     "note": "谁没有…？ ai không có…?",
+     "hear": true
+    }
+   ],
+   "talk": {
+    "place": "Vào lớp muộn",
+    "say": "Giờ nghe cả đoạn. Để ý xem Tiểu Minh quên gì.",
+    "again": "nosub",
+    "lines": [
+     {
+      "who": "b",
+      "zh": "老师，对不起。我可以坐这儿吗？",
+      "py": [
+       "lǎo",
+       "shī",
+       "duì",
+       "bu",
+       "qǐ",
+       "wǒ",
+       "kě",
+       "yǐ",
+       "zuò",
+       "zhè",
+       "r",
+       "ma"
+      ],
+      "vi": "Cô ơi, em xin lỗi. Em ngồi đây được không ạ?"
+     },
+     {
+      "who": "a",
+      "zh": "没事，坐吧。你的书呢？",
+      "py": [
+       "méi",
+       "shì",
+       "zuò",
+       "ba",
+       "nǐ",
+       "de",
+       "shū",
+       "ne"
+      ],
+      "vi": "Không sao, em ngồi đi. Sách của em đâu?"
+     },
+     {
+      "who": "b",
+      "zh": "在家里。我能看同学的吗？",
+      "py": [
+       "zài",
+       "jiā",
+       "lǐ",
+       "wǒ",
+       "néng",
+       "kàn",
+       "tóng",
+       "xué",
+       "de",
+       "ma"
+      ],
+      "vi": "Ở nhà ạ. Em xem sách của bạn được không?"
+     },
+     {
+      "who": "a",
+      "zh": "可以。小明，你能听见吗？",
+      "py": [
+       "kě",
+       "yǐ",
+       "xiǎo",
+       "míng",
+       "nǐ",
+       "néng",
+       "tīng",
+       "jiàn",
+       "ma"
+      ],
+      "vi": "Được. Tiểu Minh, em nghe thấy không?"
+     },
+     {
+      "who": "b",
+      "zh": "老师，我在打电话……",
+      "py": [
+       "lǎo",
+       "shī",
+       "wǒ",
+       "zài",
+       "dǎ",
+       "diàn",
+       "huà"
+      ],
+      "vi": "Cô ơi, em đang gọi điện ạ…"
+     }
+    ]
+   },
+   "recall": [
+    {
+     "words": [
+      "问题|wèn tí|câu hỏi, vấn đề|vấn đề|❓ 📝*.8",
+      "事|shì|việc, chuyện|sự|📋",
+      "没事|méi shì|không sao|một sự|👌",
+      "会|huì|biết làm|hội|🎓",
+      "能|néng|làm được|năng|💪"
+     ],
+     "kind": "read",
+     "say": "Năm từ cuối. Nhìn chữ, nói nghĩa.",
+     "ask": [
+      2,
+      3,
+      1
+     ]
+    }
+   ]
+  }
+ ],
+ "quick": {
+  "title": "Thử thách cuối",
+  "say": "Mười câu cuối. Chỉ nghe, rồi nói nghĩa.",
+  "q": "Nghĩa là gì?",
+  "ids": [
+   1,
+   3,
+   6,
+   9,
+   16,
+   17,
+   18,
+   22,
+   2,
+   20
+  ]
+ },
+ "score": [
+  [
+   "50–62",
+   "Ba chữ này hết làm khó bạn rồi!"
+  ],
+  [
+   "31–49",
+   "Nghe lại phần 2 nhé"
+  ],
+  [
+   "Dưới 31",
+   "Xem lại từng nhóm từ nhé"
+  ]
+ ],
+ "end": [
+  {
+   "say": "Bạn được bao nhiêu điểm trên sáu mươi hai? Viết vào bình luận một câu có {会}: bạn biết làm gì?"
+  },
+  {
+   "say": "Sáng mai mở cửa, trời đang nóng bỗng lạnh ngắt. Người Trung chỉ thêm đúng một chữ nhỏ ở cuối câu. Bài sau mình học chữ đó."
+  }
+ ],
+ "youtube": "会, 能, 可以: ba chữ 'có thể' tiếng Trung khác nhau chỗ nào? | Trọn bộ HSK 1 · Bài 18\n\nBạn có bằng lái nhưng tối nay buồn ngủ: 会 hay 能? Bài này tách ba chữ \"có thể\" bằng một chiếc xe, rồi đưa bạn vào lớp học để xin phép, đặt câu hỏi và nói chuyện với cô giáo bằng tiếng Trung.\n\nHọc theo thứ tự trong playlist Tiếng Trung từ số 0. Tiếp theo là Bài 19: thời tiết và khi bị ốm.\n\nMỗi câu trả lời đúng được 1 điểm, tổng cộng 62 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- 20 từ: 汉语, 汉字, 同学, 孩子, 医生, 问题, 没事, 谁…\n- 会 (đã học nên biết), 能 (lúc này làm được), 可以 (được phép)\n- 听 và 听见, 不听 và 没听见\n- 3 đoạn hội thoại, một đoạn bạn làm học sinh\n- Cách viết 13 chữ Hán theo từng nét\n\nTừ mới của khóa lấy theo danh sách HSK 1 chuẩn mới (300 từ). Kết quả tùy thời gian bạn học và ôn. Trước khi đăng ký thi, hãy hỏi điểm thi đang dùng bản nào.\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #hsk1 #tiengtrungchonguoimoibatdau"
+}

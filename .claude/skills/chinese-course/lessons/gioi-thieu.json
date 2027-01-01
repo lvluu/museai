@@ -1,0 +1,1744 @@
+{
+ "slug": "gioi-thieu",
+ "title": "Giới thiệu|bản thân",
+ "sub": "20 câu: tên, quê, công việc, sở thích",
+ "next": "Bài sau: Gia đình, ai là anh, ai là em?",
+ "cover": {
+  "big": [
+   "Giới thiệu",
+   "bản thân"
+  ],
+  "sub": "20 câu tiếng Trung",
+  "words": [
+   "我姓阮|wǒ xìng ruǎn|🙋",
+   "银行|yínháng|🏦",
+   "加微信|jiā wēixìn|📱"
+  ]
+ },
+ "open": [
+  {
+   "say": "Ngày đầu đi làm ở một công ty Trung Quốc. Sếp chỉ vào bạn."
+  },
+  {
+   "say": "{请介绍一下自己。}",
+   "flash": true
+  },
+  {
+   "say": "Mười mấy người quay lại nhìn. Bạn nói được cái tên, rồi đứng im."
+  },
+  {
+   "say": "Bài này có hai mươi câu, từ tên, quê, công việc tới sở thích. Cuối bài, bạn tự giới thiệu nửa phút liền, bằng chuyện thật của mình."
+  },
+  {
+   "say": "Mỗi câu đúng bạn tự cộng một điểm. Cả bài có bốn mươi lăm điểm."
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Nói tên",
+   "intro": "Phần một. Cả phòng đang chờ, nên mình bắt đầu từ cái tên.",
+   "phrases": [
+    {
+     "zh": "请介绍一下自己",
+     "py": [
+      "qǐng",
+      "jiè",
+      "shào",
+      "yí",
+      "xià",
+      "zì",
+      "jǐ"
+     ],
+     "vi": "Bạn giới thiệu về mình đi",
+     "en": "Please introduce yourself",
+     "first": true,
+     "teach": [
+      {
+       "say": "{请介绍一下自己}. Bạn giới thiệu về mình đi."
+      },
+      {
+       "say": "{介绍} đọc Hán Việt là giới thiệu. {自己} là bản thân.",
+       "note": "介绍 giới thiệu · 自己 bản thân"
+      },
+      {
+       "say": "Phỏng vấn, vào lớp mới, ngày đầu đi làm, kiểu gì bạn cũng gặp câu này."
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "hear": true,
+      "ask": "Sếp nhìn bạn rồi nói {请介绍一下自己}. Sếp muốn bạn làm gì?",
+      "q": "Sếp muốn bạn làm gì?",
+      "opts": [
+       {
+        "t": "Giới thiệu bản thân"
+       },
+       {
+        "t": "Giới thiệu công ty"
+       }
+      ],
+      "ans": 0,
+      "why": "{自己} là bản thân mình. Giới thiệu công ty thì là {介绍公司}.",
+      "note": "自己 bản thân · 公司 công ty"
+     },
+     "write": {
+      "ch": "自",
+      "hv": "tự",
+      "say": "Ngày xưa chữ {自} vẽ cái mũi. Người ta chỉ vào mũi mình để nói là tôi.",
+      "tip": "6 nét, hình cái mũi"
+     }
+    },
+    {
+     "zh": "我是新来的",
+     "py": [
+      "wǒ",
+      "shì",
+      "xīn",
+      "lái",
+      "de"
+     ],
+     "vi": "Tôi là người mới",
+     "en": "I'm new here",
+     "teach": [
+      {
+       "say": "{我是新来的}. Tôi là người mới."
+      },
+      {
+       "say": "Vào công ty, vào lớp hay mới dọn về chung cư đều nói được câu này.",
+       "note": "新来的: người mới tới"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "{员工} là nhân viên. Người đã làm ở đây mười năm thì gọi là gì?",
+      "q": "Nhân viên lâu năm",
+      "opts": [
+       {
+        "t": "新员工",
+        "s": "xīn yuángōng"
+       },
+       {
+        "t": "老员工",
+        "s": "lǎo yuángōng"
+       }
+      ],
+      "ans": 1,
+      "why": "{老员工}. {老} ở đây là lâu năm, chứ người ta chưa chắc đã già.",
+      "note": "老员工 làm lâu năm · 新员工 mới vào"
+     },
+     "write": {
+      "ch": "的",
+      "hv": "đích",
+      "say": "Đây là chữ gặp nhiều nhất trong tiếng Trung. Bên trái là chữ bạch, nghĩa là trắng.",
+      "tip": "白 trắng + 勺, 8 nét"
+     }
+    },
+    {
+     "zh": "我姓阮",
+     "py": [
+      "wǒ",
+      "xìng",
+      "ruǎn"
+     ],
+     "vi": "Tôi họ Nguyễn",
+     "en": "My surname is Nguyen",
+     "first": true,
+     "teach": [
+      {
+       "say": "{我姓阮}. Tôi họ Nguyễn."
+      },
+      {
+       "say": "{姓} là họ. Họ Phạm là {范}, họ Hoàng hay Huỳnh đều là {黄}.",
+       "note": "范 Phạm · 黄 Hoàng, Huỳnh"
+      },
+      {
+       "say": "Họ của bạn viết chữ nào? Ghi vào bình luận nhé."
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "{我姓阮}. Theo bạn, đây là họ nào của người Việt?",
+      "q": "我姓阮",
+      "opts": [
+       {
+        "t": "Nguyễn"
+       },
+       {
+        "t": "Trần"
+       }
+      ],
+      "ans": 0,
+      "why": "{阮} là họ Nguyễn. Họ Trần là {陈}, họ Lê là {黎}.",
+      "note": "阮 Nguyễn · 陈 Trần · 黎 Lê"
+     },
+     "write": {
+      "ch": "阮",
+      "hv": "Nguyễn",
+      "say": "Chữ {阮} có sáu nét. Ai họ Nguyễn thì viết cho thật đẹp nhé.",
+      "tip": "阝 + 元, 6 nét"
+     }
+    },
+    {
+     "zh": "叫我小兰就行",
+     "py": [
+      "jiào",
+      "wǒ",
+      "xiǎo",
+      "lán",
+      "jiù",
+      "xíng"
+     ],
+     "vi": "Cứ gọi tôi là Tiểu Lan",
+     "en": "Just call me Xiaolan",
+     "teach": [
+      {
+       "say": "{叫我小兰就行}. Cứ gọi tôi là Tiểu Lan."
+      },
+      {
+       "say": "Tên dài khó đọc thì cho người ta một cái tên ngắn, họ sẽ nhớ bạn nhanh hơn.",
+       "note": "叫我 … 就行: cứ gọi tôi là …"
+      },
+      {
+       "say": "Thêm {小} trước tên nghe thân hơn.",
+       "note": "小 + tên: nghe thân hơn"
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Bạn tên Minh. Tiểu Minh là {小明}. Xếp thành câu nhé.",
+      "goal": "Cứ gọi tôi là Tiểu Minh",
+      "tiles": [
+       "就行",
+       "小明",
+       "叫我"
+      ],
+      "ans": [
+       2,
+       1,
+       0
+      ],
+      "why": "{叫我小明就行}.",
+      "note": "叫我 + tên + 就行"
+     },
+     "write": {
+      "ch": "兰",
+      "hv": "lan",
+      "say": "Chữ {兰} là hoa lan. Ai tên Lan thì đây là chữ của bạn.",
+      "tip": "5 nét. 兰花 hoa lan"
+     }
+    }
+   ],
+   "talk": {
+    "place": "Ngày đầu đi làm",
+    "say": "Nghe một nhân viên mới chào cả phòng.",
+    "again": "nosub",
+    "lines": [
+     {
+      "who": "b",
+      "zh": "请介绍一下自己。",
+      "py": [
+       "qǐng",
+       "jiè",
+       "shào",
+       "yí",
+       "xià",
+       "zì",
+       "jǐ"
+      ],
+      "vi": "Bạn giới thiệu về mình đi."
+     },
+     {
+      "who": "a",
+      "zh": "大家好，我是新来的。",
+      "py": [
+       "dà",
+       "jiā",
+       "hǎo",
+       "wǒ",
+       "shì",
+       "xīn",
+       "lái",
+       "de"
+      ],
+      "vi": "Chào mọi người, tôi là người mới."
+     },
+     {
+      "who": "b",
+      "zh": "你叫什么名字？",
+      "py": [
+       "nǐ",
+       "jiào",
+       "shén",
+       "me",
+       "míng",
+       "zi"
+      ],
+      "vi": "Bạn tên là gì?"
+     },
+     {
+      "who": "a",
+      "zh": "我姓阮，叫我小兰就行。",
+      "py": [
+       "wǒ",
+       "xìng",
+       "ruǎn",
+       "jiào",
+       "wǒ",
+       "xiǎo",
+       "lán",
+       "jiù",
+       "xíng"
+      ],
+      "vi": "Tôi họ Nguyễn, cứ gọi tôi là Tiểu Lan."
+     },
+     {
+      "who": "b",
+      "zh": "欢迎你，小兰！",
+      "py": [
+       "huān",
+       "yíng",
+       "nǐ",
+       "xiǎo",
+       "lán"
+      ],
+      "vi": "Chào mừng bạn, Tiểu Lan!"
+     }
+    ]
+   }
+  },
+  {
+   "title": "Quê quán",
+   "intro": "Phần hai. Nghe tên xong, câu tiếp theo thường là hỏi quê.",
+   "phrases": [
+    {
+     "zh": "你是哪里人？",
+     "py": [
+      "nǐ",
+      "shì",
+      "nǎ",
+      "lǐ",
+      "rén"
+     ],
+     "vi": "Bạn là người ở đâu?",
+     "en": "Where are you from?",
+     "teach": [
+      {
+       "say": "{你是哪里人？} Bạn là người ở đâu?"
+      },
+      {
+       "say": "{哪里} là ở đâu. Trả lời tên tỉnh hay tên nước đều được.",
+       "note": "哪里: ở đâu"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Hai câu này khác nhau đúng một chữ. Câu nào hỏi bạn là người nước nào?",
+      "q": "Bạn là người nước nào?",
+      "opts": [
+       {
+        "t": "你是哪里人？",
+        "s": "nǐ shì nǎlǐ rén"
+       },
+       {
+        "t": "你是哪国人？",
+        "s": "nǐ shì nǎ guó rén"
+       }
+      ],
+      "ans": 1,
+      "why": "{哪国人} là người nước nào. {国} là nước, như trong {中国}.",
+      "note": "哪国人 người nước nào · 哪里人 người ở đâu"
+     },
+     "write": {
+      "ch": "里",
+      "hv": "lý",
+      "say": "Phía trên chữ {里} là ruộng, phía dưới là đất. Có ruộng có đất thì thành làng.",
+      "tip": "田 ruộng + 土 đất, 7 nét"
+     }
+    },
+    {
+     "zh": "我来自河内",
+     "py": [
+      "wǒ",
+      "lái",
+      "zì",
+      "hé",
+      "nèi"
+     ],
+     "vi": "Tôi đến từ Hà Nội",
+     "en": "I'm from Hanoi",
+     "teach": [
+      {
+       "say": "{我来自河内}. Tôi đến từ Hà Nội."
+      },
+      {
+       "say": "{来自} nghe trang trọng một chút. Thân mật thì nói {我是河内人}.",
+       "note": "来自 + nơi: đến từ …"
+      },
+      {
+       "say": "Tên thành phố Việt Nam có tên tiếng Trung riêng. {岘港} là Đà Nẵng, {海防} là Hải Phòng.",
+       "note": "岘港 Đà Nẵng · 海防 Hải Phòng"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "hear": true,
+      "ask": "Nghe nhé. {我来自顺化}. Người này quê ở đâu?",
+      "q": "Người này quê ở đâu?",
+      "opts": [
+       {
+        "t": "Huế"
+       },
+       {
+        "t": "Cần Thơ"
+       }
+      ],
+      "ans": 0,
+      "why": "{顺化} là Thuận Hóa, tên cũ của Huế. Cần Thơ là {芹苴}.",
+      "note": "顺化 Huế · 芹苴 Cần Thơ"
+     },
+     "write": {
+      "ch": "河",
+      "hv": "hà",
+      "say": "Bên trái chữ {河} là ba giọt nước. Hà Nội nghĩa là ở phía trong sông.",
+      "tip": "氵 nước + 可, 8 nét"
+     }
+    },
+    {
+     "zh": "我住在胡志明市",
+     "py": [
+      "wǒ",
+      "zhù",
+      "zài",
+      "hú",
+      "zhì",
+      "míng",
+      "shì"
+     ],
+     "vi": "Tôi sống ở TP. Hồ Chí Minh",
+     "en": "I live in Ho Chi Minh City",
+     "teach": [
+      {
+       "say": "{我住在胡志明市}. Tôi sống ở Thành phố Hồ Chí Minh."
+      },
+      {
+       "say": "{住在} là sống ở. Quê một nơi, sống một nơi thì nói cả hai câu.",
+       "note": "来自: quê · 住在: đang sống"
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Quê bạn ở Huế, giờ bạn sống ở Hà Nội. Xếp câu thứ hai nhé.",
+      "goal": "Tôi sống ở Hà Nội",
+      "tiles": [
+       "河内",
+       "我",
+       "住在"
+      ],
+      "ans": [
+       1,
+       2,
+       0
+      ],
+      "why": "{我住在河内}.",
+      "note": "我住在 + nơi đang sống"
+     },
+     "write": {
+      "ch": "明",
+      "hv": "minh",
+      "say": "Chữ {明} là mặt trời đứng cạnh mặt trăng, nên nghĩa là sáng.",
+      "tip": "日 mặt trời + 月 mặt trăng, 8 nét"
+     }
+    }
+   ],
+   "talk": {
+    "place": "Trong thang máy",
+    "say": "Trong thang máy, đồng nghiệp bắt chuyện. Nghe trước, lát nữa tới lượt bạn.",
+    "again": "role",
+    "role": "a",
+    "turn": "Bạn là nhân viên mới. Nói phần của bạn thành tiếng nhé.",
+    "lines": [
+     {
+      "who": "b",
+      "zh": "你是哪里人？",
+      "py": [
+       "nǐ",
+       "shì",
+       "nǎ",
+       "lǐ",
+       "rén"
+      ],
+      "vi": "Bạn là người ở đâu?"
+     },
+     {
+      "who": "a",
+      "zh": "我来自河内。",
+      "py": [
+       "wǒ",
+       "lái",
+       "zì",
+       "hé",
+       "nèi"
+      ],
+      "vi": "Tôi đến từ Hà Nội."
+     },
+     {
+      "who": "b",
+      "zh": "河内很漂亮！你住在哪里？",
+      "py": [
+       "hé",
+       "nèi",
+       "hěn",
+       "piào",
+       "liang",
+       "nǐ",
+       "zhù",
+       "zài",
+       "nǎ",
+       "lǐ"
+      ],
+      "vi": "Hà Nội đẹp lắm! Bạn sống ở đâu?"
+     },
+     {
+      "who": "a",
+      "zh": "我住在公司附近。",
+      "py": [
+       "wǒ",
+       "zhù",
+       "zài",
+       "gōng",
+       "sī",
+       "fù",
+       "jìn"
+      ],
+      "vi": "Tôi sống gần công ty."
+     },
+     {
+      "who": "b",
+      "zh": "真方便！",
+      "py": [
+       "zhēn",
+       "fāng",
+       "biàn"
+      ],
+      "vi": "Tiện quá!"
+     }
+    ]
+   }
+  },
+  {
+   "title": "Tuổi và gia đình",
+   "intro": "Phần ba. Đồng nghiệp bắt đầu tò mò hơn rồi.",
+   "phrases": [
+    {
+     "zh": "你多大了？",
+     "py": [
+      "nǐ",
+      "duō",
+      "dà",
+      "le"
+     ],
+     "vi": "Bạn bao nhiêu tuổi?",
+     "en": "How old are you?",
+     "teach": [
+      {
+       "say": "{你多大了？} Bạn bao nhiêu tuổi?"
+      },
+      {
+       "say": "Đáp thì nói {我今年二十五岁}, năm nay tôi hai mươi lăm tuổi.",
+       "note": "我今年 + số tuổi + 岁"
+      },
+      {
+       "say": "Hỏi con nít thì nói {你几岁？} Hỏi người lớn tuổi thì nói {您多大年纪？}",
+       "note": "几岁 trẻ em · 多大年纪 người lớn tuổi"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn gặp một bé đang học lớp một. Hỏi tuổi bé, chọn câu nào?",
+      "q": "Hỏi tuổi một em bé",
+      "opts": [
+       {
+        "t": "您多大年纪？",
+        "s": "nín duō dà niánjì"
+       },
+       {
+        "t": "你几岁？",
+        "s": "nǐ jǐ suì"
+       }
+      ],
+      "ans": 1,
+      "why": "{你几岁？} Câu kia để dành hỏi ông bà.",
+      "note": "你几岁？ hỏi trẻ em"
+     },
+     "write": {
+      "ch": "多",
+      "hv": "đa",
+      "say": "Chữ {多} là hai chữ tịch chồng lên nhau, nhìn là thấy nhiều.",
+      "tip": "夕 + 夕, 6 nét"
+     }
+    },
+    {
+     "zh": "我家有四口人",
+     "py": [
+      "wǒ",
+      "jiā",
+      "yǒu",
+      "sì",
+      "kǒu",
+      "rén"
+     ],
+     "vi": "Nhà tôi có bốn người",
+     "en": "There are four people in my family",
+     "first": true,
+     "teach": [
+      {
+       "say": "{我家有四口人}. Nhà tôi có bốn người."
+      },
+      {
+       "say": "Muốn kể ra từng người thì nói tiếp: {爸爸、妈妈、哥哥和我}.",
+       "note": "和: và"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "{口} là cái miệng. {我家有四口人}. Người này đang nói gì?",
+      "q": "我家有四口人",
+      "opts": [
+       {
+        "t": "Nhà có bốn người"
+       },
+       {
+        "t": "Nhà có bốn phòng"
+       }
+      ],
+      "ans": 0,
+      "why": "Người trong nhà đếm bằng miệng, y như mình nói nhà có bốn miệng ăn.",
+      "note": "口: đếm người trong nhà"
+     },
+     "write": {
+      "ch": "口",
+      "hv": "khẩu",
+      "say": "Chữ {口} là cái miệng, chỉ có ba nét. Nét cuối là nét ngang đóng ở dưới.",
+      "tip": "3 nét, hình cái miệng"
+     }
+    },
+    {
+     "zh": "我还没结婚",
+     "py": [
+      "wǒ",
+      "hái",
+      "méi",
+      "jié",
+      "hūn"
+     ],
+     "vi": "Tôi chưa kết hôn",
+     "en": "I'm not married yet",
+     "teach": [
+      {
+       "say": "{我还没结婚}. Tôi chưa kết hôn."
+      },
+      {
+       "say": "{结婚} là kết hôn. Có gia đình rồi thì nói {我结婚了}.",
+       "note": "还没结婚 chưa · 结婚了 rồi"
+      },
+      {
+       "say": "Không muốn kể thì cười, rồi đáp {秘密}. Bí mật.",
+       "note": "秘密: bí mật"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Đồng nghiệp nói {我有男朋友了}. {朋友} là bạn. Cô ấy muốn nói gì?",
+      "q": "我有男朋友了",
+      "opts": [
+       {
+        "t": "Tôi có người yêu rồi"
+       },
+       {
+        "t": "Tôi có nhiều bạn"
+       }
+      ],
+      "ans": 0,
+      "why": "{男朋友} là bạn trai, là người yêu. Bạn bè bình thường thì chỉ nói {朋友}.",
+      "note": "男朋友 bạn trai · 女朋友 bạn gái"
+     },
+     "write": {
+      "ch": "结",
+      "hv": "kết",
+      "say": "Bên trái chữ {结} là sợi tơ. Bên phải là chữ cát, nghĩa là tốt lành.",
+      "tip": "纟 sợi tơ + 吉, 9 nét"
+     }
+    }
+   ],
+   "profile": {
+    "say": "Có thêm một người mới. Nghe từng câu anh ấy nói, rồi đoán xem phiếu của anh ấy ghi gì.",
+    "who": "b",
+    "pic": "👨",
+    "title": "Phiếu của anh ấy",
+    "rows": [
+     {
+      "pic": "📛",
+      "label": "Tên",
+      "q": "Anh ấy tên gì?",
+      "zh": "我姓李，叫李明。",
+      "py": [
+       "wǒ",
+       "xìng",
+       "lǐ",
+       "jiào",
+       "lǐ",
+       "míng"
+      ],
+      "vi": "Tôi họ Lý, tên là Lý Minh.",
+      "show": "李明 · Lý Minh"
+     },
+     {
+      "pic": "📍",
+      "label": "Quê",
+      "q": "Anh ấy quê ở đâu?",
+      "zh": "我来自北京。",
+      "py": [
+       "wǒ",
+       "lái",
+       "zì",
+       "běi",
+       "jīng"
+      ],
+      "vi": "Tôi đến từ Bắc Kinh.",
+      "show": "北京 · Bắc Kinh"
+     },
+     {
+      "pic": "🎂",
+      "label": "Tuổi",
+      "q": "Anh ấy mấy tuổi?",
+      "zh": "我今年二十八岁。",
+      "py": [
+       "wǒ",
+       "jīn",
+       "nián",
+       "èr",
+       "shí",
+       "bā",
+       "suì"
+      ],
+      "vi": "Năm nay tôi 28 tuổi.",
+      "show": "28 tuổi"
+     },
+     {
+      "pic": "🏠",
+      "label": "Nhà",
+      "q": "Nhà anh ấy mấy người?",
+      "zh": "我家有三口人。",
+      "py": [
+       "wǒ",
+       "jiā",
+       "yǒu",
+       "sān",
+       "kǒu",
+       "rén"
+      ],
+      "vi": "Nhà tôi có ba người.",
+      "show": "3 người"
+     }
+    ]
+   }
+  },
+  {
+   "title": "Công việc, học hành",
+   "intro": "Phần bốn. Ai cũng sẽ hỏi bạn làm nghề gì. Bốn câu này lo được gần hết.",
+   "phrases": [
+    {
+     "zh": "我在银行工作",
+     "py": [
+      "wǒ",
+      "zài",
+      "yín",
+      "háng",
+      "gōng",
+      "zuò"
+     ],
+     "vi": "Tôi làm ở ngân hàng",
+     "en": "I work at a bank",
+     "teach": [
+      {
+       "say": "{我在银行工作}. Tôi làm ở ngân hàng."
+      },
+      {
+       "say": "Chỗ làm đặt vào giữa {我在} và {工作}.",
+       "note": "我在 + chỗ làm + 工作"
+      },
+      {
+       "say": "Để ý chữ thứ hai trong {银行}. Nó cũng là chữ thứ hai trong {不行}, một chữ mà hai cách đọc.",
+       "note": "银行 yínháng · 不行 bùxíng"
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Bệnh viện là {医院}. Xếp thành câu nhé.",
+      "goal": "Tôi làm ở bệnh viện",
+      "tiles": [
+       "医院",
+       "工作",
+       "我在"
+      ],
+      "ans": [
+       2,
+       0,
+       1
+      ],
+      "why": "{我在医院工作}. Bác sĩ, y tá hay bảo vệ đều nói được câu này.",
+      "note": "我在 + chỗ làm + 工作"
+     },
+     "write": {
+      "ch": "银",
+      "hv": "ngân",
+      "say": "Bên trái chữ {银} là kim loại. Nó nghĩa là bạc, và ngân hàng ngày xưa giữ bạc.",
+      "tip": "钅 kim loại + 艮, 11 nét"
+     }
+    },
+    {
+     "zh": "我是做销售的",
+     "py": [
+      "wǒ",
+      "shì",
+      "zuò",
+      "xiāo",
+      "shòu",
+      "de"
+     ],
+     "vi": "Tôi làm nghề bán hàng",
+     "en": "I work in sales",
+     "teach": [
+      {
+       "say": "{我是做销售的}. Tôi làm nghề bán hàng."
+      },
+      {
+       "say": "Đổi chữ ở giữa là ra nghề khác. {我是做会计的}, tôi làm kế toán.",
+       "note": "我是做 … 的: tôi làm nghề …"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Người này nói {我是做设计的}. Theo bạn, người này làm nghề gì?",
+      "q": "我是做设计的",
+      "opts": [
+       {
+        "t": "Kế toán"
+       },
+       {
+        "t": "Thiết kế"
+       }
+      ],
+      "ans": 1,
+      "why": "{设计} là thiết kế. Kế toán là {会计}.",
+      "note": "设计 thiết kế · 会计 kế toán"
+     },
+     "write": {
+      "ch": "做",
+      "hv": "tố",
+      "say": "Chữ {做} có người ở bên trái. Việc gì cũng phải có người làm.",
+      "tip": "亻 người + 故, 11 nét"
+     }
+    },
+    {
+     "zh": "我刚毕业",
+     "py": [
+      "wǒ",
+      "gāng",
+      "bì",
+      "yè"
+     ],
+     "vi": "Tôi mới tốt nghiệp",
+     "en": "I just graduated",
+     "teach": [
+      {
+       "say": "{我刚毕业}. Tôi mới tốt nghiệp."
+      },
+      {
+       "say": "{刚} là vừa mới. {我刚到} là tôi vừa tới.",
+       "note": "刚 + việc: vừa mới"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "hear": true,
+      "ask": "Tới giờ trưa, bạn rủ đồng nghiệp đi ăn. Người ta đáp {我刚吃完}. Họ có đi không?",
+      "q": "我刚吃完",
+      "opts": [
+       {
+        "t": "Có, họ đang đói"
+       },
+       {
+        "t": "Không, họ vừa ăn xong"
+       }
+      ],
+      "ans": 1,
+      "why": "{刚吃完} là vừa ăn xong. Hẹn bữa khác vậy.",
+      "note": "刚吃完: vừa ăn xong"
+     },
+     "write": {
+      "ch": "业",
+      "hv": "nghiệp",
+      "say": "Chữ {业} là nghiệp trong tốt nghiệp, nghề nghiệp. Hai nét dọc viết trước.",
+      "tip": "5 nét, nét ngang viết cuối"
+     }
+    },
+    {
+     "zh": "我的专业是中文",
+     "py": [
+      "wǒ",
+      "de",
+      "zhuān",
+      "yè",
+      "shì",
+      "zhōng",
+      "wén"
+     ],
+     "vi": "Tôi học ngành tiếng Trung",
+     "en": "My major is Chinese",
+     "teach": [
+      {
+       "say": "{我的专业是中文}. Tôi học ngành tiếng Trung."
+      },
+      {
+       "say": "{专业} là chuyên ngành. Ngành kinh tế là {经济}, ngành du lịch là {旅游}.",
+       "note": "经济 kinh tế · 旅游 du lịch"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "{数} là số, {学} là học. Vậy {数学} là ngành gì?",
+      "q": "数学",
+      "opts": [
+       {
+        "t": "Toán"
+       },
+       {
+        "t": "Văn"
+       }
+      ],
+      "ans": 0,
+      "why": "{数学} là toán. Ngành văn là {文学}.",
+      "note": "数学 toán · 文学 văn"
+     },
+     "write": {
+      "ch": "文",
+      "hv": "văn",
+      "say": "Chữ {文} là văn trong văn học, chỉ có bốn nét.",
+      "tip": "4 nét. 中文 tiếng Trung"
+     }
+    }
+   ],
+   "talk": {
+    "place": "Ở một bữa tiệc",
+    "say": "Hai người mới quen nhau ở một bữa tiệc. Nghe xem mỗi người làm nghề gì.",
+    "again": "nosub",
+    "lines": [
+     {
+      "who": "b",
+      "zh": "你做什么工作？",
+      "py": [
+       "nǐ",
+       "zuò",
+       "shén",
+       "me",
+       "gōng",
+       "zuò"
+      ],
+      "vi": "Bạn làm nghề gì?"
+     },
+     {
+      "who": "a",
+      "zh": "我在银行工作。你呢？",
+      "py": [
+       "wǒ",
+       "zài",
+       "yín",
+       "háng",
+       "gōng",
+       "zuò",
+       "nǐ",
+       "ne"
+      ],
+      "vi": "Tôi làm ở ngân hàng. Còn bạn?"
+     },
+     {
+      "who": "b",
+      "zh": "我是做销售的。",
+      "py": [
+       "wǒ",
+       "shì",
+       "zuò",
+       "xiāo",
+       "shòu",
+       "de"
+      ],
+      "vi": "Tôi làm nghề bán hàng."
+     },
+     {
+      "who": "a",
+      "zh": "你的专业是什么？",
+      "py": [
+       "nǐ",
+       "de",
+       "zhuān",
+       "yè",
+       "shì",
+       "shén",
+       "me"
+      ],
+      "vi": "Bạn học ngành gì?"
+     },
+     {
+      "who": "b",
+      "zh": "中文，我刚毕业。",
+      "py": [
+       "zhōng",
+       "wén",
+       "wǒ",
+       "gāng",
+       "bì",
+       "yè"
+      ],
+      "vi": "Tiếng Trung, tôi mới tốt nghiệp."
+     }
+    ]
+   }
+  },
+  {
+   "title": "Sở thích, tiếng Trung",
+   "intro": "Phần năm. Nói chuyện công việc mãi cũng chán. Đổi sang sở thích.",
+   "phrases": [
+    {
+     "zh": "你有什么爱好？",
+     "py": [
+      "nǐ",
+      "yǒu",
+      "shén",
+      "me",
+      "ài",
+      "hào"
+     ],
+     "vi": "Bạn có sở thích gì?",
+     "en": "What are your hobbies?",
+     "teach": [
+      {
+       "say": "{你有什么爱好？} Bạn có sở thích gì?"
+      },
+      {
+       "say": "{爱好} là sở thích. Thứ gì bạn làm hoài không chán thì kể ra ở đây.",
+       "note": "爱好: sở thích"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "hear": true,
+      "ask": "Nghe kỹ chữ thứ hai. {爱好}. Nó đọc giống trong {你好} không?",
+      "q": "爱好, chữ 好 đọc sao?",
+      "opts": [
+       {
+        "t": "Giống trong 你好"
+       },
+       {
+        "t": "Khác, giọng rơi xuống"
+       }
+      ],
+      "ans": 1,
+      "why": "{爱好}, giọng rơi thẳng xuống. Một chữ, hai cách đọc.",
+      "note": "爱好 àihào · 你好 nǐhǎo"
+     },
+     "write": {
+      "ch": "爱",
+      "hv": "ái",
+      "say": "Phần dưới chữ {爱} là chữ hữu, nghĩa là bạn. Yêu nhau thì trước hết làm bạn đã.",
+      "tip": "友 bạn ở dưới, 10 nét"
+     }
+    },
+    {
+     "zh": "我喜欢看电影",
+     "py": [
+      "wǒ",
+      "xǐ",
+      "huan",
+      "kàn",
+      "diàn",
+      "yǐng"
+     ],
+     "vi": "Tôi thích xem phim",
+     "en": "I like watching movies",
+     "teach": [
+      {
+       "say": "{我喜欢看电影}. Tôi thích xem phim."
+      },
+      {
+       "say": "Sau {喜欢} là việc bạn thích làm. {听音乐} là nghe nhạc, {做饭} là nấu ăn.",
+       "note": "听音乐 nghe nhạc · 做饭 nấu ăn"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn không thích chạy bộ. Chạy bộ là {跑步}. Nói câu nào?",
+      "q": "Không thích chạy bộ",
+      "opts": [
+       {
+        "t": "我喜欢不跑步",
+        "s": "wǒ xǐhuan bù pǎobù"
+       },
+       {
+        "t": "我不喜欢跑步",
+        "s": "wǒ bù xǐhuan pǎobù"
+       }
+      ],
+      "ans": 1,
+      "why": "{我不喜欢跑步}. Chữ {不} đứng trước {喜欢}.",
+      "note": "不喜欢 + việc: không thích …"
+     },
+     "write": {
+      "ch": "电",
+      "hv": "điện",
+      "say": "Chữ {电} là điện. {电影} là điện ảnh, {电话} là điện thoại.",
+      "tip": "5 nét. 电影 phim · 电话 điện thoại"
+     }
+    },
+    {
+     "zh": "我会说一点中文",
+     "py": [
+      "wǒ",
+      "huì",
+      "shuō",
+      "yì",
+      "diǎn",
+      "zhōng",
+      "wén"
+     ],
+     "vi": "Tôi nói được một chút tiếng Trung",
+     "en": "I can speak a little Chinese",
+     "teach": [
+      {
+       "say": "{我会说一点中文}. Tôi nói được một chút tiếng Trung."
+      },
+      {
+       "say": "{会} là biết làm, vì đã học rồi.",
+       "note": "会: biết làm (đã học)"
+      },
+      {
+       "say": "Người ta khen bạn nói hay thì đáp {哪里哪里}, nghĩa là đâu có, đâu có.",
+       "note": "哪里哪里: đâu có, đâu có"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Bạn chưa học bơi bao giờ. Bơi là {游泳}. Nói câu nào?",
+      "q": "Chưa học bơi",
+      "opts": [
+       {
+        "t": "我不会游泳",
+        "s": "wǒ bú huì yóuyǒng"
+       },
+       {
+        "t": "我会游泳",
+        "s": "wǒ huì yóuyǒng"
+       }
+      ],
+      "ans": 0,
+      "why": "{我不会游泳}. Chưa học thì dùng {不会}.",
+      "note": "不会: không biết làm"
+     },
+     "write": {
+      "ch": "会",
+      "hv": "hội",
+      "say": "Phía trên chữ {会} là chữ nhân, nghĩa là người. Phía dưới là chữ vân, nghĩa là mây.",
+      "tip": "人 người + 云 mây, 6 nét"
+     }
+    },
+    {
+     "zh": "我学中文半年了",
+     "py": [
+      "wǒ",
+      "xué",
+      "zhōng",
+      "wén",
+      "bàn",
+      "nián",
+      "le"
+     ],
+     "vi": "Tôi học tiếng Trung nửa năm rồi",
+     "en": "I've been learning Chinese for half a year",
+     "teach": [
+      {
+       "say": "{我学中文半年了}. Tôi học tiếng Trung nửa năm rồi."
+      },
+      {
+       "say": "Thời gian để ở cuối câu. {一年了} là một năm rồi, {三个月了} là ba tháng rồi.",
+       "note": "一年了 một năm rồi · 三个月了 ba tháng rồi"
+      }
+     ],
+     "game": {
+      "kind": "order",
+      "ask": "Bạn mới học được ba tháng. Xếp thành câu nhé.",
+      "goal": "Tôi học tiếng Trung ba tháng rồi",
+      "tiles": [
+       "三个月了",
+       "我",
+       "学中文"
+      ],
+      "ans": [
+       1,
+       2,
+       0
+      ],
+      "why": "{我学中文三个月了}. Ba tháng mà nói được vậy là giỏi rồi.",
+      "note": "我学中文 + thời gian + 了"
+     },
+     "write": {
+      "ch": "半",
+      "hv": "bán",
+      "say": "Chữ {半} có một nét dọc ở giữa, chẻ mọi thứ làm đôi.",
+      "tip": "5 nét, nét dọc viết cuối"
+     }
+    }
+   ],
+   "profile": {
+    "say": "Tới lượt một cô gái. Vẫn vậy, nghe từng câu rồi đoán xem phiếu ghi gì.",
+    "who": "a",
+    "pic": "👩",
+    "title": "Phiếu của cô ấy",
+    "rows": [
+     {
+      "pic": "💼",
+      "label": "Nghề",
+      "q": "Cô ấy làm ở đâu?",
+      "zh": "我在学校工作。",
+      "py": [
+       "wǒ",
+       "zài",
+       "xué",
+       "xiào",
+       "gōng",
+       "zuò"
+      ],
+      "vi": "Tôi làm ở trường học.",
+      "show": "Ở trường học"
+     },
+     {
+      "pic": "🎧",
+      "label": "Sở thích",
+      "q": "Cô ấy thích làm gì?",
+      "zh": "我喜欢听音乐。",
+      "py": [
+       "wǒ",
+       "xǐ",
+       "huan",
+       "tīng",
+       "yīn",
+       "yuè"
+      ],
+      "vi": "Tôi thích nghe nhạc.",
+      "show": "Nghe nhạc"
+     },
+     {
+      "pic": "💬",
+      "label": "Biết",
+      "q": "Cô ấy biết tiếng gì?",
+      "zh": "我会说一点越南语。",
+      "py": [
+       "wǒ",
+       "huì",
+       "shuō",
+       "yì",
+       "diǎn",
+       "yuè",
+       "nán",
+       "yǔ"
+      ],
+      "vi": "Tôi nói được một chút tiếng Việt.",
+      "show": "Một chút tiếng Việt"
+     },
+     {
+      "pic": "📖",
+      "label": "Học",
+      "q": "Cô ấy học bao lâu rồi?",
+      "zh": "我学越南语两年了。",
+      "py": [
+       "wǒ",
+       "xué",
+       "yuè",
+       "nán",
+       "yǔ",
+       "liǎng",
+       "nián",
+       "le"
+      ],
+      "vi": "Tôi học tiếng Việt hai năm rồi.",
+      "show": "2 năm rồi"
+     }
+    ]
+   }
+  },
+  {
+   "title": "Kết bạn",
+   "intro": "Phần sáu. Còn hai câu, để cuộc nói chuyện đi tiếp.",
+   "phrases": [
+    {
+     "zh": "我没听懂",
+     "py": [
+      "wǒ",
+      "méi",
+      "tīng",
+      "dǒng"
+     ],
+     "vi": "Tôi nghe chưa hiểu",
+     "en": "I didn't catch that",
+     "teach": [
+      {
+       "say": "{我没听懂}. Tôi nghe chưa hiểu."
+      },
+      {
+       "say": "Đừng gật đại. Nói câu này rồi thêm {请慢一点}, xin nói chậm một chút.",
+       "note": "请慢一点: xin chậm một chút"
+      }
+     ],
+     "game": {
+      "kind": "reply",
+      "ask": "Đến lượt bạn. Đồng nghiệp nói một câu dài mà bạn nghe không kịp.",
+      "a": {
+       "zh": "今晚公司聚餐，你去吗？",
+       "vi": "Tối nay công ty ăn chung, bạn đi không?"
+      },
+      "hint": "Xin lỗi, tôi nghe chưa hiểu",
+      "help": "nghe hiểu = 听懂",
+      "b": {
+       "zh": "对不起，我没听懂。",
+       "vi": "Xin lỗi, tôi nghe chưa hiểu."
+      }
+     },
+     "write": {
+      "ch": "听",
+      "hv": "thính",
+      "say": "Chữ {听} nghĩa là nghe, vậy mà bên trái lại là cái miệng.",
+      "tip": "口 miệng + 斤, 7 nét"
+     }
+    },
+    {
+     "zh": "加个微信吧",
+     "py": [
+      "jiā",
+      "ge",
+      "wēi",
+      "xìn",
+      "ba"
+     ],
+     "vi": "Kết bạn WeChat nhé",
+     "en": "Let's add each other on WeChat",
+     "teach": [
+      {
+       "say": "{加个微信吧}. Kết bạn WeChat nhé."
+      },
+      {
+       "say": "{加} là thêm. Mới quen, người ta hay xin WeChat hơn là xin số điện thoại.",
+       "note": "加微信: kết bạn WeChat"
+      }
+     ],
+     "game": {
+      "kind": "pick",
+      "ask": "Người ta đưa điện thoại ra, nói {你扫我}. {扫} là quét. Bạn làm gì?",
+      "q": "你扫我",
+      "opts": [
+       {
+        "t": "Quét mã của họ"
+       },
+       {
+        "t": "Đưa mã cho họ quét"
+       }
+      ],
+      "ans": 0,
+      "why": "{你扫我} là bạn quét mã của tôi. Họ quét mã của bạn thì là {我扫你}.",
+      "note": "你扫我 bạn quét tôi · 我扫你 tôi quét bạn"
+     },
+     "write": {
+      "ch": "加",
+      "hv": "gia",
+      "say": "Bên trái chữ {加} là sức, bên phải là cái miệng. Nó nghĩa là thêm vào.",
+      "tip": "力 sức + 口 miệng, 5 nét"
+     }
+    }
+   ],
+   "talk": {
+    "place": "Cuối giờ làm",
+    "say": "Hết ngày đầu tiên rồi. Nghe trước một lượt, rồi tới lượt bạn.",
+    "again": "role",
+    "role": "a",
+    "turn": "Bạn vẫn là nhân viên mới. Trả lời thành tiếng nhé.",
+    "lines": [
+     {
+      "who": "b",
+      "zh": "今天怎么样？",
+      "py": [
+       "jīn",
+       "tiān",
+       "zěn",
+       "me",
+       "yàng"
+      ],
+      "vi": "Hôm nay thế nào?"
+     },
+     {
+      "who": "a",
+      "zh": "很好，认识了很多人。",
+      "py": [
+       "hěn",
+       "hǎo",
+       "rèn",
+       "shi",
+       "le",
+       "hěn",
+       "duō",
+       "rén"
+      ],
+      "vi": "Tốt lắm, tôi quen được nhiều người."
+     },
+     {
+      "who": "b",
+      "zh": "加个微信吧，你扫我。",
+      "py": [
+       "jiā",
+       "ge",
+       "wēi",
+       "xìn",
+       "ba",
+       "nǐ",
+       "sǎo",
+       "wǒ"
+      ],
+      "vi": "Kết bạn WeChat nhé, bạn quét tôi."
+     },
+     {
+      "who": "a",
+      "zh": "好了！明天见！",
+      "py": [
+       "hǎo",
+       "le",
+       "míng",
+       "tiān",
+       "jiàn"
+      ],
+      "vi": "Xong rồi! Mai gặp nhé!"
+     }
+    ]
+   }
+  },
+  {
+   "title": "Đến lượt bạn",
+   "intro": "Phần bảy. Quay lại căn phòng lúc đầu. Sếp lại nhìn bạn, nhưng lần này khác rồi.",
+   "profile": {
+    "say": "Sếp hỏi từng câu. Bạn trả lời thật, tên thật, quê thật. Nói xong câu nào, cộng điểm câu đó.",
+    "title": "Phiếu của bạn",
+    "rows": [
+     {
+      "pic": "📛",
+      "label": "Tên",
+      "b": {
+       "zh": "请介绍一下自己。",
+       "py": [
+        "qǐng",
+        "jiè",
+        "shào",
+        "yí",
+        "xià",
+        "zì",
+        "jǐ"
+       ],
+       "vi": "Bạn giới thiệu về mình đi."
+      },
+      "hint": "Chào mọi người, nói tên bạn",
+      "frame": "大家好，我叫＿＿。",
+      "fpy": [
+       "dà",
+       "jiā",
+       "hǎo",
+       "wǒ",
+       "jiào"
+      ],
+      "model": {
+       "zh": "大家好，我叫小兰。",
+       "py": [
+        "dà",
+        "jiā",
+        "hǎo",
+        "wǒ",
+        "jiào",
+        "xiǎo",
+        "lán"
+       ],
+       "vi": "Chào mọi người, tôi tên Tiểu Lan."
+      }
+     },
+     {
+      "pic": "📍",
+      "label": "Quê",
+      "b": {
+       "zh": "你是哪里人？",
+       "py": [
+        "nǐ",
+        "shì",
+        "nǎ",
+        "lǐ",
+        "rén"
+       ],
+       "vi": "Bạn là người ở đâu?"
+      },
+      "hint": "Nói quê bạn",
+      "frame": "我来自＿＿。",
+      "fpy": [
+       "wǒ",
+       "lái",
+       "zì"
+      ],
+      "model": {
+       "zh": "我来自河内。",
+       "py": [
+        "wǒ",
+        "lái",
+        "zì",
+        "hé",
+        "nèi"
+       ],
+       "vi": "Tôi đến từ Hà Nội."
+      }
+     },
+     {
+      "pic": "🎂",
+      "label": "Tuổi",
+      "b": {
+       "zh": "你多大了？",
+       "py": [
+        "nǐ",
+        "duō",
+        "dà",
+        "le"
+       ],
+       "vi": "Bạn bao nhiêu tuổi?"
+      },
+      "hint": "Nói tuổi bạn",
+      "frame": "我今年＿＿岁。",
+      "fpy": [
+       "wǒ",
+       "jīn",
+       "nián",
+       "suì"
+      ],
+      "model": {
+       "zh": "我今年二十五岁。",
+       "py": [
+        "wǒ",
+        "jīn",
+        "nián",
+        "èr",
+        "shí",
+        "wǔ",
+        "suì"
+       ],
+       "vi": "Năm nay tôi 25 tuổi."
+      }
+     },
+     {
+      "pic": "💼",
+      "label": "Nghề",
+      "b": {
+       "zh": "你做什么工作？",
+       "py": [
+        "nǐ",
+        "zuò",
+        "shén",
+        "me",
+        "gōng",
+        "zuò"
+       ],
+       "vi": "Bạn làm nghề gì?"
+      },
+      "hint": "Nói chỗ bạn làm hoặc học",
+      "frame": "我在＿＿工作。",
+      "fpy": [
+       "wǒ",
+       "zài",
+       "gōng",
+       "zuò"
+      ],
+      "model": {
+       "zh": "我在银行工作。",
+       "py": [
+        "wǒ",
+        "zài",
+        "yín",
+        "háng",
+        "gōng",
+        "zuò"
+       ],
+       "vi": "Tôi làm ở ngân hàng."
+      }
+     },
+     {
+      "pic": "🎧",
+      "label": "Sở thích",
+      "b": {
+       "zh": "你有什么爱好？",
+       "py": [
+        "nǐ",
+        "yǒu",
+        "shén",
+        "me",
+        "ài",
+        "hào"
+       ],
+       "vi": "Bạn có sở thích gì?"
+      },
+      "hint": "Nói việc bạn thích",
+      "frame": "我喜欢＿＿。",
+      "fpy": [
+       "wǒ",
+       "xǐ",
+       "huan"
+      ],
+      "model": {
+       "zh": "我喜欢看电影。",
+       "py": [
+        "wǒ",
+        "xǐ",
+        "huan",
+        "kàn",
+        "diàn",
+        "yǐng"
+       ],
+       "vi": "Tôi thích xem phim."
+      }
+     },
+     {
+      "pic": "📖",
+      "label": "Học",
+      "b": {
+       "zh": "你学中文多久了？",
+       "py": [
+        "nǐ",
+        "xué",
+        "zhōng",
+        "wén",
+        "duō",
+        "jiǔ",
+        "le"
+       ],
+       "vi": "Bạn học tiếng Trung bao lâu rồi?"
+      },
+      "hint": "Nói bạn học bao lâu rồi",
+      "frame": "我学中文＿＿了。",
+      "fpy": [
+       "wǒ",
+       "xué",
+       "zhōng",
+       "wén",
+       "le"
+      ],
+      "model": {
+       "zh": "我学中文半年了。",
+       "py": [
+        "wǒ",
+        "xué",
+        "zhōng",
+        "wén",
+        "bàn",
+        "nián",
+        "le"
+       ],
+       "vi": "Tôi học tiếng Trung nửa năm rồi."
+      }
+     },
+     {
+      "pic": "🤝",
+      "label": "Câu kết",
+      "b": {
+       "zh": "欢迎你！",
+       "py": [
+        "huān",
+        "yíng",
+        "nǐ"
+       ],
+       "vi": "Chào mừng bạn!"
+      },
+      "hint": "Nói bạn rất vui được quen mọi người",
+      "frame": "很高兴认识大家！",
+      "fpy": [
+       "hěn",
+       "gāo",
+       "xìng",
+       "rèn",
+       "shi",
+       "dà",
+       "jiā"
+      ],
+      "model": {
+       "zh": "很高兴认识大家！",
+       "py": [
+        "hěn",
+        "gāo",
+        "xìng",
+        "rèn",
+        "shi",
+        "dà",
+        "jiā"
+       ],
+       "vi": "Rất vui được quen mọi người!"
+      }
+     }
+    ],
+    "run": {
+     "say": "Giờ nói liền một mạch, từ trên xuống dưới. Bạn có nửa phút. Bắt đầu!",
+     "text": "Nói liền một mạch",
+     "secs": 30,
+     "won": "Cả phòng biết<br>bạn rồi!",
+     "done": "Lúc đầu cả phòng nhìn bạn. Giờ cả phòng biết bạn là ai rồi."
+    }
+   }
+  }
+ ],
+ "quick": {
+  "title": "Thử thách cuối",
+  "say": "Mười câu cuối. Không nhìn chữ, chỉ nghe, và nói nghĩa trước khi hết giờ.",
+  "ids": [
+   5,
+   12,
+   3,
+   17,
+   9,
+   14,
+   20,
+   7,
+   19,
+   16
+  ]
+ },
+ "score": [
+  [
+   "37–45",
+   "Đứng lên nói được rồi!"
+  ],
+  [
+   "22–36",
+   "Nghe lại phần công việc nhé"
+  ],
+  [
+   "Dưới 22",
+   "Xem lại từng phần nhé"
+  ]
+ ],
+ "end": [
+  {
+   "say": "Bạn được bao nhiêu điểm trên bốn mươi lăm? Viết vào bình luận nhé."
+  },
+  {
+   "say": "Tiện tay viết luôn một câu tiếng Trung giới thiệu mình, ngắn thôi cũng được."
+  },
+  {
+   "say": "Giới thiệu mình xong, người ta hay hỏi tới nhà bạn. {哥哥} hay {弟弟}, ai là anh, ai là em? Bài sau mình học. {再见！}"
+  }
+ ],
+ "youtube": "Trọn bộ 20 câu giới thiệu bản thân bằng tiếng Trung (kèm cách viết)\n\nNgày đầu đi làm, sếp nói 请介绍一下自己 và cả phòng quay lại nhìn bạn. Bài học này có 20 câu tiếng Trung để nói tên, họ, quê, tuổi, gia đình, công việc và sở thích. Phần cuối, bạn tự giới thiệu nửa phút liền bằng thông tin thật của mình.\n\nĐây là bài học tương tác: bạn đoán nghĩa, nghe hai người tự giới thiệu rồi điền phiếu, viết theo từng nét và đóng vai nhân viên mới. Mỗi câu trả lời đúng được 1 điểm, tổng cộng 45 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\nTrong bài có\n- 20 câu với chữ Hán, pinyin có màu theo thanh điệu và nghĩa tiếng Việt\n- Họ người Việt viết bằng chữ Hán: Nguyễn 阮, Trần 陈, Lê 黎, Phạm 范, Hoàng 黄\n- Tên tiếng Trung của Hà Nội, Huế, Đà Nẵng, Hải Phòng, Cần Thơ, TP. Hồ Chí Minh\n- Hai chữ có hai cách đọc: 好 trong 爱好 và 你好, 行 trong 银行 và 不行\n- 4 đoạn hội thoại ở công ty và một phiếu giới thiệu để bạn điền\n- Cách viết 20 chữ Hán theo từng nét\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #tiengtrunggiaotiep #gioithieubanthantiengtrung"
+}

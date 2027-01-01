@@ -1,0 +1,312 @@
+{
+ "slug": "nghe-toi-mua",
+ "kind": "listen",
+ "minutes": 60,
+ "title": "Tiếng Trung|nghe khi ngủ",
+ "sub": "Một buổi tối ngày mưa",
+ "cover": {
+  "big": [
+   "Đêm mưa",
+   "dễ ngủ"
+  ],
+  "sub": "200 câu · 60 phút",
+  "words": [
+   "下雨|xiàyǔ|🌧️",
+   "盒子|hézi|📦",
+   "小猫|xiǎo māo|🐱"
+  ]
+ },
+ "open": [
+  {
+   "say": "{下班了。} {雨不大。} {我回来了。}",
+   "flash": true
+  },
+  {
+   "say": "Hai trăm câu tiếng Trung, kể một buổi tối ngày mưa."
+  },
+  {
+   "say": "Trước cửa nhà có một chiếc hộp không ghi tên."
+  },
+  {
+   "say": "Mỗi câu bạn nghe ba lần, kèm nghĩa tiếng Việt."
+  },
+  {
+   "say": "Bạn nằm thoải mái, nhắm mắt lại và nghe thôi."
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Tan làm",
+   "intro": "Phần một. Tan làm.",
+   "lines": [
+    "下班了。|xià bān le|Tan làm rồi.|Work is over.",
+    "今天走得早。|jīn tiān zǒu de zǎo|Hôm nay tôi về sớm.|I left early today.",
+    "同事跟我说再见。|tóng shì gēn wǒ shuō zài jiàn|Đồng nghiệp chào tạm biệt tôi.|My coworker says goodbye.",
+    "天还没全黑。|tiān hái méi quán hēi|Trời chưa tối hẳn.|It's not fully dark yet.",
+    "路灯刚亮。|lù dēng gāng liàng|Đèn đường vừa sáng.|The street lights just came on.",
+    "我走到公交站。|wǒ zǒu dào gōng jiāo zhàn|Tôi đi bộ tới trạm xe buýt.|I walk to the bus stop.",
+    "车上人不多。|chē shàng rén bù duō|Trên xe không đông người.|The bus isn't crowded.",
+    "我坐在窗边。|wǒ zuò zài chuāng biān|Tôi ngồi cạnh cửa sổ.|I sit by the window.",
+    "窗户上有水珠。|chuāng hu shàng yǒu shuǐ zhū|Trên cửa sổ có những giọt nước.|There are drops on the window.",
+    "开始下小雨了。|kāi shǐ xià xiǎo yǔ le|Bắt đầu mưa nhỏ rồi.|A light rain has started.",
+    "我没带伞。|wǒ méi dài sǎn|Tôi không mang ô.|I didn't bring an umbrella.",
+    "没关系，雨不大。|méi guān xi yǔ bú dà|Không sao, mưa không to.|It's fine, the rain is light.",
+    "有个孩子在唱歌。|yǒu ge hái zi zài chàng gē|Có một đứa trẻ đang hát.|A child is singing.",
+    "司机也笑了。|sī jī yě xiào le|Bác tài cũng cười.|The driver smiles too.",
+    "下一站就是我家。|xià yí zhàn jiù shì wǒ jiā|Trạm sau là tới nhà tôi.|The next stop is my home.",
+    "我慢慢走回家。|wǒ màn màn zǒu huí jiā|Tôi thong thả đi bộ về nhà.|I walk home slowly.",
+    "面包店还开着。|miàn bāo diàn hái kāi zhe|Tiệm bánh mì vẫn còn mở.|The bakery is still open.",
+    "我买了两个面包。|wǒ mǎi le liǎng gè miàn bāo|Tôi mua hai cái bánh mì.|I buy two buns.",
+    "面包还是热的。|miàn bāo hái shi rè de|Bánh mì vẫn còn nóng.|The buns are still warm.",
+    "真香啊。|zhēn xiāng a|Thơm thật.|They smell so good."
+   ]
+  },
+  {
+   "title": "Chiếc hộp trước cửa",
+   "intro": "Phần hai. Chiếc hộp trước cửa.",
+   "lines": [
+    "我上了三楼。|wǒ shàng le sān lóu|Tôi lên tầng ba.|I go up to the third floor.",
+    "楼道里很安静。|lóu dào lǐ hěn ān jìng|Hành lang rất yên tĩnh.|The hallway is quiet.",
+    "我找不到钥匙。|wǒ zhǎo bú dào yào shi|Tôi tìm không thấy chìa khóa.|I can't find my keys.",
+    "钥匙在包里。|yào shi zài bāo lǐ|Chìa khóa ở trong túi.|The keys are in my bag.",
+    "门口有个盒子。|mén kǒu yǒu ge hé zi|Trước cửa có một chiếc hộp.|There's a box at the door.",
+    "盒子不大，也不重。|hé zi bú dà yě bú zhòng|Hộp không to, cũng không nặng.|It's not big, and not heavy.",
+    "上面没写名字。|shàng miàn méi xiě míng zi|Bên trên không ghi tên.|There's no name on it.",
+    "是谁放在这里的？|shì shéi fàng zài zhè lǐ de|Ai để ở đây vậy?|Who left it here?",
+    "我敲了敲邻居的门。|wǒ qiāo le qiāo lín jū de mén|Tôi gõ cửa nhà hàng xóm.|I knock on my neighbor's door.",
+    "王奶奶开了门。|wáng nǎi nai kāi le mén|Bà Vương mở cửa.|Granny Wang opens the door.",
+    "奶奶，这是您的吗？|nǎi nai zhè shì nín de ma|Bà ơi, cái này của bà ạ?|Granny, is this yours?",
+    "不是我的。|bú shì wǒ de|Không phải của bà.|It's not mine.",
+    "下午有人送来的。|xià wǔ yǒu rén sòng lái de|Buổi chiều có người mang tới.|Someone brought it this afternoon.",
+    "可能是你的快递。|kě néng shì nǐ de kuài dì|Chắc là đồ gửi cho cháu.|It may be your package.",
+    "谢谢您告诉我。|xiè xie nín gào su wǒ|Cảm ơn bà đã cho cháu biết.|Thank you for telling me.",
+    "别客气，快回去吧。|bié kè qi kuài huí qù ba|Đừng khách sáo, mau về đi.|Don't mention it, go on home.",
+    "给您一个面包。|gěi nín yí gè miàn bāo|Cháu biếu bà một cái bánh mì.|Here's a bun for you.",
+    "哎呀，太客气了。|āi yā tài kè qi le|Ôi, khách sáo quá.|Oh, you're too kind.",
+    "我抱着盒子进门。|wǒ bào zhe hé zi jìn mén|Tôi ôm chiếc hộp vào nhà.|I carry the box inside.",
+    "先不打开它。|xiān bù dǎ kāi tā|Khoan mở nó ra đã.|I won't open it just yet."
+   ]
+  },
+  {
+   "title": "Về tới nhà",
+   "intro": "Phần ba. Về tới nhà.",
+   "lines": [
+    "我打开灯。|wǒ dǎ kāi dēng|Tôi bật đèn.|I turn on the light.",
+    "我把鞋脱了。|wǒ bǎ xié tuō le|Tôi cởi giày.|I take off my shoes.",
+    "换上拖鞋。|huàn shàng tuō xié|Xỏ dép đi trong nhà.|I put on slippers.",
+    "地板有点凉。|dì bǎn yǒu diǎn liáng|Sàn nhà hơi lạnh.|The floor is a little cold.",
+    "我把外套挂好。|wǒ bǎ wài tào guà hǎo|Tôi treo áo khoác lên.|I hang up my coat.",
+    "衣服湿了一点。|yī fu shī le yì diǎn|Quần áo hơi ướt.|My clothes are a bit wet.",
+    "猫跑过来了。|māo pǎo guò lái le|Con mèo chạy lại.|The cat runs over.",
+    "它叫小米。|tā jiào xiǎo mǐ|Nó tên là Tiểu Mễ.|Her name is Xiaomi.",
+    "小米，我回来了。|xiǎo mǐ wǒ huí lái le|Tiểu Mễ, tôi về rồi đây.|Xiaomi, I'm home.",
+    "它坐在我脚边。|tā zuò zài wǒ jiǎo biān|Nó ngồi bên chân tôi.|She sits by my feet.",
+    "你也饿了吧？|nǐ yě è le ba|Mày cũng đói rồi nhỉ?|You're hungry too, right?",
+    "我给它倒猫粮。|wǒ gěi tā dào māo liáng|Tôi đổ thức ăn cho mèo.|I pour her some cat food.",
+    "它吃得很快。|tā chī de hěn kuài|Nó ăn rất nhanh.|She eats fast.",
+    "慢点，没人抢。|màn diǎn méi rén qiǎng|Từ từ thôi, không ai giành đâu.|Slow down, nobody will take it.",
+    "我给它换了水。|wǒ gěi tā huàn le shuǐ|Tôi thay nước cho nó.|I change her water.",
+    "我洗了洗手。|wǒ xǐ le xǐ shǒu|Tôi rửa tay.|I wash my hands.",
+    "水慢慢变热了。|shuǐ màn màn biàn rè le|Nước ấm dần lên.|The water slowly gets warm.",
+    "我烧了一壶水。|wǒ shāo le yì hú shuǐ|Tôi đun một ấm nước.|I boil a kettle of water.",
+    "我坐在沙发上。|wǒ zuò zài shā fā shàng|Tôi ngồi trên ghế sô pha.|I sit on the sofa.",
+    "先休息，再做饭。|xiān xiū xi zài zuò fàn|Nghỉ đã, rồi nấu cơm.|Rest first, then cook."
+   ]
+  },
+  {
+   "title": "Nấu bữa tối",
+   "intro": "Phần bốn. Nấu bữa tối.",
+   "lines": [
+    "冰箱里有什么？|bīng xiāng lǐ yǒu shén me|Trong tủ lạnh có gì?|What's in the fridge?",
+    "有鸡蛋和西红柿。|yǒu jī dàn hé xī hóng shì|Có trứng và cà chua.|Eggs and tomatoes.",
+    "还有半棵白菜。|hái yǒu bàn kē bái cài|Còn nửa cây cải thảo.|And half a cabbage.",
+    "今晚炒鸡蛋吃。|jīn wǎn chǎo jī dàn chī|Tối nay ăn trứng xào.|Fried eggs tonight.",
+    "先洗米。|xiān xǐ mǐ|Vo gạo trước.|First, wash the rice.",
+    "米要洗两遍。|mǐ yào xǐ liǎng biàn|Gạo phải vo hai lần.|Rinse the rice twice.",
+    "加一点水。|jiā yì diǎn shuǐ|Thêm chút nước.|Add a little water.",
+    "按一下开关。|àn yí xià kāi guān|Bấm công tắc một cái.|Press the switch.",
+    "我切西红柿。|wǒ qiē xī hóng shì|Tôi thái cà chua.|I cut the tomatoes.",
+    "用刀要小心。|yòng dāo yào xiǎo xīn|Dùng dao phải cẩn thận.|Be careful with the knife.",
+    "打三个鸡蛋。|dǎ sān gè jī dàn|Đập ba quả trứng.|Beat three eggs.",
+    "锅热了，放油。|guō rè le fàng yóu|Chảo nóng rồi, cho dầu vào.|The pan is hot, add oil.",
+    "先炒鸡蛋。|xiān chǎo jī dàn|Xào trứng trước.|Fry the eggs first.",
+    "再放西红柿。|zài fàng xī hóng shì|Rồi cho cà chua vào.|Then add the tomatoes.",
+    "放一点盐。|fàng yì diǎn yán|Cho một chút muối.|Add a pinch of salt.",
+    "厨房里很香。|chú fáng lǐ hěn xiāng|Trong bếp thơm lắm.|The kitchen smells good.",
+    "小米坐在门口看。|xiǎo mǐ zuò zài mén kǒu kàn|Tiểu Mễ ngồi ở cửa nhìn.|Xiaomi watches from the doorway.",
+    "这个你不能吃。|zhè ge nǐ bù néng chī|Cái này mày không ăn được.|You can't eat this.",
+    "饭好了。|fàn hǎo le|Cơm chín rồi.|The rice is ready.",
+    "关火，拿碗。|guān huǒ ná wǎn|Tắt bếp, lấy bát.|Turn off the stove, get a bowl."
+   ]
+  },
+  {
+   "title": "Bữa tối một mình",
+   "intro": "Phần năm. Bữa tối một mình.",
+   "lines": [
+    "我把菜放在桌上。|wǒ bǎ cài fàng zài zhuō shàng|Tôi đặt món ăn lên bàn.|I put the dish on the table.",
+    "只有我一个人吃。|zhǐ yǒu wǒ yí gè rén chī|Chỉ có một mình tôi ăn.|I'm eating alone.",
+    "可是我不孤单。|kě shì wǒ bù gū dān|Nhưng tôi không cô đơn.|But I'm not lonely.",
+    "外面还在下雨。|wài miàn hái zài xià yǔ|Bên ngoài vẫn đang mưa.|It's still raining outside.",
+    "家里很暖和。|jiā lǐ hěn nuǎn huo|Trong nhà rất ấm.|It's warm at home.",
+    "我吃了一口菜。|wǒ chī le yì kǒu cài|Tôi ăn một miếng.|I take a bite.",
+    "有点咸。|yǒu diǎn xián|Hơi mặn.|A little salty.",
+    "配米饭正好。|pèi mǐ fàn zhèng hǎo|Ăn với cơm thì vừa.|Just right with rice.",
+    "我打开收音机。|wǒ dǎ kāi shōu yīn jī|Tôi bật radio.|I turn on the radio.",
+    "里面在放老歌。|lǐ miàn zài fàng lǎo gē|Đài đang phát nhạc xưa.|It's playing an old song.",
+    "这首歌妈妈也会唱。|zhè shǒu gē mā ma yě huì chàng|Bài này mẹ cũng biết hát.|My mom can sing this one too.",
+    "我跟着唱了一句。|wǒ gēn zhe chàng le yí jù|Tôi hát theo một câu.|I sing along for one line.",
+    "唱错了，没人听见。|chàng cuò le méi rén tīng jiàn|Hát sai rồi, không ai nghe thấy.|I got it wrong, but nobody heard.",
+    "只有小米看着我。|zhǐ yǒu xiǎo mǐ kàn zhe wǒ|Chỉ có Tiểu Mễ nhìn tôi.|Only Xiaomi is looking at me.",
+    "我又吃了半碗饭。|wǒ yòu chī le bàn wǎn fàn|Tôi ăn thêm nửa bát cơm.|I have another half bowl of rice.",
+    "面包留到明天。|miàn bāo liú dào míng tiān|Bánh mì để dành ngày mai.|I'll save the bun for tomorrow.",
+    "桌上还有一个橘子。|zhuō shàng hái yǒu yí gè jú zi|Trên bàn còn một quả quýt.|There's still a tangerine on the table.",
+    "橘子很甜。|jú zi hěn tián|Quýt rất ngọt.|The tangerine is sweet.",
+    "分你一点？你不要。|fēn nǐ yì diǎn nǐ bú yào|Chia mày một ít nhé? Mày không cần à.|Want some? No, you don't.",
+    "吃完了，真舒服。|chī wán le zhēn shū fu|Ăn xong rồi, dễ chịu thật.|All done. That feels good."
+   ]
+  },
+  {
+   "title": "Dọn bếp",
+   "intro": "Phần sáu. Dọn bếp.",
+   "lines": [
+    "碗不多，马上洗。|wǎn bù duō mǎ shàng xǐ|Bát không nhiều, rửa luôn.|Not many dishes, I'll wash them now.",
+    "水声很好听。|shuǐ shēng hěn hǎo tīng|Tiếng nước nghe rất hay.|The sound of water is nice.",
+    "先洗杯子。|xiān xǐ bēi zi|Rửa cốc trước.|Cups first.",
+    "再洗盘子。|zài xǐ pán zi|Rồi rửa đĩa.|Then the plates.",
+    "筷子放在这里。|kuài zi fàng zài zhè lǐ|Đũa để ở đây.|The chopsticks go here.",
+    "我擦了擦桌子。|wǒ cā le cā zhuō zi|Tôi lau bàn.|I wipe the table.",
+    "垃圾满了。|lā jī mǎn le|Thùng rác đầy rồi.|The trash is full.",
+    "我下楼倒垃圾。|wǒ xià lóu dào lā jī|Tôi xuống nhà đổ rác.|I take the trash downstairs.",
+    "楼下有一棵大树。|lóu xià yǒu yì kē dà shù|Dưới nhà có một cái cây to.|There's a big tree downstairs.",
+    "树叶上都是雨水。|shù yè shàng dōu shì yǔ shuǐ|Trên lá toàn là nước mưa.|The leaves are covered in rain.",
+    "空气真新鲜。|kōng qì zhēn xīn xiān|Không khí trong lành thật.|The air is so fresh.",
+    "我站了几分钟。|wǒ zhàn le jǐ fēn zhōng|Tôi đứng đó vài phút.|I stand there for a few minutes.",
+    "有人带着狗散步。|yǒu rén dài zhe gǒu sàn bù|Có người dắt chó đi dạo.|Someone is walking a dog.",
+    "小狗看了看我。|xiǎo gǒu kàn le kàn wǒ|Chú chó nhìn tôi.|The dog looks at me.",
+    "我跟它打招呼。|wǒ gēn tā dǎ zhāo hu|Tôi chào nó.|I say hello to it.",
+    "上楼吧，有点冷。|shàng lóu ba yǒu diǎn lěng|Lên nhà thôi, hơi lạnh.|Let's go up, it's a bit cold.",
+    "我把门锁好。|wǒ bǎ mén suǒ hǎo|Tôi khóa cửa lại.|I lock the door.",
+    "厨房干净了。|chú fáng gān jìng le|Bếp sạch rồi.|The kitchen is clean.",
+    "茶也泡好了。|chá yě pào hǎo le|Trà cũng pha xong rồi.|The tea is ready too.",
+    "现在打开盒子吧。|xiàn zài dǎ kāi hé zi ba|Giờ mở hộp thôi.|Now, let's open the box."
+   ]
+  },
+  {
+   "title": "Trong chiếc hộp",
+   "intro": "Phần bảy. Trong chiếc hộp.",
+   "lines": [
+    "剪刀在抽屉里。|jiǎn dāo zài chōu ti lǐ|Kéo ở trong ngăn kéo.|The scissors are in the drawer.",
+    "我轻轻剪开盒子。|wǒ qīng qīng jiǎn kāi hé zi|Tôi nhẹ tay cắt hộp ra.|I gently cut the box open.",
+    "最上面是一张纸。|zuì shàng miàn shì yì zhāng zhǐ|Trên cùng là một tờ giấy.|On top is a piece of paper.",
+    "是妈妈写的。|shì mā ma xiě de|Là mẹ viết.|It's from my mom.",
+    "天冷了，注意保暖。|tiān lěng le zhù yì bǎo nuǎn|Trời lạnh rồi, nhớ giữ ấm.|It's getting cold, keep warm.",
+    "她的字还是那么大。|tā de zì hái shi nà me dà|Chữ mẹ vẫn to như thế.|Her writing is as big as ever.",
+    "下面有一条围巾。|xià miàn yǒu yì tiáo wéi jīn|Bên dưới có một chiếc khăn quàng.|Underneath is a scarf.",
+    "围巾是黄色的。|wéi jīn shì huáng sè de|Khăn màu vàng.|The scarf is yellow.",
+    "是她自己织的。|shì tā zì jǐ zhī de|Là mẹ tự đan.|She knitted it herself.",
+    "摸起来很软。|mō qǐ lái hěn ruǎn|Sờ vào rất mềm.|It feels soft.",
+    "我围上试了试。|wǒ wéi shàng shì le shì|Tôi quàng thử.|I try it on.",
+    "不长也不短。|bù cháng yě bù duǎn|Không dài cũng không ngắn.|Not too long, not too short.",
+    "还有一包花生。|hái yǒu yì bāo huā shēng|Còn một gói lạc.|There's also a bag of peanuts.",
+    "花生是家里种的。|huā shēng shì jiā lǐ zhòng de|Lạc nhà trồng.|The peanuts are homegrown.",
+    "我吃了两颗。|wǒ chī le liǎng kē|Tôi ăn hai hạt.|I eat two of them.",
+    "还是小时候的味道。|hái shi xiǎo shí hou de wèi dào|Vẫn là vị hồi nhỏ.|They taste like my childhood.",
+    "那时候我也有围巾。|nà shí hou wǒ yě yǒu wéi jīn|Hồi đó tôi cũng có khăn quàng.|I had a scarf back then too.",
+    "那条也是黄色的。|nà tiáo yě shì huáng sè de|Chiếc đó cũng màu vàng.|That one was yellow too.",
+    "原来她都记得。|yuán lái tā dōu jì de|Thì ra mẹ vẫn nhớ hết.|She remembered it all.",
+    "我拿起了电话。|wǒ ná qǐ le diàn huà|Tôi cầm điện thoại lên.|I pick up the phone."
+   ]
+  },
+  {
+   "title": "Gọi cho mẹ",
+   "intro": "Phần tám. Gọi cho mẹ.",
+   "lines": [
+    "妈，是我。|mā shì wǒ|Mẹ ơi, con đây.|Mom, it's me.",
+    "您睡了吗？|nín shuì le ma|Mẹ ngủ chưa ạ?|Are you asleep?",
+    "还没睡，在等你呢。|hái méi shuì zài děng nǐ ne|Chưa ngủ, mẹ đang đợi con.|Not yet, I was waiting for you.",
+    "盒子收到了吗？|hé zi shōu dào le ma|Con nhận được hộp chưa?|Did you get the box?",
+    "收到了，我很喜欢。|shōu dào le wǒ hěn xǐ huan|Con nhận rồi, con thích lắm.|I did, I love it.",
+    "颜色会不会太亮？|yán sè huì bú huì tài liàng|Màu có sáng quá không?|Is the color too bright?",
+    "不会，特别好看。|bú huì tè bié hǎo kàn|Không đâu, đẹp lắm ạ.|Not at all, it's beautiful.",
+    "您织了多久？|nín zhī le duō jiǔ|Mẹ đan bao lâu vậy?|How long did it take you?",
+    "每天晚上织一点。|měi tiān wǎn shang zhī yì diǎn|Mỗi tối mẹ đan một ít.|I knitted a little every night.",
+    "眼睛累不累？|yǎn jing lèi bú lèi|Mắt có mỏi không ạ?|Were your eyes tired?",
+    "不累，我戴着眼镜呢。|bú lèi wǒ dài zhe yǎn jìng ne|Không mỏi, mẹ đeo kính mà.|No, I wear my glasses.",
+    "你吃晚饭了吗？|nǐ chī wǎn fàn le ma|Con ăn tối chưa?|Have you had dinner?",
+    "吃了，自己做的。|chī le zì jǐ zuò de|Con ăn rồi, con tự nấu.|Yes, I cooked it myself.",
+    "做了什么菜？|zuò le shén me cài|Con nấu món gì?|What did you make?",
+    "西红柿炒鸡蛋。|xī hóng shì chǎo jī dàn|Trứng xào cà chua ạ.|Tomatoes and eggs.",
+    "跟您教的一样。|gēn nín jiāo de yí yàng|Giống như mẹ dạy.|Just the way you taught me.",
+    "下个月我回去看您。|xià ge yuè wǒ huí qù kàn nín|Tháng sau con về thăm mẹ.|I'll come see you next month.",
+    "好，我给你包饺子。|hǎo wǒ gěi nǐ bāo jiǎo zi|Ừ, mẹ gói sủi cảo cho con.|Good, I'll make you dumplings.",
+    "早点睡，别太晚。|zǎo diǎn shuì bié tài wǎn|Ngủ sớm đi, đừng muộn quá.|Go to bed early, not too late.",
+    "知道了，妈妈。|zhī dào le mā ma|Con biết rồi, mẹ.|I will, Mom."
+   ]
+  },
+  {
+   "title": "Đêm mưa",
+   "intro": "Phần chín. Đêm mưa.",
+   "lines": [
+    "雨下大了。|yǔ xià dà le|Mưa to hơn rồi.|The rain is heavier now.",
+    "雨点打在窗户上。|yǔ diǎn dǎ zài chuāng hu shàng|Hạt mưa gõ lên cửa sổ.|Raindrops tap on the window.",
+    "我把窗帘拉上。|wǒ bǎ chuāng lián lā shàng|Tôi kéo rèm lại.|I close the curtains.",
+    "屋里只开着小灯。|wū lǐ zhǐ kāi zhe xiǎo dēng|Trong phòng chỉ bật đèn nhỏ.|Only a small lamp is on.",
+    "我用热水泡脚。|wǒ yòng rè shuǐ pào jiǎo|Tôi ngâm chân nước nóng.|I soak my feet in hot water.",
+    "水温刚刚好。|shuǐ wēn gāng gāng hǎo|Nước ấm vừa phải.|The water is just right.",
+    "我换上睡衣。|wǒ huàn shàng shuì yī|Tôi thay đồ ngủ.|I change into pajamas.",
+    "头发还没干。|tóu fa hái méi gān|Tóc vẫn chưa khô.|My hair isn't dry yet.",
+    "我拿了一本书。|wǒ ná le yì běn shū|Tôi lấy một quyển sách.|I pick up a book.",
+    "这本书我看过。|zhè běn shū wǒ kàn guo|Quyển này tôi đọc rồi.|I've read this one before.",
+    "再看一遍也很好。|zài kàn yí biàn yě hěn hǎo|Đọc lại lần nữa cũng hay.|Reading it again is nice too.",
+    "我看了两三页。|wǒ kàn le liǎng sān yè|Tôi đọc hai ba trang.|I read two or three pages.",
+    "字越来越小了。|zì yuè lái yuè xiǎo le|Chữ cứ nhỏ dần đi.|The words get smaller and smaller.",
+    "是我的眼睛累了。|shì wǒ de yǎn jing lèi le|Là mắt tôi mỏi rồi.|It's my eyes that are tired.",
+    "我把书合上。|wǒ bǎ shū hé shàng|Tôi gấp sách lại.|I close the book.",
+    "茶已经凉了。|chá yǐ jīng liáng le|Trà đã nguội rồi.|The tea has gone cold.",
+    "明天不用早起。|míng tiān bú yòng zǎo qǐ|Mai không cần dậy sớm.|No need to get up early tomorrow.",
+    "我把闹钟关了。|wǒ bǎ nào zhōng guān le|Tôi tắt báo thức.|I turn off the alarm.",
+    "时间过得真慢。|shí jiān guò de zhēn màn|Thời gian trôi chậm thật.|Time passes so slowly.",
+    "慢一点真好。|màn yì diǎn zhēn hǎo|Chậm một chút, thật tốt.|Slow is good."
+   ]
+  },
+  {
+   "title": "Tắt đèn",
+   "intro": "Phần mười. Tắt đèn.",
+   "lines": [
+    "小米在哪里？|xiǎo mǐ zài nǎ lǐ|Tiểu Mễ đâu rồi?|Where is Xiaomi?",
+    "它不在沙发上。|tā bú zài shā fā shàng|Nó không ở trên ghế sô pha.|She's not on the sofa.",
+    "也不在床下。|yě bú zài chuáng xià|Cũng không ở dưới gầm giường.|Not under the bed either.",
+    "我找了半天。|wǒ zhǎo le bàn tiān|Tôi tìm mãi.|I look for a long while.",
+    "原来它在盒子里。|yuán lái tā zài hé zi lǐ|Thì ra nó ở trong chiếc hộp.|She's in the box, it turns out.",
+    "盒子刚好装下它。|hé zi gāng hǎo zhuāng xià tā|Chiếc hộp vừa khít người nó.|The box is just her size.",
+    "它睡得真香。|tā shuì de zhēn xiāng|Nó ngủ ngon thật.|She's sound asleep.",
+    "我没有叫醒它。|wǒ méi yǒu jiào xǐng tā|Tôi không đánh thức nó.|I don't wake her.",
+    "它的耳朵动了一下。|tā de ěr duo dòng le yí xià|Tai nó khẽ động một cái.|Her ear twitches.",
+    "我轻轻走回房间。|wǒ qīng qīng zǒu huí fáng jiān|Tôi nhẹ bước về phòng.|I walk softly back to my room.",
+    "床已经铺好了。|chuáng yǐ jīng pū hǎo le|Giường đã trải xong.|The bed is made.",
+    "枕头很软。|zhěn tou hěn ruǎn|Gối rất mềm.|The pillow is soft.",
+    "我躺下来。|wǒ tǎng xià lái|Tôi nằm xuống.|I lie down.",
+    "雨声变小了。|yǔ shēng biàn xiǎo le|Tiếng mưa nhỏ dần.|The rain grows quieter.",
+    "肩膀放松了。|jiān bǎng fàng sōng le|Vai thả lỏng.|My shoulders relax.",
+    "手也放松了。|shǒu yě fàng sōng le|Tay cũng thả lỏng.|My hands relax too.",
+    "今天没有什么大事。|jīn tiān méi yǒu shén me dà shì|Hôm nay chẳng có gì to tát.|Nothing big happened today.",
+    "可是今天很好。|kě shì jīn tiān hěn hǎo|Nhưng hôm nay rất đẹp.|But today was good.",
+    "我关上小灯。|wǒ guān shàng xiǎo dēng|Tôi tắt ngọn đèn nhỏ.|I turn off the little lamp.",
+    "晚安，小米。|wǎn ān xiǎo mǐ|Ngủ ngon nhé, Tiểu Mễ.|Good night, Xiaomi."
+   ]
+  }
+ ],
+ "end": [
+  {
+   "say": "Hết hai trăm câu rồi. Mưa cũng nhỏ rồi."
+  },
+  {
+   "say": "Nếu bạn còn thức, hít thở sâu và nghỉ nhé. {晚安。}"
+  }
+ ],
+ "bye": [
+  "Chúc bạn ngủ ngon",
+  "Hẹn bạn ở bài nghe sau."
+ ],
+ "youtube": "Trọn bộ 200 câu nghe tiếng Trung khi ngủ: một buổi tối ngày mưa (60 phút)\n\nTan làm, trời mưa nhỏ, trước cửa nhà có một chiếc hộp không ghi tên. 200 câu tiếng Trung ngắn trong video này nối nhau thành một buổi tối: mua bánh mì, nấu cơm, dọn bếp, mở chiếc hộp, gọi điện cho mẹ rồi đi ngủ. Mỗi câu nghe ba lần: đọc chậm, nghĩa tiếng Việt, đọc chậm lại, rồi đọc nhanh hơn một chút bằng giọng khác.\n\nBạn không cần nhìn màn hình. Khi muốn xem, trên màn hình có chữ Hán, pinyin có màu theo thanh điệu, nghĩa tiếng Việt và tiếng Anh.\n\nMục lục\n%%CHAPTERS%%\n\nTrong video có\n- 200 câu mới, không trùng với bài nghe 200 câu trước\n- Hai giọng tiếng Trung: một nữ, một nam\n- Tiếng nước chảy rất nhỏ, không có âm thanh lớn đột ngột\n\n200 short, slow Chinese sentences that tell one rainy evening at home, with pinyin, Vietnamese and English text.\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #nghetiengtrung #tiengtrunggiaotiep"
+}
