@@ -141,3 +141,11 @@ def test_metaflow_tells_submit_whether_the_reel_is_scheduled():
     code = (EXT / "background.js").read_text(encoding="utf-8")
     flow = code[code.index("async function metaFlow") : code.index("async function checkMetaList")]
     assert "pg.step('submit', !!at)" in flow
+
+
+def test_every_business_suite_scan_first_gets_a_window_that_draws():
+    code = (EXT / "background.js").read_text(encoding="utf-8")
+    flow = code[code.index("async function metaPost") : code.index("const TT_CONTENT")]
+    scans = flow.split("pg.step('findScheduled'")
+    assert len(scans) == 4
+    assert all("pg.visible(" in before.split("pg.go(")[-1] for before in scans[:-1])

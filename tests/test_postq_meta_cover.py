@@ -24,7 +24,7 @@ const steps = [];
 const pg = {
   inject: async () => {}, go: async (url) => { if (/composer|tiktokstudio.upload/.test(url)) steps.push('composer'); }, main: async () => {}, send: async (slot) => { steps.push('send ' + slot); },
   visible: async () => { steps.push('visible'); if (process.argv[3] === 'covered') throw new Error('COVERED');
-    return !(process.argv[3] === 'moved' && steps.filter((s) => s === 'visible').length === 2); },
+    return !(process.argv[3] === 'moved' && steps.at(-2) === 'ready' && steps.filter((s) => s === 'composer').length === 1); },
   step: async (name) => {
     steps.push(name);
     if (name === 'findScheduled') return [];

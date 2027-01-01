@@ -2,7 +2,7 @@ importScripts('follow.js'); // followDashboard: the badge counts the popup's lis
 // The version of this file, same as manifest.json (tests/test_postq_ext_version.py). Not getManifest():
 // after an update while Chrome was closed, Chrome starts with the new manifest but the old cached
 // service worker (2026-12-27: 0.61 code ran as "0.62", so it neither reloaded nor was refused).
-const CODE = '0.77';
+const CODE = '0.78';
 const QUEUE = 'http://127.0.0.1:8766';
 const DASH = 'http://127.0.0.1:18610/dashboard/posts';
 const CHUNK = 4 * 1024 * 1024; // bytes per executeScript call while moving a video into the tab
@@ -824,12 +824,16 @@ async function metaPost(stored, pg) {
     // The other list too: a reel scheduled earlier (or already gone out) is this item, at whatever time.
     const other = `${BS}/posts/${when ? 'published' : 'scheduled'}_posts?${q}`;
     await pg.go(other, `${BS}/posts/`);
+    // Business Suite loads the rows further down only in a window it can draw: behind another one the scan ended
+    // at the first rows, and posts that were there read as missing (2027-01-01).
+    await pg.visible(item.slot);
     const elsewhere = (await pg.step('findScheduled', [item.caption, item.caption_ig])).filter(mine);
     if (elsewhere.length) {
       await say(`Already ${when ? 'posted' : 'scheduled'} (${elsewhere.length} row(s)) · checking it`);
       return checkMetaList(item, pg, other, null, 'resumed', elsewhere);
     }
     await pg.go(list, `${BS}/posts/`);
+    await pg.visible(item.slot);
     const rows = await pg.step('findScheduled', [item.caption, item.caption_ig]);
     const found = rows.filter(mine);
     if (item.video_id || found.length) {
@@ -950,6 +954,8 @@ async function checkMetaList(item, pg, list, when, note, rows) {
       await new Promise((r) => setTimeout(r, 20000));
       await pg.go(list, `${BS}/posts/`);
     }
+    // Submitted by now, so a window that stays covered is no failure of its own: look anyway.
+    await pg.visible(item.slot).catch((e) => log('list check', item.id, e.message));
     found = (await pg.step('findScheduled', [item.caption, item.caption_ig]))
       .filter((r) => r.match && (!r.platform || item.targets.includes(r.platform)));
   }

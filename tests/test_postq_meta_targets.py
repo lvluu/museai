@@ -26,7 +26,7 @@ const when = Date.now() + 5 * 86400000;
 const row = { title: 'Harvest with me: a Korean backyard garden Harvest day', date: 'x', platform,
   thumb: 'https://scontent.fbcdn.net/t.jpg', match: true, blank: false };
 const pg = {
-  go: async () => {}, main: async () => {},
+  visible: async () => true, go: async () => {}, main: async () => {},
   step: async (name) => {
     if (name === 'findScheduled') return [row];
     if (name === 'ready') throw new Error('COMPOSER');
