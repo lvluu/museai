@@ -590,7 +590,7 @@ def cmd_stills(a):
 
     d = Path(a.dir)
     ep = ep_load(d)
-    look = byid(load("looks.json"))[ep["look"]]
+    looks = byid(load("looks.json"))
     st = d / "stills"
     st.mkdir(exist_ok=True)
     key = muse_key()
@@ -599,7 +599,7 @@ def cmd_stills(a):
         out = st / f"s{i:02d}.png"
         if not out.exists() or (a.only and i in a.only):
             ref = st / f"s{ln['ref']:02d}.png" if "ref" in ln else None
-            jobs.append((f"{look['block']} {ln['shot']} {no_text()}", out, key, ref))
+            jobs.append((f"{looks[ln.get('look', ep['look'])]['block']} {ln['shot']} {no_text()}", out, key, ref))
     # a line with "ref": N keeps the place and things of line N's picture, so line N's picture is made first
     res = []
     while jobs:
@@ -650,7 +650,7 @@ def cmd_clips(a):
 
     d = Path(a.dir)
     ep = ep_load(d)
-    look = byid(load("looks.json"))[ep["look"]]
+    looks = byid(load("looks.json"))
     st = d / "stills"
     st.mkdir(exist_ok=True)
     segs = {p["i"]: p["seg"] for p in plan(d, ep)} if (d / "vo/durations.json").exists() else {}
@@ -668,7 +668,7 @@ def cmd_clips(a):
             img = st / f".first{i:02d}{ext}"
             img.write_bytes(first.read_bytes())
             env["IMAGE"] = str(img)
-        prompt = f"{look['block']} {ln['shot']} {CLIP_MOTION} {no_text()}"
+        prompt = f"{looks[ln.get('look', ep['look'])]['block']} {ln['shot']} {CLIP_MOTION} {no_text()}"
         with open(d / "clips.log", "a") as log:
             r = subprocess.run([str(mv), prompt, str(st)], env=env, stdout=log, stderr=subprocess.STDOUT)
         if "IMAGE" in env:
