@@ -1,0 +1,33 @@
+{
+ "word": "年",
+ "pinyin": [
+  "nián"
+ ],
+ "tones": [
+  2
+ ],
+ "vi": "Năm",
+ "en": "Year",
+ "hanviet": "niên",
+ "example": {
+  "zh": "新年快乐！",
+  "py": "Xīnnián kuàilè",
+  "vi": "Chúc mừng năm mới!"
+ },
+ "scene": "a happy young couple in red sweaters holding a red lantern and a small gift, celebrating the new year",
+ "hook": {
+  "text": [
+   "NIÊN trong “thanh niên”",
+   "Nét nào viết cuối?"
+  ],
+  "say": "Chữ niên này, nét nào viết cuối?",
+  "flash": true,
+  "start": 1.5,
+  "pause": 0.6,
+  "end_text": [
+   "Nét sổ viết cuối!"
+  ],
+  "end_say": "Nét sổ."
+ },
+ "picture": "pictures/nian.jpg"
+}

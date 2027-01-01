@@ -337,15 +337,29 @@ def page(spec):
     return img
 
 
-def headline(blank, lines):
+def headline(blank, lines, first=BLACK):
     """The practice page with big Vietnamese lines in place of the word, pinyin and meaning."""
     img = blank.copy()
     d = ImageDraw.Draw(img)
     d.rectangle((0, 0, W, BOX[1] - 6), fill=WHITE)
-    size = min(fit(d, x, "bold", 170, 980).size for x in lines)
-    step = size * 1.25
+    sizes = [fit(d, x, "bold", 170, 980).size for x in lines]
+    if first == BLACK:  # one sentence over the lines: one size; a coloured first line keeps its own
+        sizes = [min(sizes)] * len(lines)
+    step = max(sizes) * 1.25
     for i, text in enumerate(lines):
-        middle(d, text, 430 + (i - (len(lines) - 1) / 2) * step, font("bold", size), BLACK)
+        middle(d, text, 430 + (i - (len(lines) - 1) / 2) * step, font("bold", sizes[i]), BLACK if i else first)
+    return img
+
+
+def answer_page(blank, lines, spec):
+    """The practice page with the answer on top and the word, pinyin and meaning under it."""
+    img = headline(blank, [" "])
+    d = ImageDraw.Draw(img)
+    text = " ".join(lines)
+    middle(d, text, 170, fit(d, text, "bold", 150, 980), BLACK)
+    middle(d, spec["word"], 400, fit(d, spec["word"], "zh-serif", 220, 900), ORANGE)
+    meaning = f"/{title_case(spec['pinyin'])}/ {spec['vi']} - {spec['en']}"
+    middle(d, meaning, 610, fit(d, meaning, "sans", 84, 980), GREY)
     return img
 
 
@@ -524,6 +538,16 @@ def schedule(glyphs, start, pause=0.0):
     return out, t
 
 
+def flash_frame(blank, glyph, p):
+    """The finished character in black at fraction p of the opening, one stroke after the other in orange.
+    Starts at the second stroke, so the flashes never show the writing order (the hook asks about it)."""
+    img, n = blank.copy(), len(glyph.masks)
+    for mask in glyph.masks:
+        paint(img, mask, INK)
+    paint(img, glyph.masks[(min(int(p * n), n - 1) + 1) % n], ORANGE)
+    return img
+
+
 def writing_frame(blank, glyphs, sched, t):
     """The practice page at time t: finished strokes black, the one being drawn blue, the rest grey."""
     g = next((s[0] for s in reversed(sched) if s[2] - (BETWEEN if s[1] == 0 else 0) / 2 <= t), 0)
@@ -561,8 +585,11 @@ def main():
     glyphs = [Glyph(c, side) for c in dict.fromkeys(word)]  # 谢谢 is written once, as in the series
     blank, first = page(spec), cover(spec)
     hook = spec.get("hook")  # {"text": [lines], "say", "start", "pause", "end_text": [lines], "end_say"}
-    asks = headline(blank, hook["text"]) if hook else None
-    answers = headline(blank, hook["end_text"]) if hook else None
+    flash = bool(hook and hook.get("flash"))
+    asks = headline(blank, hook["text"], ORANGE if flash else BLACK) if hook else None
+    answers = None
+    if hook:
+        answers = answer_page(blank, hook["end_text"], spec) if flash else headline(blank, hook["end_text"])
     ex = spec.get("example")
     last = example_page(spec) if ex else None
 
@@ -577,7 +604,7 @@ def main():
             "3-done": writing_frame(blank, glyphs, sched, end),
         }
         if hook:
-            stills["1-cover"] = writing_frame(asks, glyphs, sched, 0)
+            stills["1-cover"] = flash_frame(asks, glyphs[0], 0) if flash else writing_frame(asks, glyphs, sched, 0)
             stills["3-done"] = writing_frame(answers, glyphs, sched, end)
             print("strokes per character:", [len(g.masks) for g in glyphs])
         if last:
@@ -666,8 +693,17 @@ def main():
         else:
             head = blank
             if hook:
-                head = asks if t < t_ask else answers if t >= t_last else blank
-            ff.stdin.write(writing_frame(head, glyphs, sched, t).tobytes())
+                head = answers if t >= t_last else asks if flash or t < t_ask else blank
+            if flash and t < hook["start"]:
+                img = flash_frame(head, glyphs[0], t / hook["start"])
+            else:
+                img = writing_frame(head, glyphs, sched, t)
+                wait = t - (t_last - hook.get("pause", 0)) if flash else -1
+                if 0 <= wait and t < t_last:  # the stroke asked about lights up once before it is written
+                    up = np.sin(np.pi * wait / hook["pause"])
+                    tint = tuple(round(a + (b - a) * up) for a, b in zip(GHOST, ORANGE, strict=True))
+                    paint(img, glyphs[-1].masks[-1], tint)
+            ff.stdin.write(img.tobytes())
     ff.stdin.close()
     if ff.wait():
         sys.exit("ffmpeg failed")
