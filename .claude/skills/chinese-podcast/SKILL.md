@@ -18,7 +18,7 @@ or reuse their audio, never clone the speakers; the narrator is Mandarin edge-tt
 | `scripts.json` | seeds = theme x frame; `podcast.py bank` keeps existing ids and appends new pairs after a bank edit | 1593 |
 | `voices.json` | Standard Mandarin narrators, slow rate, lower pitch (4 female incl. the brisker xiaoyi-diary, 2 male) | 6 |
 | `music.json` | healing beds with full ACE tags: soft, pianissimo, no crescendo or swells, all instrumental | 10 |
-| `looks.json` | visual looks from the reels: street-cinema, zen-still, illustrated-home, morning-cycle, sunlit-cottage, vlog-diary, season-window; each lists its music | 7 |
+| `looks.json` | visual looks from the reels: street-cinema, zen-still, illustrated-home, morning-cycle, sunlit-cottage, vlog-diary, season-window, water-dream; each lists its music | 8 |
 
 `podcast.py next` picks an unused seed whose theme was not in the last 15 episodes and frame not in the last 5, then a
 random look (from the frame), voice and music (from the look), never repeating the previous episode's choice.
@@ -26,13 +26,20 @@ A seed is a brief, not a script: write the script fresh each time from the seed'
 
 ## Writing the script (the part that makes it deep)
 - One truth (the seed's `truth`), told through one concrete small story (the frame). No lecture, no list of advice.
-- Episodes go out the next day: `new` dates them tomorrow (`--date` to change). Line 0 greets with that date and
-  its weekday, never today's (早上好，今天是十一月二十五号，星期三。); the date card follows `episode.json`.
-- Shape: greeting with the date (line 0) → a question to "你" → the story in
+- Open on the story, never on a greeting (the user, 2027-01-01: the viewer must want to stop and listen). `new` writes
+  `"open": "hook"`: line 0 is the strangest true thing of the story (爷爷从来不摘树顶的柿子。), spoken 0.25 s in, over the
+  most beautiful picture, with `hook_vi` big on the first frame and no date card. A space in `zh` is where a caption may
+  break. Episodes without `open` keep the old date card and greeting.
+- It is listening practice too: `ask` = one Vietnamese question shown over line 1, whose answer comes late in the story and
+  is not the first one the viewer thinks of; `answer: {zh, vi}` opens the recap. So line 1 carries no `word`, and with an
+  answer the recap has room for 4 words.
+- `new` dates an episode tomorrow (`--date` to change). The date and weekday are said in the last line, before 晚安.
+- Shape: the hook (line 0) → the story in
   the first person with small physical details (the umbrella, the bowl of noodles, the light still on) → the turn
   (那一刻我才懂 / 后来才明白) → the truth in plain words → a gentle second-person close (所以，如果你累了…) → 晚安 / 早安.
 - 20-28 lines, each one breath: 16 hanzi or fewer, HSK 2-4 words, short sentences, no chengyu pile-ups.
 - `vi`: natural Vietnamese, not word for word. `shot`: one concrete image per line, people from behind or far away.
+- `ref: N` on a line = draw it with line N's picture as reference: the same yard, tree or prop in every shot that needs it.
 - 3-5 lines carry `word: {zh, py, vi}`: the useful word of that line (shown top right, then in the end recap).
 - `py` on a line overrides pypinyin (space-separated syllables for the hanzi only) when `captions` prints a wrong
   reading; `say` overrides what the narrator reads; `pause` (s) overrides the gap after the line.
@@ -62,7 +69,7 @@ Work folder `~/dev/museai-work/chinese-podcast/<epNNN-slug>/`. Python deps:
    `DIR/captions.json` (social-captions skill, series "CHINESE PODCAST": a deep reflective caption on the story's
    theme with its key line in hanzi + pinyin + Vietnamese, no `Tập NN |`, no `#Shorts`, no quiz CTA; deliver
    refuses it otherwise via `captions.py check --wide`), then `python3 scripts/podcast.py deliver DIR [--time 18h30]`. It makes
-   the thumbnails (`thumb.py podcast ... --wide --badge "TRUYỆN TIẾNG TRUNG"`), the Desktop folder of the posting day
+   the thumbnails (`thumb.py podcast ... --wide --badge "LUYỆN NGHE HSK"`), the Desktop folder of the posting day
    `Chinese NN · Fri 27-11 18h30 · <slug>/` (day = `episode.json` date, NN = next free number, a day already taken
    by another episode stops it) holding the mp4, both thumbnails, `captions.txt` and `.museai-post`, sends the work
    folder (and anything named after the slug beside it in `~/dev/museai-work/chinese-podcast`) to the Trash, deletes this episode's `<time>-<slug>-compose` folders from the render queue's done/ and
@@ -78,8 +85,8 @@ frame, and give a line `"cx": 0.7` (0 left .. 1 right, default 0.5) when its sub
 or `"bottom": 820` (free px under the caption, default 440) when the caption covers it.
 
 ## Film grammar (encoded in `compose`)
-16:9 1920x1080 30 fps. Date card alone for 3.2 s, then one muse video clip per line,
-0.9 s dissolves, warm muted grade, grain, vignette. Caption fades in with the voice and out after it; gap 0.8 s
+16:9 1920x1080 30 fps. Hook from the first frame, bright grade (without `open`: date card alone for 3.2 s, muted grade), then one muse video clip per line,
+0.9 s dissolves, grain, vignette. Caption fades in with the voice and out after it; gap 0.8 s
 (1.3 s after 。？！). Word recap card 7 s at the end, 2.5 s fade to black. The music is set against the
 measured voice: 12 LU (about 15 dB) under it between lines, side-chain ducked to about 21 dB under while she speaks (user,
 2026-12-28: the old fixed -6 dB was too loud). One constant gain brings the voice to -16 LUFS, then a limiter at
