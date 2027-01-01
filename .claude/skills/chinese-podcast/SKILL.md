@@ -40,6 +40,8 @@ A seed is a brief, not a script: write the script fresh each time from the seed'
 - 20-28 lines, each one breath: 16 hanzi or fewer, HSK 2-4 words, short sentences, no chengyu pile-ups.
 - `vi`: natural Vietnamese, not word for word. `shot`: one concrete image per line, people from behind or far away.
 - `ref: N` on a line = draw it with line N's picture as reference: the same yard, tree or prop in every shot that needs it.
+- `look: ID` on a line = another look for that shot. A look adds its own scenery: `water-dream` put a lake behind the window of a
+  room where the story says nobody can see the lake (ep034), so an indoor shot names an indoor look.
 - 3-5 lines carry `word: {zh, py, vi}`: the useful word of that line (shown top right, then in the end recap).
 - `py` on a line overrides pypinyin (space-separated syllables for the hanzi only) when `captions` prints a wrong
   reading; `say` overrides what the narrator reads; `pause` (s) overrides the gap after the line.

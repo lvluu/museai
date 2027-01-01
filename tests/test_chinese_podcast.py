@@ -112,11 +112,15 @@ def test_a_hook_episode_speaks_at_once_and_others_keep_the_date_card(tmp_path):
     assert old[1]["start"] - new[1]["start"] == pytest.approx(podcast.LEAD - podcast.HOOK_LEAD)
 
 
+prompts = {}
+
+
 def stills(tmp_path, monkeypatch, lines):
     made = []
 
     def fake(prompt, out, key, ref=None):
         made.append((out.name, ref and ref.name))
+        prompts[out.name] = prompt
         out.write_bytes(b"x")
         return True
 
@@ -136,3 +140,9 @@ def test_a_still_waits_for_the_picture_it_refers_to(tmp_path, monkeypatch):
 def test_stills_that_refer_in_a_circle_stop(tmp_path, monkeypatch):
     made, rc = stills(tmp_path, monkeypatch, [{"shot": "a", "ref": 1}, {"shot": "b", "ref": 0}])
     assert made == [] and "circle" in rc
+
+
+def test_a_line_can_have_its_own_look(tmp_path, monkeypatch):
+    stills(tmp_path, monkeypatch, [{"shot": "a room", "look": "morning-cycle"}, {"shot": "a lake"}])
+    assert "documentary" in prompts["s00.png"] and "still water" not in prompts["s00.png"]
+    assert "still water" in prompts["s01.png"]
