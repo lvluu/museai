@@ -38,6 +38,19 @@ find([caption]).then((rows) => console.log(JSON.stringify(rows.map(({ match, bla
 """
 )
 
+# findScheduled over a list whose second row arrives only after some passes: the server was slow.
+META_SLOW = (
+    META_ROW.replace("const [title, caption] = args;", "const [title, caption, dry] = args;")
+    .replace(
+        "querySelectorAll: () => [row],",
+        "querySelectorAll: () => (pass++ < +dry ? [other] : [other, row]),",
+    )
+    .replace(
+        "const header = {};",
+        "let pass = 0;\nconst other = { ...row, querySelectorAll: (s) => (/gridcell/.test(s) ? [cell(''), cell('x'), cell('y')] : []) };\nconst header = {};",
+    )
+)
+
 # submit of meta.js: which of the page's buttons it presses.
 META_SUBMIT = (
     CUT
@@ -103,6 +116,10 @@ def test_a_reel_is_found_with_and_without_its_length(shown, match):
 
 def test_a_caption_that_starts_with_a_time_still_matches():
     assert node(META_ROW, "7:30 sáng ở chợ", "7:30 sáng ở chợ")[0]["match"]
+
+
+def test_a_row_the_server_sends_late_is_still_found():
+    assert [r["match"] for r in node(META_SLOW, TITLE, TITLE, 6)] == [False, True]
 
 
 @pytest.mark.parametrize("shown", ["Your reel Reel · Page", "0:11 Your reel Reel · Page", "0:11"])

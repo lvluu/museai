@@ -470,14 +470,15 @@
       const header = document.querySelector(SEL.row);
       const found = new Map();
       // The list renders lazily (and may drop rows that scrolled away): collect on every pass while
-      // scrolling to the end, until a pass adds nothing.
+      // scrolling to the end, until about 6 s of passes add nothing. Rows come in batches from the server: two
+      // dry passes (1.4 s) ended the scan early on a busy Mac, so posts that were there read as missing (2027-01-01).
       const scrollParent = (el) => {
         for (let p = el?.parentElement; p; p = p.parentElement) {
           if (p.scrollHeight > p.clientHeight + 20 && /auto|scroll/.test(getComputedStyle(p).overflowY)) return p;
         }
         return document.scrollingElement;
       };
-      for (let i = 0, idle = 0; i < 40 && idle < 2; i++) {
+      for (let i = 0, idle = 0; i < 80 && idle < 8; i++) {
         const before = found.size;
         const rows = [...document.querySelectorAll(SEL.row)];
         for (const r of rows) {
