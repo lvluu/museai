@@ -2,7 +2,7 @@ importScripts('follow.js'); // followDashboard: the badge counts the popup's lis
 // The version of this file, same as manifest.json (tests/test_postq_ext_version.py). Not getManifest():
 // after an update while Chrome was closed, Chrome starts with the new manifest but the old cached
 // service worker (2026-12-27: 0.61 code ran as "0.62", so it neither reloaded nor was refused).
-const CODE = '0.78';
+const CODE = '0.79';
 const QUEUE = 'http://127.0.0.1:8766';
 const DASH = 'http://127.0.0.1:18610/dashboard/posts';
 const CHUNK = 4 * 1024 * 1024; // bytes per executeScript call while moving a video into the tab
@@ -245,8 +245,20 @@ const ACTION_WAIT_MS = [1000, 3000];
 const actionWait = () => new Promise((r) => setTimeout(r, ACTION_WAIT_MS[0] + Math.random() * (ACTION_WAIT_MS[1] - ACTION_WAIT_MS[0])));
 
 // Page driver for one tab: waits for the platform host, injects lib + adapter, runs steps.
+// A script Chrome never gets an answer from waits for ever.
+async function limited(what, ms, work) {
+  let timer;
+  const late = new Promise((_, no) => { timer = setTimeout(() => no(new Error(`${what}: gave up after ${ms / 60000} min`)), ms); });
+  try { return await Promise.race([work, late]); } finally { clearTimeout(timer); }
+}
+const FB_LIMIT_MS = 8 * 60000; // looking for the reel opens a week's posts one by one, which takes minutes
+
 function page(tabId, platform, adapter) {
   const id = () => (tabId = liveTab(tabId));
+  // Facebook's AI label is set after the post is in, yet it holds the lane, and with it every platform: twice on
+  // 2027-01-01 it ran on for over 30 min and nothing went out until the extension was reloaded. It gives up instead.
+  const exec = (what, script) => (platform === 'facebook'
+    ? limited(what, FB_LIMIT_MS, chrome.scripting.executeScript(script)) : chrome.scripting.executeScript(script));
   async function inject() {
     const end = Date.now() + 60000;
     for (;;) {
@@ -256,16 +268,16 @@ function page(tabId, platform, adapter) {
       if (Date.now() > end) throw new Error(`${adapter.host} did not load (logged in? tab url: ${tab.url})`);
       await new Promise((r) => setTimeout(r, 500));
     }
-    const [{ result: text }] = await chrome.scripting.executeScript({
+    const [{ result: text }] = await exec('page text', {
       target: { tabId: id() }, func: () => (document.body?.innerText || '').slice(0, 3000),
     });
     if (/^(meta|facebook)$/.test(platform) && BLOCKED.test(text)) throw new Blocked(`${adapter.host} says: ${text.trim().split('\n').slice(0, 2).join(' ').slice(0, 160)}`);
     if (/^(youtube|facebook)$/.test(platform)) await main(framesWhileCovered);
-    await chrome.scripting.executeScript({ target: { tabId: id() }, files: adapter.files });
+    await exec('page scripts', { target: { tabId: id() }, files: adapter.files });
   }
   async function step(name, ...args) {
     await actionWait();
-    const run = async () => (await chrome.scripting.executeScript({
+    const run = async () => (await exec(`step ${name}`, {
       target: { tabId: id() }, func: (p, s, a) => globalThis.postqRun(p, s, a), args: [platform, name, args],
     }))[0];
     const gone = /frame with id|was removed|cannot access contents|context invalidated|no tab with id/i;
@@ -361,7 +373,7 @@ function page(tabId, platform, adapter) {
   }
   // Run `func` in the page's own (MAIN) world, e.g. to patch a prototype the page itself calls.
   async function main(func, ...args) {
-    await chrome.scripting.executeScript({ target: { tabId: id() }, world: 'MAIN', func, args });
+    await exec('page patch', { target: { tabId: id() }, world: 'MAIN', func, args });
   }
   // Same tab, another site's adapter.
   const other = (name, ad) => page(id(), name, ad);

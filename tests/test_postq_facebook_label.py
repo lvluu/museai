@@ -264,3 +264,27 @@ ctx.postqAdapters.facebook.accounts().then((r) => console.log(JSON.stringify(r))
 def test_a_profile_list_that_is_drawn_again_is_waited_for():
     out = subprocess.run(["node", "-e", PROFILES, str(EXT)], capture_output=True, text=True, check=True, timeout=20).stdout
     assert json.loads(out) == {"names": ["Owner", "Panda English"], "current": "Owner"}
+
+
+# page().step() against a tab that never answers; the clock runs an 8-minute wait in 20 ms.
+SILENT = r"""
+const fs = require('fs'), vm = require('vm'), path = require('path');
+const any = () => new Proxy(function () {}, { get: (t, k) => (k === 'then' ? undefined : any()), apply: () => any() });
+const store = () => ({ get: async () => ({}), set: async () => {} });
+const chrome = new Proxy({ storage: { session: store(), local: store() },
+  scripting: { executeScript: () => new Promise(() => {}) } }, { get: (t, k) => (k in t ? t[k] : any()) });
+const ctx = { chrome, console, URL, Intl, Date, fetch: async () => ({ ok: true, json: async () => ({}) }), clearTimeout,
+  setTimeout: (f, ms) => setTimeout(f, ms >= 60000 ? 20 : 0), setInterval: () => 0, importScripts: () => {} };
+ctx.globalThis = ctx; ctx.self = ctx;
+vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(path.join(process.argv[1], 'background.js'), 'utf8') + ';globalThis.page = page;', ctx);
+const say = (x) => { console.log(JSON.stringify(x)); process.exit(0); };
+setTimeout(() => say('waits'), 400);
+ctx.page(1, process.argv[2], { host: 'x', files: [] }).step('label').then(say, (e) => say(e.message));
+"""
+
+
+@pytest.mark.parametrize("platform, end", [("facebook", "step label: gave up after 8 min"), ("youtube", "waits")])
+def test_a_facebook_step_without_an_answer_gives_up(platform, end):
+    out = subprocess.run(["node", "-e", SILENT, str(EXT), platform], capture_output=True, text=True, check=True).stdout
+    assert json.loads(out.strip().splitlines()[-1]) == end
