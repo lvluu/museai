@@ -446,5 +446,11 @@
 {"key": "made:nian", "word": "年", "pinyin": "nián", "meaning": "Năm - Year", "title": "How to write 年 /Nián/ - Year | Cách viết từ 年 /Nián/ - Năm |", "date": "2026-12-31", "source": "stroke.py", "state": "made"},
 {"key": "made:niu", "word": "牛", "pinyin": "niú", "meaning": "Con bò - Cow", "title": "How to write 牛 /Niú/ - Cow | Cách viết từ 牛 /Niú/ - Con bò |", "date": "2026-12-31", "source": "stroke.py", "state": "made"},
 {"key": "made:nv", "word": "女", "pinyin": "nǚ", "meaning": "Nữ, con gái - Woman", "title": "How to write 女 /Nǚ/ - Woman | Cách viết từ 女 /Nǚ/ - Nữ, con gái |", "date": "2026-12-31", "source": "stroke.py", "state": "made"},
-{"key": "made:xin", "word": "心", "pinyin": "xīn", "meaning": "Tim, lòng - Heart", "title": "How to write 心 /Xīn/ - Heart | Cách viết từ 心 /Xīn/ - Tim, lòng |", "date": "2026-12-31", "source": "stroke.py", "state": "made"}
+{"key": "made:xin", "word": "心", "pinyin": "xīn", "meaning": "Tim, lòng - Heart", "title": "How to write 心 /Xīn/ - Heart | Cách viết từ 心 /Xīn/ - Tim, lòng |", "date": "2026-12-31", "source": "stroke.py", "state": "made"},
+{"key": "made:bi", "word": "必", "pinyin": "bì", "meaning": "Phải, nhất định - Must", "title": "How to write 必 /Bì/ - Must | Cách viết từ 必 /Bì/ - Phải, nhất định |", "date": "2027-01-02", "source": "stroke.py", "state": "made"},
+{"key": "made:chu", "word": "出", "pinyin": "chū", "meaning": "Ra, đi ra - To go out", "title": "How to write 出 /Chū/ - To go out | Cách viết từ 出 /Chū/ - Ra, đi ra |", "date": "2027-01-02", "source": "stroke.py", "state": "made"},
+{"key": "made:ri", "word": "日", "pinyin": "rì", "meaning": "Ngày, mặt trời - Day, sun", "title": "How to write 日 /Rì/ - Day, sun | Cách viết từ 日 /Rì/ - Ngày, mặt trời |", "date": "2027-01-02", "source": "stroke.py", "state": "made"},
+{"key": "made:shan", "word": "山", "pinyin": "shān", "meaning": "Núi - Mountain", "title": "How to write 山 /Shān/ - Mountain | Cách viết từ 山 /Shān/ - Núi |", "date": "2027-01-02", "source": "stroke.py", "state": "made"},
+{"key": "made:wang", "word": "王", "pinyin": "wáng", "meaning": "Vua, họ Vương - King", "title": "How to write 王 /Wáng/ - King | Cách viết từ 王 /Wáng/ - Vua, họ Vương |", "date": "2027-01-02", "source": "stroke.py", "state": "made"},
+{"key": "made:xiao", "word": "小", "pinyin": "xiǎo", "meaning": "Nhỏ - Small", "title": "How to write 小 /Xiǎo/ - Small | Cách viết từ 小 /Xiǎo/ - Nhỏ |", "date": "2027-01-02", "source": "stroke.py", "state": "made"}
 ]

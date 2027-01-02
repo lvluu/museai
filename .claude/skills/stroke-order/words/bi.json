@@ -1,0 +1,35 @@
+{
+ "word": "必",
+ "pinyin": [
+  "bì"
+ ],
+ "tones": [
+  4
+ ],
+ "vi": "Phải, nhất định",
+ "en": "Must",
+ "hanviet": "tất",
+ "example": {
+  "zh": "你必须早点睡。",
+  "py": "Nǐ bìxū zǎodiǎn shuì",
+  "vi": "Bạn phải ngủ sớm nhé."
+ },
+ "scene": "a caring mother tucking her sleepy son into bed, a crescent moon in the window",
+ "hook": {
+  "text": [
+   "TẤT trong “tất nhiên”"
+  ],
+  "say": "Tất! Nét cam hay nét xanh viết cuối?",
+  "choice": [
+   4,
+   3
+  ],
+  "start": 2.3,
+  "pause": 0.6,
+  "end_text": [
+   "Nét cam viết cuối!"
+  ],
+  "end_say": "Nét cam!"
+ },
+ "picture": "pictures/bi.jpg"
+}

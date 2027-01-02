@@ -56,6 +56,10 @@ from the first frame, and an answer at the last stroke. Words without `hook` kee
 (`end_say` optional). `"flash": true` (second test, 女): the finished character in black from the first frame, its strokes lit orange one
 after the other for `start` seconds (out of writing order, so the answer stays hidden), first line orange, question on
 screen until the answer, the last stroke lit once during `pause`, word and meaning under the answer. The claim must match the stroke data: look at `3-done.jpg` of `--preview`.
+`"choice": [orange stroke, blue stroke]` (third test, 2027-01; 0-based stroke numbers, one of them the last stroke) asks which of two
+coloured strokes is written last: the finished character in black, the two strokes pulsing in turn, the question in large
+words of the same colours, the answer in the colour that won. Only for characters whose two candidates are easy to tell apart.
+Tested against `flash` with six words, one a day at 17:00, each read 48 h after posting: `choice` 小 必 日, `flash` 山 王 出.
 
 ## Format
 Times were measured on the reference's frames and sound (很, with 我, 谢谢 and 不客气 beside it).

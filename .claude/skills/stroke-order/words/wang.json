@@ -1,0 +1,33 @@
+{
+ "word": "王",
+ "pinyin": [
+  "wáng"
+ ],
+ "tones": [
+  2
+ ],
+ "vi": "Vua, họ Vương",
+ "en": "King",
+ "hanviet": "vương",
+ "example": {
+  "zh": "王老师，您好！",
+  "py": "Wáng lǎoshī, nín hǎo",
+  "vi": "Em chào thầy Vương ạ!"
+ },
+ "scene": "a polite student bowing slightly to a friendly middle-aged male teacher holding books",
+ "hook": {
+  "text": [
+   "VƯƠNG trong “quốc vương”",
+   "Nét nào viết cuối?"
+  ],
+  "say": "Chữ vương này, nét nào viết cuối?",
+  "flash": true,
+  "start": 1.0,
+  "pause": 0.6,
+  "end_text": [
+   "Nét ngang dưới viết cuối!"
+  ],
+  "end_say": "Nét ngang dưới."
+ },
+ "picture": "pictures/wang.jpg"
+}

@@ -1,0 +1,33 @@
+{
+ "word": "出",
+ "pinyin": [
+  "chū"
+ ],
+ "tones": [
+  1
+ ],
+ "vi": "Ra, đi ra",
+ "en": "To go out",
+ "hanviet": "xuất",
+ "example": {
+  "zh": "我们出去玩吧。",
+  "py": "Wǒmen chūqù wán ba",
+  "vi": "Chúng mình ra ngoài chơi đi."
+ },
+ "scene": "two happy children running out of a house door into a sunny garden",
+ "hook": {
+  "text": [
+   "XUẤT trong “xuất sắc”",
+   "Nét nào viết cuối?"
+  ],
+  "say": "Chữ xuất này, nét nào viết cuối?",
+  "flash": true,
+  "start": 1.5,
+  "pause": 0.6,
+  "end_text": [
+   "Nét sổ góc dưới viết cuối!"
+  ],
+  "end_say": "Nét sổ góc dưới."
+ },
+ "picture": "pictures/chu.jpg"
+}

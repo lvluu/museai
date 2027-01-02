@@ -1,0 +1,33 @@
+{
+ "word": "山",
+ "pinyin": [
+  "shān"
+ ],
+ "tones": [
+  1
+ ],
+ "vi": "Núi",
+ "en": "Mountain",
+ "hanviet": "sơn",
+ "example": {
+  "zh": "我们去爬山吧。",
+  "py": "Wǒmen qù pá shān ba",
+  "vi": "Chúng mình đi leo núi đi."
+ },
+ "scene": "two cheerful friends with backpacks hiking up a green mountain trail",
+ "hook": {
+  "text": [
+   "SƠN trong “giang sơn”",
+   "Nét nào viết cuối?"
+  ],
+  "say": "Chữ sơn này, nét nào viết cuối?",
+  "flash": true,
+  "start": 1.0,
+  "pause": 0.6,
+  "end_text": [
+   "Nét sổ bên phải viết cuối!"
+  ],
+  "end_say": "Nét sổ bên phải."
+ },
+ "picture": "pictures/shan.jpg"
+}

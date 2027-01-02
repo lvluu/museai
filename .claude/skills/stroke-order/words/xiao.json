@@ -1,0 +1,35 @@
+{
+ "word": "小",
+ "pinyin": [
+  "xiǎo"
+ ],
+ "tones": [
+  3
+ ],
+ "vi": "Nhỏ",
+ "en": "Small",
+ "hanviet": "tiểu",
+ "example": {
+  "zh": "这只小猫很可爱。",
+  "py": "Zhè zhī xiǎo māo hěn kě'ài",
+  "vi": "Con mèo nhỏ này dễ thương quá."
+ },
+ "scene": "a smiling girl kneeling beside a tiny fluffy orange kitten on a rug",
+ "hook": {
+  "text": [
+   "TIỂU trong “tiểu học”"
+  ],
+  "say": "Tiểu! Nét cam hay nét xanh viết cuối?",
+  "choice": [
+   0,
+   2
+  ],
+  "start": 2.3,
+  "pause": 0.6,
+  "end_text": [
+   "Nét xanh viết cuối!"
+  ],
+  "end_say": "Nét xanh!"
+ },
+ "picture": "pictures/xiao.jpg"
+}
