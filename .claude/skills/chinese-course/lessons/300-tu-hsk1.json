@@ -1,0 +1,2620 @@
+{
+ "slug": "300-tu-hsk1",
+ "title": "300 từ HSK 1|học lại từ đầu",
+ "sub": "12 phần, 200 điểm",
+ "unit": "Từ",
+ "next": "Nghe HSK 1 khi ngủ, 60 phút",
+ "cover": {
+  "big": [
+   "300 từ",
+   "HSK 1"
+  ],
+  "sub": "Học lại trong 1 giờ",
+  "words": [
+   "便宜|piányi|🏷️",
+   "医院|yīyuàn|🏥",
+   "下雨|xiàyǔ|☔"
+  ]
+ },
+ "open": [
+  {
+   "say": "Nghe ba từ này nhé. Bạn còn nhớ mấy từ?"
+  },
+  {
+   "say": "{便宜。} {医院。} {下雨。}",
+   "flash": true
+  },
+  {
+   "say": "Rẻ, bệnh viện, trời mưa. Trúng cả ba thì bạn nhớ nhiều hơn bạn nghĩ đấy."
+  },
+  {
+   "say": "Video này gom đủ ba trăm từ của HSK một, chia thành mười hai phần. Học rồi thì ôn lại, chưa học thì bắt đầu từ đây cũng được."
+  },
+  {
+   "say": "Cả video có hai trăm điểm. Đoán đúng lần nào, tự cộng một điểm."
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Chào nhau",
+   "intro": "Phần một. Gặp người ta lần đầu thì cần những từ này.",
+   "groups": [
+    {
+     "words": [
+      "我|wǒ|tôi|ngã|🙋",
+      "你|nǐ|bạn|nhĩ|🫵",
+      "您|nín|ông, bà, ngài||👵 👴*.9",
+      "他|tā|anh ấy|tha|👨",
+      "她|tā|cô ấy|tha|👩"
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Nghe từ tiếng Trung, tìm hình đúng.",
+      "ask": [
+       3,
+       2
+      ]
+     }
+    },
+    {
+     "words": [
+      "你好|nǐ hǎo|xin chào||👋",
+      "谢谢|xiè xie|cảm ơn|tạ tạ|🙏",
+      "不客气|bú kè qi|không có gì||😊",
+      "对不起|duì bu qǐ|xin lỗi||🙇",
+      "没关系|méi guān xi|không sao đâu||😌"
+     ],
+     "drill": {
+      "kind": "say",
+      "say": "Nhìn hình, nói tiếng Trung.",
+      "ask": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "words": [
+      "我们|wǒ men|chúng ta||👫",
+      "你们|nǐ men|các bạn||🫵 👥*.8",
+      "他们|tā men|họ|tha môn|👨 👨 👩",
+      "她们|tā men|các cô ấy|tha môn|👩 👩 👩",
+      "它们|tā men|chúng nó|tha môn|🐱 🐶"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Nhìn chữ, nói nghĩa tiếng Việt.",
+      "ask": [
+       3,
+       5
+      ]
+     }
+    },
+    {
+     "words": [
+      "叫|jiào|tên là|khiếu|📛",
+      "名字|míng zi|tên|danh tự|🏷️",
+      "认识|rèn shi|quen biết|nhận thức|🤝",
+      "高兴|gāo xìng|vui|cao hứng|😄",
+      "再见|zài jiàn|tạm biệt|tái kiến|👋"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Chữ này nghĩa là gì nhỉ?",
+      "ask": [
+       3,
+       1
+      ]
+     }
+    },
+    {
+     "words": [
+      "是|shì|là|thị|=",
+      "不|bù|không|bất|🚫",
+      "吗|ma|chữ để hỏi||❓",
+      "呢|ne|còn bạn thì sao||↩️",
+      "很|hěn|rất||💯"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Giờ chỉ còn chữ Hán. Nghĩa là gì?",
+      "ask": [
+       4,
+       2
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Trên xe buýt, bạn lỡ giẫm chân một người. Người ta cười, nói {没关系}. Trước đó bạn đã nói gì?",
+     "q": "Người ta đáp 没关系",
+     "opts": [
+      {
+       "t": "谢谢",
+       "s": "xiè xie"
+      },
+      {
+       "t": "对不起",
+       "s": "duì bu qǐ"
+      }
+     ],
+     "ans": 1,
+     "why": "{对不起}, {没关系}. Hai câu này luôn đi thành đôi.",
+     "note": "对不起 ↔ 没关系"
+    },
+    {
+     "kind": "order",
+     "ask": "Có người gọi nhầm tên. Nói hộ: cô ấy không tên là Tiểu Nguyệt.",
+     "goal": "Cô ấy không tên là Tiểu Nguyệt",
+     "tiles": [
+      "小月",
+      "不叫",
+      "她"
+     ],
+     "ans": [
+      2,
+      1,
+      0
+     ],
+     "why": "{她不叫小月}. Không có gì thì đặt {不} trước việc đó.",
+     "note": "不 + 叫"
+    }
+   ],
+   "talk": {
+    "place": "Buổi đầu ở lớp mới",
+    "say": "Hai người gặp nhau lần đầu, và có một người nhận nhầm.",
+    "again": "role",
+    "role": "a",
+    "turn": "Giờ bạn là người bị nhận nhầm.",
+    "lines": [
+     {
+      "who": "b",
+      "zh": "你好！你是小月吗？",
+      "py": [
+       "nǐ",
+       "hǎo",
+       "nǐ",
+       "shì",
+       "xiǎo",
+       "yuè",
+       "ma"
+      ],
+      "vi": "Chào bạn! Bạn là Tiểu Nguyệt à?"
+     },
+     {
+      "who": "a",
+      "zh": "不是，我叫小雪。你呢？",
+      "py": [
+       "bú",
+       "shì",
+       "wǒ",
+       "jiào",
+       "xiǎo",
+       "xuě",
+       "nǐ",
+       "ne"
+      ],
+      "vi": "Không phải, mình tên Tiểu Tuyết. Còn bạn?"
+     },
+     {
+      "who": "b",
+      "zh": "对不起！我叫小明。",
+      "py": [
+       "duì",
+       "bu",
+       "qǐ",
+       "wǒ",
+       "jiào",
+       "xiǎo",
+       "míng"
+      ],
+      "vi": "Xin lỗi nhé! Mình tên Tiểu Minh."
+     },
+     {
+      "who": "a",
+      "zh": "没关系，认识你很高兴。",
+      "py": [
+       "méi",
+       "guān",
+       "xi",
+       "rèn",
+       "shi",
+       "nǐ",
+       "hěn",
+       "gāo",
+       "xīng"
+      ],
+      "vi": "Không sao, rất vui được quen bạn."
+     }
+    ]
+   }
+  },
+  {
+   "title": "Số và tiền",
+   "intro": "Phần hai. Con số thì ai cũng thuộc, tới lúc nghe giá tiền mới biết.",
+   "groups": [
+    {
+     "words": [
+      "一|yī|một|nhất|1",
+      "二|èr|hai|nhị|2",
+      "三|sān|ba|tam|3",
+      "四|sì|bốn|tứ|4",
+      "五|wǔ|năm|ngũ|5"
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Chỉ nghe thôi. Hình nào đúng?",
+      "ask": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "words": [
+      "六|liù|sáu|lục|6",
+      "七|qī|bảy|thất|7",
+      "八|bā|tám|bát|8",
+      "九|jiǔ|chín|cửu|9",
+      "十|shí|mười|thập|10"
+     ],
+     "drill": {
+      "kind": "say",
+      "say": "Tới lượt bạn nói. Đây là gì?",
+      "ask": [
+       3,
+       5
+      ]
+     }
+    },
+    {
+     "words": [
+      "零|líng|không|linh|0",
+      "百|bǎi|trăm|bách|💯",
+      "千|qiān|nghìn|thiên|🏦",
+      "半|bàn|một nửa, rưỡi|bán|🌓",
+      "一半|yí bàn|một nửa|nhất bán|🍕"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Che phần nghĩa lại rồi. Bạn nói thử xem.",
+      "ask": [
+       5,
+       2
+      ]
+     }
+    },
+    {
+     "words": [
+      "两|liǎng|hai cái|lưỡng|✌️",
+      "几|jǐ|mấy|kỷ|🤔",
+      "多少|duō shao|bao nhiêu|đa thiểu|🔢",
+      "个|gè|cái, chiếc|cá|📦",
+      "号|hào|số, ngày|hiệu|#"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Hai chữ này, chữ nào bạn còn nhớ?",
+      "ask": [
+       3,
+       1
+      ]
+     }
+    },
+    {
+     "words": [
+      "钱|qián|tiền|tiền|💵",
+      "块|kuài|tệ|khối|🪙",
+      "元|yuán|đồng tệ|nguyên|💴",
+      "第|dì|thứ, như thứ nhất|đệ|🥇",
+      "岁|suì|tuổi|tuế|🎂"
+     ],
+     "drill": {
+      "kind": "say",
+      "say": "Thấy hình là nói ngay nhé.",
+      "ask": [
+       5,
+       1
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Phòng của bạn là hai không hai. Nói với lễ tân thế nào?",
+     "q": "Phòng 202",
+     "opts": [
+      {
+       "t": "二零二号",
+       "s": "èr líng èr hào"
+      },
+      {
+       "t": "两零两号",
+       "s": "liǎng líng liǎng hào"
+      }
+     ],
+     "ans": 0,
+     "why": "{二零二号}. Đọc từng số một thì luôn là {二}.",
+     "note": "đọc số: 二 · đếm đồ: 两"
+    },
+    {
+     "kind": "order",
+     "ask": "Cái đồng hồ giá hai trăm năm mươi tệ. Xếp giá nhé.",
+     "goal": "Hai trăm năm mươi tệ",
+     "tiles": [
+      "五十",
+      "块",
+      "两百"
+     ],
+     "ans": [
+      2,
+      0,
+      1
+     ],
+     "why": "{两百五十块}. Trăm, rồi chục, rồi mới tới tệ.",
+     "note": "两百 + 五十 + 块"
+    }
+   ],
+   "digits": {
+    "title": "Nghe số, viết ra giấy",
+    "q": "Số mấy?",
+    "say": "Lấy giấy bút nhé. Năm con số, nghe rồi viết ra.",
+    "items": [
+     "九十四块|jiǔ shí sì kuài|chín mươi tư tệ|94",
+     "一百零三|yì bǎi líng sān|một trăm linh ba|103",
+     "两千块|liǎng qiān kuài|hai nghìn tệ|2000",
+     "三零六号|sān líng liù hào|số ba không sáu|306",
+     "六岁半|liù suì bàn|sáu tuổi rưỡi|6,5"
+    ]
+   }
+  },
+  {
+   "title": "Trong nhà",
+   "intro": "Phần ba. Mở cửa vào nhà, xem trong nhà có những ai.",
+   "groups": [
+    {
+     "words": [
+      "爸爸|bà ba|bố||👨",
+      "妈妈|mā ma|mẹ||👩",
+      "哥哥|gē ge|anh trai|ca|👦 🙂*.5",
+      "姐姐|jiě jie|chị gái||👧 🙂*.5",
+      "弟弟|dì di|em trai|đệ|👦*.55 🙂"
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Nghe rồi chỉ vào hình nhé.",
+      "ask": [
+       5,
+       3
+      ]
+     }
+    },
+    {
+     "words": [
+      "妹妹|mèi mei|em gái|muội|👧*.55 🙂",
+      "儿子|ér zi|con trai|nhi tử|👦*.6 👨 👩",
+      "女儿|nǚ ér|con gái|nữ nhi|👧*.6 👨 👩",
+      "孩子|hái zi|trẻ con|hài tử|🧒",
+      "家人|jiā rén|người nhà|gia nhân|👨*.8 👩*.8 👧*.6"
+     ],
+     "drill": {
+      "kind": "say",
+      "say": "Nói to lên, tiếng Trung là gì?",
+      "ask": [
+       1,
+       3
+      ]
+     }
+    },
+    {
+     "words": [
+      "家|jiā|nhà|gia|🏠",
+      "口|kǒu|cái miệng|khẩu|👄",
+      "有|yǒu|có|hữu|👐",
+      "没有|méi yǒu|không có|một hữu|🚫",
+      "和|hé|và|hòa|➕"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Nhìn chữ, nói nghĩa tiếng Việt.",
+      "ask": [
+       4,
+       2
+      ]
+     }
+    },
+    {
+     "words": [
+      "男|nán|nam|nam|👨",
+      "女|nǚ|nữ|nữ|👩",
+      "男朋友|nán péng you|bạn trai|nam bằng hữu|👨 ❤️*.7",
+      "女朋友|nǚ péng you|bạn gái|nữ bằng hữu|👩 ❤️*.7",
+      "朋友|péng you|bạn bè|bằng hữu|🤝"
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Nghe nhanh, tìm nhanh. Hình nào đây?",
+      "ask": [
+       4,
+       3
+      ]
+     }
+    },
+    {
+     "words": [
+      "人|rén|người|nhân|🧍",
+      "大家|dà jiā|mọi người|đại gia|👥 👥",
+      "小朋友|xiǎo péng you|bạn nhỏ, em bé|tiểu bằng hữu|🧒",
+      "先生|xiān sheng|ông, anh|tiên sinh|🤵",
+      "女士|nǚ shì|bà, chị|nữ sĩ|👩‍💼"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Chữ này nghĩa là gì nhỉ?",
+      "ask": [
+       5,
+       1
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "hear": true,
+     "ask": "Nghe nhé: {我没有哥哥，有姐姐。} Nhà bạn này có ai?",
+     "q": "我没有哥哥，有姐姐",
+     "opts": [
+      {
+       "t": "Anh trai"
+      },
+      {
+       "t": "Chị gái"
+      }
+     ],
+     "ans": 1,
+     "why": "{没有} là không có, nên bỏ anh trai đi. Còn lại chị gái.",
+     "note": "没有 không có · 有 có"
+    },
+    {
+     "kind": "order",
+     "ask": "Kể chuyện nhà: anh trai tôi không có bạn gái.",
+     "goal": "Anh trai tôi không có bạn gái",
+     "tiles": [
+      "没有",
+      "我哥哥",
+      "女朋友"
+     ],
+     "ans": [
+      1,
+      0,
+      2
+     ],
+     "why": "{我哥哥没有女朋友}. Người trước, có hay không ở giữa.",
+     "note": "ai + 没有 + gì"
+    }
+   ],
+   "profile": {
+    "say": "Một anh bạn mới kể về nhà mình. Nghe từng câu, đoán xem phiếu ghi gì.",
+    "who": "b",
+    "pic": "👨",
+    "title": "Phiếu của anh ấy",
+    "rows": [
+     {
+      "pic": "📛",
+      "label": "Tên",
+      "q": "Anh ấy tên gì?",
+      "zh": "我叫小明。",
+      "py": [
+       "wǒ",
+       "jiào",
+       "xiǎo",
+       "míng"
+      ],
+      "vi": "Tôi tên Tiểu Minh.",
+      "show": "小明 · Tiểu Minh"
+     },
+     {
+      "pic": "🎂",
+      "label": "Tuổi",
+      "q": "Anh ấy mấy tuổi?",
+      "zh": "我二十四岁。",
+      "py": [
+       "wǒ",
+       "èr",
+       "shí",
+       "sì",
+       "suì"
+      ],
+      "vi": "Tôi 24 tuổi.",
+      "show": "24 tuổi"
+     },
+     {
+      "pic": "🏠",
+      "label": "Nhà",
+      "q": "Nhà có mấy người?",
+      "zh": "我家有六口人。",
+      "py": [
+       "wǒ",
+       "jiā",
+       "yǒu",
+       "liù",
+       "kǒu",
+       "rén"
+      ],
+      "vi": "Nhà tôi có sáu người.",
+      "show": "6 người"
+     },
+     {
+      "pic": "👧",
+      "label": "Chị em",
+      "q": "Anh ấy có mấy chị gái?",
+      "zh": "我有两个姐姐，没有妹妹。",
+      "py": [
+       "wǒ",
+       "yǒu",
+       "liǎng",
+       "gè",
+       "jiě",
+       "jie",
+       "méi",
+       "yǒu",
+       "mèi",
+       "mei"
+      ],
+      "vi": "Tôi có hai chị gái, không có em gái.",
+      "show": "2 chị gái"
+     }
+    ]
+   }
+  },
+  {
+   "title": "Mấy giờ, ngày nào",
+   "intro": "Phần bốn. Hẹn ai thì cũng phải có giờ, có ngày.",
+   "groups": [
+    {
+     "words": [
+      "点|diǎn|giờ|điểm|🕗",
+      "分|fēn|phút|phân|8:05",
+      "分钟|fēn zhōng|phút|phân chung|⏱️",
+      "小时|xiǎo shí|tiếng đồng hồ|tiểu thời|⏲️",
+      "时间|shí jiān|thời gian|thời gian|⌛"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Giờ chỉ còn chữ Hán. Nghĩa là gì?",
+      "ask": [
+       4,
+       5
+      ]
+     }
+    },
+    {
+     "words": [
+      "今天|jīn tiān|hôm nay|kim thiên|📅",
+      "昨天|zuó tiān|hôm qua|tạc thiên|⬅️*.6 📅*.8",
+      "明天|míng tiān|ngày mai|minh thiên|📅*.8 ➡️*.6",
+      "天|tiān|ngày, trời|thiên|🌤️",
+      "日|rì|ngày|nhật|📆"
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Nghe từ tiếng Trung, tìm hình đúng.",
+      "ask": [
+       2,
+       1
+      ]
+     }
+    },
+    {
+     "words": [
+      "星期|xīng qī|tuần, thứ|tinh kỳ|T2–CN",
+      "星期天|xīng qī tiān|Chủ nhật|tinh kỳ thiên|🛋️",
+      "星期日|xīng qī rì|Chủ nhật|tinh kỳ nhật|🛋️ ☀️*.8",
+      "月|yuè|mặt trăng, tháng|nguyệt|🌙",
+      "年|nián|năm|niên|📅"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Che phần nghĩa lại rồi. Bạn nói thử xem.",
+      "ask": [
+       5,
+       1
+      ]
+     }
+    },
+    {
+     "words": [
+      "今年|jīn nián|năm nay|kim niên|🗓️ 📍*.8",
+      "去年|qù nián|năm ngoái|khứ niên|🗓️ ⬅️*.8",
+      "明年|míng nián|năm sau|minh niên|🗓️ ➡️*.8",
+      "现在|xiàn zài|bây giờ|hiện tại|⏰",
+      "时候|shí hou|lúc, khi|thời hậu|🕰️"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Hai chữ này, chữ nào bạn còn nhớ?",
+      "ask": [
+       2,
+       5
+      ]
+     }
+    },
+    {
+     "words": [
+      "早上|zǎo shang|sáng sớm|tảo thượng|🌅",
+      "上午|shàng wǔ|buổi sáng, gần trưa|thượng ngọ|🌤️",
+      "中午|zhōng wǔ|buổi trưa|trung ngọ|☀️",
+      "下午|xià wǔ|buổi chiều|hạ ngọ|🌇",
+      "晚上|wǎn shang|buổi tối|vãn thượng|🌙"
+     ],
+     "drill": {
+      "kind": "say",
+      "say": "Nhìn hình, nói tiếng Trung.",
+      "ask": [
+       3,
+       5
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "hear": true,
+     "ask": "Nghe nhé: {明年我二十岁。} Vậy năm nay bạn ấy mấy tuổi?",
+     "q": "明年我二十岁",
+     "opts": [
+      {
+       "t": "Mười chín"
+      },
+      {
+       "t": "Hai mươi"
+      }
+     ],
+     "ans": 0,
+     "why": "{明年} là năm sau. Năm sau hai mươi thì năm nay mười chín.",
+     "note": "今年 năm nay · 明年 năm sau"
+    },
+    {
+     "kind": "order",
+     "ask": "Trả lời người hỏi giờ: bây giờ là ba giờ chiều.",
+     "goal": "Bây giờ là ba giờ chiều",
+     "tiles": [
+      "三点",
+      "现在是",
+      "下午"
+     ],
+     "ans": [
+      1,
+      2,
+      0
+     ],
+     "why": "{现在是下午三点}. Buổi nói trước, giờ nói sau, ngược với tiếng Việt.",
+     "note": "下午 + 三点"
+    }
+   ],
+   "clock": {
+    "say": "Bốn đồng hồ, chỉ một cái đúng. Mỗi câu nghe hai lần.",
+    "asks": [
+     {
+      "who": "a",
+      "zh": "现在六点半。",
+      "py": [
+       "xiàn",
+       "zài",
+       "liù",
+       "diǎn",
+       "bàn"
+      ],
+      "vi": "Bây giờ là sáu giờ rưỡi.",
+      "ans": 1,
+      "clocks": [
+       "5:30",
+       "6:30",
+       "7:30",
+       "6:05"
+      ]
+     },
+     {
+      "who": "b",
+      "zh": "下午四点二十分。",
+      "py": [
+       "xià",
+       "wǔ",
+       "sì",
+       "diǎn",
+       "èr",
+       "shí",
+       "fēn"
+      ],
+      "vi": "Bốn giờ hai mươi chiều.",
+      "ans": 3,
+      "clocks": [
+       "2:20",
+       "4:40",
+       "3:20",
+       "4:20"
+      ]
+     },
+     {
+      "who": "a",
+      "zh": "晚上九点零五分。",
+      "py": [
+       "wǎn",
+       "shang",
+       "jiǔ",
+       "diǎn",
+       "líng",
+       "wǔ",
+       "fēn"
+      ],
+      "vi": "Chín giờ năm phút tối.",
+      "ans": 0,
+      "clocks": [
+       "9:05",
+       "9:25",
+       "8:05",
+       "9:50"
+      ],
+      "why": "{零五分}, không năm phút, nên kim dài mới nhích qua một chút."
+     },
+     {
+      "who": "b",
+      "zh": "中午十二点十分。",
+      "py": [
+       "zhōng",
+       "wǔ",
+       "shí",
+       "èr",
+       "diǎn",
+       "shí",
+       "fēn"
+      ],
+      "vi": "Mười hai giờ mười phút trưa.",
+      "ans": 2,
+      "clocks": [
+       "10:12",
+       "2:10",
+       "12:10",
+       "12:50"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "title": "Một ngày của bạn",
+   "intro": "Phần năm. Từ lúc chuông reo tới lúc tắt đèn.",
+   "groups": [
+    {
+     "words": [
+      "起床|qǐ chuáng|dậy|khởi sàng|⏰",
+      "早|zǎo|sớm|tảo|🌅",
+      "早饭|zǎo fàn|bữa sáng|tảo phạn|🍳",
+      "午饭|wǔ fàn|bữa trưa|ngọ phạn|🍱",
+      "晚饭|wǎn fàn|bữa tối|vãn phạn|🍲"
+     ],
+     "drill": {
+      "kind": "say",
+      "say": "Tới lượt bạn nói. Đây là gì?",
+      "ask": [
+       1,
+       3
+      ]
+     }
+    },
+    {
+     "words": [
+      "上班|shàng bān|đi làm|thượng ban|💼",
+      "下班|xià bān|tan làm|hạ ban|🏢 🚶*.8",
+      "工作|gōng zuò|công việc, làm việc|công tác|🧑‍💼",
+      "忙|máng|bận|mang|😵‍💫",
+      "休息|xiū xi|nghỉ ngơi|hưu tức|🛋️"
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Chỉ nghe thôi. Hình nào đúng?",
+      "ask": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "words": [
+      "睡|shuì|ngủ|thụy|💤",
+      "睡觉|shuì jiào|ngủ||😴",
+      "晚|wǎn|muộn, tối|vãn|🌃",
+      "白天|bái tiān|ban ngày|bạch thiên|🌞",
+      "做饭|zuò fàn|nấu cơm|tố phạn|👩‍🍳"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Nhìn chữ, nói nghĩa tiếng Việt.",
+      "ask": [
+       4,
+       5
+      ]
+     }
+    },
+    {
+     "words": [
+      "做|zuò|làm|tố|🛠️",
+      "去|qù|đi|khứ|⬅️*.6 🚶 🏠*.8",
+      "来|lái|đến|lai|🏠*.8 ⬅️*.6 🚶",
+      "回|huí|về|hồi|↩️ 🏠",
+      "到|dào|tới nơi|đáo|🏁"
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Nghe rồi chỉ vào hình nhé.",
+      "ask": [
+       3,
+       5
+      ]
+     }
+    },
+    {
+     "words": [
+      "都|dōu|đều|đô|👥",
+      "也|yě|cũng|dã|🙋 🙋‍♂️",
+      "还|hái|còn, vẫn|hoàn|⏳",
+      "再|zài|lại, lần nữa|tái|🔁",
+      "正在|zhèng zài|đang|chính tại|🏃"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Chữ này nghĩa là gì nhỉ?",
+      "ask": [
+       3,
+       1
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Mình rất bận, bạn mình cũng thế. Chỗ trống là chữ nào?",
+     "q": "我很忙，我朋友＿很忙",
+     "opts": [
+      {
+       "t": "都",
+       "s": "dōu"
+      },
+      {
+       "t": "也",
+       "s": "yě"
+      }
+     ],
+     "ans": 1,
+     "why": "{也} là cũng. {都} là tất cả đều, phải nói mấy người cùng lúc mới dùng.",
+     "note": "也 cũng · 都 đều"
+    },
+    {
+     "kind": "order",
+     "ask": "Mẹ gọi tìm bố. Trả lời: bố đang nấu cơm.",
+     "goal": "Bố đang nấu cơm",
+     "tiles": [
+      "正在",
+      "爸爸",
+      "做饭"
+     ],
+     "ans": [
+      1,
+      0,
+      2
+     ],
+     "why": "{爸爸正在做饭}. Đang làm gì thì {正在} đứng ngay trước việc.",
+     "note": "正在 + việc"
+    }
+   ],
+   "talk": {
+    "place": "Hai đồng nghiệp trong thang máy",
+    "say": "Nghe xem chị ấy dậy lúc mấy giờ và ngủ lúc mấy giờ.",
+    "again": "nosub",
+    "turn": "Nghe lại, lần này không có chữ. Bạn hiểu được mấy câu?",
+    "lines": [
+     {
+      "who": "b",
+      "zh": "你早上几点起床？",
+      "py": [
+       "nǐ",
+       "zǎo",
+       "shang",
+       "jǐ",
+       "diǎn",
+       "qǐ",
+       "chuáng"
+      ],
+      "vi": "Buổi sáng chị dậy lúc mấy giờ?"
+     },
+     {
+      "who": "a",
+      "zh": "六点。我七点半上班。",
+      "py": [
+       "liù",
+       "diǎn",
+       "wǒ",
+       "qī",
+       "diǎn",
+       "bàn",
+       "shàng",
+       "bān"
+      ],
+      "vi": "Sáu giờ. Bảy giờ rưỡi tôi đi làm."
+     },
+     {
+      "who": "b",
+      "zh": "晚上呢？",
+      "py": [
+       "wǎn",
+       "shang",
+       "ne"
+      ],
+      "vi": "Còn buổi tối?"
+     },
+     {
+      "who": "a",
+      "zh": "下班回家，做饭，十点睡觉。",
+      "py": [
+       "xià",
+       "bān",
+       "huí",
+       "jiā",
+       "zuò",
+       "fàn",
+       "shí",
+       "diǎn",
+       "shuì",
+       "jiào"
+      ],
+      "vi": "Tan làm về nhà, nấu cơm, mười giờ đi ngủ."
+     },
+     {
+      "who": "b",
+      "zh": "星期天也很忙吗？",
+      "py": [
+       "xīng",
+       "qī",
+       "tiān",
+       "yě",
+       "hěn",
+       "máng",
+       "ma"
+      ],
+      "vi": "Chủ nhật cũng bận à?"
+     },
+     {
+      "who": "a",
+      "zh": "不忙，星期天我休息。",
+      "py": [
+       "bù",
+       "máng",
+       "xīng",
+       "qī",
+       "tiān",
+       "wǒ",
+       "xiū",
+       "xi"
+      ],
+      "vi": "Không bận, Chủ nhật tôi nghỉ."
+     }
+    ]
+   }
+  },
+  {
+   "title": "Ăn và uống",
+   "intro": "Phần sáu. Đói chưa? Vào quán thôi.",
+   "groups": [
+    {
+     "words": [
+      "吃|chī|ăn||😋",
+      "喝|hē|uống||🥤",
+      "饭|fàn|cơm, bữa ăn|phạn|🍱",
+      "菜|cài|rau, món ăn|thái|🥬",
+      "米饭|mǐ fàn|cơm trắng|mễ phạn|🍚"
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Nghe nhanh, tìm nhanh. Hình nào đây?",
+      "ask": [
+       2,
+       1
+      ]
+     }
+    },
+    {
+     "words": [
+      "面条儿|miàn tiáo r|mì sợi|miến điều|🍜",
+      "包子|bāo zi|bánh bao|bao tử|svg:bao",
+      "饺子|jiǎo zi|sủi cảo|giảo tử|🥟",
+      "鸡蛋|jī dàn|trứng gà|kê đản|🥚",
+      "面包|miàn bāo|bánh mì|miến bao|🍞"
+     ],
+     "drill": {
+      "kind": "say",
+      "say": "Thấy hình là nói ngay nhé.",
+      "ask": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "words": [
+      "水|shuǐ|nước|thủy|💧",
+      "茶|chá|trà|trà|🍵",
+      "牛奶|niú nǎi|sữa bò|ngưu nãi|🥛",
+      "水果|shuǐ guǒ|trái cây|thủy quả|🍇 🍊",
+      "苹果|píng guǒ|quả táo|bình quả|🍎"
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Nghe từ tiếng Trung, tìm hình đúng.",
+      "ask": [
+       3,
+       5
+      ]
+     }
+    },
+    {
+     "words": [
+      "好吃|hǎo chī|ngon|hảo ngật|😋",
+      "要|yào|muốn, lấy|yếu|🙋",
+      "不要|bú yào|không lấy, đừng|bất yếu|🙅",
+      "想|xiǎng|muốn, nhớ|tưởng|💭",
+      "喜欢|xǐ huan|thích|hỉ hoan|😍"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Giờ chỉ còn chữ Hán. Nghĩa là gì?",
+      "ask": [
+       4,
+       2
+      ]
+     }
+    },
+    {
+     "words": [
+      "杯子|bēi zi|cái cốc|bôi tử|svg:mug",
+      "一点儿|yì diǎn r|một chút|nhất điểm|🤏",
+      "爱|ài|yêu|ái|❤️",
+      "请|qǐng|mời, xin|thỉnh|🫴",
+      "坐|zuò|ngồi|tọa|🧘"
+     ],
+     "drill": {
+      "kind": "say",
+      "say": "Nói to lên, tiếng Trung là gì?",
+      "ask": [
+       1,
+       5
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Chủ nhà mời thêm một bát cơm, mà bạn no lắm rồi. Nói câu nào?",
+     "q": "No rồi, từ chối khéo",
+     "opts": [
+      {
+       "t": "不是，谢谢",
+       "s": "bú shì xiè xie"
+      },
+      {
+       "t": "不要，谢谢",
+       "s": "bú yào xiè xie"
+      }
+     ],
+     "ans": 1,
+     "why": "{不要，谢谢}. Còn {不是} là không phải, không dùng để từ chối.",
+     "note": "不要 không lấy · 不是 không phải"
+    },
+    {
+     "kind": "order",
+     "ask": "Bạn bè tới nhà chơi. Hỏi một câu: bạn muốn uống trà không?",
+     "goal": "Bạn muốn uống trà không?",
+     "tiles": [
+      "喝茶吗？",
+      "想",
+      "你"
+     ],
+     "ans": [
+      2,
+      1,
+      0
+     ],
+     "why": "{你想喝茶吗？} Hỏi có hay không thì thêm {吗} vào cuối câu.",
+     "note": "你想 + việc + 吗？"
+    }
+   ],
+   "menu": {
+    "title": "小月家",
+    "name": "Quán của Tiểu Nguyệt",
+    "say": "Hôm nay bạn phụ quán. Nghe khách gọi, rồi tìm món trên thực đơn.",
+    "dishes": [
+     "包子|bāo zi|bánh bao|svg:bao|3",
+     "饺子|jiǎo zi|sủi cảo|🥟|15",
+     "面条儿|miàn tiáo r|mì sợi|🍜|12",
+     "米饭|mǐ fàn|cơm trắng|🍚|2",
+     "鸡蛋|jī dàn|trứng gà|🥚|2",
+     "牛奶|niú nǎi|sữa bò|🥛|5",
+     "茶|chá|trà|🍵|4",
+     "苹果|píng guǒ|quả táo|🍎|3"
+    ],
+    "asks": [
+     {
+      "who": "a",
+      "zh": "我要两个包子，还要茶。",
+      "py": [
+       "wǒ",
+       "yào",
+       "liǎng",
+       "gè",
+       "bāo",
+       "zi",
+       "hái",
+       "yào",
+       "chá"
+      ],
+      "vi": "Tôi lấy hai cái bánh bao, thêm trà nữa.",
+      "find": {
+       "包子": 2,
+       "茶": 1
+      }
+     },
+     {
+      "who": "b",
+      "zh": "我不要米饭，要面条儿和鸡蛋。",
+      "py": [
+       "wǒ",
+       "bú",
+       "yào",
+       "mǐ",
+       "fàn",
+       "yào",
+       "miàn",
+       "tiáo",
+       "r",
+       "hé",
+       "jī",
+       "dàn"
+      ],
+      "vi": "Tôi không lấy cơm, lấy mì và trứng.",
+      "find": {
+       "面条儿": 1,
+       "鸡蛋": 1
+      }
+     },
+     {
+      "who": "a",
+      "zh": "三个苹果和牛奶，谢谢。",
+      "py": [
+       "sān",
+       "gè",
+       "píng",
+       "guǒ",
+       "hé",
+       "niú",
+       "nǎi",
+       "xiè",
+       "xie"
+      ],
+      "vi": "Ba quả táo và sữa, cảm ơn.",
+      "find": {
+       "苹果": 3,
+       "牛奶": 1
+      }
+     },
+     {
+      "who": "b",
+      "zh": "二十一块。",
+      "py": [
+       "èr",
+       "shí",
+       "yī",
+       "kuài"
+      ],
+      "vi": "21 tệ.",
+      "say": "Bàn kia ăn một phần sủi cảo với hai cái bánh bao, giờ tính tiền. Cộng thử nhé.",
+      "q": "Bàn này hết bao nhiêu?",
+      "find": {
+       "饺子": 1,
+       "包子": 2
+      },
+      "sum": 21
+     }
+    ]
+   }
+  },
+  {
+   "title": "Mua sắm",
+   "intro": "Phần bảy. Trong túi bạn có năm mươi tệ, và trước mặt là một chiếc áo đẹp.",
+   "groups": [
+    {
+     "words": [
+      "买|mǎi|mua|mãi|🛒",
+      "卖|mài|bán|mại|🏷️",
+      "商店|shāng diàn|cửa hàng|thương điếm|🏪",
+      "店|diàn|cửa tiệm|điếm|🏬",
+      "超市|chāo shì|siêu thị|siêu thị|🛒 🏬*.7"
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Chỉ nghe thôi. Hình nào đúng?",
+      "ask": [
+       2,
+       1
+      ]
+     }
+    },
+    {
+     "words": [
+      "贵|guì|đắt|quý|💰*.7 💰*.7 💰*.7",
+      "便宜|pián yi|rẻ|tiện nghi|🏷️",
+      "太|tài|quá|thái|😱",
+      "真|zhēn|thật là|chân|💎",
+      "了|le|rồi||✔️"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Che phần nghĩa lại rồi. Bạn nói thử xem.",
+      "ask": [
+       2,
+       1
+      ]
+     }
+    },
+    {
+     "words": [
+      "这|zhè|này, đây|giá|👇",
+      "那|nà|kia, đó|na|👉",
+      "这个|zhè ge|cái này|giá cá|👇 📦*.8",
+      "那个|nà ge|cái kia|na cá|👉 📦*.8",
+      "哪个|nǎ ge|cái nào|na cá|🤔 ❓*.8"
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Nghe rồi chỉ vào hình nhé.",
+      "ask": [
+       2,
+       5
+      ]
+     }
+    },
+    {
+     "words": [
+      "这些|zhè xiē|những cái này|giá ta|👇 📦*.7 📦*.7",
+      "那些|nà xiē|những cái kia|na ta|👉 📦*.7 📦*.7",
+      "哪些|nǎ xiē|những cái nào|na ta|❓ ❓ ❓",
+      "一些|yì xiē|một ít, vài|nhất ta|🍎 🍎*.8",
+      "些|xiē|một vài|ta|🫘"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Hai chữ này, chữ nào bạn còn nhớ?",
+      "ask": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "words": [
+      "衣服|yī fu|quần áo|y phục|👕",
+      "穿|chuān|mặc|xuyên|👕 🧍*.8",
+      "件|jiàn|chiếc, cái|kiện|👕 👕*.7",
+      "东西|dōng xi|đồ, đồ đạc|đông tây|📦",
+      "给|gěi|đưa, cho|cấp|🎁"
+     ],
+     "drill": {
+      "kind": "say",
+      "say": "Nhìn hình, nói tiếng Trung.",
+      "ask": [
+       2,
+       5
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Chiếc áo bạn thích treo tít bên kia cửa hàng. Bạn chỉ tay và nói gì?",
+     "q": "Chiếc áo ở đằng xa",
+     "opts": [
+      {
+       "t": "这件衣服",
+       "s": "zhè jiàn yī fu"
+      },
+      {
+       "t": "那件衣服",
+       "s": "nà jiàn yī fu"
+      }
+     ],
+     "ans": 1,
+     "why": "Ở xa thì {那}. Ở ngay trước mặt mới là {这}.",
+     "note": "这 gần · 那 xa"
+    },
+    {
+     "kind": "order",
+     "ask": "Hỏi giá: chiếc áo này bao nhiêu tiền?",
+     "goal": "Chiếc áo này bao nhiêu tiền?",
+     "tiles": [
+      "多少钱？",
+      "这件",
+      "衣服"
+     ],
+     "ans": [
+      1,
+      2,
+      0
+     ],
+     "why": "{这件衣服多少钱？} Áo thì đếm bằng {件}.",
+     "note": "这 + 件 + 衣服"
+    }
+   ],
+   "deal": {
+    "say": "Giờ mặc cả. Người bán nói một câu, bạn chọn câu đáp lại.",
+    "item": "👕",
+    "name": "Áo mới",
+    "purse": "Trong túi bạn có 50 tệ",
+    "rounds": [
+     {
+      "price": 90,
+      "b": {
+       "zh": "这件衣服九十块。",
+       "py": [
+        "zhè",
+        "jiàn",
+        "yī",
+        "fu",
+        "jiǔ",
+        "shí",
+        "kuài"
+       ],
+       "vi": "Chiếc áo này 90 tệ."
+      },
+      "opts": [
+       {
+        "t": "太贵了，便宜一点儿。",
+        "s": "tài guì le pián yi yì diǎn r"
+       },
+       {
+        "t": "太便宜了，我要两件。",
+        "s": "tài pián yi le wǒ yào liǎng jiàn"
+       }
+      ],
+      "ans": 0,
+      "why": "Chưa gì đã khen rẻ thì hết đường mặc cả.",
+      "note": "太贵了: đắt quá"
+     },
+     {
+      "price": 70,
+      "b": {
+       "zh": "七十块，很便宜了。",
+       "py": [
+        "qī",
+        "shí",
+        "kuài",
+        "hěn",
+        "pián",
+        "yi",
+        "le"
+       ],
+       "vi": "70 tệ, rẻ lắm rồi."
+      },
+      "opts": [
+       {
+        "t": "八十块，我买。",
+        "s": "bā shí kuài wǒ mǎi"
+       },
+       {
+        "t": "五十块，我买。",
+        "s": "wǔ shí kuài wǒ mǎi"
+       }
+      ],
+      "ans": 1,
+      "why": "Bạn chỉ có năm mươi tệ thôi, nhớ không?",
+      "note": "số tiền + 我买"
+     },
+     {
+      "price": 60,
+      "b": {
+       "zh": "六十块，买吗？",
+       "py": [
+        "liù",
+        "shí",
+        "kuài",
+        "mǎi",
+        "ma"
+       ],
+       "vi": "60 tệ, mua không?"
+      },
+      "opts": [
+       {
+        "t": "我不要了，谢谢。",
+        "s": "wǒ bú yào le xiè xie"
+       },
+       {
+        "t": "我还要一件。",
+        "s": "wǒ hái yào yí jiàn"
+       }
+      ],
+      "ans": 0,
+      "why": "{不要了} là thôi không lấy nữa. Nói xong cứ quay đi.",
+      "note": "不要了: thôi không lấy"
+     },
+     {
+      "price": 50,
+      "b": {
+       "zh": "五十块，给你！",
+       "py": [
+        "wǔ",
+        "shí",
+        "kuài",
+        "gěi",
+        "nǐ"
+       ],
+       "vi": "50 tệ, đưa bạn đấy!"
+      },
+      "opts": [
+       {
+        "t": "太贵了，不买。",
+        "s": "tài guì le bù mǎi"
+       },
+       {
+        "t": "谢谢，给您钱。",
+        "s": "xiè xie gěi nín qián"
+       }
+      ],
+      "ans": 1,
+      "why": "Đúng giá rồi. Cảm ơn và trả tiền.",
+      "note": "给您钱: gửi tiền bác"
+     }
+    ],
+    "won": "90 → 50 tệ<br>Vừa đúng tiền trong túi!",
+    "done": "Chín mươi xuống năm mươi, vừa đúng tiền trong túi. Áo là của bạn rồi."
+   }
+  },
+  {
+   "title": "Ở đâu",
+   "intro": "Phần tám. Tìm đồ, tìm người, tìm đường đều hỏi một chữ: {哪儿}.",
+   "groups": [
+    {
+     "words": [
+      "在|zài|ở|tại|🏡",
+      "哪儿|nǎ r|ở đâu|nả nhi|❓ 📍*.8",
+      "哪里|nǎ lǐ|ở đâu||📍 ❓",
+      "哪|nǎ|nào||❓",
+      "住|zhù|ở, sống|trú|🏘️"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Nhìn chữ, nói nghĩa tiếng Việt.",
+      "ask": [
+       2,
+       5
+      ]
+     }
+    },
+    {
+     "words": [
+      "这儿|zhè r|ở đây|giá nhi|👇",
+      "那儿|nà r|ở đó|na nhi|👉",
+      "这里|zhè lǐ|ở đây||👇 📍*.8",
+      "那里|nà lǐ|chỗ đó|na lý|🫱 📍*.8",
+      "这边|zhè biān|bên này|giá biên|⬅️"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Chữ này nghĩa là gì nhỉ?",
+      "ask": [
+       4,
+       1
+      ]
+     }
+    },
+    {
+     "words": [
+      "那边|nà biān|bên kia|na biên|➡️",
+      "前|qián|phía trước|tiền|🔜",
+      "后|hòu|phía sau|hậu|🔙",
+      "里|lǐ|bên trong|lý|📥",
+      "外|wài|ngoài|ngoại|📤"
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Nghe nhanh, tìm nhanh. Hình nào đây?",
+      "ask": [
+       2,
+       5
+      ]
+     }
+    },
+    {
+     "words": [
+      "外边|wài biān|bên ngoài|ngoại biên|🌳",
+      "上|shàng|trên|thượng|⬆️",
+      "下|xià|dưới|hạ|⬇️",
+      "边|biān|bên, cạnh|biên|↔️",
+      "房间|fáng jiān|căn phòng|phòng gian|🛏️"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Giờ chỉ còn chữ Hán. Nghĩa là gì?",
+      "ask": [
+       5,
+       1
+      ]
+     }
+    },
+    {
+     "words": [
+      "桌子|zhuō zi|cái bàn||svg:table",
+      "椅子|yǐ zi|cái ghế||🪑",
+      "医院|yī yuàn|bệnh viện|y viện|🏥",
+      "饭店|fàn diàn|nhà hàng|phạn điếm|🍽️",
+      "书店|shū diàn|hiệu sách|thư điếm|📚 🏪*.7"
+     ],
+     "drill": {
+      "kind": "say",
+      "say": "Tới lượt bạn nói. Đây là gì?",
+      "ask": [
+       2,
+       3
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "hear": true,
+     "ask": "Nghe nhé: {书店在前边，饭店在后边。} Bạn đang đói, đi về phía nào?",
+     "q": "书店在前边，饭店在后边",
+     "opts": [
+      {
+       "t": "Phía trước"
+      },
+      {
+       "t": "Phía sau"
+      }
+     ],
+     "ans": 1,
+     "why": "{饭店在后边}. Phía trước là hiệu sách, đọc no thì được thôi.",
+     "note": "前边 phía trước · 后边 phía sau"
+    },
+    {
+     "kind": "order",
+     "ask": "Em hỏi mẹ đâu. Trả lời: mẹ ở trong phòng.",
+     "goal": "Mẹ ở trong phòng",
+     "tiles": [
+      "房间里",
+      "妈妈",
+      "在"
+     ],
+     "ans": [
+      1,
+      2,
+      0
+     ],
+     "why": "{妈妈在房间里}. Trong phòng thì nói phòng trước, trong sau.",
+     "note": "房间 + 里"
+    }
+   ],
+   "room": {
+    "say": "Cả nhà và đồ đạc đang ở khắp nơi. Nghe từng câu rồi tìm chỗ.",
+    "spots": [
+     "桌子|bàn|svg:table",
+     "椅子|ghế|🪑",
+     "房间|phòng|🛏️",
+     "商店|cửa hàng|🏪",
+     "医院|bệnh viện|🏥",
+     "书店|hiệu sách|📚"
+    ],
+    "asks": [
+     {
+      "who": "a",
+      "zh": "苹果在桌子上。",
+      "py": [
+       "píng",
+       "guǒ",
+       "zài",
+       "zhuō",
+       "zi",
+       "shang"
+      ],
+      "vi": "Quả táo ở trên bàn.",
+      "ans": "桌子",
+      "item": "🍎"
+     },
+     {
+      "who": "b",
+      "zh": "哥哥在书店里。",
+      "py": [
+       "gē",
+       "ge",
+       "zài",
+       "shū",
+       "diàn",
+       "li"
+      ],
+      "vi": "Anh trai ở trong hiệu sách.",
+      "ans": "书店",
+      "item": "👦"
+     },
+     {
+      "who": "a",
+      "zh": "衣服在椅子上。",
+      "py": [
+       "yī",
+       "fu",
+       "zài",
+       "yǐ",
+       "zi",
+       "shang"
+      ],
+      "vi": "Quần áo ở trên ghế.",
+      "ans": "椅子",
+      "item": "👕"
+     },
+     {
+      "who": "b",
+      "zh": "妈妈在商店里买东西。",
+      "py": [
+       "mā",
+       "ma",
+       "zài",
+       "shāng",
+       "diàn",
+       "li",
+       "mǎi",
+       "dōng",
+       "xi"
+      ],
+      "vi": "Mẹ đang mua đồ trong cửa hàng.",
+      "ans": "商店",
+      "item": "👩"
+     },
+     {
+      "who": "a",
+      "zh": "我妹妹还在房间里睡觉。",
+      "py": [
+       "wǒ",
+       "mèi",
+       "mei",
+       "hái",
+       "zài",
+       "fáng",
+       "jiān",
+       "li",
+       "shuì",
+       "jiào"
+      ],
+      "vi": "Em gái tôi còn đang ngủ trong phòng.",
+      "ans": "房间",
+      "item": "👧",
+      "why": "{还在} là vẫn còn đang. Gần trưa rồi đấy."
+     },
+     {
+      "who": "b",
+      "zh": "我女朋友在医院上班。",
+      "py": [
+       "wǒ",
+       "nǚ",
+       "péng",
+       "you",
+       "zài",
+       "yī",
+       "yuàn",
+       "shàng",
+       "bān"
+      ],
+      "vi": "Bạn gái tôi làm ở bệnh viện.",
+      "ans": "医院",
+      "item": "👩‍⚕️",
+      "why": "{在医院上班} là đi làm ở đó, không phải bị ốm đâu."
+     }
+    ]
+   }
+  },
+  {
+   "title": "Trên đường",
+   "intro": "Phần chín. Bạn đang trên xe thì điện thoại reo.",
+   "groups": [
+    {
+     "words": [
+      "车|chē|xe|xa|🚗",
+      "出租车|chū zū chē|taxi|xuất tô xa|🚕",
+      "火车|huǒ chē|tàu hỏa|hỏa xa|🚆",
+      "飞机|fēi jī|máy bay|phi cơ|✈️",
+      "开车|kāi chē|lái xe|khai xa|🚗 🧑*.8"
+     ],
+     "drill": {
+      "kind": "say",
+      "say": "Thấy hình là nói ngay nhé.",
+      "ask": [
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "words": [
+      "开|kāi|mở, lái|khai|🔓",
+      "手机|shǒu jī|điện thoại|thủ cơ|📱",
+      "电话|diàn huà|điện thoại|điện thoại|☎️",
+      "打电话|dǎ diàn huà|gọi điện|đả điện thoại|📞",
+      "喂|wéi|a lô|uy|📱 👂*.8"
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Nghe từ tiếng Trung, tìm hình đúng.",
+      "ask": [
+       4,
+       2
+      ]
+     }
+    },
+    {
+     "words": [
+      "请问|qǐng wèn|xin hỏi|thỉnh vấn|🙏",
+      "问|wèn|hỏi|vấn|💬",
+      "知道|zhī dào|biết|tri đạo|💡",
+      "怎么|zěn me|làm thế nào||🤔",
+      "找|zhǎo|tìm|trảo|🔍"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Che phần nghĩa lại rồi. Bạn nói thử xem.",
+      "ask": [
+       3,
+       4
+      ]
+     }
+    },
+    {
+     "words": [
+      "对|duì|đúng|đối|✅",
+      "吧|ba|nhé, đi||🤝",
+      "好|hǎo|tốt, hay|hảo|👍",
+      "可以|kě yǐ|được, có thể|khả dĩ|👌",
+      "能|néng|làm được|năng|💪"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Hai chữ này, chữ nào bạn còn nhớ?",
+      "ask": [
+       5,
+       1
+      ]
+     }
+    },
+    {
+     "words": [
+      "什么|shén me|cái gì||❓ 📦*.8",
+      "谁|shéi|ai|thùy|👤 ❓",
+      "怎么样|zěn me yàng|thế nào, ra sao||🤷",
+      "会|huì|biết làm|hội|🎓",
+      "没事|méi shì|không sao|một sự|👌"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Nhìn chữ, nói nghĩa tiếng Việt.",
+      "ask": [
+       2,
+       4
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "hear": true,
+     "ask": "Bạn nói tối nay sẽ tới. Người ta hỏi {你怎么去？} Họ muốn biết gì?",
+     "q": "你怎么去？",
+     "opts": [
+      {
+       "t": "Bạn đi bằng gì"
+      },
+      {
+       "t": "Bạn đi đâu"
+      }
+     ],
+     "ans": 0,
+     "why": "{怎么去} là đi bằng cách nào. Hỏi đi đâu thì là {去哪儿}.",
+     "note": "怎么去 đi bằng gì · 去哪儿 đi đâu"
+    },
+    {
+     "kind": "order",
+     "ask": "Hỏi người đi đường: xin hỏi, tới bệnh viện đi thế nào?",
+     "goal": "Xin hỏi, tới bệnh viện đi thế nào?",
+     "tiles": [
+      "医院",
+      "请问，",
+      "怎么去？"
+     ],
+     "ans": [
+      1,
+      0,
+      2
+     ],
+     "why": "{请问，医院怎么去？} Nơi cần tới nói trước, rồi hỏi cách đi.",
+     "note": "请问，+ nơi + 怎么去？"
+    }
+   ],
+   "talk": {
+    "place": "Nghe điện thoại trên taxi",
+    "say": "Một người đã tới quán, một người còn trên đường. Nghe xem ai đến muộn.",
+    "again": "role",
+    "role": "b",
+    "turn": "Giờ bạn là người đến muộn. Nhớ xin lỗi trước nhé.",
+    "lines": [
+     {
+      "who": "a",
+      "zh": "喂，你到哪儿了？",
+      "py": [
+       "wéi",
+       "nǐ",
+       "dào",
+       "nǎ",
+       "r",
+       "le"
+      ],
+      "vi": "A lô, bạn tới đâu rồi?"
+     },
+     {
+      "who": "b",
+      "zh": "对不起，我还在出租车里。",
+      "py": [
+       "duì",
+       "bu",
+       "qǐ",
+       "wǒ",
+       "hái",
+       "zài",
+       "chū",
+       "zū",
+       "chē",
+       "li"
+      ],
+      "vi": "Xin lỗi, mình vẫn đang trên taxi."
+     },
+     {
+      "who": "a",
+      "zh": "没事。你几点能到？",
+      "py": [
+       "méi",
+       "shì",
+       "nǐ",
+       "jǐ",
+       "diǎn",
+       "néng",
+       "dào"
+      ],
+      "vi": "Không sao. Mấy giờ bạn tới được?"
+     },
+     {
+      "who": "b",
+      "zh": "六点半吧。你想吃什么？",
+      "py": [
+       "liù",
+       "diǎn",
+       "bàn",
+       "ba",
+       "nǐ",
+       "xiǎng",
+       "chī",
+       "shén",
+       "me"
+      ],
+      "vi": "Chắc sáu rưỡi. Bạn muốn ăn gì?"
+     },
+     {
+      "who": "a",
+      "zh": "什么都可以，你请！",
+      "py": [
+       "shén",
+       "me",
+       "dōu",
+       "kě",
+       "yǐ",
+       "nǐ",
+       "qǐng"
+      ],
+      "vi": "Gì cũng được, bạn mời mà!"
+     }
+    ]
+   }
+  },
+  {
+   "title": "Đi học",
+   "intro": "Phần mười. Vào lớp thôi, lần này không ai kiểm tra bài cũ đâu.",
+   "groups": [
+    {
+     "words": [
+      "学|xué|học|học|📖",
+      "学习|xué xí|học tập|học tập|✍️",
+      "学生|xué sheng|học sinh|học sinh|🎒",
+      "老师|lǎo shī|thầy cô giáo|lão sư|👩‍🏫",
+      "同学|tóng xué|bạn học|đồng học|🧑‍🎓 🧑‍🎓*.8"
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Chỉ nghe thôi. Hình nào đúng?",
+      "ask": [
+       4,
+       5
+      ]
+     }
+    },
+    {
+     "words": [
+      "学校|xué xiào|trường học|học hiệu|🏫",
+      "小学|xiǎo xué|trường tiểu học|tiểu học|🏫 🎒*.8",
+      "中学|zhōng xué|trường trung học|trung học|🏢",
+      "大学|dà xué|trường đại học|đại học|🎓",
+      "上学|shàng xué|đi học|thượng học|🎒 🏫*.7"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Chữ này nghĩa là gì nhỉ?",
+      "ask": [
+       5,
+       1
+      ]
+     }
+    },
+    {
+     "words": [
+      "小学生|xiǎo xué shēng|học sinh tiểu học|tiểu học sinh|🎒",
+      "中学生|zhōng xué shēng|học sinh trung học|trung học sinh|🧑",
+      "大学生|dà xué shēng|sinh viên|đại học sinh|🎓",
+      "课|kè|tiết học|khóa|🧑‍🏫",
+      "上课|shàng kè|vào lớp|thượng khóa|🔔 🧑‍🏫*.8"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Giờ chỉ còn chữ Hán. Nghĩa là gì?",
+      "ask": [
+       4,
+       2
+      ]
+     }
+    },
+    {
+     "words": [
+      "下课|xià kè|tan học|hạ khóa|🔔",
+      "书|shū|quyển sách|thư|📕",
+      "本|běn|cuốn|bản|📕 📕*.7",
+      "读|dú|đọc|độc|📖",
+      "读书|dú shū|đọc sách|độc thư|🧑 📖*.8"
+     ],
+     "drill": {
+      "kind": "say",
+      "say": "Nói to lên, tiếng Trung là gì?",
+      "ask": [
+       2,
+       4
+      ]
+     }
+    },
+    {
+     "words": [
+      "字|zì|chữ|tự|🔤",
+      "汉字|hàn zì|chữ Hán|Hán tự|🀄",
+      "写|xiě|viết|tả|✍️",
+      "汉语|hàn yǔ|tiếng Trung|Hán ngữ|🗣️ 🇨🇳",
+      "中文|zhōng wén|tiếng Trung|Trung văn|🇨🇳 🔤*.8"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Che phần nghĩa lại rồi. Bạn nói thử xem.",
+      "ask": [
+       3,
+       1
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "hear": true,
+     "ask": "Bạn cùng bàn nói nhỏ: {这个字我不会写。} Bạn ấy cần gì?",
+     "q": "这个字我不会写",
+     "opts": [
+      {
+       "t": "Chỉ cách viết chữ"
+      },
+      {
+       "t": "Chỉ cách đọc chữ"
+      }
+     ],
+     "ans": 0,
+     "why": "{不会写} là không biết viết. Không biết đọc thì là {不会读}.",
+     "note": "写 viết · 读 đọc"
+    },
+    {
+     "kind": "order",
+     "ask": "Khoe với mẹ: con biết viết chữ Hán.",
+     "goal": "Con biết viết chữ Hán",
+     "tiles": [
+      "写汉字",
+      "我",
+      "会"
+     ],
+     "ans": [
+      1,
+      2,
+      0
+     ],
+     "why": "{我会写汉字}. Học rồi nên biết thì dùng {会}.",
+     "note": "会 + 写 + 汉字"
+    }
+   ],
+   "profile": {
+    "say": "Một cô bạn cùng trường giới thiệu về mình. Đoán xem phiếu ghi gì.",
+    "who": "a",
+    "pic": "👩‍🎓",
+    "title": "Phiếu của cô ấy",
+    "rows": [
+     {
+      "pic": "🎓",
+      "label": "Là ai",
+      "q": "Cô ấy là ai?",
+      "zh": "我是大学生。",
+      "py": [
+       "wǒ",
+       "shì",
+       "dà",
+       "xué",
+       "shēng"
+      ],
+      "vi": "Mình là sinh viên.",
+      "show": "Sinh viên"
+     },
+     {
+      "pic": "📖",
+      "label": "Học gì",
+      "q": "Cô ấy học gì?",
+      "zh": "我在大学学习汉语。",
+      "py": [
+       "wǒ",
+       "zài",
+       "dà",
+       "xué",
+       "xué",
+       "xí",
+       "hàn",
+       "yǔ"
+      ],
+      "vi": "Mình học tiếng Trung ở đại học.",
+      "show": "Tiếng Trung"
+     },
+     {
+      "pic": "🔔",
+      "label": "Vào lớp",
+      "q": "Mấy giờ vào lớp?",
+      "zh": "我们上午八点上课。",
+      "py": [
+       "wǒ",
+       "men",
+       "shàng",
+       "wǔ",
+       "bā",
+       "diǎn",
+       "shàng",
+       "kè"
+      ],
+      "vi": "Tám giờ sáng bọn mình vào lớp.",
+      "show": "8 giờ sáng"
+     },
+     {
+      "pic": "📚",
+      "label": "Sách",
+      "q": "Cô ấy có mấy cuốn sách?",
+      "zh": "我今天有四本书。",
+      "py": [
+       "wǒ",
+       "jīn",
+       "tiān",
+       "yǒu",
+       "sì",
+       "běn",
+       "shū"
+      ],
+      "vi": "Hôm nay mình có bốn cuốn sách.",
+      "show": "4 cuốn"
+     }
+    ]
+   }
+  },
+  {
+   "title": "Nói, nghe, xem",
+   "intro": "Phần mười một. Tan học rồi. Xem phim, hát hò, nói chuyện.",
+   "groups": [
+    {
+     "words": [
+      "说|shuō|nói|thuyết|🗣️",
+      "说话|shuō huà|nói chuyện|thuyết thoại|💬",
+      "听|tīng|nghe|thính|👂",
+      "听见|tīng jiàn|nghe thấy|thính kiến|🔔",
+      "问题|wèn tí|câu hỏi, vấn đề|vấn đề|❓ 📝*.8"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Hai chữ này, chữ nào bạn còn nhớ?",
+      "ask": [
+       5,
+       1
+      ]
+     }
+    },
+    {
+     "words": [
+      "看|kàn|nhìn, xem|khán|👀",
+      "看见|kàn jiàn|nhìn thấy|khán kiến|👁️",
+      "电视|diàn shì|ti vi|điện thị|📺",
+      "电影|diàn yǐng|phim|điện ảnh|🎬",
+      "电影院|diàn yǐng yuàn|rạp phim|điện ảnh viện|🎬 🏢*.8"
+     ],
+     "drill": {
+      "kind": "say",
+      "say": "Nhìn hình, nói tiếng Trung.",
+      "ask": [
+       4,
+       5
+      ]
+     }
+    },
+    {
+     "words": [
+      "唱|chàng|hát|xướng|🎤",
+      "歌|gē|bài hát|ca|🎵",
+      "好听|hǎo tīng|nghe hay|hảo thính|🎧",
+      "好看|hǎo kàn|đẹp, xem hay|hảo khán|🤩",
+      "好玩儿|hǎo wán r|vui, chơi thích|hảo ngoạn|🎡"
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Nghe rồi chỉ vào hình nhé.",
+      "ask": [
+       2,
+       3
+      ]
+     }
+    },
+    {
+     "words": [
+      "玩|wán|chơi|ngoạn|🎮",
+      "电脑|diàn nǎo|máy tính|điện não|💻",
+      "公司|gōng sī|công ty|công ty|🏢",
+      "国|guó|nước, quốc gia|quốc|🗺️",
+      "中国|Zhōng guó|Trung Quốc|Trung Quốc|🇨🇳"
+     ],
+     "drill": {
+      "kind": "say",
+      "say": "Tới lượt bạn nói. Đây là gì?",
+      "ask": [
+       3,
+       2
+      ]
+     }
+    },
+    {
+     "words": [
+      "觉得|jué de|thấy, cho là|giác đắc|🤔",
+      "事|shì|việc, chuyện|sự|📋",
+      "只|zhǐ|chỉ|chỉ|☝️",
+      "的|de|của|đích|👜",
+      "一下|yí xià|một chút, một lát|nhất hạ|👆"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Nhìn chữ, nói nghĩa tiếng Việt.",
+      "ask": [
+       1,
+       5
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Mẹ hỏi con mèo đâu. Bạn nhìn khắp nhà mà không thấy nó. Nói câu nào?",
+     "q": "Nhìn mà không thấy",
+     "opts": [
+      {
+       "t": "我没看",
+       "s": "wǒ méi kàn"
+      },
+      {
+       "t": "我没看见",
+       "s": "wǒ méi kàn jiàn"
+      }
+     ],
+     "ans": 1,
+     "why": "{没看见} là không nhìn thấy. Còn {没看} là chưa hề nhìn, mẹ nghe là bắt đi tìm lại đấy.",
+     "note": "看 nhìn · 看见 nhìn thấy"
+    },
+    {
+     "kind": "order",
+     "ask": "Vừa ra khỏi rạp. Nói: mình thấy phim này rất hay.",
+     "goal": "Mình thấy phim này rất hay",
+     "tiles": [
+      "这个电影很好看",
+      "我",
+      "觉得"
+     ],
+     "ans": [
+      1,
+      2,
+      0
+     ],
+     "why": "{我觉得这个电影很好看}. Nêu ý mình thì mở đầu bằng {我觉得}.",
+     "note": "我觉得 + cả câu"
+    }
+   ],
+   "talk": {
+    "place": "Ở nhà, cuối tuần",
+    "say": "Có tiếng hát vọng ra. Nghe xem ai đang hát, và hai người rủ nhau đi đâu.",
+    "again": "nosub",
+    "turn": "Nghe lại không có chữ. Phần này bạn hiểu được mấy câu?",
+    "lines": [
+     {
+      "who": "a",
+      "zh": "你听，谁在唱歌？",
+      "py": [
+       "nǐ",
+       "tīng",
+       "shéi",
+       "zài",
+       "chàng",
+       "gē"
+      ],
+      "vi": "Nghe kìa, ai đang hát thế?"
+     },
+     {
+      "who": "b",
+      "zh": "没有人，是电视里的歌。",
+      "py": [
+       "méi",
+       "yǒu",
+       "rén",
+       "shì",
+       "diàn",
+       "shì",
+       "li",
+       "de",
+       "gē"
+      ],
+      "vi": "Có ai đâu, bài hát trên ti vi đấy."
+     },
+     {
+      "who": "a",
+      "zh": "真好听！是哪个电影的？",
+      "py": [
+       "zhēn",
+       "hǎo",
+       "tīng",
+       "shì",
+       "nǎ",
+       "ge",
+       "diàn",
+       "yǐng",
+       "de"
+      ],
+      "vi": "Hay thật! Của phim nào vậy?"
+     },
+     {
+      "who": "b",
+      "zh": "一个中国电影，很好看。",
+      "py": [
+       "yí",
+       "gè",
+       "Zhōng",
+       "guó",
+       "diàn",
+       "yǐng",
+       "hěn",
+       "hǎo",
+       "kàn"
+      ],
+      "vi": "Một phim Trung Quốc, hay lắm."
+     },
+     {
+      "who": "a",
+      "zh": "我们去电影院看吧！",
+      "py": [
+       "wǒ",
+       "men",
+       "qù",
+       "diàn",
+       "yǐng",
+       "yuàn",
+       "kàn",
+       "ba"
+      ],
+      "vi": "Mình ra rạp xem đi!"
+     }
+    ]
+   }
+  },
+  {
+   "title": "Mưa, ốm và một con mèo",
+   "intro": "Phần mười hai, phần cuối. Hôm qua bạn quên mang ô.",
+   "groups": [
+    {
+     "words": [
+      "天气|tiān qì|thời tiết|thiên khí|🌤️ 🌡️*.8",
+      "冷|lěng|lạnh|lãnh|🥶",
+      "热|rè|nóng|nhiệt|🥵",
+      "雨|yǔ|mưa|vũ|🌧️",
+      "下雨|xià yǔ|trời mưa|hạ vũ|☔"
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Nghe nhanh, tìm nhanh. Hình nào đây?",
+      "ask": [
+       1,
+       5
+      ]
+     }
+    },
+    {
+     "words": [
+      "雪|xuě|tuyết|tuyết|❄️",
+      "病|bìng|bệnh|bệnh|🦠",
+      "生病|shēng bìng|bị ốm|sinh bệnh|🤒",
+      "看病|kàn bìng|đi khám bệnh|khán bệnh|🩺",
+      "医生|yī shēng|bác sĩ|y sinh|👨‍⚕️"
+     ],
+     "drill": {
+      "kind": "say",
+      "say": "Thấy hình là nói ngay nhé.",
+      "ask": [
+       4,
+       5
+      ]
+     }
+    },
+    {
+     "words": [
+      "猫|māo|con mèo|miêu|🐱",
+      "狗|gǒu|con chó|cẩu|🐶",
+      "它|tā|nó, con vật|tha|🐾",
+      "漂亮|piào liang|đẹp||🌸",
+      "新|xīn|mới|tân|✨"
+     ],
+     "drill": {
+      "kind": "say",
+      "say": "Nói to lên, tiếng Trung là gì?",
+      "ask": [
+       1,
+       2
+      ]
+     }
+    },
+    {
+     "words": [
+      "大|dà|lớn|đại|🐘",
+      "小|xiǎo|nhỏ|tiểu|🐜",
+      "多|duō|nhiều|đa|🍎 🍎 🍎",
+      "少|shǎo|ít|thiểu|🍎*.45",
+      "非常|fēi cháng|rất, vô cùng|phi thường|💯"
+     ],
+     "drill": {
+      "kind": "find",
+      "say": "Nghe từ tiếng Trung, tìm hình đúng.",
+      "ask": [
+       4,
+       3
+      ]
+     }
+    },
+    {
+     "words": [
+      "有的|yǒu de|có cái, có người|hữu đích|☝️ 👤*.8",
+      "有些|yǒu xiē|có vài|hữu ta|👥",
+      "有点儿|yǒu diǎn r|hơi hơi|hữu điểm nhi|🤏",
+      "们|men|các, những người|môn|👥 👥*.7",
+      "见|jiàn|gặp|kiến|👀"
+     ],
+     "drill": {
+      "kind": "read",
+      "say": "Chữ này nghĩa là gì nhỉ?",
+      "ask": [
+       4,
+       2
+      ]
+     }
+    }
+   ],
+   "games": [
+    {
+     "kind": "pick",
+     "ask": "Mở cửa sổ ra, hơi lạnh một chút. Nói câu nào?",
+     "q": "Trời hơi lạnh",
+     "opts": [
+      {
+       "t": "天气有点儿冷",
+       "s": "tiān qì yǒu diǎn r lěng"
+      },
+      {
+       "t": "天气一点儿冷",
+       "s": "tiān qì yì diǎn r lěng"
+      }
+     ],
+     "ans": 0,
+     "why": "{有点儿} đứng trước từ tả, mang ý chê nhẹ. {一点儿} thì đứng sau.",
+     "note": "有点儿 + 冷 · 喝一点儿水"
+    },
+    {
+     "kind": "order",
+     "ask": "Sang nhà bạn chơi, thấy con mèo. Khen: con mèo nhà anh ấy rất đẹp.",
+     "goal": "Con mèo nhà anh ấy rất đẹp",
+     "tiles": [
+      "很漂亮",
+      "他家的",
+      "小猫"
+     ],
+     "ans": [
+      1,
+      2,
+      0
+     ],
+     "why": "{他家的小猫很漂亮}. Khen thì có {很}, không cần {是}.",
+     "note": "很 + từ tả"
+    }
+   ],
+   "talk": {
+    "place": "Ở phòng khám",
+    "say": "Người bệnh muốn đi làm. Nghe xem bác sĩ có cho không.",
+    "again": "role",
+    "role": "b",
+    "turn": "Giờ bạn là người bệnh. Nói mệt một chút cho giống nhé.",
+    "lines": [
+     {
+      "who": "a",
+      "zh": "你怎么了？",
+      "py": [
+       "nǐ",
+       "zěn",
+       "me",
+       "le"
+      ],
+      "vi": "Bạn bị sao?"
+     },
+     {
+      "who": "b",
+      "zh": "我昨天没穿多少衣服，病了。",
+      "py": [
+       "wǒ",
+       "zuó",
+       "tiān",
+       "méi",
+       "chuān",
+       "duō",
+       "shao",
+       "yī",
+       "fu",
+       "bìng",
+       "le"
+      ],
+      "vi": "Hôm qua tôi mặc ít áo, ốm rồi."
+     },
+     {
+      "who": "a",
+      "zh": "天气很冷，多喝热水。",
+      "py": [
+       "tiān",
+       "qì",
+       "hěn",
+       "lěng",
+       "duō",
+       "hē",
+       "rè",
+       "shuǐ"
+      ],
+      "vi": "Trời lạnh lắm, uống nhiều nước nóng vào."
+     },
+     {
+      "who": "b",
+      "zh": "我今天能上班吗？",
+      "py": [
+       "wǒ",
+       "jīn",
+       "tiān",
+       "néng",
+       "shàng",
+       "bān",
+       "ma"
+      ],
+      "vi": "Hôm nay tôi đi làm được không?"
+     },
+     {
+      "who": "a",
+      "zh": "不能！回家睡觉。",
+      "py": [
+       "bù",
+       "néng",
+       "huí",
+       "jiā",
+       "shuì",
+       "jiào"
+      ],
+      "vi": "Không được! Về nhà ngủ đi."
+     }
+    ]
+   }
+  }
+ ],
+ "quick": {
+  "title": "Thử thách cuối",
+  "say": "Hai mươi lăm từ, hai mươi lăm điểm. Chỉ nghe, không nhìn chữ. Nói nghĩa trước khi hết giờ.",
+  "q": "Từ này nghĩa là gì?",
+  "ids": [
+   82,
+   198,
+   271,
+   171,
+   10,
+   72,
+   247,
+   125,
+   105,
+   157,
+   289,
+   143,
+   39,
+   110,
+   263,
+   283,
+   18,
+   43,
+   197,
+   229,
+   134,
+   59,
+   204,
+   213,
+   98
+  ]
+ },
+ "end": [
+  {
+   "say": "Hết ba trăm từ rồi. Bạn được bao nhiêu trên hai trăm điểm? Viết vào bình luận nhé."
+  },
+  {
+   "say": "Phần nào sai nhiều, mai mở lại đúng phần đó thôi, không cần xem từ đầu."
+  },
+  {
+   "say": "Tối nay trước khi ngủ, nghe bài kể chuyện sáu mươi phút. Trong đó chỉ có đúng ba trăm từ này."
+  }
+ ],
+ "score": [
+  [
+   "160–200",
+   "Giỏi lắm. Sẵn sàng cho HSK 2 rồi."
+  ],
+  [
+   "110–159",
+   "Tốt. Xem lại phần sai nhiều nhất."
+  ],
+  [
+   "0–109",
+   "Mỗi ngày xem lại hai phần nhé."
+  ]
+ ],
+ "youtube": "Trọn bộ 300 từ vựng HSK 1 chuẩn mới trong một video: nghe, đoán, nói theo (có pinyin)\n\nĐủ 300 từ HSK 1 chuẩn mới trong một video, chia thành 12 phần theo tình huống: chào nhau, số và tiền, trong nhà, giờ giấc, ăn uống, mua sắm, hỏi chỗ, đi lại, đi học, xem phim, đi khám. Mỗi từ có hình, chữ Hán, pinyin có màu theo thanh điệu, nghĩa tiếng Việt và âm Hán Việt khi âm đó giúp bạn nhớ.\n\nHọc rồi thì xem để ôn lại. Chưa học thì bắt đầu từ đây cũng được. Muốn học kỹ từng bài, mở playlist Tiếng Trung từ số 0: https://www.youtube.com/playlist?list=PLSJyyi8-NVJE\n\nCứ 5 từ lại có một câu đố ngắn. Cuối mỗi phần có một trò chơi: nghe số viết ra giấy, tìm đồng hồ đúng, phụ quán ăn, mặc cả chiếc áo, tìm người trong nhà, đóng vai người bệnh. Cả video có 200 điểm. Bạn được bao nhiêu điểm? Viết vào bình luận nhé.\n\nMục lục\n%%CHAPTERS%%\n\n300 từ lấy theo danh sách HSK 1 chuẩn mới. Kết quả tùy thời gian bạn học và ôn. Trước khi đăng ký thi, hãy hỏi điểm thi đang dùng bản nào.\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #hsk1 #tuvunghsk1"
+}

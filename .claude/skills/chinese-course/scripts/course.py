@@ -205,6 +205,8 @@ class Voice:
                 async with trim:
                     self.got[key] = level(await asyncio.to_thread(decode, WORK / self.slug / "clips" / text, rate))
                 return
+            if who != "vi":
+                text = text.replace("喂", "围")  # the voice says wèi; on the phone, and in our pinyin, it is wéi
             f = self.own(rid) or mp3s / f"{hashlib.sha1(f'{text}|{VOICES[who]}|{rate}'.encode()).hexdigest()[:12]}.mp3"
             for _ in range(20):
                 if f.exists():

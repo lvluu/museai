@@ -221,6 +221,39 @@ def test_the_field_of_a_clip_and_the_card_over_an_old_card():
     assert (x["a"], x["z"], x["hold"]) == (2.6, 4.52, [3, 0]) and course.spoken("a|好的。|hǎo de|Được.|2.6-4.52")["hold"] == []
 
 
+def test_all_words_of_a_level_in_one_video():
+    """Every word of HSK 1 once, and in the exercises no word of a later part."""
+    level = (SKILL / "hsk" / "hsk1.txt").read_text().split()
+    lesson = json.loads((SKILL / "lessons" / "300-tu-hsk1.json").read_text())
+    parts = [[w.split("|") for g in c["groups"] for w in g["words"]] for c in lesson["chapters"]]
+    assert sorted(w[0] for p in parts for w in p) == sorted(level)
+    for c in lesson["chapters"]:
+        for g in c["groups"]:
+            pictures = [w.split("|")[4] for w in g["words"]]
+            assert len(set(pictures)) == len(pictures), g["words"]
+    known = {"小明", "小月", "小雪", "没"}
+    for c, words in zip(lesson["chapters"], parts, strict=True):
+        known |= {w[0] for w in words}
+        longest = sorted(known, key=len, reverse=True)
+        exercises = json.dumps({k: v for k, v in c.items() if k != "groups"}, ensure_ascii=False)
+        for run in re.findall("[\u4e00-\u9fff]+", exercises):
+            while run:
+                word = next((w for w in longest if run.startswith(w)), None)
+                assert word, f"{c['title']}: {run}"
+                run = run[len(word) :]
+
+
+def test_mai_clips_leave_room_for_the_pauses(tmp_path):
+    """Forty lines of one word are short to say, but the pauses between them fill more than one clip."""
+    spec = importlib.util.spec_from_file_location("mai", SKILL / "scripts" / "mai.py")
+    mai = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mai)
+    f = tmp_path / "lines.tsv"
+    f.write_text("".join(f"w{i:03d}\tmua\n" for i in range(1, 91)))
+    for chunk in mai.chunks(f):
+        assert len(chunk) * (1 / mai.RATE + mai.PAUSE) <= mai.CLIP
+
+
 def test_two_voices_at_once_are_found():
     _, b = built(LESSONS[0])
     a, z, key = b.clips[0]
