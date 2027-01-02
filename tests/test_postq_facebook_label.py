@@ -346,3 +346,49 @@ ctx.page(1, process.argv[2], { host: 'x', files: [] }).step('label').then(say, (
 def test_a_facebook_step_without_an_answer_gives_up(platform, end):
     out = subprocess.run(["node", "-e", SILENT, str(EXT), platform], capture_output=True, text=True, check=True).stdout
     assert json.loads(out.strip().splitlines()[-1]) == end
+
+
+# lib.js sleep() in a page whose own timers never fire, as in a window that others cover for minutes.
+HIDDEN = r"""
+const fs = require('fs'), vm = require('vm'), path = require('path');
+const [, ext, mode] = process.argv;
+const asked = [];
+const chrome = { runtime: { sendMessage: async (m) => { asked.push(m.ms); if (mode === 'gone') throw new Error('context invalidated'); return true; } } };
+const ctx = { chrome, document: { hidden: mode !== 'seen' }, setTimeout: (f) => { if (mode !== 'hidden') setImmediate(f); } };
+ctx.globalThis = ctx;
+vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(path.join(ext, 'adapters', 'lib.js'), 'utf8') + ';globalThis.sleep = postqLib.sleep;', ctx);
+ctx.sleep(700).then(() => console.log(JSON.stringify(asked)));
+"""
+
+
+@pytest.mark.parametrize("mode, asked", [("hidden", [700]), ("gone", [700]), ("seen", [])])
+def test_a_hidden_pages_wait_is_timed_by_the_extension(mode, asked):
+    out = subprocess.run(["node", "-e", HIDDEN, str(EXT), mode], capture_output=True, text=True, check=True, timeout=20).stdout
+    assert json.loads(out) == asked
+
+
+# page().go() when Facebook answers www with web.facebook.com the first time.
+REDIRECT = r"""
+const fs = require('fs'), vm = require('vm'), path = require('path');
+const any = () => new Proxy(function () {}, { get: (t, k) => (k === 'then' ? undefined : any()), apply: () => any() });
+const store = () => ({ get: async () => ({}), set: async () => {} });
+let url = '', loads = [];
+const tabs = new Proxy({ get: async () => ({ url, status: 'complete' }), update: async (id, o) => {
+  loads.push(o.url); url = loads.length > 1 ? o.url : `${o.url.replace('//www.', '//web.')}&_rdc=1&_rdr#`; } }, { get: (t, k) => (k in t ? t[k] : any()) });
+const chrome = new Proxy({ tabs, storage: { session: store(), local: store() },
+  scripting: { executeScript: async () => [{ result: '' }] } }, { get: (t, k) => (k in t ? t[k] : any()) });
+const ctx = { chrome, console, URL, Intl, Date, fetch: async () => ({ ok: true, json: async () => ({}) }), clearTimeout: () => {},
+  setTimeout: (f, ms) => { if (ms < 60000) setImmediate(f); }, setInterval: () => 0, importScripts: () => {} };
+ctx.globalThis = ctx; ctx.self = ctx;
+vm.createContext(ctx);
+vm.runInContext(fs.readFileSync(path.join(process.argv[1], 'background.js'), 'utf8') + ';globalThis.page = page;globalThis.ad = FB_ADAPTER;', ctx);
+ctx.page(1, 'facebook', ctx.ad).go('https://www.facebook.com/x/?time_offset=0').then(() => 'ok', (e) => e.message)
+  .then((r) => { console.log(JSON.stringify([r, loads, url])); process.exit(0); });
+"""
+
+
+def test_web_facebook_is_loaded_again_as_www():
+    out = subprocess.run(["node", "-e", REDIRECT, str(EXT)], capture_output=True, text=True, check=True, timeout=20).stdout
+    res, loads, url = json.loads(out.strip().splitlines()[-1])
+    assert res == "ok" and len(loads) == 2 and url == "https://www.facebook.com/x/?time_offset=0#"

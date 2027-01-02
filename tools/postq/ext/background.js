@@ -2,7 +2,7 @@ importScripts('follow.js'); // followDashboard: the badge counts the popup's lis
 // The version of this file, same as manifest.json (tests/test_postq_ext_version.py). Not getManifest():
 // after an update while Chrome was closed, Chrome starts with the new manifest but the old cached
 // service worker (2026-12-27: 0.61 code ran as "0.62", so it neither reloaded nor was refused).
-const CODE = '0.81';
+const CODE = '0.82';
 const QUEUE = 'http://127.0.0.1:8766';
 const DASH = 'http://127.0.0.1:18610/dashboard/posts';
 const CHUNK = 4 * 1024 * 1024; // bytes per executeScript call while moving a video into the tab
@@ -261,8 +261,17 @@ function page(tabId, platform, adapter) {
     ? limited(what, FB_LIMIT_MS, chrome.scripting.executeScript(script)) : chrome.scripting.executeScript(script));
   async function inject() {
     const end = Date.now() + 60000;
-    for (;;) {
+    for (let again = 0; ;) {
       const tab = await chrome.tabs.get(id());
+      // Facebook now and then sends www on to web.facebook.com, where the extension may not run: www once more.
+      if (platform === 'facebook' && tab.status === 'complete' && /^https:\/\/web\.facebook\.com\//.test(tab.url || '') && again < 3) {
+        again += 1;
+        const to = new URL(tab.url.replace('//web.', '//www.'));
+        for (const k of ['_rdc', '_rdr']) to.searchParams.delete(k);
+        await chrome.tabs.update(id(), { url: to.href });
+        await new Promise((r) => setTimeout(r, 2000));
+        continue;
+      }
       if (/facebook\.com\/checkpoint/.test(tab.url || '')) throw new Blocked(`Facebook checkpoint (${tab.url})`);
       if (tab.status === 'complete' && new URL(tab.url || 'about:blank').host === adapter.host) break;
       if (Date.now() > end) throw new Error(`${adapter.host} did not load (logged in? tab url: ${tab.url})`);
@@ -355,7 +364,8 @@ function page(tabId, platform, adapter) {
     await actionWait();
     await chrome.tabs.update(id(), { url, active: true });
     const end = Date.now() + 60000;
-    while (!(await chrome.tabs.get(id())).url?.startsWith(until)) {
+    const there = (u) => u?.startsWith(until) || (platform === 'facebook' && u?.startsWith(until.replace('//www.', '//web.')));
+    while (!there((await chrome.tabs.get(id())).url)) {
       if (Date.now() > end) throw new Error(`tab did not go to ${url} (a "leave page?" prompt?)`);
       await new Promise((r) => setTimeout(r, 500));
     }
@@ -1224,6 +1234,7 @@ const ytIdle = (fn) => async () => {
 
 // Posting runs here, not in the popup: the popup closes on blur, an upload must not.
 chrome.runtime.onMessage.addListener((msg, sender, reply) => {
+  if (msg.type === 'sleep') { setTimeout(() => reply(true), Math.min(msg.ms, 20000)); return true; } // a hidden page's wait (lib.js)
   const run = {
     dupScan: ytQueued(() => dupScan(msg.account)),
     dupDelete: () => dupDelete(msg.account, msg.id, msg.title),

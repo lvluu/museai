@@ -2,7 +2,12 @@
 // Every adapter step runs through postqRun(), so a thrown error comes back as {error} instead of
 // a silent undefined from chrome.scripting.executeScript.
 globalThis.postqLib ??= (() => {
-  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  // Chrome slows the timers of a page nobody sees (a window others cover) to one a second, later one a minute: a label
+  // that takes 2 min ran into its 8-minute limit (2027-01-02). The extension's worker is not slowed, so it times the wait.
+  const sleep = (ms) => new Promise((r) => {
+    setTimeout(r, ms);
+    if (document.hidden) globalThis.chrome?.runtime?.sendMessage({ type: 'sleep', ms }).then((a) => a && r(), () => {});
+  });
 
   const visible = (el) => el && el.isConnected && el.getClientRects().length > 0;
 
