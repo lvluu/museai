@@ -2,7 +2,7 @@ importScripts('follow.js'); // followDashboard: the badge counts the popup's lis
 // The version of this file, same as manifest.json (tests/test_postq_ext_version.py). Not getManifest():
 // after an update while Chrome was closed, Chrome starts with the new manifest but the old cached
 // service worker (2026-12-27: 0.61 code ran as "0.62", so it neither reloaded nor was refused).
-const CODE = '0.79';
+const CODE = '0.80';
 const QUEUE = 'http://127.0.0.1:8766';
 const DASH = 'http://127.0.0.1:18610/dashboard/posts';
 const CHUNK = 4 * 1024 * 1024; // bytes per executeScript call while moving a video into the tab
@@ -740,6 +740,12 @@ function weeksAhead(at, now = Date.now()) {
   return Math.round((sunday(at) - sunday(now)) / (7 * 86400000));
 }
 
+// The weeks to look in for a reel, its own first. One that is out may have gone out later than planned, never ahead of now.
+function weeksOf(at, now = Date.now()) {
+  const own = weeksAhead(at || now, now);
+  return [...new Set((at || now) < now ? [own, 0, own + 1, own - 1].filter((w) => w <= 0) : [own, own + 1, own - 1])];
+}
+
 // Acts as the Page for the label (that switch is login-wide, like YouTube's), then back as it was.
 async function labelFacebook(stored, pg, out = {}) {
   // Optional permission: a new required host would switch the extension off until accepted.
@@ -762,12 +768,11 @@ async function labelFacebook(stored, pg, out = {}) {
   };
   try {
     if (other) await actAs(stored.account);
-    const week = weeksAhead(Math.max(Date.parse(stored.schedule_at) || 0, Date.now()));
     const openPost = async () => {
-      for (const w of [week, week + 1, week - 1]) {
+      for (const w of weeksOf(Date.parse(stored.schedule_at))) {
         await say(`Looking for the reel in the Facebook Planner (week ${w})…`);
         await fb.go(`${PLANNER}?time_offset=${w}`);
-        if (!await fb.step('openEdit', caption, stored.account)) continue;
+        if (!await fb.step('openEdit', caption, stored.account, stored.schedule_at || new Date().toISOString())) continue;
         await new Promise((r) => setTimeout(r, 6000));
         await fb.inject();
         return;
