@@ -1,0 +1,312 @@
+{
+ "slug": "nghe-hsk1",
+ "kind": "listen",
+ "minutes": 60,
+ "title": "Nghe HSK 1|khi ngủ",
+ "sub": "Chỉ dùng 300 từ HSK 1",
+ "cover": {
+  "big": [
+   "Nghe",
+   "HSK 1"
+  ],
+  "sub": "60 phút · khi ngủ",
+  "words": [
+   "手机|shǒujī|📱",
+   "出租车|chūzūchē|🚕",
+   "下雪|xiàxuě|❄️"
+  ]
+ },
+ "open": [
+  {
+   "say": "{这是谁的手机？} {妈妈，你在哪里？} {我不是你妈妈。}",
+   "flash": true
+  },
+  {
+   "say": "Trong xe taxi có một chiếc điện thoại ai đó để quên."
+  },
+  {
+   "say": "Hai trăm câu kể chuyện này, chỉ dùng ba trăm từ HSK một."
+  },
+  {
+   "say": "Mỗi câu bạn nghe ba lần, kèm nghĩa tiếng Việt."
+  },
+  {
+   "say": "Bạn nằm thoải mái, nhắm mắt lại và nghe thôi."
+  }
+ ],
+ "chapters": [
+  {
+   "title": "Điện thoại trong xe",
+   "intro": "Phần một. Điện thoại trong xe.",
+   "lines": [
+    "我在书店工作。|wǒ zài shū diàn gōng zuò|Tôi làm việc ở hiệu sách.|I work in a bookshop.",
+    "书店不大，人也不多。|shū diàn bú dà rén yě bù duō|Hiệu sách không lớn, khách cũng không đông.|The shop is small, and not many people come.",
+    "今天星期六，天气很冷。|jīn tiān xīng qī liù tiān qì hěn lěng|Hôm nay thứ Bảy, trời rất lạnh.|It's Saturday, and it's cold.",
+    "外边正在下雨。|wài biān zhèng zài xià yǔ|Bên ngoài đang mưa.|It's raining outside.",
+    "晚上八点，我下班了。|wǎn shang bā diǎn wǒ xià bān le|Tám giờ tối, tôi tan làm.|At eight in the evening I finish work.",
+    "我不会开车。|wǒ bú huì kāi chē|Tôi không biết lái xe.|I can't drive.",
+    "我坐出租车回家。|wǒ zuò chū zū chē huí jiā|Tôi đi taxi về nhà.|I take a taxi home.",
+    "车里很热，我想睡觉。|chē li hěn rè wǒ xiǎng shuì jiào|Trong xe rất ấm, tôi buồn ngủ.|It's warm in the car, and I'm sleepy.",
+    "这时候，我听见有电话来了。|zhè shí hou wǒ tīng jiàn yǒu diàn huà lái le|Đúng lúc đó, tôi nghe có điện thoại gọi tới.|Just then, I hear a phone.",
+    "不是我的手机。|bú shì wǒ de shǒu jī|Không phải điện thoại của tôi.|It isn't my phone.",
+    "是谁的手机呢？|shì shéi de shǒu jī ne|Vậy là điện thoại của ai nhỉ?|Whose phone is it, then?",
+    "它在椅子下边。|tā zài yǐ zi xià biān|Nó nằm dưới ghế.|It's under the seat.",
+    "先生，这是您的吗？|xiān sheng zhè shì nín de ma|Anh ơi, cái này của anh ạ?|Sir, is this yours?",
+    "不是，我的在这儿。|bú shì wǒ de zài zhè r|Không, máy của tôi đây mà.|No, mine is right here.",
+    "您看一下吧。|nín kàn yí xià ba|Cô xem thử đi.|Have a look at it.",
+    "手机上有两个字。|shǒu jī shang yǒu liǎng gè zì|Trên màn hình có hai chữ.|There are two characters on the phone.",
+    "女儿。|nǚ ér|Con gái.|Daughter.",
+    "我想了一下。|wǒ xiǎng le yí xià|Tôi nghĩ một lát.|I think for a moment.",
+    "你听，雨下大了。|nǐ tīng yǔ xià dà le|Nghe kìa, mưa to hơn rồi.|Listen, the rain is heavier now.",
+    "喂，你好。|wéi nǐ hǎo|A lô, xin chào.|Hello?"
+   ]
+  },
+  {
+   "title": "Giọng nói nhỏ",
+   "intro": "Phần hai. Giọng nói nhỏ.",
+   "lines": [
+    "妈妈，你在哪儿？|mā ma nǐ zài nǎ r|Mẹ ơi, mẹ đang ở đâu?|Mom, where are you?",
+    "是一个小朋友在说话。|shì yí gè xiǎo péng you zài shuō huà|Là giọng một em nhỏ.|It's a little child speaking.",
+    "我不是你妈妈。|wǒ bú shì nǐ mā ma|Cô không phải mẹ cháu.|I'm not your mom.",
+    "你是谁？|nǐ shì shéi|Cô là ai ạ?|Who are you?",
+    "我在车里看见了这个手机。|wǒ zài chē li kàn jiàn le zhè ge shǒu jī|Cô thấy chiếc điện thoại này trong xe.|I saw this phone in the car.",
+    "我妈妈呢？|wǒ mā ma ne|Thế mẹ cháu đâu ạ?|And where's my mom?",
+    "我不知道，我去找她。|wǒ bù zhī dào wǒ qù zhǎo tā|Cô không biết, để cô đi tìm mẹ cháu.|I don't know. I'll go and find her.",
+    "你叫什么？今年几岁？|nǐ jiào shén me jīn nián jǐ suì|Cháu tên gì? Năm nay mấy tuổi?|What's your name? How old are you?",
+    "我叫小月，六岁了。|wǒ jiào xiǎo yuè liù suì le|Cháu tên Tiểu Nguyệt, sáu tuổi rồi ạ.|I'm Xiaoyue. I'm six.",
+    "小月，你现在在家吗？|xiǎo yuè nǐ xiàn zài zài jiā ma|Tiểu Nguyệt, giờ cháu ở nhà à?|Xiaoyue, are you at home now?",
+    "在家，哥哥也在。|zài jiā gē ge yě zài|Ở nhà ạ, anh cháu cũng ở nhà.|Yes, and my brother is here too.",
+    "爸爸呢？|bà ba ne|Còn bố cháu?|And your dad?",
+    "爸爸在飞机上。|bà ba zài fēi jī shang|Bố cháu đang trên máy bay.|Dad is on a plane.",
+    "妈妈说七点回来。|mā ma shuō qī diǎn huí lái|Mẹ bảo bảy giờ về.|Mom said she'd be back at seven.",
+    "现在八点半了。|xiàn zài bā diǎn bàn le|Bây giờ tám rưỡi rồi.|It's half past eight now.",
+    "妈妈在哪里工作？|mā ma zài nǎ lǐ gōng zuò|Mẹ cháu làm ở đâu?|Where does your mom work?",
+    "在医院，她是医生。|zài yī yuàn tā shì yī shēng|Ở bệnh viện ạ, mẹ cháu là bác sĩ.|At a hospital. She's a doctor.",
+    "哪个医院？|nǎ ge yī yuàn|Bệnh viện nào?|Which hospital?",
+    "大学前边的那个。|dà xué qián biān de nà ge|Cái ở trước trường đại học ạ.|The one in front of the university.",
+    "好，我现在去。|hǎo wǒ xiàn zài qù|Được, cô đi ngay đây.|All right, I'm going now."
+   ]
+  },
+  {
+   "title": "Mưa trên đường",
+   "intro": "Phần ba. Mưa trên đường.",
+   "lines": [
+    "先生，我不回家了。|xiān sheng wǒ bù huí jiā le|Anh ơi, tôi không về nhà nữa.|Sir, I'm not going home after all.",
+    "请去大学前边的医院。|qǐng qù dà xué qián biān de yī yuàn|Cho tôi tới bệnh viện trước trường đại học.|To the hospital by the university, please.",
+    "您生病了吗？|nín shēng bìng le ma|Cô bị ốm à?|Are you ill?",
+    "没事，我去找一个人。|méi shì wǒ qù zhǎo yí gè rén|Không sao, tôi đi tìm một người.|I'm fine. I'm looking for someone.",
+    "开车的先生也有孩子。|kāi chē de xiān sheng yě yǒu hái zi|Anh lái xe cũng có con.|The driver has a child too.",
+    "我儿子是中学生。|wǒ ér zi shì zhōng xué shēng|Con trai tôi học cấp hai.|My son is in middle school.",
+    "他爱玩手机，不爱读书。|tā ài wán shǒu jī bú ài dú shū|Nó mê điện thoại, không thích đọc sách.|He loves his phone, not his books.",
+    "我弟弟也是。|wǒ dì di yě shì|Em trai tôi cũng thế.|My little brother is the same.",
+    "雨小了一点儿。|yǔ xiǎo le yì diǎn r|Mưa ngớt một chút.|The rain eases a little.",
+    "那边的电影院有很多人。|nà biān de diàn yǐng yuàn yǒu hěn duō rén|Rạp chiếu phim đằng kia rất đông người.|The cinema over there is full of people.",
+    "有的喝茶，有的吃东西。|yǒu de hē chá yǒu de chī dōng xi|Người thì uống trà, người thì ăn.|Some drink tea, some eat.",
+    "超市里人很少。|chāo shì li rén hěn shǎo|Trong siêu thị vắng người.|The supermarket is nearly empty.",
+    "那个店晚上也开。|nà ge diàn wǎn shang yě kāi|Cửa hàng kia buổi tối cũng mở.|That shop is open at night too.",
+    "那些商店还在卖水果。|nà xiē shāng diàn hái zài mài shuǐ guǒ|Mấy cửa hàng kia vẫn còn bán hoa quả.|Those shops are still selling fruit.",
+    "十五分钟后，我们到了。|shí wǔ fēn zhōng hòu wǒ men dào le|Mười lăm phút sau, chúng tôi tới nơi.|Fifteen minutes later, we arrive.",
+    "先生，多少钱？|xiān sheng duō shǎo qián|Anh ơi, bao nhiêu tiền ạ?|Sir, how much is it?",
+    "三十二块。|sān shí èr kuài|Ba mươi hai tệ.|Thirty-two yuan.",
+    "给我三十吧。|gěi wǒ sān shí ba|Cô đưa tôi ba mươi thôi.|Just give me thirty.",
+    "谢谢您，再见。|xiè xie nín zài jiàn|Cảm ơn anh, chào anh.|Thank you. Goodbye.",
+    "再见，早点回家。|zài jiàn zǎo diǎn huí jiā|Chào cô, về nhà sớm nhé.|Goodbye. Get home early."
+   ]
+  },
+  {
+   "title": "Tìm một bác sĩ",
+   "intro": "Phần bốn. Tìm một bác sĩ.",
+   "lines": [
+    "医院很大。|yī yuàn hěn dà|Bệnh viện rất rộng.|The hospital is big.",
+    "晚上也有人来看病。|wǎn shang yě yǒu rén lái kàn bìng|Buổi tối vẫn có người tới khám.|People come to see a doctor at night too.",
+    "有些人坐在椅子上睡了。|yǒu xiē rén zuò zài yǐ zi shang shuì le|Có người ngồi trên ghế ngủ mất rồi.|Some have fallen asleep on the chairs.",
+    "女士，请问一下。|nǚ shì qǐng wèn yí xià|Chị ơi, cho tôi hỏi một chút.|Excuse me, ma'am.",
+    "您找哪个医生？|nín zhǎo nǎ ge yī shēng|Chị tìm bác sĩ nào?|Which doctor are you looking for?",
+    "我不知道她的名字。|wǒ bù zhī dào tā de míng zi|Tôi không biết tên chị ấy.|I don't know her name.",
+    "她女儿叫小月。|tā nǚ ér jiào xiǎo yuè|Con gái chị ấy tên Tiểu Nguyệt.|Her daughter is called Xiaoyue.",
+    "我们这儿有一百个医生。|wǒ men zhè r yǒu yì bǎi gè yī shēng|Ở đây chúng tôi có một trăm bác sĩ.|We have a hundred doctors here.",
+    "您坐一下，我去问问。|nín zuò yí xià wǒ qù wèn wen|Chị ngồi một lát, tôi đi hỏi xem.|Have a seat, I'll go and ask.",
+    "我坐在那儿喝水。|wǒ zuò zài nà r hē shuǐ|Tôi ngồi đó uống nước.|I sit there and drink some water.",
+    "手机上有新的字。|shǒu jī shang yǒu xīn de zì|Trên điện thoại có dòng chữ mới.|There are new words on the phone.",
+    "是她儿子写的。|shì tā ér zi xiě de|Là con trai chị ấy viết.|Her son wrote them.",
+    "妈妈，妹妹想你了。|mā ma mèi mei xiǎng nǐ le|Mẹ ơi, em nhớ mẹ rồi.|Mom, little sister misses you.",
+    "我会做饭了。|wǒ huì zuò fàn le|Con biết nấu cơm rồi.|I can cook now.",
+    "我做了米饭和鸡蛋。|wǒ zuò le mǐ fàn hé jī dàn|Con nấu cơm với trứng.|I made rice and eggs.",
+    "有点儿不好吃。|yǒu diǎn r bù hǎo chī|Hơi dở một chút.|It's not very good.",
+    "给你一半。|gěi nǐ yí bàn|Con phần mẹ một nửa.|Half is for you.",
+    "我看了，也想妈妈了。|wǒ kàn le yě xiǎng mā ma le|Đọc xong, tôi cũng nhớ mẹ.|I read it and miss my own mom.",
+    "一个医生来了，她在找东西。|yí gè yī shēng lái le tā zài zhǎo dōng xi|Một bác sĩ đi tới, đang tìm gì đó.|A doctor comes, looking for something.",
+    "您是小月的妈妈吗？|nín shì xiǎo yuè de mā ma ma|Chị là mẹ của Tiểu Nguyệt ạ?|Are you Xiaoyue's mom?"
+   ]
+  },
+  {
+   "title": "Cái tên trên áo",
+   "intro": "Phần năm. Cái tên trên áo.",
+   "lines": [
+    "对，我是。|duì wǒ shì|Vâng, tôi đây.|Yes, I am.",
+    "这是您的手机。|zhè shì nín de shǒu jī|Điện thoại của chị đây.|This is your phone.",
+    "太谢谢您了！|tài xiè xie nín le|Cảm ơn chị nhiều quá!|Thank you so much!",
+    "不客气，孩子在找您。|bú kè qi hái zi zài zhǎo nín|Không có gì, cháu đang tìm chị đấy.|You're welcome. Your child is looking for you.",
+    "她给女儿打电话。|tā gěi nǚ ér dǎ diàn huà|Chị ấy gọi điện cho con gái.|She calls her daughter.",
+    "对不起，今天太忙了。|duì bu qǐ jīn tiān tài máng le|Mẹ xin lỗi, hôm nay bận quá.|I'm sorry, today was so busy.",
+    "妈妈没事，现在要回家了。|mā ma méi shì xiàn zài yào huí jiā le|Mẹ không sao, giờ mẹ về đây.|Mom is fine. I'm coming home now.",
+    "她看了看我，没说话。|tā kàn le kàn wǒ méi shuō huà|Chị ấy nhìn tôi, không nói gì.|She looks at me and says nothing.",
+    "我觉得我认识你。|wǒ jué de wǒ rèn shi nǐ|Hình như tôi biết bạn.|I think I know you.",
+    "你上的是第一小学吗？|nǐ shàng de shì dì yī xiǎo xué ma|Bạn học tiểu học số Một phải không?|Did you go to Number One Primary School?",
+    "是，你怎么知道？|shì nǐ zěn me zhī dào|Đúng rồi, sao bạn biết?|Yes. How do you know?",
+    "上课的时候，你坐我前边！|shàng kè de shí hou nǐ zuò wǒ qián biān|Hồi đi học, bạn ngồi trước tôi mà!|You sat in front of me in class!",
+    "她的衣服上有名字。|tā de yī fu shang yǒu míng zi|Trên áo chị ấy có tên.|Her name is on her coat.",
+    "我认识那两个字。|wǒ rèn shi nà liǎng gè zì|Tôi nhận ra hai chữ đó.|I know those two characters.",
+    "小雪！|xiǎo xuě|Tiểu Tuyết!|Xiaoxue!",
+    "我们是小学同学。|wǒ men shì xiǎo xué tóng xué|Chúng tôi là bạn học hồi tiểu học.|We were classmates in primary school.",
+    "二十年没见了。|èr shí nián méi jiàn le|Hai mươi năm rồi chưa gặp.|We haven't met in twenty years.",
+    "你还没吃晚饭吧？|nǐ hái méi chī wǎn fàn ba|Bạn chưa ăn tối phải không?|You haven't had dinner, have you?",
+    "没有，你呢？|méi yǒu nǐ ne|Chưa, còn bạn?|No. And you?",
+    "来我家吃吧。|lái wǒ jiā chī ba|Về nhà mình ăn đi.|Come and eat at my place."
+   ]
+  },
+  {
+   "title": "Hai người bạn cũ",
+   "intro": "Phần sáu. Hai người bạn cũ.",
+   "lines": [
+    "小雪开车，我坐在前边。|xiǎo xuě kāi chē wǒ zuò zài qián biān|Tiểu Tuyết lái xe, tôi ngồi ghế trước.|Xiaoxue drives, and I sit in front.",
+    "车里都是孩子的东西。|chē li dōu shì hái zi de dōng xi|Trong xe toàn đồ của bọn trẻ.|The car is full of children's things.",
+    "没关系，我家也是。|méi guān xi wǒ jiā yě shì|Không sao, nhà mình cũng vậy.|Never mind, my home is the same.",
+    "你现在做什么工作？|nǐ xiàn zài zuò shén me gōng zuò|Giờ bạn làm nghề gì?|What do you do now?",
+    "我在书店卖书。|wǒ zài shū diàn mài shū|Mình bán sách ở hiệu sách.|I sell books in a bookshop.",
+    "真好，你小时候很爱读书。|zhēn hǎo nǐ xiǎo shí hou hěn ài dú shū|Hay quá, hồi nhỏ bạn mê đọc sách lắm.|How nice. You loved reading as a child.",
+    "你喜欢读哪些书？|nǐ xǐ huan dú nǎ xiē shū|Bạn thích đọc những sách nào?|Which books do you like?",
+    "什么书都读，一天一本。|shén me shū dōu dú yì tiān yì běn|Sách gì mình cũng đọc, mỗi ngày một quyển.|Anything. One book a day.",
+    "去年我还在一个公司上班。|qù nián wǒ hái zài yí gè gōng sī shàng bān|Năm ngoái mình còn làm ở một công ty.|Last year I still worked at a company.",
+    "白天看电脑，晚上也看电脑。|bái tiān kàn diàn nǎo wǎn shang yě kàn diàn nǎo|Ban ngày nhìn máy tính, tối cũng nhìn máy tính.|Computer by day, computer by night.",
+    "书店钱少，时间多。|shū diàn qián shǎo shí jiān duō|Hiệu sách ít tiền, nhưng nhiều thời gian.|The bookshop has little money but lots of time.",
+    "你小时候不想做医生。|nǐ xiǎo shí hou bù xiǎng zuò yī shēng|Hồi nhỏ bạn đâu muốn làm bác sĩ.|You didn't want to be a doctor as a child.",
+    "对，我想唱歌。|duì wǒ xiǎng chàng gē|Ừ, mình muốn đi hát.|Right, I wanted to sing.",
+    "那年，我妈妈病了。|nà nián wǒ mā ma bìng le|Năm đó, mẹ mình bị bệnh.|That year, my mom got ill.",
+    "我想给她看病。|wǒ xiǎng gěi tā kàn bìng|Mình muốn chữa bệnh cho mẹ.|I wanted to be the one to treat her.",
+    "她现在好些了吗？|tā xiàn zài hǎo xiē le ma|Giờ bác đỡ hơn chưa?|Is she better now?",
+    "好了，天天去外边玩。|hǎo le tiān tiān qù wài biān wán|Khỏi rồi, ngày nào cũng ra ngoài chơi.|She's well. She goes out every day.",
+    "到了，我们住五号。|dào le wǒ men zhù wǔ hào|Tới rồi, nhà mình ở số năm.|Here we are. We live at number five.",
+    "小雪家有四口人。|xiǎo xuě jiā yǒu sì kǒu rén|Nhà Tiểu Tuyết có bốn người.|There are four people in Xiaoxue's family.",
+    "房间里有人在看我们。|fáng jiān li yǒu rén zài kàn wǒ men|Trong phòng có người đang nhìn ra.|Someone in the room is watching us."
+   ]
+  },
+  {
+   "title": "Bữa tối của anh trai",
+   "intro": "Phần bảy. Bữa tối của anh trai.",
+   "lines": [
+    "妈妈回来了！|mā ma huí lái le|Mẹ về rồi!|Mom is home!",
+    "小月和哥哥没看电视。|xiǎo yuè hé gē ge méi kàn diàn shì|Tiểu Nguyệt và anh không xem tivi.|Xiaoyue and her brother aren't watching TV.",
+    "他们家的狗也来了。|tā men jiā de gǒu yě lái le|Con chó của nhà cũng chạy ra.|The family dog comes too.",
+    "它的名字叫面包。|tā de míng zi jiào miàn bāo|Tên nó là Bánh Mì.|Its name is Bread.",
+    "你是电话里的那个人！|nǐ shì diàn huà li de nà ge rén|Cô là người trong điện thoại!|You're the person on the phone!",
+    "对，是我。|duì shì wǒ|Ừ, cô đây.|Yes, that's me.",
+    "这边坐，这边坐。|zhè biān zuò zhè biān zuò|Ngồi bên này, ngồi bên này.|Sit here, sit here.",
+    "桌子上有四个杯子。|zhuō zi shang yǒu sì gè bēi zi|Trên bàn có bốn cái cốc.|There are four cups on the table.",
+    "哥哥九岁，是小学生。|gē ge jiǔ suì shì xiǎo xué shēng|Anh trai chín tuổi, học tiểu học.|The brother is nine, in primary school.",
+    "饭和菜都是他做的。|fàn hé cài dōu shì tā zuò de|Cơm và món ăn đều do cậu bé nấu.|He made the rice and the dishes.",
+    "好吃吗？|hǎo chī ma|Có ngon không ạ?|Is it good?",
+    "非常好吃，真的。|fēi cháng hǎo chī zhēn de|Ngon lắm, thật đấy.|It's delicious, really.",
+    "小雪做了一些面条儿。|xiǎo xuě zuò le yì xiē miàn tiáo r|Tiểu Tuyết nấu thêm ít mì.|Xiaoxue makes some noodles.",
+    "孩子们喝热牛奶。|hái zi men hē rè niú nǎi|Bọn trẻ uống sữa nóng.|The children drink hot milk.",
+    "小月，你爱吃什么？|xiǎo yuè nǐ ài chī shén me|Tiểu Nguyệt, cháu thích ăn gì?|Xiaoyue, what do you love to eat?",
+    "包子和苹果！|bāo zi hé píng guǒ|Bánh bao với táo ạ!|Steamed buns and apples!",
+    "你看，我会写汉字。|nǐ kàn wǒ huì xiě hàn zì|Cô xem này, cháu biết viết chữ Hán.|Look, I can write Chinese characters.",
+    "她写了一个家字。|tā xiě le yí gè jiā zì|Cô bé viết một chữ \"nhà\".|She writes the character for home.",
+    "老师说，我的字很好看。|lǎo shī shuō wǒ de zì hěn hǎo kàn|Cô giáo bảo chữ cháu đẹp lắm.|My teacher says my writing is pretty.",
+    "太晚了，去睡觉吧。|tài wǎn le qù shuì jiào ba|Muộn quá rồi, đi ngủ thôi.|It's very late. Off to bed."
+   ]
+  },
+  {
+   "title": "Tuyết rơi",
+   "intro": "Phần tám. Tuyết rơi.",
+   "lines": [
+    "孩子们睡了。|hái zi men shuì le|Bọn trẻ ngủ rồi.|The children are asleep.",
+    "我和小雪坐下喝茶。|wǒ hé xiǎo xuě zuò xià hē chá|Tôi và Tiểu Tuyết ngồi xuống uống trà.|Xiaoxue and I sit down with some tea.",
+    "小月的爸爸做什么工作？|xiǎo yuè de bà ba zuò shén me gōng zuò|Bố Tiểu Nguyệt làm nghề gì?|What does Xiaoyue's dad do?",
+    "他在外国，是汉语老师。|tā zài wài guó shì hàn yǔ lǎo shī|Anh ấy ở nước ngoài, dạy tiếng Trung.|He teaches Chinese abroad.",
+    "他的学生都会说中文。|tā de xué sheng dōu huì shuō zhōng wén|Học trò anh ấy đều nói được tiếng Trung.|His students can all speak Chinese.",
+    "大学的时候，他是我男朋友。|dà xué de shí hou tā shì wǒ nán péng you|Hồi đại học, anh ấy là bạn trai mình.|At university he was my boyfriend.",
+    "大学生没有钱。|dà xué shēng méi yǒu qián|Sinh viên thì làm gì có tiền.|Students have no money.",
+    "我们两个人吃一个面包。|wǒ men liǎng gè rén chī yí gè miàn bāo|Hai đứa ăn chung một cái bánh mì.|The two of us shared one piece of bread.",
+    "一个三元，真便宜。|yí gè sān yuán zhēn pián yi|Ba tệ một cái, rẻ thật.|Three yuan each, so cheap.",
+    "他说，明年我们会有钱。|tā shuō míng nián wǒ men huì yǒu qián|Anh ấy bảo, sang năm mình sẽ có tiền.|He said, next year we'll have money.",
+    "他年年都说，明年。|tā nián nián dōu shuō míng nián|Năm nào anh ấy cũng nói \"sang năm\".|Every year he says next year.",
+    "你呢？有没有男朋友？|nǐ ne yǒu méi yǒu nán péng you|Còn bạn? Có bạn trai chưa?|And you? Do you have a boyfriend?",
+    "没有，我弟弟有女朋友了。|méi yǒu wǒ dì di yǒu nǚ péng you le|Chưa, em trai mình thì có bạn gái rồi.|No, but my brother has a girlfriend.",
+    "她有三个姐姐。|tā yǒu sān gè jiě jie|Cô ấy có ba chị gái.|She has three older sisters.",
+    "她们都很爱说话。|tā men dōu hěn ài shuō huà|Các chị ấy đều rất hay nói.|They all love to talk.",
+    "我们说了两个小时。|wǒ men shuō le liǎng gè xiǎo shí|Hai đứa nói chuyện hai tiếng đồng hồ.|We talk for two hours.",
+    "你看，下雪了，真漂亮。|nǐ kàn xià xuě le zhēn piào liang|Bạn xem kìa, tuyết rơi rồi, đẹp quá.|Look, it's snowing. How beautiful.",
+    "小雪给我一件衣服。|xiǎo xuě gěi wǒ yí jiàn yī fu|Tiểu Tuyết đưa tôi một chiếc áo.|Xiaoxue gives me a coat.",
+    "外边冷，你穿吧。|wài biān lěng nǐ chuān ba|Ngoài trời lạnh, bạn mặc vào đi.|It's cold out. Put it on.",
+    "零点十分，我到家了。|líng diǎn shí fēn wǒ dào jiā le|Không giờ mười phút, tôi về đến nhà.|At ten past midnight, I'm home."
+   ]
+  },
+  {
+   "title": "Một trăm cái sủi cảo",
+   "intro": "Phần chín. Một trăm cái sủi cảo.",
+   "lines": [
+    "早上九点，我起床了。|zǎo shang jiǔ diǎn wǒ qǐ chuáng le|Chín giờ sáng, tôi dậy.|At nine in the morning I get up.",
+    "昨天的事是真的吗？|zuó tiān de shì shì zhēn de ma|Chuyện hôm qua có thật không nhỉ?|Did yesterday really happen?",
+    "那件衣服在椅子上，是真的。|nà jiàn yī fu zài yǐ zi shang shì zhēn de|Chiếc áo vẫn ở trên ghế, là thật.|The coat is on the chair. It did.",
+    "我没吃早饭，只喝了水。|wǒ méi chī zǎo fàn zhǐ hē le shuǐ|Tôi không ăn sáng, chỉ uống nước.|I skip breakfast and just drink water.",
+    "小雪说，中午来吃饺子。|xiǎo xuě shuō zhōng wǔ lái chī jiǎo zi|Tiểu Tuyết bảo, trưa tới ăn sủi cảo nhé.|Xiaoxue says, come for dumplings at noon.",
+    "不要买东西，大家都来。|bú yào mǎi dōng xi dà jiā dōu lái|Đừng mua gì cả, mọi người cùng tới.|Don't buy anything. Everyone come.",
+    "上午十点，弟弟也到了。|shàng wǔ shí diǎn dì di yě dào le|Mười giờ sáng, em trai tôi cũng tới.|At ten, my brother arrives too.",
+    "小月的爸爸坐火车回来了。|xiǎo yuè de bà ba zuò huǒ chē huí lái le|Bố Tiểu Nguyệt đi tàu hỏa về rồi.|Xiaoyue's dad is back by train.",
+    "他看了我一分钟。|tā kàn le wǒ yì fēn zhōng|Anh ấy nhìn tôi suốt một phút.|He looks at me for a whole minute.",
+    "你穿的是我的衣服！|nǐ chuān de shì wǒ de yī fu|Cô đang mặc áo của tôi!|That's my coat you're wearing!",
+    "那里的天气怎么样？|nà lǐ de tiān qì zěn me yàng|Thời tiết bên đó thế nào?|What's the weather like there?",
+    "那里很热，这里真冷。|nà lǐ hěn rè zhè lǐ zhēn lěng|Bên đó nóng lắm, ở đây lạnh thật.|It's hot there. It's so cold here.",
+    "外国有中国饺子吗？|wài guó yǒu zhōng guó jiǎo zi ma|Ở nước ngoài có sủi cảo Trung Quốc không?|Are there Chinese dumplings abroad?",
+    "有，饭店里卖，太贵了。|yǒu fàn diàn li mài tài guì le|Có, quán ăn có bán, mà đắt quá.|Yes, in restaurants, but too expensive.",
+    "我可以做吗？|wǒ kě yǐ zuò ma|Cháu làm được không ạ?|Can I make one?",
+    "可以，我们都在学。|kě yǐ wǒ men dōu zài xué|Được chứ, cô chú cũng đang học đây.|Sure, we're all learning.",
+    "这些饺子，哪一个是你做的？|zhè xiē jiǎo zi nǎ yí gè shì nǐ zuò de|Trong chỗ này, cái nào cháu làm?|Which of these dumplings did you make?",
+    "这个！它是小猫。|zhè ge tā shì xiǎo māo|Cái này ạ! Nó là mèo con.|This one! It's a kitten.",
+    "我们做了一百个。|wǒ men zuò le yì bǎi gè|Chúng tôi làm được một trăm cái.|We make a hundred.",
+    "一千个我也能吃！|yì qiān gè wǒ yě néng chī|Một nghìn cái cháu cũng ăn hết!|I could eat a thousand!"
+   ]
+  },
+  {
+   "title": "Hẹn gặp lại",
+   "intro": "Phần mười. Hẹn gặp lại.",
+   "lines": [
+    "午饭后，我们休息了一下。|wǔ fàn hòu wǒ men xiū xī le yí xià|Sau bữa trưa, chúng tôi nghỉ một lát.|After lunch we rest a little.",
+    "下午没有课，也没有工作。|xià wǔ méi yǒu kè yě méi yǒu gōng zuò|Buổi chiều không phải học, cũng không phải làm.|No lessons and no work this afternoon.",
+    "家人和朋友都在，我很高兴。|jiā rén hé péng you dōu zài wǒ hěn gāo xīng|Người nhà và bạn bè đều ở đây, tôi rất vui.|Family and friends are all here. I'm happy.",
+    "小月有很多问题。|xiǎo yuè yǒu hěn duō wèn tí|Tiểu Nguyệt có rất nhiều câu hỏi.|Xiaoyue has many questions.",
+    "你们的学校好玩儿吗？|nǐ men de xué xiào hǎo wán r ma|Trường của các cô có vui không ạ?|Was your school fun?",
+    "学习很忙，下课很好玩儿。|xué xí hěn máng xià kè hěn hǎo wán r|Học thì bận, giờ ra chơi thì vui.|Lessons were busy, breaks were fun.",
+    "有男老师，也有女老师。|yǒu nán lǎo shī yě yǒu nǚ lǎo shī|Có thầy giáo, cũng có cô giáo.|There were men teachers and women teachers.",
+    "上学的时候，你们天天玩吗？|shàng xué de shí hou nǐ men tiān tiān wán ma|Hồi đi học, ngày nào các cô cũng chơi ạ?|Did you play every day at school?",
+    "上中学后，我们再也没见。|shàng zhōng xué hòu wǒ men zài yě méi jiàn|Lên cấp hai, hai cô không gặp nhau nữa.|In middle school we lost touch.",
+    "小雪唱了小学时候的歌。|xiǎo xuě chàng le xiǎo xué shí hou de gē|Tiểu Tuyết hát một bài hồi tiểu học.|Xiaoxue sings a song from primary school.",
+    "真好听，我只会一半。|zhēn hǎo tīng wǒ zhǐ huì yí bàn|Hay thật, tôi chỉ nhớ một nửa.|It's lovely. I only know half of it.",
+    "晚上，我们看了一个电影。|wǎn shang wǒ men kàn le yí gè diàn yǐng|Buổi tối, chúng tôi xem một bộ phim.|In the evening we watch a film.",
+    "下个星期你还来吗？|xià gè xīng qī nǐ hái lái ma|Tuần sau cô có tới nữa không ạ?|Will you come again next week?",
+    "来，星期天我休息。|lái xīng qī tiān wǒ xiū xī|Có chứ, Chủ nhật cô nghỉ mà.|Yes, I'm off on Sundays.",
+    "我手机里有了一个新名字。|wǒ shǒu jī li yǒu le yí gè xīn míng zi|Điện thoại của tôi có thêm một cái tên mới.|My phone has a new name in it.",
+    "今天是一月三日，星期日。|jīn tiān shì yī yuè sān rì xīng qī rì|Hôm nay là mồng ba tháng Một, Chủ nhật.|Today is Sunday, the third of January.",
+    "我家的猫睡了，它们不知道下雪。|wǒ jiā de māo shuì le tā men bù zhī dào xià xuě|Mấy con mèo nhà tôi ngủ rồi, chẳng biết tuyết rơi.|My cats are asleep. They don't know it snowed.",
+    "二十年前，我们说了再见。|èr shí nián qián wǒ men shuō le zài jiàn|Hai mươi năm trước, chúng tôi nói tạm biệt.|Twenty years ago, we said goodbye.",
+    "再见，是还会再见到你。|zài jiàn shì hái huì zài jiàn dào nǐ|Tạm biệt, nghĩa là rồi sẽ gặp lại nhau.|Goodbye means I will see you again.",
+    "睡吧，明天见。|shuì ba míng tiān jiàn|Ngủ đi nhé, mai gặp lại.|Sleep now. See you tomorrow."
+   ]
+  }
+ ],
+ "end": [
+  {
+   "say": "Hết hai trăm câu rồi. Ngoài kia tuyết vẫn rơi."
+  },
+  {
+   "say": "Nếu bạn còn thức, hít thở sâu và nghỉ nhé. {晚安。}"
+  }
+ ],
+ "bye": [
+  "Chúc bạn ngủ ngon",
+  "Hẹn gặp lại bạn nhé."
+ ],
+ "youtube": "Trọn bộ 200 câu nghe tiếng Trung HSK 1 khi ngủ: chiếc điện thoại trong xe taxi (60 phút)\n\nTối thứ Bảy, trời mưa. Trên xe taxi có một chiếc điện thoại ai đó để quên, và người gọi tới là một bé gái đang tìm mẹ. 200 câu ngắn trong video này nối nhau thành một câu chuyện, kể hoàn toàn bằng 300 từ của HSK 1 chuẩn mới. Học xong HSK 1, bạn nghe hiểu được cả chuyện.\n\nMỗi câu nghe ba lần: đọc chậm, nghĩa tiếng Việt, đọc chậm lại, rồi đọc nhanh hơn một chút bằng giọng khác. Bạn không cần nhìn màn hình. Khi muốn xem, trên màn hình có chữ Hán, pinyin có màu theo thanh điệu, nghĩa tiếng Việt và tiếng Anh.\n\nChưa học HSK 1? Học từ bài 1 trong playlist Tiếng Trung từ số 0: https://www.youtube.com/playlist?list=PLSJyyi8-NVJE\n\nMục lục\n%%CHAPTERS%%\n\nTrong video có\n- 200 câu mới, không trùng với các bài nghe trước\n- Đủ 300 từ HSK 1 chuẩn mới; ngoài danh sách chỉ có tên hai nhân vật: Tiểu Nguyệt và Tiểu Tuyết\n- Hai giọng tiếng Trung: một nữ, một nam\n- Tiếng nước chảy rất nhỏ, không có âm thanh lớn đột ngột\n\n200 short, slow Chinese sentences that tell one story with HSK 1 words only, with pinyin, Vietnamese and English text.\n\nGiọng đọc trong video là giọng máy.\n\nChinese Everyday For Everyone: tiếng Trung mỗi ngày cho người Việt.\n\n#hoctiengtrung #hsk1 #nghetiengtrung"
+}

@@ -98,6 +98,7 @@ Shorts in the Shorts feed does not count. A lesson must therefore hold the viewe
   quiet river (`river`, made here) under it all; the silences stretch until the video lasts `minutes`. `bye`: the two lines of the last
   scene. It never claims that one learns while asleep. The two rules below about games and about sounds under the voices are
   for lessons, not for this kind.
+  One for a whole level (`lessons/nghe-hsk1.json`): one story told with the words of that level only, all of them; a test checks it.
 - Short scenes from clips that exist already have `situations` in a chapter: `title`, `clip` (a file in `<work folder>/clips/`; a hard
   link is enough), `ask` with two `opts` and `ans` (the title is on the screen while the viewer guesses: it must not say the answer), and 2-4 `lines`:
   `"a|师傅，去火车站。|shī fu qù huǒ chē zhàn|Bác tài, ra ga tàu hỏa.|2.6-4.52|火车站,huǒ chē zhàn,ga tàu hỏa"` (speaker, Chinese, pinyin,
