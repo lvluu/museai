@@ -29,6 +29,7 @@ WHO = (
     "Northern (Hanoi) Vietnamese accent"
 )
 SR, RATE, SIZE, LANES = 24000, 3.6, 85, 3
+PAUSE, CLIP = 0.9, 50  # a pause after each line; many one-word lines fill a clip with pauses, not with words
 SPEED = float(os.environ.get("MAI_SPEED", "1.25"))  # she says 3.4 syllables a second, too slow for the owner; now about 4.2
 
 
@@ -59,7 +60,7 @@ def chunks(tsv):
     out, n = [[]], 0
     for g in groups(tsv):
         k = len(spoken(g).split())
-        if out[-1] and n + k > SIZE:
+        if out[-1] and (n + k > SIZE or (n + k) / RATE + PAUSE * (len(out[-1]) + 1) > CLIP):
             out.append([])
             n = 0
         out[-1].append(g)

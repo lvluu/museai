@@ -59,7 +59,8 @@ Shorts in the Shorts feed does not count. A lesson must therefore hold the viewe
   - `digits`: `{"say": ..., "items": ["三块五|sān kuài wǔ|ba tệ rưỡi|3,5", ... five]}`, with `title` and `q` where it is about prices:
     heard from two voices, written on paper by the viewer, then shown. Each number in `you` and each item is one point.
   - A `pick` with `pic` ("🤙") shows a picture beside its question. Three `opts` are allowed (A, B, C); `p` in place of `t` is a picture; `secs` is the time to think
-    (`lessons/hsk1-22-thi-thu.json`, a mock test).
+    (`lessons/hsk1-22-thi-thu.json`, a mock test). All words of a level once more in one video: `lessons/300-tu-hsk1.json`
+    (new exercises, each with words of earlier parts only; a test checks it).
 - `deal` (`lessons/tra-gia.json`), a chapter of its own: a thing (`item`: emoji, `name`) with its price on a tag and what the viewer has
   (`purse`). In each of the `rounds` the seller says `b`, the viewer picks one of two answers in Chinese (`opts`: `t`, pinyin in `s`), and
   the tag drops when the seller names a new `price`. `done` and `won` close it. The right answers use only phrases of the lesson. One point each.
