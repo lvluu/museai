@@ -169,6 +169,21 @@ def test_listening(path):
     assert {name for _, name, *_ in b.fx} == {"bowl"}  # nothing that clicks
 
 
+def test_listening_of_a_level_keeps_to_its_words():
+    """All 300 words of HSK 1 and no other: only the names of two people, and 没 and 小时候, which are made of words of the list."""
+    words = set((SKILL / "hsk" / "hsk1.txt").read_text().split())
+    known = sorted(words | {"小月", "小雪", "没", "小时候"}, key=len, reverse=True)
+    used = set()
+    for p in course.entries(json.loads((SKILL / "lessons" / "nghe-hsk1.json").read_text())):
+        for run in re.findall("[\u4e00-\u9fff]+", p["zh"]):
+            while run:
+                word = next((w for w in known if run.startswith(w)), None)
+                assert word, f"{run[0]} in {p['zh']} is not in the list"
+                used.add(word)
+                run = run[len(word):]
+    assert words <= used
+
+
 def test_a_situation_from_a_clip():
     lines = ["a|师傅，去火车站。|shī fu qù huǒ chē zhàn|Bác tài, ra ga.|2.6-4.52|火车站,huǒ chē zhàn,ga tàu hỏa", "b|好的。|hǎo de|Được.|4.64-6.04"]
     lesson = {"kind": "", "chapters": [{"situations": [{"title": "Đi taxi", "clip": "taxi.mp4", "ask": "Cô ấy đi đâu?", "opts": ["Sân bay", "Ga"],
