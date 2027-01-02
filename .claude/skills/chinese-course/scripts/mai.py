@@ -7,11 +7,13 @@
 A clip of muse holds up to a minute, so 10-15 lines are spoken in one go. The pieces of a sentence around a Chinese word are read as one
 sentence with a pause ("Dùng … thì nghe như đã quyết rồi."), then cut there. `cut` prints what was heard differently and exits 1 while a
 chunk is bad: listen, then record that chunk again. Work files: ~/dev/museai-work/chinese-course/mai/<slug>/.
+The lines are saved SPEED times as fast, at the same pitch. Lessons 1-22 went out at her own speed: to repair one of those, MAI_SPEED=1.
 """
 
 import difflib
 import hashlib
 import json
+import os
 import re
 import subprocess
 import sys
@@ -27,6 +29,7 @@ WHO = (
     "Northern (Hanoi) Vietnamese accent"
 )
 SR, RATE, SIZE, LANES = 24000, 3.6, 85, 3
+SPEED = float(os.environ.get("MAI_SPEED", "1.25"))  # she says 3.4 syllables a second, too slow for the owner; now about 4.2
 
 
 def groups(tsv):
@@ -122,6 +125,19 @@ def words(t):
     return re.sub(r"[^\w\s]", " ", t).split()
 
 
+def faster(y, sr, speed):
+    """The same voice, `speed` times as fast, at the same pitch."""
+    import numpy as np
+
+    if speed == 1:
+        return y
+    raw = subprocess.run(
+        ["ffmpeg", "-v", "error", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "-", "-af", f"atempo={speed}", "-f", "f32le", "-"],
+        input=np.asarray(y, np.float32).tobytes(), capture_output=True, check=True,
+    )
+    return np.frombuffer(raw.stdout, np.float32)
+
+
 def cut(slug, tsv, model="small"):
     import numpy as np
     import soundfile as sf
@@ -168,7 +184,7 @@ def cut(slug, tsv, model="small"):
             cuts.append(j * sr // 100)
         cuts.append(len(y))
         for (rid, _), a, z in zip(pieces, cuts[:-1], cuts[1:], strict=True):
-            sf.write(out / f"{rid}.wav", y[a:z], sr)
+            sf.write(out / f"{rid}.wav", faster(y[a:z], sr, SPEED), sr)
             e1 = e[a * 100 // sr : z * 100 // sr]
             many = max(1, len(words(dict(pieces)[rid])))
             talk = float((e1 > 0.012).sum()) / 100 / many

@@ -2,7 +2,7 @@
 
 sheet.py LESSON [LESSON ...]   -> WORK/<slug>/luyen-tap-<slug>.pdf
 
-Run: uv run --no-project --python 3.12 --with playwright --with pypinyin python scripts/sheet.py lessons/hsk1-01-thanh-dieu.json
+Run: uv run --no-project --python 3.12 --with playwright --with pillow --with numpy --with soundfile python scripts/sheet.py lessons/hsk1-01-thanh-dieu.json
 Everything comes from the lesson itself, so the sheet never holds a word that the video does not teach.
 """
 
@@ -77,31 +77,49 @@ def sheet(spec, glyph):
     title = spec["youtube"].split("\n")[0].split(" | ")[0]
     unit = spec.get("cover", {}).get("sub", "")
     out = [f"<header><b>Chinese Everyday For Everyone · {e(unit)}</b><h1>{e(title)}</h1><p>Trang luyện tập. Xem video trước, rồi làm bài không nhìn lại.</p></header>"]
-    out.append("<h2>1. Từ trong bài</h2><table><tr><th>Chữ<th>Pinyin<th>Nghĩa<th>Hán Việt</tr>")
+    if len(words) + len(lines) < 5:
+        sys.exit(f"{spec['slug']}: a mock exam has nothing to practise on paper")
     hv = {c["write"]["ch"]: c["write"]["hv"] for ch in spec["chapters"] for c in [*ch.get("phrases", []), ch] if "write" in c}
-    for w in words:
-        out.append(f'<tr><td class="zh">{e(w["zh"])}<td>{e(py(w))}<td>{e(w["vi"])}<td>{e(w.get("hv") or hv.get(w["zh"], ""))}</tr>')
-    out.append("</table>")
-    out.append('<h2>2. Đọc thành tiếng</h2><p>Mỗi câu đọc hai lần: một lần chậm, một lần nhanh.</p><table>')
+    a, b, c = mix.sample(words, len(words)), mix.sample(words, len(words)), mix.sample(lines, min(8, len(lines)))
+    n, answers = 0, []
+
+    def part(name, new=False, got=None):
+        """The next heading; `got`: its answers for the last page."""
+        nonlocal n
+        n += 1
+        out.append(f'<h2{" class=new" if new else ""}>{n}. {name}</h2>')
+        if got:
+            answers.append(f"<p><b>Phần {n}.</b> " + " &nbsp; ".join(f"{i}. {e(x)}" for i, x in enumerate(got, 1)) + "</p>")
+
+    def asks(items, big):
+        return [f'<div class="q"><span class="n">{i}.</span><span{" class=zh" if big else ""}>{e(x)}</span><i></i></div>' for i, x in enumerate(items, 1)]
+
+    if words:  # a lesson of review has none of its own
+        part("Từ trong bài")
+        out.append("<table><tr><th>Chữ<th>Pinyin<th>Nghĩa<th>Hán Việt</tr>")
+        for w in words:
+            out.append(f'<tr><td class="zh">{e(w["zh"])}<td>{e(py(w))}<td>{e(w["vi"])}<td>{e(w.get("hv") or hv.get(w["zh"], ""))}</tr>')
+        out.append("</table>")
+    part("Đọc thành tiếng")
+    out.append("<p>Mỗi câu đọc hai lần: một lần chậm, một lần nhanh.</p><table>")
     for x in lines:
         out.append(f'<tr><td><span class="zh">{e(x["zh"])}</span><br>{e(py(x))}<td>{e(x["vi"])}</tr>')
     out.append("</table>")
-    out.append('<h2 class="new">3. Viết chữ</h2><p>Nhìn thứ tự nét, tô ba ô mờ, rồi tự viết.</p>')
+    part("Viết chữ", new=True)
+    out.append("<p>Nhìn thứ tự nét, tô ba ô mờ, rồi tự viết.</p>")
     for ch in dict.fromkeys(writes(spec)):
         s = glyph(ch)
         steps = "".join(square(s[: k + 1], "#9fb3a9", "#c8442c", False) for k in range(len(s)))
         row = square(s, "#1f2b26") + square(s, "#d3ddd8") * 3 + square([]) * 8
         out.append(f'<div class="w"><div class="say"><span class="zh">{ch}</span><span>{e(hv.get(ch, ""))} · {len(s)} nét</span></div><div class="steps">{steps}</div><div class="row">{row}</div></div>')
-    a, b, c = mix.sample(words, len(words)), mix.sample(words, len(words)), mix.sample(lines, min(8, len(lines)))
-    out.append('<h2 class="new">4. Ghi pinyin, nhớ cả dấu</h2><div class="two">')
-    out += [f'<div class="q"><span class="n">{i}.</span><span class="zh">{e(w["zh"])}</span><i></i></div>' for i, w in enumerate(a, 1)]
-    out.append('</div><h2>5. Viết chữ Hán</h2><div class="two">')
-    out += [f'<div class="q"><span class="n">{i}.</span><span>{e(w["vi"])}</span><i></i></div>' for i, w in enumerate(b, 1)]
-    out.append("</div><h2>6. Câu này nghĩa là gì?</h2>")
-    out += [f'<div class="q"><span class="n">{i}.</span><span class="zh">{e(x["zh"])}</span><i></i></div>' for i, x in enumerate(c, 1)]
-    out.append('<h2 class="new">Đáp án</h2>')
-    for n, got in ((4, [f"{w['zh']} {py(w)}" for w in a]), (5, [f"{w['vi']}: {w['zh']}" for w in b]), (6, [f"{x['zh']} {x['vi']}" for x in c])):
-        out.append(f"<p><b>Phần {n}.</b> " + " &nbsp; ".join(f"{i}. {e(x)}" for i, x in enumerate(got, 1)) + "</p>")
+    if words:
+        part("Ghi pinyin, nhớ cả dấu", True, [f"{w['zh']} {py(w)}" for w in a])
+        out += ['<div class="two">', *asks([w["zh"] for w in a], True), "</div>"]
+        part("Viết chữ Hán", False, [f"{w['vi']}: {w['zh']}" for w in b])
+        out += ['<div class="two">', *asks([w["vi"] for w in b], False), "</div>"]
+    part("Câu này nghĩa là gì?", not words, [f"{x['zh']} {x['vi']}" for x in c])
+    out += asks([x["zh"] for x in c], True)
+    out += ['<h2 class="new">Đáp án</h2>', *answers]
     out.append(f"<footer>Học theo thứ tự trong playlist Tiếng Trung từ số 0: {PLAYLIST}<br>Được in và chia sẻ miễn phí, không bán lại. Nét chữ: Make Me a Hanzi (Arphic Public License).</footer>")
     return f'<!doctype html><html lang="vi"><meta charset="utf-8"><title>{e(title)}</title><style>{CSS}</style>{"".join(out)}</html>'
 

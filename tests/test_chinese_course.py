@@ -359,3 +359,22 @@ def test_yi_in_a_time_of_day():
     assert real_pinyin("差一刻七点见！") == ["chà", "yí", "kè", "qī", "diǎn", "jiàn"]
     assert real_pinyin("我晚上十一点睡觉。")[3:6] == ["shí", "yī", "diǎn"]
     assert real_pinyin("他是谁？") == ["tā", "shì", "shéi"]
+
+
+def test_practice_sheet(monkeypatch):
+    monkeypatch.syspath_prepend(str(SKILL / "scripts"))
+    import sheet
+
+    for path in sorted((SKILL / "lessons").glob("hsk1-*.json")):
+        lesson = json.loads(path.read_text())
+        if path.stem == "hsk1-22-thi-thu":  # the mock exam
+            with pytest.raises(SystemExit):
+                sheet.sheet(lesson, list)
+            continue
+        words, lines = sheet.parts(lesson)
+        every = [x["zh"] for x in words + lines]
+        assert len(every) == len(set(every)) > 5
+        html = sheet.sheet(lesson, lambda ch: ["M0 0Z"] * 3)
+        exercises, answers = html.split("Đáp án")
+        assert all(w["zh"] in answers and w["vi"] for w in words) and ("Từ trong bài" in exercises) == bool(words)
+        assert [int(n) for n in re.findall(r"<h2[^>]*>(\d+)\.", html)] == list(range(1, 7 if words else 4))
