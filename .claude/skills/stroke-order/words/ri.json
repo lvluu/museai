@@ -1,0 +1,35 @@
+{
+ "word": "日",
+ "pinyin": [
+  "rì"
+ ],
+ "tones": [
+  4
+ ],
+ "vi": "Ngày, mặt trời",
+ "en": "Day, sun",
+ "hanviet": "nhật",
+ "example": {
+  "zh": "祝你生日快乐！",
+  "py": "Zhù nǐ shēngrì kuàilè",
+  "vi": "Chúc bạn sinh nhật vui vẻ!"
+ },
+ "scene": "happy friends around a birthday cake with lit candles, one wearing a party hat",
+ "hook": {
+  "text": [
+   "NHẬT trong “chủ nhật”"
+  ],
+  "say": "Nhật! Nét cam hay nét xanh viết cuối?",
+  "choice": [
+   2,
+   3
+  ],
+  "start": 2.3,
+  "pause": 0.6,
+  "end_text": [
+   "Nét xanh viết cuối!"
+  ],
+  "end_say": "Nét xanh!"
+ },
+ "picture": "pictures/ri.jpg"
+}

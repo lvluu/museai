@@ -54,6 +54,7 @@ WHITE, ORANGE, GREY = (255, 255, 255), (226, 153, 80), (82, 82, 82)
 PAPER, BORDER, GUIDE = (252, 252, 252), (222, 158, 70), (208, 208, 208)
 GHOST, INK, BLUE, BLACK = (202, 202, 202), (0, 0, 0), (0, 0, 232), (10, 10, 10)
 YELLOW = (243, 229, 115)
+CAM, XANH = (232, 112, 20), (0, 90, 235)  # the two strokes a "choice" hook asks about, and their names in the question
 BOX = (60, 772, 1020, 1710)  # practice box
 COVER, GAP, BETWEEN, SCENE = 0.9, 0.2, 0.4, 4.3  # seconds: title card, after a stroke, a character; example
 FIRST, SECOND = 0.95, 2.15  # the word is read twice as the writing starts
@@ -351,6 +352,21 @@ def headline(blank, lines, first=BLACK):
     return img
 
 
+def choice_page(blank, hint):
+    """The practice page with "Nét cam hay nét xanh viết cuối?" as large as it gets, the colours in their own colour."""
+    img = headline(blank, [" "])
+    d = ImageDraw.Draw(img)
+    middle(d, hint, 105, fit(d, hint, "bold", 100, 980), CAM)
+    f = font("bold", 165)
+    lines = ([("Nét ", BLACK), ("cam", CAM), (" hay", BLACK)], [("nét ", BLACK), ("xanh", XANH)], [("viết cuối?", BLACK)])
+    for i, parts in enumerate(lines):
+        x = (W - sum(d.textlength(t, font=f) for t, _ in parts)) / 2
+        for text, colour in parts:
+            d.text((x, 275 + 183 * i), text, font=f, fill=colour, anchor="lm")
+            x += d.textlength(text, font=f)
+    return img
+
+
 def answer_page(blank, lines, spec):
     """The practice page with the answer on top and the word, pinyin and meaning under it."""
     img = headline(blank, [" "])
@@ -548,6 +564,33 @@ def flash_frame(blank, glyph, p):
     return img
 
 
+def blend(a, b, p):
+    return tuple(round(x + (y - x) * p) for x, y in zip(a, b, strict=True))
+
+
+def choice_frame(blank, glyph, pair, t):
+    """The finished character in black with the two strokes asked about in orange and blue, pulsing in turn."""
+    img = blank.copy()
+    for mask in glyph.masks:
+        paint(img, mask, INK)
+    for k, (i, colour) in enumerate(zip(pair, (CAM, XANH), strict=True)):
+        up = np.sin(2 * np.pi * t / 1.1) * (1 if k == 0 else -1)  # one at a time, both plain at t = 0
+        paint(img, glyph.masks[i], blend(colour, WHITE, 0.55 * max(up, 0)))
+    return img
+
+
+def choice_writing(blank, glyph, pair, sched, t):
+    """writing_frame of a "choice" hook: the two strokes stay in their colours, pale until written; the rest black."""
+    own = dict(zip(pair, (CAM, XANH), strict=True))
+    img = blank.copy()
+    for i, mask in enumerate(glyph.masks):
+        paint(img, mask, blend(own[i], WHITE, 0.65) if i in own else GHOST)
+    for _, i, at, d in sched:
+        if t >= at:
+            paint(img, glyph.reveal(i, (t - at) / d), own.get(i, INK))
+    return img
+
+
 def writing_frame(blank, glyphs, sched, t):
     """The practice page at time t: finished strokes black, the one being drawn blue, the rest grey."""
     g = next((s[0] for s in reversed(sched) if s[2] - (BETWEEN if s[1] == 0 else 0) / 2 <= t), 0)
@@ -585,8 +628,15 @@ def main():
     glyphs = [Glyph(c, side) for c in dict.fromkeys(word)]  # 谢谢 is written once, as in the series
     blank, first = page(spec), cover(spec)
     hook = spec.get("hook")  # {"text": [lines], "say", "start", "pause", "end_text": [lines], "end_say"}
-    flash = bool(hook and hook.get("flash"))
+    pair = hook.get("choice") if hook else None  # [stroke in orange, stroke in blue], counted from 0
+    flash = bool(hook and (hook.get("flash") or pair))
     asks = headline(blank, hook["text"], ORANGE if flash else BLACK) if hook else None
+    if pair:
+        last_stroke = len(glyphs[0].masks) - 1
+        answer = "cam" if pair[0] == last_stroke else "xanh"
+        if len(glyphs) != 1 or last_stroke not in pair or f"nét {answer} " not in hook["end_text"][0].lower():
+            sys.exit(f"hook: choice needs one character, its last stroke ({last_stroke}) and that colour in end_text")
+        asks = choice_page(blank, hook["text"][0])
     answers = None
     if hook:
         answers = answer_page(blank, hook["end_text"], spec) if flash else headline(blank, hook["end_text"])
@@ -606,6 +656,10 @@ def main():
         if hook:
             stills["1-cover"] = flash_frame(asks, glyphs[0], 0) if flash else writing_frame(asks, glyphs, sched, 0)
             stills["3-done"] = writing_frame(answers, glyphs, sched, end)
+            if pair:
+                stills["1-cover"] = choice_frame(asks, glyphs[0], pair, 0)
+                stills["2-writing"] = choice_writing(asks, glyphs[0], pair, sched, mid[2] + mid[3] / 2)
+                stills["3-done"] = choice_writing(answers, glyphs[0], pair, sched, end)
             print("strokes per character:", [len(g.masks) for g in glyphs])
         if last:
             stills["4-example"] = last
@@ -694,7 +748,12 @@ def main():
             head = blank
             if hook:
                 head = answers if t >= t_last else asks if flash or t < t_ask else blank
-            if flash and t < hook["start"]:
+            if pair:
+                img = choice_writing(head, glyphs[0], pair, sched, t)
+                if t < hook["start"]:  # black until the writing starts, then a short fade to grey
+                    full = choice_frame(head, glyphs[0], pair, t)
+                    img = Image.blend(img, full, min((hook["start"] - t) / 0.3, 1.0))
+            elif flash and t < hook["start"]:
                 img = flash_frame(head, glyphs[0], t / hook["start"])
             else:
                 img = writing_frame(head, glyphs, sched, t)
