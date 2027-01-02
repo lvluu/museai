@@ -2,7 +2,7 @@ importScripts('follow.js'); // followDashboard: the badge counts the popup's lis
 // The version of this file, same as manifest.json (tests/test_postq_ext_version.py). Not getManifest():
 // after an update while Chrome was closed, Chrome starts with the new manifest but the old cached
 // service worker (2026-12-27: 0.61 code ran as "0.62", so it neither reloaded nor was refused).
-const CODE = '0.80';
+const CODE = '0.81';
 const QUEUE = 'http://127.0.0.1:8766';
 const DASH = 'http://127.0.0.1:18610/dashboard/posts';
 const CHUNK = 4 * 1024 * 1024; // bytes per executeScript call while moving a video into the tab
@@ -689,18 +689,20 @@ async function label(item, pg) {
   if (out.stuck || out.back) await chrome.storage.local.set({ fbActing: out.stuck ? account : '' });
   const { unlabelled = [] } = await chrome.storage.local.get('unlabelled');
   const rest = unlabelled.filter((u) => u.id !== id);
-  await chrome.storage.local.set({ unlabelled: why ? [...rest, { id, title, caption, account, schedule_at, why, saved, tries, tried: Date.now() }] : rest });
+  await chrome.storage.local.set({ unlabelled: why ? [...rest, { id, title, caption, account, schedule_at, why, saved, tries, code: CODE, tried: Date.now() }] : rest });
   await progress(id, note);
   return note;
 }
 
-// The popup's "Set AI label": only the label, in a window of its own, never beside a Meta post.
+// Only the label, in a window of its own, never beside a Meta post. The popup shows the row as running meanwhile.
 async function labelAgain(item) {
   if (laneBusy.meta) throw new Error('a Meta post is running: try again when it is done');
   laneBusy.meta = 1;
   running.add(item.id);
   let tabId;
   try {
+    await chrome.storage.session.set({ labelling: item.id });
+    await progress(item.id, 'Opening Facebook for the AI label…');
     const win = await chrome.windows.create({ url: FB, focused: false, type: 'normal', left: 40, top: 40, width: 1280, height: 900 });
     tabId = win.tabs[0].id;
     const pg = page(tabId, 'facebook', FB_ADAPTER);
@@ -708,23 +710,37 @@ async function labelAgain(item) {
   } finally {
     laneBusy.meta -= 1;
     running.delete(item.id);
+    await chrome.storage.session.set({ labelling: '' });
     if (tabId) chrome.tabs.remove(liveTab(tabId)).catch(() => {});
   }
 }
 
+// The popup's "Set AI label": the row waits its turn. A press beside a Meta post used to end at once, with the reason
+// only in the button's tooltip (2027-01-02: "no sign of anything").
+async function askLabel({ id }) {
+  const { unlabelled = [] } = await chrome.storage.local.get('unlabelled');
+  await chrome.storage.local.set({ unlabelled: unlabelled.map((u) => (u.id === id ? { ...u, asked: u.asked || Date.now() } : u)) });
+  await labelLeftovers();
+}
+
 // A label that failed is tried again by itself, up to 3 times and 10 min apart, while nothing is being posted
-// (2026-12-28: four stayed in the popup after the cause was fixed). A reel already out is left to the button.
+// (2026-12-28: four stayed in the popup after the cause was fixed), also when the reel is out. A new version starts
+// over: it may have the fix. One asked for in the popup goes first, and only waits for Meta posts.
 const LABEL_TRIES = 3;
 async function labelLeftovers() {
-  if (running.size || starting.size || Object.values(laneBusy).some(Boolean)) return;
-  if ((laneNext.meta || 0) - Date.now() > 15 * 60000) return; // Facebook blocked us: a pause, not the gap
+  if (laneBusy.meta) return;
+  await chrome.storage.session.set({ labelling: '' }); // left by a worker Chrome stopped midway: a run holds the lane
+  if (laneBusy.meta) return;
   const { unlabelled = [] } = await chrome.storage.local.get('unlabelled');
-  const due = unlabelled
-    .filter((u) => (u.tries || 0) < LABEL_TRIES && Date.now() - (u.tried || 0) > 10 * 60000 && !(Date.parse(u.schedule_at) < Date.now()))
-    .sort((a, b) => (Date.parse(a.schedule_at) || 0) - (Date.parse(b.schedule_at) || 0))[0];
+  const tries = (u) => (u.code === CODE ? u.tries || 0 : 0);
+  const quiet = !running.size && !starting.size && !Object.values(laneBusy).some(Boolean)
+    && (laneNext.meta || 0) - Date.now() <= 15 * 60000; // longer: Facebook blocked us, a pause, not the gap
+  const due = unlabelled.filter((u) => u.asked).sort((a, b) => a.asked - b.asked)[0] || (quiet && unlabelled
+    .filter((u) => tries(u) < LABEL_TRIES && (u.code !== CODE || Date.now() - (u.tried || 0) > 10 * 60000))
+    .sort((a, b) => (Date.parse(a.schedule_at) || 0) - (Date.parse(b.schedule_at) || 0))[0]);
   if (!due || laneBusy.meta) return;
   // Counted before it runs: a worker Chrome stops midway must not try for ever.
-  const next = { ...due, tries: (due.tries || 0) + 1, tried: Date.now() };
+  const next = { ...due, asked: 0, tries: tries(due) + 1, code: CODE, tried: Date.now() };
   await chrome.storage.local.set({ unlabelled: unlabelled.map((u) => (u.id === due.id ? next : u)) });
   await labelAgain(next);
 }
@@ -1214,7 +1230,7 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
     approve: () => approve(msg.item, msg.edits || {}, true),
     discard: () => api(`/${msg.item.id}`, { status: 'discarded' }).then(refreshBadge),
     kick: () => refreshBadge(),
-    label: () => labelAgain(msg.item),
+    label: () => askLabel(msg.item),
   }[msg.type];
   if (!run || sender.tab) return false;
   run().then((data) => reply({ data }), (e) => reply({ error: e.message }));

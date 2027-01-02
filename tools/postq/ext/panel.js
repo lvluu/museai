@@ -511,10 +511,12 @@ async function renderFbLabel() {
   const box = $id('fblabel');
   const allowed = await chrome.permissions.contains(FB_ORIGIN);
   const { unlabelled = [], fbActing = '' } = await chrome.storage.local.get(['unlabelled', 'fbActing']);
-  const line = (text, name, act) => {
+  const { labelling = '', progress: now = {} } = await chrome.storage.session.get(['labelling', 'progress']);
+  const line = (text, name, act, off) => {
     const row = document.createElement('div');
     const b = document.createElement('button');
     b.textContent = name;
+    b.disabled = !!off;
     b.onclick = () => act(b);
     row.append(text, ' ', b);
     return row;
@@ -522,13 +524,17 @@ async function renderFbLabel() {
   box.replaceChildren(
     ...(allowed ? [] : [line('Facebook AI label is off: facebook.com is not allowed yet.', 'Allow', () => chrome.permissions.request(FB_ORIGIN).then(renderFbLabel))]),
     ...(fbActing ? [line(`⚠ Facebook still acts as "${fbActing}" in all your tabs: switch back to your own profile on facebook.com.`, 'Done', () => chrome.storage.local.set({ fbActing: '' }))] : []),
-    ...unlabelled.map((u) => line(`⚠ ${u.saved ? 'AI label on Facebook not checked' : 'No AI label on Facebook'}: ${u.title || u.caption.split('\n')[0]} (${u.why})`, 'Set AI label', async (b) => {
-      b.disabled = true;
-      const res = await chrome.runtime.sendMessage({ type: 'label', item: u });
-      if (res?.error) { b.disabled = false; b.title = res.error; b.textContent = 'Failed, try again'; }
-    })),
+    ...unlabelled.map((u) => {
+      const name = u.title || u.caption.split('\n')[0];
+      if (u.id === labelling) return line(`⏳ ${name}: ${now[u.id] || 'setting the AI label…'}`, 'Running…', null, true);
+      if (u.asked) return line(`⏳ ${name}: waits for the Facebook work that is running, then starts by itself`, 'Waiting…', null, true);
+      return line(`⚠ ${u.saved ? 'AI label on Facebook not checked' : 'No AI label on Facebook'}: ${name} (${u.why})`, 'Set AI label', (b) => {
+        b.disabled = true; // the row is drawn again with its state as soon as the press is stored
+        chrome.runtime.sendMessage({ type: 'label', item: u });
+      });
+    }),
   );
   box.hidden = !box.children.length;
 }
 renderFbLabel();
-chrome.storage.onChanged.addListener((ch, area) => area === 'local' && (ch.unlabelled || ch.fbActing) && renderFbLabel());
+chrome.storage.onChanged.addListener((ch) => (ch.unlabelled || ch.fbActing || ch.labelling || ch.progress) && renderFbLabel());
