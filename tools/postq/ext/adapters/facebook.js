@@ -54,7 +54,8 @@
       return true;
     },
     // Opens this reel's edit page from the Planner week on screen. False: the week does not show it.
-    async openEdit(caption, page) {
+    // `at` (ISO time) only sets the order: lists of that day first, the others after them.
+    async openEdit(caption, page, at) {
       const want = fold(caption).slice(0, 40);
       // A post alone in its hour is a card of its own; several share one card with a "+1 more" button that lists them.
       const cards = () => all('[role=button]').filter((b) => b.querySelector('svg[aria-label="Posted to Facebook"]')
@@ -69,7 +70,18 @@
       // card was then judged by the first window). Only a window that was not there before the click counts, hidden
       // ones included, and a second click on its card closes it.
       const windows = () => [...document.querySelectorAll('[role=dialog]')]
-        .filter((d) => [...d.querySelectorAll('[role=button]')].some((b) => (b.getAttribute('aria-label') || text(b)) === 'Edit'));
+        .filter((d) => [...d.querySelectorAll('[role=button]')].some((b) => /^(Edit|More post options)$/.test(b.getAttribute('aria-label') || text(b))));
+      // A reel that is out has no Edit button: "Edit post" is in its "More post options" menu, drawn outside the window
+      // (2027-01-02: without it every such card cost 8 s, and the reel was "not in the Planner").
+      const editOf = async (dialog) => {
+        const edit = labelled('Edit', dialog);
+        if (edit) return edit;
+        const options = labelled('More post options', dialog);
+        options.click();
+        const item = await until(() => all('[role=menuitem]').find((m) => text(m) === 'Edit post'), '"Edit post"', 8000).catch(() => null);
+        if (!item) { options.click(); await sleep(700); }
+        return item;
+      };
       const list = () => all('[role=dialog]').find((d) => cards().some((c) => d.contains(c)));
       const tryCards = async (root) => {
         const inRoot = () => cards().filter((c) => root()?.contains(c));
@@ -82,9 +94,9 @@
           const dialog = await until(() => windows().find((d) => visible(d) && !before.has(d)), 'post window', 8000).catch(() => null);
           if (dialog) {
             await sleep(800);
-            if (right(dialog)) { const edit = labelled('Edit', dialog); setTimeout(() => edit.click(), 50); return true; }
+            const edit = right(dialog) && await editOf(dialog);
+            if (edit) { setTimeout(() => edit.click(), 50); return true; }
           }
-          // A post that is out already may have no Edit: its window is left the same way.
           const back = (dialog ? [dialog] : all('[role=dialog]')).map((d) => labelled('Back', d) || labelled('Close', d)).find(Boolean);
           if (back) back.click();
           else if (card.isConnected && (dialog ? visible(dialog) : card.getAttribute('aria-expanded') === 'true')) card.click();
@@ -93,13 +105,21 @@
         return false;
       };
       if (await tryCards(() => document.body)) return true;
-      for (let i = 0; i < more().length; i++) {
-        const button = more()[i];
-        await click(button);
-        // Only the list's own cards: a click on one outside it closes the list.
-        if (await until(list, 'list of the day', 8000).catch(() => null) && await tryCards(list)) return true;
-        if (list()) button.click();
-        await sleep(1000);
+      // The list is headed "Jan 1, 2027 5pm–6pm". Another day's list is closed again and looked through only at the end.
+      const farFrom = (d) => Math.abs(Date.parse(text(d).match(/[A-Z][a-z]{2} \d{1,2}, \d{4}/)?.[0]) - Date.parse(at)) > 36 * 3600000;
+      const later = new Set();
+      for (const last of [false, true]) {
+        for (let i = 0; i < more().length; i++) {
+          if (last && !later.has(i)) continue;
+          const button = more()[i];
+          await click(button);
+          const day = await until(list, 'list of the day', 8000).catch(() => null);
+          if (day && !last && farFrom(day)) later.add(i);
+          // Only the list's own cards: a click on one outside it closes the list.
+          else if (day && await tryCards(list)) return true;
+          if (list()) button.click();
+          await sleep(1000);
+        }
       }
       return false;
     },
