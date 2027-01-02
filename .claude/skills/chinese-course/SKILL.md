@@ -22,7 +22,8 @@ Shorts in the Shorts feed does not count. A lesson must therefore hold the viewe
 4. `scripts/course still lessons/<slug>.json 12 95 ...`: look at one second of every kind of scene. `TOO WIDE` names a text
    that leaves its box.
 5. `scripts/course sample lessons/<slug>.json 0 80`: a short local mp4 (90 s at most) to judge movement and sound.
-6. `scripts/course cover` and `scripts/course captions`.
+6. `scripts/course cover` and `scripts/course captions`. `scripts/sheet.py lessons/<slug>.json` makes a practice sheet to print (A4 PDF: words,
+   sentences, squares to write in, exercises, answers).
 7. `scripts/course render lessons/<slug>.json`: the full mp4 on the Colab render queue, never on the Mac. A 17-minute lesson
    takes about 40 minutes on a free CPU runtime (`--gpu none`). When the queue's login service is off, leave it off and ask the
    owner for a single run of `worker.py --once` (options: `worker.py --help` in muse-renderer).
@@ -138,6 +139,7 @@ Shorts in the Shorts feed does not count. A lesson must therefore hold the viewe
 - A real voice is better than a machine voice: `rec/<slug>/<id>.wav|m4a|mp3` (ids from `script`) replaces a Vietnamese line.
 - The narrator is Mai (user, 31 December 2026), a voice of muse.ai, from lesson 18 on and in the lessons that were not online by then:
   `scripts/mai.py` records the Vietnamese lines into `rec/<slug>/`, 10 lines a clip, about 4 minutes a clip. The recordings stay out of git.
+  `cut` saves her 1.25 times as fast (user, 2 January 2027: she was too slow). Lessons 1-22 are online at her own speed and stay so.
 
 ## Rules
 - The answer is never seen or heard before the time to think is up; one voice at a time. `build` stops when this is broken.
