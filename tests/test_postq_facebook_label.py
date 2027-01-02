@@ -22,7 +22,7 @@ const ctx = { chrome, console, URL, Intl, Date, fetch: async () => ({ ok: true, 
 ctx.globalThis = ctx; ctx.self = ctx;
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(ext, 'background.js'), 'utf8')
-  + ";metaPost = async (i) => ({ status: 'scheduled', log: 'posted once' });globalThis.metaFlow = metaFlow;globalThis.weeksAhead = weeksAhead;globalThis.weeksOf = weeksOf;globalThis.leftovers = labelLeftovers;globalThis.busy = laneBusy;labelAgain = async (i) => { globalThis.again = i.id; };", ctx);
+  + ";metaPost = async (i) => ({ status: 'scheduled', log: 'posted once' });globalThis.metaFlow = metaFlow;globalThis.weeksAhead = weeksAhead;globalThis.weeksOf = weeksOf;globalThis.leftovers = labelLeftovers;globalThis.busy = laneBusy;globalThis.ask = askLabel;globalThis.code = CODE;labelAgain = async (i) => { globalThis.again = i.id; };", ctx);
 if (mode === 'weeks') {
   const t = (d) => new Date(`${d}T20:00:00`).getTime();
   console.log(JSON.stringify([['2026-12-28', '2027-01-02'], ['2026-12-28', '2027-01-03'], ['2026-12-28', '2027-01-25'], ['2027-01-03', '2027-01-26']]
@@ -35,9 +35,19 @@ if (mode === 'weeks') {
   const at = (h) => new Date(Date.now() + h * 3600000).toISOString();
   kept.unlabelled = { 'left': [{ id: 'later', schedule_at: at(50) }, { id: 'soon', schedule_at: at(20) }],
     'left-busy': [{ id: 'a', schedule_at: at(20) }], 'left-out': [{ id: 'a', schedule_at: at(-1) }],
-    'left-tried': [{ id: 'a', schedule_at: at(20), tries: 3 }], 'left-just': [{ id: 'a', schedule_at: at(20), tries: 1, tried: Date.now() }] }[mode];
-  if (mode === 'left-busy') ctx.busy.youtube = 1;
-  ctx.leftovers().then(() => console.log(JSON.stringify({ again: ctx.again || null, tries: kept.unlabelled.map((u) => u.tries || 0) })));
+    'left-tried': [{ id: 'a', schedule_at: at(20), tries: 3, code: ctx.code }], 'left-just': [{ id: 'a', schedule_at: at(20), tries: 1, code: ctx.code, tried: Date.now() }],
+    'left-update': [{ id: 'a', schedule_at: at(20), tries: 3, code: '0.1', tried: Date.now() }],
+    'left-asked': [{ id: 'b', schedule_at: at(1) }, { id: 'a', schedule_at: at(-9), tries: 3, code: ctx.code, tried: Date.now() }],
+    'left-asked-meta': [{ id: 'a', schedule_at: at(-9) }] }[mode];
+  if (mode === 'left-busy' || mode === 'left-asked') ctx.busy.youtube = 1;
+  if (mode === 'left-asked-meta') ctx.busy.meta = 1;
+  (mode.startsWith('left-asked') ? ctx.ask({ id: 'a' }) : ctx.leftovers()).then(async () => {
+    if (mode !== 'left-asked-meta') return;
+    const first = ctx.again;
+    ctx.busy.meta = 0;
+    await ctx.leftovers(); // the next poll, once the post is done
+    ctx.again = `${first || 'waits'}, ${ctx.again}`;
+  }).then(() => console.log(JSON.stringify({ again: ctx.again || null, tries: kept.unlabelled.map((u) => u.tries || 0) })));
 } else {
   let me = 'Owner', steps = [], looked = 0, on = mode === 'already';
   const people = ['Owner', 'Panda English', 'Other Page'];
@@ -128,9 +138,19 @@ def test_a_failed_label_is_tried_again_by_itself_soonest_first():
     assert run("left") == {"again": "soon", "tries": [0, 1]}
 
 
-@pytest.mark.parametrize("mode", ["left-busy", "left-out", "left-tried", "left-just"])
-def test_no_retry_beside_a_post_too_late_or_too_often(mode):
+@pytest.mark.parametrize("mode", ["left-busy", "left-tried", "left-just"])
+def test_no_retry_beside_a_post_too_soon_or_too_often(mode):
     assert run(mode)["again"] is None
+
+
+@pytest.mark.parametrize("mode", ["left-out", "left-update"])
+def test_a_reel_that_is_out_and_a_new_version_are_tried(mode):
+    assert run(mode) == {"again": "a", "tries": [1]}
+
+
+def test_a_press_goes_first_and_waits_only_for_a_meta_post():
+    assert run("left-asked")["again"] == "a"
+    assert run("left-asked-meta")["again"] == "waits, a"
 
 
 def test_planner_week():
